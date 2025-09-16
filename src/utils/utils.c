@@ -1,18 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   builtins.c                                         :+:      :+:    :+:   */
+/*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/14 17:51:46 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/14 20:59:41 by zhwu             ###   ########.fr       */
+/*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
+/*   Updated: 2025/09/16 14:17:58 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	mysh_builtin_nums(const char *builtin_cmd[3])
+void	error_exit(char *msg)
 {
-	return (sizeof(builtin_cmd) / sizeof(builtin_cmd[0]));
+	write(2, msg, ft_strlen(msg));
+	exit(EXIT_FAILURE);
 }
+

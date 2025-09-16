@@ -6,7 +6,7 @@
 #    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/09/14 21:03:51 by zhwu             ###   ########.fr        #
+#    Updated: 2025/09/16 17:53:04 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,29 +20,51 @@ LIBFT = $(LIBFT_DIR)/libft.a
 
 INC = -L$(LIBFT_DIR) -lft
 
-HEAD = $(HEAD_DIR)/.h
+CFLAGS = -Wall -Werror -Wextra -lreadline -MMD -MP
 
-CFLAGS = -Wall -Werror -Wextra -lreadline -g
+DFLAGS = -g
 
-SRC = src/builtins/cd.c\
-	src/builtins/exit.c\
+SRC = src/utils/utils.c\
 	src/main/main.c\
-	src/parser/parser.c
+	src/lexer/lexer.c\
+	src/parser/parser.c\
+	src/builtins/cd.c\
+	src/builtins/exit.c\
+	src/exec/exec_cmd.c
+
+OBJ = $(SRC:.c=.o)
+
+DEP = $(OBJ:.o=.d)
 
 all: $(LIBFT) $(NAME)
 
-$(NAME): $(SRC)
-	$(CC) $(CFLAGS) -o $(NAME) $(SRC) $(LIBFT) $(INC)
+$(NAME): $(OBJ)
+	$(CC) $(CFLAGS) -o $(NAME) $(OBJ) $(LIBFT) $(INC)
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
 
 $(LIBFT):
-	@make all -C$(LIBFT_DIR)
+	make -C $(LIBFT_DIR)
 
 clean:
-	make fclean -C$(LIBFT_DIR)
+	rm -rf $(OBJ) $(DEP)
+	make clean -C $(LIBFT_DIR)
 
 fclean: clean
 	rm -rf $(NAME)
+	make fclean -C $(LIBFT_DIR)
 
 re: fclean all
+
+debug: CFLAS += $(DFLAGS)
+
+debug: re
+
+valgrind: debug
+	valgrind --leak-check=full --show-leak-kinds=all \
+		--track-origins=yes --quiet ./$(NAME)
+
+-include $(DEP)
 
 .PHONY: re all fclean clean

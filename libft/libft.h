@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <marvin@42.fr>                        +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/28 13:07:32 by zhwu              #+#    #+#             */
-/*   Updated: 2025/05/01 11:48:12 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/08/19 17:49:52 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 
 # include <stdlib.h>
 # include <unistd.h>
+# include <stdarg.h>
+# include <string.h>
 
 typedef struct s_list
 {
@@ -22,6 +24,34 @@ typedef struct s_list
 	struct s_list	*next;
 }	t_list;
 
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 42
+# endif
+
+typedef struct s_format
+{
+	int	left_justify;
+	int	zero_padding;
+	int	width;
+	int	precision;
+	int	precision_set;
+	int	plus_sign;
+	int	space_sign;
+	int	alt_form;
+}	t_format;
+
+int		ft_printf(const char *format, ...);
+int		print_padding(int len, char pad);
+int		print_char(char c, t_format f);
+int		print_str(char *s, t_format f);
+int		ft_len(int n, t_format *f);
+int		ft_ulen(int n, t_format f);
+char	*ft_uitoa(int n, t_format f);
+void	ft_putchar(char c);
+int		print_int(int n, t_format f);
+int		print_uint(unsigned int n, t_format f);
+int		print_hex(unsigned int n, int upper, t_format f);
+int		print_ptr(void *ptr, t_format f);
 int		ft_isalpha(int c);
 int		ft_isdigit(int c);
 int		ft_isalnum(int c);
@@ -65,5 +95,10 @@ void	ft_lstdelone(t_list *lst, void (*del)(void *));
 void	ft_lstclear(t_list **lst, void (*del)(void *));
 void	ft_lstiter(t_list *lst, void (*f)(void *));
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
+char	*ft_gnl_strjoin(char *s1, char *s2);
+char	*put_stash(int fd, char *stash);
+char	*build_line(char *stash);
+char	*trim_stash(char *stash);
+char	*get_next_line(int fd);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/14 21:01:54 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/16 14:44:34 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,14 +23,36 @@
 # include <string.h>
 # include <sys/types.h>
 # include <sys/wait.h>
+# include <readline/readline.h>
+
+typedef enum e_node_type
+{
+	NODE_COMMAND,
+	NODE_PIPE,
+	NODE_REDIR_IN,
+	NODE_REDIR_OUT,
+	NODE_REDIR_APPEND
+}	t_node_type;
+
+typedef	struct s_ast
+{
+	t_node_type 	type;
+	char			**argv;
+	char			*filename;
+	struct s_ast	*left;
+	struct s_ast	*right;
+}	t_ast;
 
 typedef int	(*t_builtin_func)(char **);
 
 int		mysh_cd(char **args);
 int		mysh_help(char **builtin_cmd);
 int		mysh_exit(char **args);
-char	*mysh_read_line(void);
 char	**mysh_split_line(char *line);
 int		mysh_execute(char **args, char **envp);
+void	execute(char *argv, char **envp);
+void	error_exit(char *msg);
+
+
 
 #endif
