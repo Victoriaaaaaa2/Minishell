@@ -6,7 +6,7 @@
 #    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/09/16 17:53:04 by zhwu             ###   ########.fr        #
+#    Updated: 2025/09/17 11:43:18 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,7 +20,9 @@ LIBFT = $(LIBFT_DIR)/libft.a
 
 INC = -L$(LIBFT_DIR) -lft
 
-CFLAGS = -Wall -Werror -Wextra -lreadline -MMD -MP
+CFLAGS = -Wall -Werror -Wextra -MMD -MP
+
+GNU_FLAGS = -lreadline
 
 DFLAGS = -g
 
@@ -39,7 +41,7 @@ DEP = $(OBJ:.o=.d)
 all: $(LIBFT) $(NAME)
 
 $(NAME): $(OBJ)
-	$(CC) $(CFLAGS) -o $(NAME) $(OBJ) $(LIBFT) $(INC)
+	$(CC) $(CFLAGS) -o $(NAME) $(OBJ) $(LIBFT) $(INC) $(GNU_FLAGS)
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@

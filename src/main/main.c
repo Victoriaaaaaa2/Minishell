@@ -6,31 +6,11 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/16 14:47:38 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/17 11:36:35 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-
-char	**mysh_split_line(char *line)
-{
-	int		buffer_size;
-	int		position;
-	char	**tokens;
-	char	*token;
-
-	buffer_size = MYSH_TOK_BUFFER_SIZE;
-	position = 0;
-	tokens = (char **)malloc(sizeof(char *) * buffer_size);
-	token = strtok(line, MYSH_TOK_DELIM);
-	while (token)
-	{
-		tokens[position++] = token;
-		token = strtok(NULL, MYSH_TOK_DELIM);
-	}
-	tokens[position] = NULL;
-	return (tokens);
-}
 
 int	mysh_launch(char **args, char **envp)
 {
