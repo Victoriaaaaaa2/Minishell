@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/17 11:36:35 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/18 11:02:48 by Victoria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,14 @@ int	mysh_launch(char **args, char **envp)
 	else
 	{
 		wpid = waitpid(pid, &status, WUNTRACED);
+		if (wpid == -1)
+			error_exit("waitpid\n");
 		while (!WIFEXITED(status) && !WIFSIGNALED(status))
+		{
 			wpid = waitpid(pid, &status, WUNTRACED);
+			if (wpid == -1)
+				error_exit("waitpid\n");
+		}
 	}
 	return (1);
 }
@@ -57,7 +63,6 @@ int	mysh_execute(char **args, char **envp)
 	}
 	return(mysh_launch(args, envp));
 }
-
 
 int	main(int argc, char **argv, char **envp)
 {
