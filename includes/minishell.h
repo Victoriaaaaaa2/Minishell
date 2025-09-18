@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/17 18:41:03 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/18 17:22:31 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,19 +26,36 @@
 # include <sys/wait.h>
 # include <unistd.h>
 
-typedef enum e_node_type
+typedef enum e_token_type
 {
-	NODE_COMMAND,
+	WORD,
+	PIPE,
+	REDIR_IN, 
+	REDIR_OUT,
+	REDIR_APPEND,
+	HEREDOC,
+	END,
+	AND,
+	OR,
+	PAREN_OPEN,
+	PAREN_CLOSE,
+}							t_token_type;
+
+typedef enum e_node_type
+{	
+	NODE_COMMA,
 	NODE_PIPE,
 	NODE_REDIR_IN,
 	NODE_REDIR_OUT,
 	NODE_REDIR_APPEND
+
 }							t_node_type;
 
 typedef struct s_token
 {
 	char					*name;
-	t_node_type				**argv;
+	t_token_type			type;
+	struct s_token			*next;
 }							t_token;
 
 // typedef struct s_ast

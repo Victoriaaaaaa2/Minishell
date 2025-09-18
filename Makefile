@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+         #
+#    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/09/18 11:00:42 by Victoria         ###   ########.fr        #
+#    Updated: 2025/09/18 18:10:25 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,13 +26,15 @@ GNU_FLAGS = -lreadline
 
 DFLAGS = -g
 
-SRC = src/utils/utils.c\
-	src/main/main.c\
-	src/lexer/lexer.c\
-	src/parser/parser.c\
-	src/builtins/cd.c\
-	src/builtins/exit.c\
-	src/exec/exec_cmd.c
+# SRC =# src/utils/utils.c\
+# 	src/main/main.c\#
+# 	src/lexer/lexer.c\
+# 	src/parser/parser.c\
+# 	src/builtins/cd.c\
+# 	src/builtins/exit.c\
+# 	src/exec/exec_cmd.c
+
+SRC = src/lexer/lexer.c src/utils/utils.c
 
 OBJ = $(SRC:.c=.o)
 
