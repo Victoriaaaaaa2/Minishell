@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 13:32:43 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/18 18:07:02 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/18 18:22:40 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,7 @@ t_token	*ft_new_metachar_token(char *line, int start_index)
 		token->type = PAREN_OPEN;
 	else if (line[start_index] == ')')
 		token->type = PAREN_CLOSE;
+	token->next = NULL;
 	return (token);
 }
 
@@ -108,6 +109,7 @@ t_token	*ft_new_word_token(char *line, int start, int end)
 	if (!token->name)
 		error_exit("token->name malloc\n"); //fonction cleanup a coder
 	token->type = WORD;
+	token->next = NULL;
 	return (token);
 }
 
@@ -144,7 +146,7 @@ t_token	*lexer(char *line)
 		while (line[end_index] && !is_meta_char(line[end_index])
 			&& line[end_index] != '\'' && line[end_index] != '"')
 			end_index++;
-		if (start_index == end_index) //token operator
+		if (line[end_index] && start_index == end_index) //token operator
 		{
 			token = ft_new_metachar_token(line, start_index);
 			ft_lstadd_back_token(&token_begin, token);
