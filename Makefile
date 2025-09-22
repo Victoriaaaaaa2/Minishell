@@ -6,7 +6,7 @@
 #    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/09/18 18:18:57 by zhwu             ###   ########.fr        #
+#    Updated: 2025/09/22 14:33:59 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,7 +20,7 @@ LIBFT = $(LIBFT_DIR)/libft.a
 
 INC = -L$(LIBFT_DIR) -lft
 
-CFLAGS = -Wall -Werror -Wextra -MMD -MP -g
+CFLAGS = -Wall -Werror -Wextra -MMD -MP
 
 GNU_FLAGS = -lreadline
 
@@ -34,7 +34,11 @@ DFLAGS = -g
 # 	src/builtins/exit.c\
 # 	src/exec/exec_cmd.c
 
-SRC = src/lexer/lexer.c src/utils/utils.c
+SRC = src/lexer/lexer.c\
+	src/lexer/debug.c\
+	src/lexer/lexer_utils.c\
+	src/lexer/lexer_lst_utils.c\
+	src/utils/utils.c\
 
 OBJ = $(SRC:.c=.o)
 

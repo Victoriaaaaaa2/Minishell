@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/18 17:22:31 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/22 17:57:32 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ typedef enum e_token_type
 {
 	WORD,
 	PIPE,
-	REDIR_IN, 
+	REDIR_IN,
 	REDIR_OUT,
 	REDIR_APPEND,
 	HEREDOC,
@@ -39,24 +39,39 @@ typedef enum e_token_type
 	OR,
 	PAREN_OPEN,
 	PAREN_CLOSE,
-}							t_token_type;
+}					t_token_type;
 
 typedef enum e_node_type
-{	
+{
 	NODE_COMMA,
 	NODE_PIPE,
 	NODE_REDIR_IN,
 	NODE_REDIR_OUT,
 	NODE_REDIR_APPEND
 
-}							t_node_type;
+}					t_node_type;
 
 typedef struct s_token
 {
-	char					*name;
-	t_token_type			type;
-	struct s_token			*next;
-}							t_token;
+	char			*name;
+	t_token_type	type;
+	struct s_token	*next;
+}					t_token;
+
+typedef struct s_data
+{
+	char			*line;
+	t_token			*token_begin;
+	t_token			*token;
+	int				start_index;
+	int				end_index;
+}					t_data;
+
+typedef struct s_part
+{
+	char			*str;
+	int				status;
+}					t_part;
 
 // typedef struct s_ast
 // {
@@ -72,14 +87,27 @@ typedef struct s_token
 // 	} u_data;
 // }							t_ast;
 
-typedef int					(*t_builtin_func)(char **);
+typedef int			(*t_builtin_func)(char **);
 
-int							mysh_cd(char **args);
-int							mysh_help(char **builtin_cmd);
-int							mysh_exit(char **args);
-char						**mysh_split_line(char *line);
-int							mysh_execute(char **args, char **envp);
-void						execute(char *argv, char **envp);
-void						error_exit(char *msg);
+int					mysh_cd(char **args);
+int					mysh_help(char **builtin_cmd);
+int					mysh_exit(char **args);
+// char						**mysh_split_line(char *line);
+int					mysh_execute(char **args, char **envp);
+void				execute(char *argv, char **envp);
+void				error_exit(char *msg);
+
+const char			*token_type_to_str(t_token_type type);
+void				ft_print_token_list(t_token *token_list);
+
+void				ft_lstadd_back_token(t_token **lst, t_token *new);
+t_token				*ft_lstnew_token(char *name, t_token_type type);
+t_token				*ft_new_metachar_token(char *line, int start_index);
+t_token				*ft_new_word_token(char *line, int start, int end);
+void				ft_lstclear_token(t_token **token_list);
+
+int					is_meta_char(char c);
+t_token				*lexer(char *line);
+void				ft_create_part(t_data *data, t_list **part_begin);
 
 #endif

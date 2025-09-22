@@ -6,215 +6,133 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 13:32:43 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/18 18:22:40 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/22 18:08:47 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-const char *token_type_to_str(t_token_type type)
+void	jump_spaces(t_data *data)
 {
-    switch (type)
-    {
-        case WORD:        return "WORD";
-        case PIPE:        return "PIPE";
-        case REDIR_IN:    return "REDIR_IN";
-        case REDIR_OUT:   return "REDIR_OUT";
-        case PAREN_OPEN:  return "PAREN_OPEN";
-        case PAREN_CLOSE: return "PAREN_CLOSE";
-        default:          return "UNKNOWN";
-    }
-}
-
-void	ft_print_token_list(t_token *token_list)
-{
-	int	i;
-
-	i = 0;
-	if (!token_list)
-		printf("empty list!\n");
-	else
+	while (data->line[data->start_index] == ' ')
 	{
-		while (token_list)
-		{
-			printf("node num %d:\n", i);
-			printf("type: %s\n", token_type_to_str(token_list->type));
-			printf("name: %s\n", token_list->name);
-			token_list = token_list->next;
-			i++;
-		}
+		data->start_index++;
+		data->end_index++;
 	}
 }
 
-void	ft_lstadd_back_token(t_token **lst, t_token *new)
+void	handle_single_quote(t_data *data, t_list **part_begin)
 {
-	t_token	*current;
-
-	current = *lst;
-	if (!current)
-		*lst = new;
-	else
+	data->start_index++;
+	data->end_index++;
+	while (data->line[data->end_index] && data->line[data->end_index] != '\'')
+		data->end_index++;
+	if (!data->line[data->end_index])
+		error_exit("single quote not closed\n");
+	if (data->line[data->end_index] == '\'')
 	{
-		while (current->next)
-			current = current->next;
-		current->next = new;
+		//create_part() a la place
+		// '' ""
+		ft_create_part(data, part_begin);
+		data->end_index++;
+		data->start_index = data->end_index;
 	}
 }
 
-t_token	*ft_lstnew_token(char *name, t_token_type type)
+void	create_word(t_data *data)
 {
-	t_token	*p;
-
-	p = (t_token *)malloc(sizeof(t_token));
-	if (!p)
-		return (NULL);
-	p->name = name;
-	p->type = type;
-	p->next = NULL;
-	return (p);
+	data->token = ft_new_word_token(data->line, data->start_index, data->end_index); 
+	//pb de reassigner token plusieurs fois ?
+	ft_lstadd_back_token(&data->token_begin, data->token);
+	data->start_index = data->end_index;
 }
 
-t_token	*ft_new_metachar_token(char *line, int start_index)
+void	create_token_operator(t_data *data)
 {
-	t_token	*token;
-	
-	token = (t_token *)malloc(sizeof(t_token));
-	if (!token)
-		error_exit("token malloc\n"); //fonction cleanup a coder
-	token->name = ft_substr(line, start_index, 1);
-	if (!token->name)
-		error_exit("token->name malloc\n"); //fonction cleanup a coder
-	if (line[start_index] == '|')
-		token->type = PIPE;
-	else if (line[start_index] == '<')
-		token->type = REDIR_IN;
-	else if (line[start_index] == '>')
-		token->type = REDIR_OUT;
-	else if (line[start_index] == '(')
-		token->type = PAREN_OPEN;
-	else if (line[start_index] == ')')
-		token->type = PAREN_CLOSE;
-	token->next = NULL;
-	return (token);
-}
-
-t_token	*ft_new_word_token(char *line, int start, int end)
-{
-	t_token	*token;
-
-	token = (t_token *)malloc(sizeof(t_token));
-	if (!token)
-		error_exit("token malloc\n"); //fonction cleanup a coder
-	token->name = ft_substr(line, start, end - start);
-	if (!token->name)
-		error_exit("token->name malloc\n"); //fonction cleanup a coder
-	token->type = WORD;
-	token->next = NULL;
-	return (token);
-}
-
-/*
-* ajouter plus tard verif ||, &&, << et >>
-*/
-int	is_meta_char(char c)
-{
-	return (c == '|' || c == '<' || c == '>' || c == '(' || c == ')'
-		|| c == ' ' || c == '\t' || c == '\n');
+	data->token = ft_new_metachar_token(data->line, data->start_index);
+	ft_lstadd_back_token(&data->token_begin, data->token);
+	data->start_index++;
+	data->end_index++;	
 }
 
 t_token	*lexer(char *line)
 {
-	t_token	*token_begin;
-	t_token	*token;
-	int		start_index;
-	int		end_index;
+	t_data	data;
+	t_list	*part_begin;
 	// int		status; // 0: normal, 1: in single quote, 2: in double quote
-	
-	
-	start_index = 0;	
-	end_index = 0;
-	token_begin = NULL;
-	while (line[end_index]) // mettre a jour avec start ou end_index
-	{
-		while (line[start_index] == ' ')
-		{
-			start_index++;
-			end_index++;
-		}			
-		// if (is_meta_char(*line))
-		// 	end_index++;
-		while (line[end_index] && !is_meta_char(line[end_index])
-			&& line[end_index] != '\'' && line[end_index] != '"')
-			end_index++;
-		if (line[end_index] && start_index == end_index) //token operator
-		{
-			token = ft_new_metachar_token(line, start_index);
-			ft_lstadd_back_token(&token_begin, token);
-			start_index++;
-			end_index++;		
-		}
-		else if (line[end_index] && is_meta_char(line[end_index]))
-		{
-			token = ft_new_word_token(line, start_index, end_index); //pb de reassigner token plusieurs fois ?
-			ft_lstadd_back_token(&token_begin, token);
-			start_index = end_index;
-		}
-		// if (*line == '\'')
-		// {
-		// 	end_index++;
-		// 	while (*line && *line != '\'')
-		// 		end_index++;
-		// 	token = (t_token *)malloc(sizeof(t_token));
-		// 	if (!token)
-		// 		error_exit("token malloc\n");
-		// 	// token
-		// 	ft_lstadd_back_token(&token_begin, token);
-		// }
-		// else if (*line == '"')
-		// {
-		// 	line++;
-		// 	while (*line && *line != '"')
-		// 		line++;
-		// }
-		// else if (*line == '|')
-		// 	line++;
-		// else if (*line == '<')
-		// 	line++;
-		// else if (*line == '>')
-		// 	line++;
-		// else
-		// 	line++;
+
+	data.line = line;
+	data.start_index = 0;
+	data.end_index = 0;
+	data.token_begin = NULL;
+	part_begin = NULL;
+	while (data.line[data.end_index]) // mettre a jour avec start ou end_index
+	{	
+		jump_spaces(&data);
+		while (data.line[data.end_index] && !is_meta_char(data.line[data.end_index])
+			&& data.line[data.end_index] != '\'' && data.line[data.end_index] != '"')
+			data.end_index++;
+		if (data.line[data.end_index] && data.start_index != data.end_index
+			&& (data.line[data.end_index] == '\'' || data.line[data.end_index] == '"'))
+			ft_create_part(&data, &part_begin);
+			// he"ll"o -> part he
+		if (data.line[data.end_index] && data.line[data.start_index] == '\'')
+			handle_single_quote(&data, &part_begin);
+		// else if (data.line[data.end_index] && data.line[data.start_index] == '"')
+		// 		handle_double_quotes(&data);	
+		if (data.line[data.end_index] && is_meta_char(data.line[data.end_index]))
+			create_word(&data); //create word from parts or not
+		if (data.line[data.end_index] && data.start_index == data.end_index
+			&& is_token_operator(data.line[data.end_index])) //token operator
+		// && if is_token_operator(end_index) 
+		// si j'ai des parties -> create_word	
+			create_token_operator(&data);
+		
+// token operator : < > << >> && || | ( ) 
+// he'll'dfw -> cas ou start_index != end_index -> part he part ll et dfw en cours
+// helldfw
+// he
+// ll hg""""""ui""""op hguiop token word
+//dfw
+// yes
+// line -> espace 
+// -> strjoin des part et dfw en cours 
+//  he'll' o -> part he part ll -> strjoin des part
+// he'll'< -> create word hell et token_operator <
+// he'll'o 
+// < -> create token_operator <
+// -> ll
+// -> o
+// word_building = 0 || 1
+// str[i - 1] == !is_meta_char
+// apres le quote de fin meta char ou pas
+// strjoin 
+// s_part
+// e unquto
+// ch dquote
+// o
+// space \t \n |
 	}
-	return (token_begin);
+	return (data.token_begin);
 }
 
-char	**mysh_split_line(char *line)
-{
-	int		buffer_size;
-	int		position;
-	char	**tokens;
-	char	*token;
+// char	**mysh_split_line(char *line)
+// {
+// 	int		buffer_size;
+// 	int		position;
+// 	char	**tokens;
+// 	char	*token;
 
-	buffer_size = MYSH_TOK_BUFFER_SIZE;
-	position = 0;
-	tokens = (char **)malloc(sizeof(char *) * buffer_size);
-	token = strtok(line, MYSH_TOK_DELIM);
-	while (token)
-	{
-		tokens[position++] = token;
-		token = strtok(NULL, MYSH_TOK_DELIM);
-	}
-	tokens[position] = NULL;
-	return (tokens);
-}
+// 	buffer_size = MYSH_TOK_BUFFER_SIZE;
+// 	position = 0;
+// 	tokens = (char **)malloc(sizeof(char *) * buffer_size);
+// 	token = strtok(line, MYSH_TOK_DELIM);
+// 	while (token)
+// 	{
+// 		tokens[position++] = token;
+// 		token = strtok(NULL, MYSH_TOK_DELIM);
+// 	}
+// 	tokens[position] = NULL;
+// 	return (tokens);
+// }
 
-int	main(void)
-{
-	char	*line;
-	t_token	*token_list;
-
-	line = readline("minishell>");
-	token_list = lexer(line);
-	ft_print_token_list(token_list);
-	return (0);
-}

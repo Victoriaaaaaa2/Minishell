@@ -1,0 +1,61 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   debug.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
+/*   Updated: 2025/09/21 19:16:58 by zhwu             ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/minishell.h"
+
+const char *token_type_to_str(t_token_type type)
+{
+    switch (type)
+    {
+        case WORD:        return "WORD";
+        case PIPE:        return "PIPE";
+        case REDIR_IN:    return "REDIR_IN";
+        case REDIR_OUT:   return "REDIR_OUT";
+        case PAREN_OPEN:  return "PAREN_OPEN";
+        case PAREN_CLOSE: return "PAREN_CLOSE";
+        default:          return "UNKNOWN";
+    }
+}
+
+void	ft_print_token_list(t_token *token_list)
+{
+	int	i;
+
+	i = 0;
+	if (!token_list)
+		printf("empty list!\n");
+	else
+	{
+		while (token_list)
+		{
+			printf("node num %d:\n", i);
+			printf("type: %s\n", token_type_to_str(token_list->type));
+			printf("name: %s\n", token_list->name);
+			token_list = token_list->next;
+			i++;
+		}
+	}
+}
+
+int	main(void)
+{
+	char	*line;
+	t_token	*token_list;
+
+	line = readline("minishell>");
+	token_list = lexer(line);
+	ft_print_token_list(token_list);
+	ft_lstclear_token(&token_list);
+	free(line);
+	return (0);
+}
+
