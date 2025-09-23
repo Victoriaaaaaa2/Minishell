@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 12:46:54 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/22 12:53:10 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/23 18:15:00 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,16 +64,37 @@ t_token	*ft_new_metachar_token(char *line, int start_index)
 	return (token);
 }
 
-t_token	*ft_new_word_token(char *line, int start, int end)
+t_token	*ft_new_word_token(t_list **part_begin)
 {
+	t_list	*current;
+	char	*string;
+	char	*tmp;
 	t_token	*token;
-
+	
+	current = *part_begin;
+	tmp = NULL;
+	string = ((t_part *)(current->content))->str;
+	printf("string new word token: %s\n", string);
+	fflush(stdout);
+	current = current->next;
+	while (current)
+	{
+		fflush(stdout);
+		// if (tmp)
+		// 	free(tmp);
+		tmp = ft_strjoin(string, ((t_part *)(current->content))->str);
+		if (!tmp)
+			error_exit("strjoin error");
+		free(string);
+		string = tmp;
+		printf("string new word token: %s\n", string);
+		current = current->next;
+	}
+	ft_lstclear(part_begin, free);
 	token = (t_token *)malloc(sizeof(t_token));
 	if (!token)
 		error_exit("token malloc\n"); //fonction cleanup a coder
-	token->name = ft_substr(line, start, end - start);
-	if (!token->name)
-		error_exit("token->name malloc\n"); //fonction cleanup a coder
+	token->name = string;
 	token->type = WORD;
 	token->next = NULL;
 	return (token);

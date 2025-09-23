@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/21 19:16:58 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/23 15:56:53 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	ft_print_token_list(t_token *token_list)
 
 	i = 0;
 	if (!token_list)
-		printf("empty list!\n");
+		printf("empty token list!\n");
 	else
 	{
 		while (token_list)
@@ -41,6 +41,26 @@ void	ft_print_token_list(t_token *token_list)
 			printf("type: %s\n", token_type_to_str(token_list->type));
 			printf("name: %s\n", token_list->name);
 			token_list = token_list->next;
+			i++;
+		}
+	}
+}
+
+void	ft_print_part_list(t_list *list_begin)
+{
+	int	i;
+
+	i = 0;
+	if (!list_begin)
+		printf("empty part list!\n");
+	else
+	{
+		while (list_begin)
+		{
+			printf("part list node num %d:\n", i);
+			printf("part list node str: %s\n", ((t_part *)(list_begin->content))->str);
+			printf("part list node status: %d\n", ((t_part *)(list_begin->content))->status);
+			list_begin = list_begin->next;
 			i++;
 		}
 	}
