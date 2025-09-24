@@ -6,7 +6,7 @@
 #    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/09/23 17:41:21 by zhwu             ###   ########.fr        #
+#    Updated: 2025/09/24 15:43:57 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -38,7 +38,7 @@ SRC = src/lexer/lexer.c\
 	src/lexer/debug.c\
 	src/lexer/lexer_utils.c\
 	src/lexer/lexer_lst_utils.c\
-	src/lexer/word_parts.c\
+	src/lexer/tokens.c\
 	src/utils/utils.c\
 
 OBJ = $(SRC:.c=.o)

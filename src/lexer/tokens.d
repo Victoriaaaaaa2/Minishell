@@ -1,4 +1,4 @@
-src/lexer/word_parts.o: src/lexer/word_parts.c \
+src/lexer/tokens.o: src/lexer/tokens.c \
   src/lexer/../../includes/minishell.h \
   src/lexer/../../includes/../libft/libft.h
 

@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/23 17:26:21 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/24 16:30:07 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,7 @@ typedef struct s_data
 	t_token			*token;
 	int				start_index;
 	int				end_index;
+	int				status;
 	t_list			*part_begin;
 }					t_data;
 
@@ -98,22 +99,30 @@ int					mysh_exit(char **args);
 // char						**mysh_split_line(char *line);
 int					mysh_execute(char **args, char **envp);
 void				execute(char *argv, char **envp);
-void				error_exit(char *msg);
+
+void				error_exit(char *msg, t_data *data);
 
 const char			*token_type_to_str(t_token_type type);
 void				ft_print_token_list(t_token *token_list);
 void				ft_print_part_list(t_list *list_begin);
 
 void				ft_lstadd_back_token(t_token **lst, t_token *new);
-t_token				*ft_lstnew_token(char *name, t_token_type type);
-t_token				*ft_new_metachar_token(char *line, int start_index);
-t_token				*ft_new_word_token(t_list **part_begin);
+t_token				*ft_lstnew_token(t_data *data);
+t_token				*ft_new_metachar_token(t_data *data);
+t_token				*ft_new_word_token(t_data *data);
 void				ft_lstclear_token(t_token **token_list);
 
+void				init_data(t_data *data, char *line);
 int					is_meta_char(char c);
 int					is_control_operator(char c);
 
-t_token				*lexer(char *line);
 void				ft_create_part(t_data *data);
+void				handle_single_quotes(t_data *data);
+void				handle_double_quotes(t_data *data);
+void				create_word(t_data *data);
+void				create_token_operator(t_data *data);
+
+
+t_data				lexer(char *line);
 
 #endif

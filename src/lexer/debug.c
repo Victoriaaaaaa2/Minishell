@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/23 15:56:53 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/24 16:31:42 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,9 +37,9 @@ void	ft_print_token_list(t_token *token_list)
 	{
 		while (token_list)
 		{
-			printf("node num %d:\n", i);
-			printf("type: %s\n", token_type_to_str(token_list->type));
-			printf("name: %s\n", token_list->name);
+			printf("token list node num %d:\n", i);
+			printf("token type: %s\n", token_type_to_str(token_list->type));
+			printf("token name: %s\n", token_list->name);
 			token_list = token_list->next;
 			i++;
 		}
@@ -69,12 +69,13 @@ void	ft_print_part_list(t_list *list_begin)
 int	main(void)
 {
 	char	*line;
-	t_token	*token_list;
+	t_data	data;
 
 	line = readline("minishell>");
-	token_list = lexer(line);
-	ft_print_token_list(token_list);
-	ft_lstclear_token(&token_list);
+	data = lexer(line);
+	ft_print_token_list(data.token_begin);
+	ft_lstclear_token(&data.token_begin);
+	ft_lstclear(&data.part_begin, free);
 	free(line);
 	return (0);
 }
