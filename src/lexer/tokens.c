@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 13:32:07 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/25 15:23:03 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/25 18:20:38 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,8 +86,6 @@ void	create_word(t_data *data)
 // control operator : &&a || | ( ) 
 void	create_token_operator(t_data *data)
 {
-	t_token	*token;
-
 	if ((data->line[data->end_index] == '&' && data->line[data->end_index + 1] == '&')
 		|| (data->line[data->end_index] == '|' && data->line[data->end_index + 1] == '|')
 		|| (data->line[data->end_index] == '<' && data->line[data->end_index + 1] == '<')
@@ -100,9 +98,6 @@ void	create_token_operator(t_data *data)
 	}
 	else
 	{
-		token = (t_token *)malloc(sizeof(t_token));
-		if (!token)
-			error_exit("malloc error\n", data);
 		data->token = ft_new_metachar_token(data);
 		ft_lstadd_back_token(&data->token_begin, data->token);
 	}

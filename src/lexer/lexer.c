@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 13:32:43 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/25 15:58:03 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/25 18:12:27 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@ void	jump_spaces(t_data *data)
 // metacharacter: space, \t, \n, |, &, (, ), <, >
 // dont forget << and >> (control operator ? what kind of char is it ?) 
 // abc&&efg
+//(is_meta_char(data.line[data.end_index]) 
+			// && data.start_index != 0 ) ||
 t_data	lexer(char *line)
 {
 	t_data	data;
@@ -43,11 +45,10 @@ t_data	lexer(char *line)
 			handle_single_quotes(&data);// he'll'"ll"o -> part 'll'
 		if (data.line[data.end_index] && data.line[data.start_index] == '"')
 			handle_double_quotes(&data);	// he'll'"ll"o -> part "ll"
-		if (!data.line[data.end_index] || ((is_meta_char(data.line[data.end_index]) 
-			&& data.start_index != 0 ) || 
-			(data.end_index > 0 && data.line[data.end_index - 1] != ' ')))
+		if (!data.line[data.end_index] || (is_meta_char(data.line[data.end_index])
+			&& data.end_index > 0 && !is_meta_char(data.line[data.end_index - 1])))
 			create_word(&data); //create word from parts or not
-		if (is_meta_char(data.line[data.end_index]))
+		if (is_meta_char(data.line[data.end_index]) && data.line[data.end_index] != ' ')
 			create_token_operator(&data);
 	}
 	return (data);

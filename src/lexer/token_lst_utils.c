@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 12:46:54 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/25 15:36:22 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/25 18:31:03 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,9 @@ t_token	*ft_lstnew_token(t_data *data)
 	if (!p)
 		return (NULL);
 	p->name = ft_substr(data->line, data->start_index, 2);
-	printf("data->start_index: %d\n", data->start_index);
-	printf("data->line[data->start_index]: %c\n",
-		data->line[data->start_index]);
+	// printf("data->start_index: %d\n", data->start_index);
+	// printf("data->line[data->start_index]: %c\n",
+		// data->line[data->start_index]);
 	if (data->line[data->start_index] == '&')
 		p->type = AND;
 	if (data->line[data->start_index] == '|')
@@ -71,6 +71,8 @@ t_token	*ft_new_metachar_token(t_data *data)
 		token->type = PAREN_OPEN;
 	else if (data->line[data->start_index] == ')')
 		token->type = PAREN_CLOSE;
+	else if (data->line[data->start_index] == '&')
+		token->type = SINGLE_AND;
 	token->part_begin = NULL;
 	token->next = NULL;
 	return (token);
