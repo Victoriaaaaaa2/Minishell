@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/25 18:31:42 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/25 19:27:37 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 # include "../libft/libft.h"
 # include <fcntl.h>
 # include <readline/readline.h>
+# include <readline/history.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
@@ -104,6 +105,7 @@ void				execute(char *argv, char **envp);
 void				ft_lstclear_part(t_list **part_begin);
 void				ft_lstclear_token(t_token **token_list);
 void				error_exit(char *msg, t_data *data);
+char				**mysh_split_line(char *line);
 
 const char			*token_type_to_str(t_token_type type);
 void				ft_print_token_list(t_token *token_list);

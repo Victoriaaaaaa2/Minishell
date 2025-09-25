@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/25 18:32:12 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/25 19:20:12 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,15 +85,35 @@ void	ft_print_part_list(t_list *list_begin)
 	}
 }
 
-int	main(void)
-{
-	char	*line;
-	t_data	data;
+// int	main(void)
+// {
+// 	char	*line;
+// 	t_data	data;
 
-	line = readline("minishell>");
-	data = lexer(line);
-	ft_print_token_list(data.token_begin);
-	ft_lstclear_token(&data.token_begin);
-	free(line);
-	return (0);
+// 	line = readline("minishell>");
+// 	data = lexer(line);
+// 	ft_print_token_list(data.token_begin);
+// 	ft_lstclear_token(&data.token_begin);
+// 	free(line);
+// 	return (0);
+// }
+
+char	**mysh_split_line(char *line)
+{
+	int		buffer_size;
+	int		position;
+	char	**tokens;
+	char	*token;
+
+	buffer_size = MYSH_TOK_BUFFER_SIZE;
+	position = 0;
+	tokens = (char **)malloc(sizeof(char *) * buffer_size);
+	token = strtok(line, MYSH_TOK_DELIM);
+	while (token)
+	{
+		tokens[position++] = token;
+		token = strtok(NULL, MYSH_TOK_DELIM);
+	}
+	tokens[position] = NULL;
+	return (tokens);
 }

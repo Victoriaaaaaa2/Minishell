@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/18 11:02:48 by Victoria         ###   ########.fr       */
+/*   Updated: 2025/09/25 19:21:29 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,12 +25,18 @@ int	mysh_launch(char **args, char **envp)
 	{
 		wpid = waitpid(pid, &status, WUNTRACED);
 		if (wpid == -1)
-			error_exit("waitpid\n");
+		{
+			printf("waitpid\n");
+			exit(1);
+		}
 		while (!WIFEXITED(status) && !WIFSIGNALED(status))
 		{
 			wpid = waitpid(pid, &status, WUNTRACED);
 			if (wpid == -1)
-				error_exit("waitpid\n");
+			{
+				printf("waitpid\n");
+				exit(1);
+			}
 		}
 	}
 	return (1);
@@ -78,6 +84,7 @@ int	main(int argc, char **argv, char **envp)
 	while (status)
 	{
 		line = readline("minishell>");
+		add_history(line);
 		args = mysh_split_line(line);
 		status = mysh_execute(args, envp);
 		free(line);

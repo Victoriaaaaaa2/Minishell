@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/16 14:07:46 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/25 19:29:04 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,10 @@ void	execute(char *argv, char **envp)
 		exit(127);
 	cmd_args = ft_split(argv, ' ');
 	if (!cmd_args)
-		error_exit("split\n");
+	{
+		printf("split\n");
+		exit(1);
+	}
 	if (!cmd_args[0])
 	{
 		free_split(cmd_args);
@@ -112,5 +115,6 @@ void	execute(char *argv, char **envp)
 	execve(cmd_path, cmd_args, envp);
 	free_split(cmd_args);
 	free(cmd_path);
-	error_exit("execve failed\n");
+	printf("execve failed\n");
+	exit(1);
 }
