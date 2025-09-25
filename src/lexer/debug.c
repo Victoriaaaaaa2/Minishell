@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/24 16:31:42 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/24 18:15:14 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,6 @@ int	main(void)
 	data = lexer(line);
 	ft_print_token_list(data.token_begin);
 	ft_lstclear_token(&data.token_begin);
-	ft_lstclear(&data.part_begin, free);
 	free(line);
 	return (0);
 }

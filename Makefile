@@ -6,7 +6,7 @@
 #    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/09/24 15:43:57 by zhwu             ###   ########.fr        #
+#    Updated: 2025/09/25 15:31:39 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -37,9 +37,9 @@ DFLAGS = -ggdb
 SRC = src/lexer/lexer.c\
 	src/lexer/debug.c\
 	src/lexer/lexer_utils.c\
-	src/lexer/lexer_lst_utils.c\
+	src/lexer/token_lst_utils.c\
 	src/lexer/tokens.c\
-	src/utils/utils.c\
+	src/utils/cleanup_exit.c\
 
 OBJ = $(SRC:.c=.o)
 

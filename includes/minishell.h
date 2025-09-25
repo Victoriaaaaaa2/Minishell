@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/24 16:30:07 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/25 15:24:58 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,18 +51,19 @@ typedef enum e_node_type
 
 }					t_node_type;
 
-typedef struct s_token
-{
-	char			*name;
-	t_token_type	type;
-	struct s_token	*next;
-}					t_token;
-
 typedef struct s_part
 {
 	char			*str;
 	int				status;
 }					t_part;
+
+typedef struct s_token
+{
+	char			*name;
+	t_token_type	type;
+	t_list			*part_begin;
+	struct s_token	*next;
+}					t_token;
 
 typedef struct s_data
 {
@@ -100,6 +101,8 @@ int					mysh_exit(char **args);
 int					mysh_execute(char **args, char **envp);
 void				execute(char *argv, char **envp);
 
+void				ft_lstclear_part(t_list **part_begin);
+void				ft_lstclear_token(t_token **token_list);
 void				error_exit(char *msg, t_data *data);
 
 const char			*token_type_to_str(t_token_type type);
@@ -110,7 +113,6 @@ void				ft_lstadd_back_token(t_token **lst, t_token *new);
 t_token				*ft_lstnew_token(t_data *data);
 t_token				*ft_new_metachar_token(t_data *data);
 t_token				*ft_new_word_token(t_data *data);
-void				ft_lstclear_token(t_token **token_list);
 
 void				init_data(t_data *data, char *line);
 int					is_meta_char(char c);

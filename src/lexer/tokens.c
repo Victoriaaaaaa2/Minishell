@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 13:32:07 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/24 16:34:30 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/25 15:23:03 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@ void	ft_create_part(t_data *data)
 		error_exit("t_part malloc error\n", data);
 	part->str = ft_substr(data->line, data->start_index,
 		data->end_index - data->start_index);
+	if (!part->str)
+		error_exit("ft_create_part: part->str malloc error\n", data);
 	part->status = data->status;
 	data->start_index = data->end_index;
 	new = ft_lstnew(part);
