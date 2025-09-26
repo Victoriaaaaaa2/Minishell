@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   debug.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/25 19:20:12 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/26 16:19:14 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,9 +54,12 @@ void	ft_print_token_list(t_token *token_list)
 	{
 		while (token_list)
 		{
+			printf("\n");
 			printf("token list node num %d:\n", i);
 			printf("token type: %s\n", token_type_to_str(token_list->type));
 			printf("token name: %s\n", token_list->name);
+			printf("parts:\n");
+			ft_print_part_list(token_list->part_begin);
 			token_list = token_list->next;
 			i++;
 		}
@@ -74,10 +77,11 @@ void	ft_print_part_list(t_list *list_begin)
 	{
 		while (list_begin)
 		{
-			printf("part list node num %d:\n", i);
-			printf("part list node str: %s\n",
+			printf("\n");
+			printf("     part list node num %d:\n", i);
+			printf("     part list node str: %s\n",
 				((t_part *)(list_begin->content))->str);
-			printf("part list node status: %d\n",
+			printf("     part list node status: %d\n",
 				((t_part *)(list_begin->content))->status);
 			list_begin = list_begin->next;
 			i++;
@@ -85,35 +89,42 @@ void	ft_print_part_list(t_list *list_begin)
 	}
 }
 
-// int	main(void)
-// {
-// 	char	*line;
-// 	t_data	data;
-
-// 	line = readline("minishell>");
-// 	data = lexer(line);
-// 	ft_print_token_list(data.token_begin);
-// 	ft_lstclear_token(&data.token_begin);
-// 	free(line);
-// 	return (0);
-// }
-
-char	**mysh_split_line(char *line)
+int	main(void)
 {
-	int		buffer_size;
-	int		position;
-	char	**tokens;
-	char	*token;
+	char	*line;
+	t_data	data;
 
-	buffer_size = MYSH_TOK_BUFFER_SIZE;
-	position = 0;
-	tokens = (char **)malloc(sizeof(char *) * buffer_size);
-	token = strtok(line, MYSH_TOK_DELIM);
-	while (token)
+	while (1)
 	{
-		tokens[position++] = token;
-		token = strtok(NULL, MYSH_TOK_DELIM);
+		line = readline("minishell>");
+		if (line && line[0] != '\0')
+			add_history(line);
+		if (!line)
+			break ;
+		data = lexer(line);
+		ft_print_token_list(data.token_begin);
+		ft_lstclear_token(&data.token_begin);
+		free(line);
 	}
-	tokens[position] = NULL;
-	return (tokens);
+	return (0);
 }
+
+// char	**mysh_split_line(char *line)
+// {
+// 	int		buffer_size;
+// 	int		position;
+// 	char	**tokens;
+// 	char	*token;
+
+// 	buffer_size = MYSH_TOK_BUFFER_SIZE;
+// 	position = 0;
+// 	tokens = (char **)malloc(sizeof(char *) * buffer_size);
+// 	token = strtok(line, MYSH_TOK_DELIM);
+// 	while (token)
+// 	{
+// 		tokens[position++] = token;
+// 		token = strtok(NULL, MYSH_TOK_DELIM);
+// 	}
+// 	tokens[position] = NULL;
+// 	return (tokens);
+// }

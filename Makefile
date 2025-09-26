@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
+#    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/09/25 19:31:03 by zhwu             ###   ########.fr        #
+#    Updated: 2025/09/26 15:34:27 by bkaras-g         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,20 +26,23 @@ GNU_FLAGS = -lreadline
 
 DFLAGS = -ggdb
 
-SRC = src/utils/cleanup_exit.c\
-	src/main/main.c\
-	src/parser/parser.c\
-	src/builtins/cd.c\
-	src/builtins/exit.c\
-	src/exec/exec_cmd.c\
-	src/lexer/debug.c
 
-# SRC = src/lexer/lexer.c\
-# 	src/lexer/debug.c\
-# 	src/lexer/lexer_utils.c\
-# 	src/lexer/token_lst_utils.c\
-# 	src/lexer/tokens.c\
-# 	src/utils/cleanup_exit.c\
+#mode debug avec mysh
+# SRC = src/utils/cleanup_exit.c\
+# 	src/main/main.c\
+# 	src/parser/parser.c\
+# 	src/builtins/cd.c\
+# 	src/builtins/exit.c\
+# 	src/exec/exec_cmd.c\
+# 	src/lexer/debug.c
+
+#mode vrai
+SRC = src/lexer/lexer.c\
+	src/lexer/debug.c\
+	src/lexer/lexer_utils.c\
+	src/lexer/token_lst_utils.c\
+	src/lexer/tokens.c\
+	src/utils/cleanup_exit.c\
 
 OBJ = $(SRC:.c=.o)
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokens.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 13:32:07 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/25 18:20:38 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/26 16:24:48 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,12 +34,13 @@ void	ft_create_part(t_data *data)
 	if (!new)
 		error_exit("t_list for t_part malloc error\n", data);
 	ft_lstadd_back(&data->part_begin, new);
+	data->status = 0;
 }
 
 /*
-* normalement gestion '' ok 
-* The function creates a part with the string inside the single quotes. 
-* For '', a '\0' part is created.   
+* normalement gestion '' ok
+* The function creates a part with the string inside the single quotes.
+* For '', a '\0' part is created.
 */
 void	handle_single_quotes(t_data *data)
 {
@@ -78,12 +79,12 @@ void	handle_double_quotes(t_data *data)
 void	create_word(t_data *data)
 {
 	// printf("create word\n");
-	data->token = ft_new_word_token(data); 
+	data->token = ft_new_word_token(data);
 	//pb de reassigner token plusieurs fois ? il est deja addback
 	ft_lstadd_back_token(&data->token_begin, data->token);
 }
 
-// control operator : &&a || | ( ) 
+// control operator : &&a || | ( )
 void	create_token_operator(t_data *data)
 {
 	if ((data->line[data->end_index] == '&' && data->line[data->end_index + 1] == '&')
@@ -102,5 +103,5 @@ void	create_token_operator(t_data *data)
 		ft_lstadd_back_token(&data->token_begin, data->token);
 	}
 	data->start_index++;
-	data->end_index++;	
+	data->end_index++;
 }
