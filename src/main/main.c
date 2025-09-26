@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/25 19:21:29 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/26 14:51:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,10 @@ int	main(int argc, char **argv, char **envp)
 	while (status)
 	{
 		line = readline("minishell>");
-		add_history(line);
+		if (!line)
+			break;
+		if (line && line[0] != '\0')
+			add_history(line);
 		args = mysh_split_line(line);
 		status = mysh_execute(args, envp);
 		free(line);
