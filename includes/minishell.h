@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/25 19:27:37 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/26 16:55:11 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,14 +98,13 @@ typedef int			(*t_builtin_func)(char **);
 int					mysh_cd(char **args);
 int					mysh_help(char **builtin_cmd);
 int					mysh_exit(char **args);
-// char						**mysh_split_line(char *line);
 int					mysh_execute(char **args, char **envp);
 void				execute(char *argv, char **envp);
 
 void				ft_lstclear_part(t_list **part_begin);
 void				ft_lstclear_token(t_token **token_list);
 void				error_exit(char *msg, t_data *data);
-char				**mysh_split_line(char *line);
+// char				**mysh_split_line(char *line);
 
 const char			*token_type_to_str(t_token_type type);
 void				ft_print_token_list(t_token *token_list);
@@ -125,6 +124,12 @@ void				handle_single_quotes(t_data *data);
 void				handle_double_quotes(t_data *data);
 void				create_word(t_data *data);
 void				create_token_operator(t_data *data);
+
+
+
+t_data				parser(char *line);
+
+
 
 
 t_data				lexer(char *line);

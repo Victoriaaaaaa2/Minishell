@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   debug.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/26 16:19:14 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/09/26 16:54:19 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,7 @@ int	main(void)
 			add_history(line);
 		if (!line)
 			break ;
-		data = lexer(line);
+		data = parser(line);
 		ft_print_token_list(data.token_begin);
 		ft_lstclear_token(&data.token_begin);
 		free(line);

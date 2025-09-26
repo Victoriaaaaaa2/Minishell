@@ -6,10 +6,15 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 16:14:06 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/16 14:30:35 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/26 16:53:03 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
+t_data	parser(char *line)
+{
+	t_data	data;
 
+	data = lexer(line);
+}
