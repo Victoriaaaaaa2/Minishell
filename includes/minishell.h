@@ -18,8 +18,8 @@
 
 # include "../libft/libft.h"
 # include <fcntl.h>
-# include <readline/readline.h>
 # include <readline/history.h>
+# include <readline/readline.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
@@ -71,13 +71,13 @@ typedef struct s_data
 	char			*line;
 	t_token			*token_begin;
 	t_token			*token;
-	int				start_index;
-	int				end_index;
+	// int				start_index;
+	// int				end_index;
+	int				cur;
+	int				building_word;
 	int				status;
 	t_list			*part_begin;
 }					t_data;
-
-
 
 // typedef struct s_ast
 // {
@@ -115,23 +115,24 @@ t_token				*ft_lstnew_token(t_data *data);
 t_token				*ft_new_metachar_token(t_data *data);
 t_token				*ft_new_word_token(t_data *data);
 
-void				init_data(t_data *data, char *line);
+// void				init_data(t_data *data, char *line);
+void				init_data_new(t_data *data, char *line);
 int					is_meta_char(char c);
 int					is_control_operator(char c);
 
-void				ft_create_part(t_data *data);
-void				handle_single_quotes(t_data *data);
-void				handle_double_quotes(t_data *data);
-void				create_word(t_data *data);
-void				create_token_operator(t_data *data);
-
+// void				ft_create_part(t_data *data);
+void				ft_create_part_new(t_data *data);
+// void				handle_single_quotes(t_data *data);
+// void				handle_double_quotes(t_data *data);
+// void				create_word(t_data *data);
+// void				create_token_operator(t_data *data);
+void				create_word_new(t_data *data);
+void				create_token_operator_new(t_data *data);
 
 
 t_data				parser(char *line);
 
-
-
-
-t_data				lexer(char *line);
+// t_data				lexer(char *line);
+t_data				lexer_new(char *line);
 
 #endif

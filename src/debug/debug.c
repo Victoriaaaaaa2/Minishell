@@ -101,9 +101,11 @@ int	main(void)
 			add_history(line);
 		if (!line)
 			break ;
-		data = parser(line);
-		ft_print_token_list(data.token_begin);
-		ft_lstclear_token(&data.token_begin);
+		data = lexer_new(line);
+		ft_print_part_list(data.part_begin);
+		// ft_print_token_list(data.token_begin);
+		// ft_lstclear_token(&data.token_begin);
+		ft_lstclear_part(&data.part_begin);
 		free(line);
 	}
 	return (0);

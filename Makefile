@@ -37,11 +37,18 @@ DFLAGS = -ggdb
 # 	src/lexer/debug.c
 
 #mode vrai
-SRC = src/lexer/lexer.c\
-	src/lexer/debug.c\
-	src/lexer/lexer_utils.c\
-	src/lexer/token_lst_utils.c\
-	src/lexer/tokens.c\
+# SRC = src/lexer/lexer.c\
+# 	src/lexer/debug.c\
+# 	src/lexer/lexer_utils.c\
+# 	src/lexer/token_lst_utils.c\
+# 	src/lexer/tokens.c\
+# 	src/utils/cleanup_exit.c\
+
+#nouvelle architecture
+SRC = src/lexer_new_architecture/lexer_new.c\
+	src/debug/debug.c\
+	src/lexer_new_architecture/lexer_utils_new.c\
+	src/lexer_new_architecture/tokens_new.c\
 	src/utils/cleanup_exit.c\
 
 OBJ = $(SRC:.c=.o)
