@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 13:32:43 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/26 17:20:32 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/26 17:33:02 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,14 +21,7 @@ void	jump_spaces(t_data *data)
 	}
 }
 
-int	is_valid_char(char c)
-{
-	if (c == '\t' || c == '\n')
-		return (1);
-	if (c >= 0x20 && c <= 0x7E)
-		return (1);
-	return (0);
-}
+
 // bash reference manual definitions:
 // control operator : && || | ( )
 // metacharacter: space, \t, \n, |, &, (, ), <, >
@@ -48,9 +41,11 @@ t_data	lexer(char *line)
 			&& !is_meta_char(data.line[data.end_index])
 			&& data.line[data.end_index] != '\''
 			&& data.line[data.end_index] != '"')
+		{
+			if (!is_valid_char(data.line[data.end_index]))
+				error_exit("invalid char\n", &data);
 			data.end_index++;
-		if (!is_valid_char(data.line[data.end_index]))
-			error_exit("invalid char\n", &data);
+		}
 		if (data.start_index != data.end_index) // means that it's not a metachar
 			ft_create_part(&data);              // he'll'"ll"o -> part he  plus tard  part o
 		if (data.line[data.end_index] && data.line[data.start_index] == '\'')

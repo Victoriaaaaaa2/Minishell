@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/26 16:54:19 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/29 21:07:04 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,10 +89,39 @@ void	ft_print_part_list(t_list *list_begin)
 	}
 }
 
+void print_ast(t_ast *n,int d)
+{
+    if(!n)
+		return;
+    for(int i=0;i<d;i++)
+		printf("  ");
+    switch(n->type)
+	{
+        case NODE_COMMAND:
+            printf("COMMAND");
+            for(int i=0;n->u_data.cmd.argv && n->u_data.cmd.argv[i];i++)
+                printf(" %s", n->u_data.cmd.argv[i]);
+            printf("\n");
+            for(t_redir *r=n->u_data.cmd.redirs;r;r=r->next)
+			{
+                for(int i=0;i<d+1;i++) printf("  ");
+                printf("REDIR %d -> %s\n", r->redir_type, r->target);
+            }
+            break;
+        case NODE_PIPE: printf("PIPE\n"); break;
+        case NODE_AND: printf("AND\n"); break;
+        case NODE_OR: printf("OR\n"); break;
+    }
+    print_ast(n->u_data.s_op.left,d+1);
+    print_ast(n->u_data.s_op.right,d+1);
+}
+
+
 int	main(void)
 {
 	char	*line;
-	t_data	data;
+	// t_data	data;
+	t_ast	*ast;
 
 	while (1)
 	{
@@ -101,9 +130,10 @@ int	main(void)
 			add_history(line);
 		if (!line)
 			break ;
-		data = parser(line);
-		ft_print_token_list(data.token_begin);
-		ft_lstclear_token(&data.token_begin);
+		ast = parser(line);
+		// ft_print_token_list(data.token_begin);
+		// ft_lstclear_token(&data.token_begin);
+		print_ast(ast, 0);
 		free(line);
 	}
 	return (0);

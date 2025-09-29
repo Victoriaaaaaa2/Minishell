@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 12:51:53 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/24 15:40:40 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/26 17:33:23 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,4 +41,13 @@ int	is_meta_char(char c)
 int	is_control_operator(char c)
 {
 	return (c == '\n' || c == '|' || c == '&' || c == '(' || c == ')');
+}
+
+int	is_valid_char(char c)
+{
+	if (c == '\t' || c == '\n')
+		return (1);
+	if (c >= 0x20 && c <= 0x7E)
+		return (1);
+	return (0);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokens.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 13:32:07 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/26 16:24:48 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/09/29 21:12:04 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,11 @@ void	handle_single_quotes(t_data *data)
 	data->end_index++;
 	data->status = 1;
 	while (data->line[data->end_index] && data->line[data->end_index] != '\'')
+	{
+		if (!is_valid_char(data->line[data->end_index]))
+			error_exit("invalid char\n", data);
 		data->end_index++;
+	}
 	if (!data->line[data->end_index])
 		error_exit("single quote not closed\n", data);
 	if (data->line[data->end_index] == '\'')
@@ -65,7 +69,11 @@ void	handle_double_quotes(t_data *data)
 	data->end_index++;
 	data->status = 2;
 	while (data->line[data->end_index] && data->line[data->end_index] != '"')
+	{
+		if (!is_valid_char(data->line[data->end_index]))
+			error_exit("invalid char\n", data);
 		data->end_index++;
+	}
 	if (!data->line[data->end_index])
 		error_exit("double quote not closed\n", data);
 	if (data->line[data->end_index] == '"')

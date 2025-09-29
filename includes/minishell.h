@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/26 16:55:11 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/29 21:11:09 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@
 
 # include "../libft/libft.h"
 # include <fcntl.h>
-# include <readline/readline.h>
 # include <readline/history.h>
+# include <readline/readline.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
@@ -40,98 +40,141 @@ typedef enum e_token_type
 	OR,
 	PAREN_OPEN,
 	PAREN_CLOSE,
-}					t_token_type;
+}							t_token_type;
 
 typedef enum e_node_type
 {
-	NODE_COMMA,
+	NODE_AND,
+	NODE_OR,
 	NODE_PIPE,
-	NODE_REDIR_IN,
-	NODE_REDIR_OUT,
-	NODE_REDIR_APPEND
-
-}					t_node_type;
+	NODE_COMMAND
+}							t_node_type;
 
 typedef struct s_part
 {
-	char			*str;
-	int				status;
-}					t_part;
+	char					*str;
+	int						status;
+}							t_part;
 
 typedef struct s_token
 {
-	char			*name;
-	t_token_type	type;
-	t_list			*part_begin;
-	struct s_token	*next;
-}					t_token;
+	char					*name;
+	t_token_type			type;
+	t_list					*part_begin;
+	struct s_token			*next;
+}							t_token;
+
+typedef enum e_redir_type
+{
+	R_NONE,
+	R_OUT,    // >
+	R_APPEND, // >>
+	R_IN,     // <
+	R_HEREDOC // <<
+}							t_redir_type;
 
 typedef struct s_data
 {
-	char			*line;
-	t_token			*token_begin;
-	t_token			*token;
-	int				start_index;
-	int				end_index;
-	int				status;
-	t_list			*part_begin;
-}					t_data;
+	char					*line;
+	t_token					*token_begin;
+	t_token					*token;
+	int						start_index;
+	int						end_index;
+	int						status;
+	t_list					*part_begin;
+}							t_data;
+
+typedef struct s_redir
+{
+	char					*target;
+	t_redir_type			redir_type;
+	int						heredoc_fd;
+	int						to_expand;
+	struct s_redir			*next;
+}							t_redir;
+
+typedef struct s_cmd
+{
+	char					**argv;
+	t_redir					*redirs;
+	char					*path;
+	pid_t					pid;
+	int						infile;
+	int						outfile;
+	int						to_expand;
+	int						is_builtin;
+}							t_cmd;
+
+typedef struct s_ast
+{
+	t_node_type				type;
+	union
+	{
+		struct
+		{
+			struct s_ast	*left;
+			struct s_ast	*right;
+		} s_op;
+		t_cmd				cmd;
+	} u_data;
+}							t_ast;
+
+typedef int					(*t_builtin_func)(char **);
 
 
+/* ---------- Builtins ---------- */
+int							mysh_cd(char **args);
+int							mysh_help(char **builtin_cmd);
+int							mysh_exit(char **args);
+int							mysh_execute(char **args, char **envp);
+void						execute(char *argv, char **envp);
 
-// typedef struct s_ast
-// {
-// 	t_node_type				type;
-// 	union
-// 	{
-// 		struct
-// 		{
-// 			struct s_node	*left;
-// 			struct s_node	*right;
-// 		} s_op;
-// 		t_cmd				cmd;
-// 	} u_data;
-// }							t_ast;
-
-typedef int			(*t_builtin_func)(char **);
-
-int					mysh_cd(char **args);
-int					mysh_help(char **builtin_cmd);
-int					mysh_exit(char **args);
-int					mysh_execute(char **args, char **envp);
-void				execute(char *argv, char **envp);
-
-void				ft_lstclear_part(t_list **part_begin);
-void				ft_lstclear_token(t_token **token_list);
-void				error_exit(char *msg, t_data *data);
+/* ---------- Cleanup_exit ---------- */
+void						ft_lstclear_part(t_list **part_begin);
+void						ft_lstclear_token(t_token **token_list);
+void						error_exit(char *msg, t_data *data);
 // char				**mysh_split_line(char *line);
 
-const char			*token_type_to_str(t_token_type type);
-void				ft_print_token_list(t_token *token_list);
-void				ft_print_part_list(t_list *list_begin);
+/* ---------- Debug ---------- */
+const char					*token_type_to_str(t_token_type type);
+void						ft_print_token_list(t_token *token_list);
+void						ft_print_part_list(t_list *list_begin);
 
-void				ft_lstadd_back_token(t_token **lst, t_token *new);
-t_token				*ft_lstnew_token(t_data *data);
-t_token				*ft_new_metachar_token(t_data *data);
-t_token				*ft_new_word_token(t_data *data);
+/* ---------- Lexer_lst_utils ---------- */
+void						ft_lstadd_back_token(t_token **lst, t_token *new);
+t_token						*ft_lstnew_token(t_data *data);
+t_token						*ft_new_metachar_token(t_data *data);
+t_token						*ft_new_word_token(t_data *data);
 
-void				init_data(t_data *data, char *line);
-int					is_meta_char(char c);
-int					is_control_operator(char c);
+/* ---------- Lexer_utils ---------- */
+void						init_data(t_data *data, char *line);
+int							is_meta_char(char c);
+int							is_control_operator(char c);
+int							is_valid_char(char c);
 
-void				ft_create_part(t_data *data);
-void				handle_single_quotes(t_data *data);
-void				handle_double_quotes(t_data *data);
-void				create_word(t_data *data);
-void				create_token_operator(t_data *data);
+/* ---------- Tokens ---------- */
+void						ft_create_part(t_data *data);
+void						handle_single_quotes(t_data *data);
+void						handle_double_quotes(t_data *data);
+void						create_word(t_data *data);
+void						create_token_operator(t_data *data);
 
+/* ---------- Parser_lst_utils ---------- */
+t_ast						*new_cmd_node(char **argv, t_redir *redirs, t_data *data);
+t_ast						*new_op_node(t_node_type type, t_ast *left, t_ast *right, t_data *data);
+t_redir						*new_redir_node(const char *target, t_redir_type type, t_data *data);
+void						add_redir(t_cmd *cmd, t_redir *redir);
 
+/* ---------- Grammar ---------- */
+t_ast						*group(t_data *data);
+t_ast						*cmd_node_ast(t_data *data);
 
-t_data				parser(char *line);
+/* ---------- Parser ---------- */
+t_ast						*parse_and_or(t_data *data);
+t_ast						*parse_pipeline(t_data *data);
+t_ast						*parse_command(t_data *data);
+t_ast						*parser(char *line);
 
-
-
-
-t_data				lexer(char *line);
+t_data						lexer(char *line);
 
 #endif
