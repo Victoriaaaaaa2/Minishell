@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/26 16:55:11 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/30 14:18:33 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,15 +42,16 @@ typedef enum e_token_type
 	PAREN_CLOSE,
 }					t_token_type;
 
-typedef enum e_node_type
+typedef enum e_root_type
 {
-	NODE_COMMA,
+	// NODE_COMMA, //no need
 	NODE_PIPE,
 	NODE_REDIR_IN,
 	NODE_REDIR_OUT,
-	NODE_REDIR_APPEND
+	NODE_REDIR_APPEND,
+	NODE_HEREDOC //++
 
-}					t_node_type;
+}					t_root_type;
 
 typedef struct s_part
 {
@@ -81,13 +82,13 @@ typedef struct s_data
 
 // typedef struct s_ast
 // {
-// 	t_node_type				type;
+// 	t_root_type				type;
 // 	union
 // 	{
 // 		struct
 // 		{
-// 			struct s_node	*left;
-// 			struct s_node	*right;
+// 			struct s_ast	*left;
+// 			struct s_ast	*right;
 // 		} s_op;
 // 		t_cmd				cmd;
 // 	} u_data;
