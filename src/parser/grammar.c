@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/29 21:19:32 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/30 15:24:10 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,11 @@ t_redir	*redirection_list(t_data *data, char *op, t_redir *redir_list)
 {
 	t_redir			*r;
 	t_redir_type	rtype;
+	char			*fname;
 
 	rtype = R_NONE;
-	char *fname = (data->token)->name;
-	data->token = (data->token)->next;
+	fname = (data->token)->name;
+	data->token = (data->token)->next; //consume
 	if (!strcmp(op, ">"))
 		rtype = R_OUT;
 	else if (!strcmp(op, ">>"))
@@ -44,8 +45,7 @@ t_redir	*redirection_list(t_data *data, char *op, t_redir *redir_list)
 	else if (!strcmp(op, "<<"))
 		rtype = R_HEREDOC;
 	r = new_redir_node(fname, rtype, data);
-	r->next = redir_list;
-	redir_list = r;
+	add_redir(&redir_list, r);
 	return (redir_list);
 }
 
@@ -57,9 +57,8 @@ void	redirection(int *argc, char **args, t_redir *redir_list, t_data *data)
            strcmp((data->token)->name,"||") &&
            strcmp((data->token)->name,")"))
 	{
-        char *val = (data->token)->name;
-        if (!strcmp(val, ">") || !strcmp(val, ">>") ||
-            !strcmp(val, "<") || !strcmp(val, "<<"))
+        if (!strcmp(data->token->name, ">") || !strcmp(data->token->name, ">>")
+			|| !strcmp(data->token->name, "<") || !strcmp(data->token->name, "<<"))
 		{
 			data->token = (data->token)->next;
 			if (!data->token)
@@ -67,10 +66,10 @@ void	redirection(int *argc, char **args, t_redir *redir_list, t_data *data)
 				fprintf(stderr, "syntax error near redir\n");
 				break; 
 			}
-			redir_list = redirection_list(data, val, redir_list);
+			redir_list = redirection_list(data, data->token->name, redir_list);
             continue;
         }
-        args[(*argc)++] = val;
+        args[(*argc)++] = data->token->name;
         data->token = (data->token)->next;
     }
 }
@@ -86,7 +85,8 @@ t_ast	*cmd_node(int argc, char **args, t_redir *redir_list, t_data *data)
 	cmd_node = new_cmd_node(args, redir_list, data);
 	cmd = &cmd_node->u_data.cmd;
     cmd->argv = calloc(argc + 1, sizeof(char*));
-    for (int i=0; i<argc; i++) cmd->argv[i] = strdup(args[i]);
+    for (int i=0; i<argc; i++)
+		cmd->argv[i] = strdup(args[i]);
     cmd->argv[argc] = NULL;
     cmd->redirs = redir_list;
     return (cmd_node);
@@ -97,7 +97,6 @@ t_ast	*cmd_node_ast(t_data *data)
     char	*args[64];
     int		argc;
     t_redir *redir_list;
-	// char	*val;
 
 	argc = 0;
 	redir_list = NULL;

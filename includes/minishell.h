@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/29 21:11:09 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/30 16:04:44 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,6 +97,8 @@ typedef struct s_cmd
 {
 	char					**argv;
 	t_redir					*redirs;
+	//t_redir				*redirs_in;
+	//t_redir				*redirs_out
 	char					*path;
 	pid_t					pid;
 	int						infile;
@@ -163,7 +165,7 @@ void						create_token_operator(t_data *data);
 t_ast						*new_cmd_node(char **argv, t_redir *redirs, t_data *data);
 t_ast						*new_op_node(t_node_type type, t_ast *left, t_ast *right, t_data *data);
 t_redir						*new_redir_node(const char *target, t_redir_type type, t_data *data);
-void						add_redir(t_cmd *cmd, t_redir *redir);
+void						add_redir(t_redir **redir, t_redir *new);
 
 /* ---------- Grammar ---------- */
 t_ast						*group(t_data *data);
