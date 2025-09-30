@@ -26,14 +26,15 @@ int     ft_part_len(char *line, int cur, int status)
     return (len);
 }
 
-void	ft_create_part(t_data *data)
+void	   ft_create_part(t_data *data)
 {
 	t_part	*part;
 	t_list	*new;
     int     part_len;
     int     i;
-	// int		status; // 0: normal, 1: in single quote, 2: in double quote
 
+	// if (ft_not_required_char(data->line))
+	// 	error_exit("");
 	part = (t_part *)malloc(sizeof(t_part));
 	if (!part)
 		error_exit("ft_create_part: t_part malloc error\n", data);
