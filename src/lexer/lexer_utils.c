@@ -1,37 +1,17 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   lexer_utils.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/22 12:51:53 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/24 15:40:40 by zhwu             ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-/*
-// bash reference manual definitions:
-// control operator : && || | ( ), newline
-// metacharacter: space, \t, \n, |, &, (, ), <, >
-// dont forget << and >> (control operator ? what kind of char is it ?) 
-// abc&&efg
-*/
 
 void	init_data(t_data *data, char *line)
 {
 	data->line = line;
-	data->start_index = 0;
-	data->end_index = 0;
+    data->token_begin = NULL;
+    data->token = NULL;
+	data->cur = 0;
+	data->building_word = 0;
 	data->status = 0;
-	data->token_begin = NULL;
 	data->part_begin = NULL;
 }
 
-/*
-* ajouter plus tard verif ||, &&, << et >>
-*/
 int	is_meta_char(char c)
 {
 	return (c == '|' || c == '<' || c == '>' || c == '(' || c == ')'

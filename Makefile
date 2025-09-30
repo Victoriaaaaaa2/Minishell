@@ -6,7 +6,7 @@
 #    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/09/30 15:11:05 by bkaras-g         ###   ########.fr        #
+#    Updated: 2025/09/30 17:43:09 by bkaras-g         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -37,19 +37,11 @@ DFLAGS = -ggdb
 # 	src/lexer/debug.c
 
 #mode vrai
-# SRC = src/lexer/lexer.c\
-# 	src/lexer/debug.c\
-# 	src/lexer/lexer_utils.c\
-# 	src/lexer/token_lst_utils.c\
-# 	src/lexer/tokens.c\
-# 	src/utils/cleanup_exit.c\
-
-#nouvelle architecture
-SRC = src/lexer_new_architecture/lexer_new.c\
+SRC = src/lexer/lexer.c\
 	src/debug/debug.c\
-	src/lexer_new_architecture/lexer_utils_new.c\
-	src/lexer_new_architecture/token_lst_utils_new.c\
-	src/lexer_new_architecture/tokens_new.c\
+	src/lexer/lexer_utils.c\
+	src/lexer/token_lst_utils.c\
+	src/lexer/tokens.c\
 	src/utils/cleanup_exit.c\
 
 OBJ = $(SRC:.c=.o)

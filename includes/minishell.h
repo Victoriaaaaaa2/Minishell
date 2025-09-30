@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/30 16:25:15 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/09/30 17:41:03 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,23 +117,23 @@ t_token				*ft_new_metachar_token(t_data *data);
 t_token				*ft_new_word_token(t_data *data);
 
 // void				init_data(t_data *data, char *line);
-void				init_data_new(t_data *data, char *line);
+void				init_data(t_data *data, char *line);
 int					is_meta_char(char c);
 int					is_control_operator(char c);
 
 // void				ft_create_part(t_data *data);
-void				ft_create_part_new(t_data *data);
+void				ft_create_part(t_data *data);
 // void				handle_single_quotes(t_data *data);
 // void				handle_double_quotes(t_data *data);
 // void				create_word(t_data *data);
 // void				create_token_operator(t_data *data);
-void				create_word_new(t_data *data);
-void				create_token_operator_new(t_data *data);
+void				create_word(t_data *data);
+void				create_token_operator(t_data *data);
 
 
 t_data				parser(char *line);
 
 // t_data				lexer(char *line);
-t_data				lexer_new(char *line);
+t_data				lexer(char *line);
 
 #endif
