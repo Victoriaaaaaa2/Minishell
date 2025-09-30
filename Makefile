@@ -6,7 +6,7 @@
 #    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/09/26 15:34:27 by bkaras-g         ###   ########.fr        #
+#    Updated: 2025/09/30 15:11:05 by bkaras-g         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -48,6 +48,7 @@ DFLAGS = -ggdb
 SRC = src/lexer_new_architecture/lexer_new.c\
 	src/debug/debug.c\
 	src/lexer_new_architecture/lexer_utils_new.c\
+	src/lexer_new_architecture/token_lst_utils_new.c\
 	src/lexer_new_architecture/tokens_new.c\
 	src/utils/cleanup_exit.c\
 

@@ -37,7 +37,7 @@ void	ft_create_part_new(t_data *data)
 	part = (t_part *)malloc(sizeof(t_part));
 	if (!part)
 		error_exit("ft_create_part_new: t_part malloc error\n", data);
-    if (data->status != 0) //skip the opening quote 
+    if (data->status != 0) //skip the opening quote
         data->cur++;
     part_len = ft_part_len(data->line, data->cur, data->status);
     if (part_len == -1 && data->status == 1)
@@ -63,4 +63,30 @@ void	ft_create_part_new(t_data *data)
     if (data->status != 0) //skip the closing quote
         data->cur++;
     data->status = 0;
+}
+
+void	create_word_new(t_data *data)
+{
+	data->token = ft_new_word_token(data);
+	ft_lstadd_back_token(&data->token_begin, data->token);
+	data->building_word = 0;
+}
+
+void	create_token_operator_new(t_data *data)
+{
+	if ((data->line[data->cur] == '&' && data->line[data->cur + 1] == '&')
+		|| (data->line[data->cur] == '|' && data->line[data->cur + 1] == '|')
+		|| (data->line[data->cur] == '<' && data->line[data->cur + 1] == '<')
+		|| (data->line[data->cur] == '>' && data->line[data->cur + 1] == '>'))
+	{
+		data->token = ft_lstnew_token(data);
+		ft_lstadd_back_token(&data->token_begin, data->token);
+		data->cur++;
+	}
+	else
+	{
+		data->token = ft_new_metachar_token(data);
+		ft_lstadd_back_token(&data->token_begin, data->token);
+	}
+	data->cur++;
 }

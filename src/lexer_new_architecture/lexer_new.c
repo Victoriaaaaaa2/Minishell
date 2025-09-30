@@ -16,7 +16,7 @@ t_data	lexer_new(char *line)
     while(data.line[data.cur])
     {
         jump_spaces_new(&data);
-        if (!is_meta_char(data.line[data.cur]))
+        while (data.line[data.cur] && !is_meta_char(data.line[data.cur]))
         {
             data.building_word = 1;
             if (data.line[data.cur] == '\'')
@@ -25,13 +25,10 @@ t_data	lexer_new(char *line)
                 data.status = 2;
             ft_create_part_new(&data);
         }
-        // commented because two functions to implement:
-        // if (is_meta_char(data.line[data.cur]))
-        // {
-        //     if (data.building_word)
-        //         create_word_new(&data); //to implement
-        //     create_token_operator_new(&data); //to implement
-        // }
+		if (data.building_word)
+			create_word_new(&data);
+		if (data.line[data.cur] && data.line[data.cur] != ' ')
+			create_token_operator_new(&data);
     }
     return (data);
 }
