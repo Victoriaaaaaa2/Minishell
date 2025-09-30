@@ -22,3 +22,12 @@ int	is_control_operator(char c)
 {
 	return (c == '\n' || c == '|' || c == '&' || c == '(' || c == ')');
 }
+
+int	is_valid_char(char c)
+{
+	if (c == '\t' || c == '\n')
+		return (1);
+	if (c >= 0x20 && c <= 0x7E)
+		return (1);
+	return (0);
+}
