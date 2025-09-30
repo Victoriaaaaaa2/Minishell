@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/30 16:04:44 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/09/30 20:03:18 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 
 # include "../libft/libft.h"
 # include <fcntl.h>
+# include <readline/history.h>
 # include <readline/history.h>
 # include <readline/readline.h>
 # include <stdio.h>
@@ -42,7 +43,7 @@ typedef enum e_token_type
 	PAREN_CLOSE,
 }							t_token_type;
 
-typedef enum e_node_type
+typedef enum e_root_type
 {
 	NODE_AND,
 	NODE_OR,
@@ -78,8 +79,8 @@ typedef struct s_data
 	char					*line;
 	t_token					*token_begin;
 	t_token					*token;
-	int						start_index;
-	int						end_index;
+	int						cur;
+	int						building_word;
 	int						status;
 	t_list					*part_begin;
 }							t_data;
@@ -156,8 +157,6 @@ int							is_valid_char(char c);
 
 /* ---------- Tokens ---------- */
 void						ft_create_part(t_data *data);
-void						handle_single_quotes(t_data *data);
-void						handle_double_quotes(t_data *data);
 void						create_word(t_data *data);
 void						create_token_operator(t_data *data);
 

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   token_lst_utils.c                                  :+:      :+:    :+:   */
+/*   token_lst_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/22 12:46:54 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/25 18:31:03 by zhwu             ###   ########.fr       */
+/*   Created: 2025/09/30 15:01:12 by bkaras-g          #+#    #+#             */
+/*   Updated: 2025/09/30 15:08:24 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,17 +34,14 @@ t_token	*ft_lstnew_token(t_data *data)
 	p = (t_token *)malloc(sizeof(t_token));
 	if (!p)
 		return (NULL);
-	p->name = ft_substr(data->line, data->start_index, 2);
-	// printf("data->start_index: %d\n", data->start_index);
-	// printf("data->line[data->start_index]: %c\n",
-		// data->line[data->start_index]);
-	if (data->line[data->start_index] == '&')
+	p->name = ft_substr(data->line, data->cur, 2);
+	if (data->line[data->cur] == '&')
 		p->type = AND;
-	if (data->line[data->start_index] == '|')
+	if (data->line[data->cur] == '|')
 		p->type = OR;
-	if (data->line[data->start_index] == '<')
+	if (data->line[data->cur] == '<')
 		p->type = HEREDOC;
-	if (data->line[data->start_index] == '>')
+	if (data->line[data->cur] == '>')
 		p->type = REDIR_APPEND;
 	p->part_begin = NULL;
 	p->next = NULL;
@@ -58,20 +55,20 @@ t_token	*ft_new_metachar_token(t_data *data)
 	token = (t_token *)malloc(sizeof(t_token));
 	if (!token)
 		error_exit("token malloc\n", data); // fonction cleanup a coder
-	token->name = ft_substr(data->line, data->start_index, 1);
+	token->name = ft_substr(data->line, data->cur, 1);
 	if (!token->name)
 		error_exit("token->name malloc\n", data); // fonction cleanup a coder
-	if (data->line[data->start_index] == '|')
+	if (data->line[data->cur] == '|')
 		token->type = PIPE;
-	else if (data->line[data->start_index] == '<')
+	else if (data->line[data->cur] == '<')
 		token->type = REDIR_IN;
-	else if (data->line[data->start_index] == '>')
+	else if (data->line[data->cur] == '>')
 		token->type = REDIR_OUT;
-	else if (data->line[data->start_index] == '(')
+	else if (data->line[data->cur] == '(')
 		token->type = PAREN_OPEN;
-	else if (data->line[data->start_index] == ')')
+	else if (data->line[data->cur] == ')')
 		token->type = PAREN_CLOSE;
-	else if (data->line[data->start_index] == '&')
+	else if (data->line[data->cur] == '&')
 		token->type = SINGLE_AND;
 	token->part_begin = NULL;
 	token->next = NULL;
