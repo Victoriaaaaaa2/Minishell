@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/30 20:03:18 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/01 21:47:53 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -170,10 +170,13 @@ void						add_redir(t_redir **redir, t_redir *new);
 t_ast						*group(t_data *data);
 t_ast						*cmd_node_ast(t_data *data);
 
-/* ---------- Parser ---------- */
+/* ---------- Ast_builder ---------- */
 t_ast						*parse_and_or(t_data *data);
 t_ast						*parse_pipeline(t_data *data);
 t_ast						*parse_command(t_data *data);
+
+int							is_operator(char *name);
+int							count_argc(t_data *data);
 t_ast						*parser(char *line);
 
 t_data						lexer(char *line);

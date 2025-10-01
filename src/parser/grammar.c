@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/01 20:28:03 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/01 21:48:36 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,15 +55,13 @@ t_redir	*redirection_list(t_data *data, char *op, t_redir *redir_list)
 	return (redir_list);
 }
 
-t_redir	*redirection(int *argc, char **args, t_redir *redir_list, t_data *data)
+t_redir	*redirection(char **args, t_redir *redir_list, t_data *data)
 {
-	char			*op;
-	
-	while (data->token &&
-		strcmp((data->token)->name,"|") &&
-		strcmp((data->token)->name,"&&") &&
-		strcmp((data->token)->name,"||") &&
-		strcmp((data->token)->name,")"))
+	char	*op;
+	int		i;
+
+	i = 0;
+	while (data->token && !is_operator(data->token->name))
 	{
 		if (!strcmp(data->token->name, ">") || !strcmp(data->token->name, ">>")
 		|| !strcmp(data->token->name, "<") || !strcmp(data->token->name, "<<"))
@@ -78,7 +76,7 @@ t_redir	*redirection(int *argc, char **args, t_redir *redir_list, t_data *data)
 			redir_list = redirection_list(data, op, redir_list);
 			continue;
 		}
-		args[(*argc)++] = data->token->name;
+		args[i++] = data->token->name;
 		data->token = (data->token)->next;
 	}
 	return (redir_list);
@@ -94,22 +92,22 @@ t_ast	*cmd_node(int argc, char **args, t_redir *redir_list, t_data *data)
 	return NULL;
 	cmd_node = new_cmd_node(args, redir_list, data);
 	cmd = &cmd_node->u_data.cmd;
-	cmd->argv = calloc(argc + 1, sizeof(char*));
-    for (int i=0; i<argc; i++)
-		cmd->argv[i] = strdup(args[i]);
-    cmd->argv[argc] = NULL;
+	cmd->argv = args;
     cmd->redirs = redir_list;
     return (cmd_node);
 }
 
 t_ast	*cmd_node_ast(t_data *data)
 {
-    char	*args[64];
+    char	**args;
     int		argc;
     t_redir *redir_list;
 
-	argc = 0;
+	argc = count_argc(data);
+	args = (char **)malloc(sizeof(char *) * (argc + 1));
+	if (!args)
+		return (NULL);
 	redir_list = NULL;
-	redir_list = redirection(&argc, args, redir_list, data);
+	redir_list = redirection(args, redir_list, data);
 	return (cmd_node(argc, args, redir_list, data));
 }
