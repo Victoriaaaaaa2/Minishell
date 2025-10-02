@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 16:14:06 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/01 21:47:12 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/02 15:33:41 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,12 +32,12 @@ int	count_argc(t_data *data)
         if (!strcmp(token->name, ">") || !strcmp(token->name, ">>")
             || !strcmp(token->name, "<") || !strcmp(token->name, "<<"))
         {
-            token = token->next;
+            token = token->next; //jump the redir sign
             if (token)
-				token = token->next;
+				token = token->next; //jump the filename/endsign of heredoc
             else
-				break;
-            continue;
+				error_exit("syntax error near redir\n", data);
+			continue;
         }
         argc++;
         token = token->next;
