@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/01 21:48:36 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/02 16:24:43 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,32 +32,31 @@ t_ast	*group(t_data *data)
 	return (inside);
 }
 
-t_redir	*redirection_list(t_data *data, char *op, t_redir *redir_list)
+t_redir	*redirection_list(t_data *data, char *redir, t_redir *redir_list)
 {
 	t_redir_type	rtype;
 	t_redir			*r;
 	char			*fname;
 	
 	fname = (data->token)->name;
-	data->token = (data->token)->next; //consume
+	data->token = (data->token)->next; //go to the next token
 	rtype = R_NONE;
-	if (!strcmp(op, ">"))
+	if (!strcmp(redir, ">"))
 	rtype = R_OUT;
-	else if (!strcmp(op, ">>"))
+	else if (!strcmp(redir, ">>"))
 	rtype = R_APPEND;
-	else if (!strcmp(op, "<"))
+	else if (!strcmp(redir, "<"))
 	rtype = R_IN;
-	else if (!strcmp(op, "<<"))
+	else if (!strcmp(redir, "<<"))
 	rtype = R_HEREDOC;
 	r = new_redir_node(fname, rtype, data);
-	r->next = redir_list;
-	redir_list = r;
+	add_redir(&redir_list, r);
 	return (redir_list);
 }
 
 t_redir	*redirection(char **args, t_redir *redir_list, t_data *data)
 {
-	char	*op;
+	char	*redir;
 	int		i;
 
 	i = 0;
@@ -66,14 +65,14 @@ t_redir	*redirection(char **args, t_redir *redir_list, t_data *data)
 		if (!strcmp(data->token->name, ">") || !strcmp(data->token->name, ">>")
 		|| !strcmp(data->token->name, "<") || !strcmp(data->token->name, "<<"))
 		{
-			op = data->token->name;
-			data->token = (data->token)->next;
+			redir = data->token->name; //stock the redir sign
+			data->token = (data->token)->next; //go to the filename
 			if (!data->token)
 			{ 
 				fprintf(stderr, "syntax error near redir\n");
 				break; 
 			}
-			redir_list = redirection_list(data, op, redir_list);
+			redir_list = redirection_list(data, redir, redir_list);
 			continue;
 		}
 		args[i++] = data->token->name;
@@ -89,7 +88,7 @@ t_ast	*cmd_node(int argc, char **args, t_redir *redir_list, t_data *data)
 	
 	args[argc] = NULL;
 	if (argc == 0 && !redir_list)
-	return NULL;
+		return NULL;
 	cmd_node = new_cmd_node(args, redir_list, data);
 	cmd = &cmd_node->u_data.cmd;
 	cmd->argv = args;
