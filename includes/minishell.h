@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/01 21:47:53 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/02 21:00:28 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,17 +74,6 @@ typedef enum e_redir_type
 	R_HEREDOC // <<
 }							t_redir_type;
 
-typedef struct s_data
-{
-	char					*line;
-	t_token					*token_begin;
-	t_token					*token;
-	int						cur;
-	int						building_word;
-	int						status;
-	t_list					*part_begin;
-}							t_data;
-
 typedef struct s_redir
 {
 	char					*target;
@@ -121,6 +110,18 @@ typedef struct s_ast
 		t_cmd				cmd;
 	} u_data;
 }							t_ast;
+
+typedef struct s_data
+{
+	char					*line;
+	t_token					*token_begin;
+	t_token					*token;
+	int						cur;
+	int						building_word;
+	int						status;
+	t_list					*part_begin;
+	t_ast					*ast;
+}							t_data;
 
 typedef int					(*t_builtin_func)(char **);
 

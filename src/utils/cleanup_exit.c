@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/25 15:24:38 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/02 21:09:10 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,12 +48,56 @@ void ft_lstclear_token(t_token **token_list)
 	*token_list = NULL;
 }
 
+void free_cmd(t_cmd *cmd)
+{
+	int		i;
+	t_redir	*next;
+
+	i = 0;
+    if (!cmd)
+		return;
+    if (cmd->argv)
+	{
+        while (cmd->argv[i])
+		{
+            free(cmd->argv[i]);
+			i++;
+		}
+        free(cmd->argv);
+    }
+	while (cmd->redirs)
+	{
+		next = cmd->redirs->next;
+		free(cmd->redirs->target);
+		free(cmd->redirs);
+		cmd->redirs = next;
+	}
+	if (cmd->path)
+		free(cmd->path);
+}
+
+void ft_free_ast(t_ast *node)
+{
+    if (!node)
+		return;
+    if (node->type == NODE_COMMAND)
+        free_cmd(&node->u_data.cmd);
+	else
+	{
+		ft_free_ast(node->u_data.s_op.left);
+		ft_free_ast(node->u_data.s_op.right);
+    }
+    free(node);
+}
+
 void	error_exit(char *msg, t_data *data)
 {
 	if (data->part_begin)
 		ft_lstclear_part(&data->part_begin);
 	if (data->token_begin)
 		ft_lstclear_token(&data->token_begin);
+	if (data->ast)
+		ft_free_ast(data->ast);
 	free(data->line);
 	write(2, msg, ft_strlen(msg));
 	exit(EXIT_FAILURE);
