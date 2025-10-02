@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/02 16:24:43 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/02 21:28:03 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ t_ast	*group(t_data *data)
 		printf("syntax error : empty ()\n");
 		return (NULL);
 	}
-	if (!data->token || strcmp((data->token)->name, ")"))
+	if (!data->token || ft_strncmp((data->token)->name, ")", 2))
 	{
 		fprintf(stderr, "syntax error: expected ')'\n");
 		return (inside);
@@ -41,13 +41,13 @@ t_redir	*redirection_list(t_data *data, char *redir, t_redir *redir_list)
 	fname = (data->token)->name;
 	data->token = (data->token)->next; //go to the next token
 	rtype = R_NONE;
-	if (!strcmp(redir, ">"))
+	if (!ft_strncmp(redir, ">", 2))
 	rtype = R_OUT;
-	else if (!strcmp(redir, ">>"))
+	else if (!ft_strncmp(redir, ">>", 3))
 	rtype = R_APPEND;
-	else if (!strcmp(redir, "<"))
+	else if (!ft_strncmp(redir, "<", 2))
 	rtype = R_IN;
-	else if (!strcmp(redir, "<<"))
+	else if (!ft_strncmp(redir, "<<", 3))
 	rtype = R_HEREDOC;
 	r = new_redir_node(fname, rtype, data);
 	add_redir(&redir_list, r);
@@ -62,8 +62,8 @@ t_redir	*redirection(char **args, t_redir *redir_list, t_data *data)
 	i = 0;
 	while (data->token && !is_operator(data->token->name))
 	{
-		if (!strcmp(data->token->name, ">") || !strcmp(data->token->name, ">>")
-		|| !strcmp(data->token->name, "<") || !strcmp(data->token->name, "<<"))
+		if (!ft_strncmp(data->token->name, ">", 2) || !ft_strncmp(data->token->name, ">>", 3)
+		|| !ft_strncmp(data->token->name, "<", 2) || !ft_strncmp(data->token->name, "<<", 3))
 		{
 			redir = data->token->name; //stock the redir sign
 			data->token = (data->token)->next; //go to the filename
@@ -80,21 +80,6 @@ t_redir	*redirection(char **args, t_redir *redir_list, t_data *data)
 	}
 	return (redir_list);
 }
-	
-t_ast	*cmd_node(int argc, char **args, t_redir *redir_list, t_data *data)
-{
-	t_ast	*cmd_node;
-	t_cmd	*cmd;
-	
-	args[argc] = NULL;
-	if (argc == 0 && !redir_list)
-		return NULL;
-	cmd_node = new_cmd_node(args, redir_list, data);
-	cmd = &cmd_node->u_data.cmd;
-	cmd->argv = args;
-    cmd->redirs = redir_list;
-    return (cmd_node);
-}
 
 t_ast	*cmd_node_ast(t_data *data)
 {
@@ -108,5 +93,6 @@ t_ast	*cmd_node_ast(t_data *data)
 		return (NULL);
 	redir_list = NULL;
 	redir_list = redirection(args, redir_list, data);
-	return (cmd_node(argc, args, redir_list, data));
+	args[argc] = NULL;
+	return (new_cmd_node(args, redir_list, data));
 }
