@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/30 18:19:50 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/03 11:57:58 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,8 @@ typedef struct s_redir
 {
 	char					*target;
 	t_redir_type			redir_type;
-	int						heredoc_fd;
+	int						heredoc_fd; //generalize to fd ?
+	//to save the file descriptor for the infiles and outfiles too
 	int						to_expand;
 	struct s_redir			*next;
 }							t_redir;
@@ -97,7 +98,9 @@ typedef struct s_redir
 typedef struct s_cmd
 {
 	char					**argv;
-	t_redir					*redirs;
+	// t_redir					*redirs;
+	t_redir					*redirs_in;
+	t_redir					*redirs_out;
 	char					*path;
 	pid_t					pid;
 	int						infile;

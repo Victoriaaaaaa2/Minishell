@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   grammar.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/29 21:19:32 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/03 11:02:32 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ t_ast	*group(t_data *data)
 	return (inside);
 }
 
-t_redir	*redirection_list(t_data *data, char *op, t_redir *redir_list)
+t_redir	*ft_new_redirection(t_data *data, char *op, t_redir *redir_list)
 {
 	t_redir			*r;
 	t_redir_type	rtype;
@@ -63,11 +63,11 @@ void	redirection(int *argc, char **args, t_redir *redir_list, t_data *data)
 		{
 			data->token = (data->token)->next;
 			if (!data->token)
-			{ 
+			{
 				fprintf(stderr, "syntax error near redir\n");
-				break; 
+				break;
 			}
-			redir_list = redirection_list(data, val, redir_list);
+			redir_list = ft_new_redirection(data, val, redir_list);
             continue;
         }
         args[(*argc)++] = val;
@@ -88,7 +88,7 @@ t_ast	*cmd_node(int argc, char **args, t_redir *redir_list, t_data *data)
     cmd->argv = calloc(argc + 1, sizeof(char*));
     for (int i=0; i<argc; i++) cmd->argv[i] = strdup(args[i]);
     cmd->argv[argc] = NULL;
-    cmd->redirs = redir_list;
+    // cmd->redirs = redir_list;
     return (cmd_node);
 }
 
