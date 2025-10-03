@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup_exit.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/02 21:09:10 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/03 14:40:35 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,11 +81,11 @@ void ft_free_ast(t_ast *node)
     if (!node)
 		return;
     if (node->type == NODE_COMMAND)
-        free_cmd(&node->u_data.cmd);
+        free_cmd(&node->u_ast.cmd);
 	else
 	{
-		ft_free_ast(node->u_data.s_op.left);
-		ft_free_ast(node->u_data.s_op.right);
+		ft_free_ast(node->u_ast.s_op.left);
+		ft_free_ast(node->u_ast.s_op.right);
     }
     free(node);
 }

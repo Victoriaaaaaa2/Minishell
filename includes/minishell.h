@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 14:10:24 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/03 14:40:39 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,14 +87,14 @@ typedef struct s_redir
 typedef struct s_cmd
 {
 	char					**argv;
+	int						argc;
 	// t_redir					*redirs;
-	t_redir				*redirs_in;
-	t_redir				*redirs_out
+	t_redir					*redirs_in;
+	t_redir					*redirs_out;
 	char					*path;
 	pid_t					pid;
 	int						infile;
 	int						outfile;
-	int						to_expand;
 	int						is_builtin;
 }							t_cmd;
 
@@ -109,7 +109,7 @@ typedef struct s_ast
 			struct s_ast	*right;
 		} s_op;
 		t_cmd				cmd;
-	} u_data;
+	} u_ast;
 }							t_ast;
 
 typedef struct s_data
@@ -163,7 +163,8 @@ void						create_word(t_data *data);
 void						create_token_operator(t_data *data);
 
 /* ---------- Parser_lst_utils ---------- */
-t_ast						*new_cmd_node(char **argv, t_redir *redirs, t_data *data);
+// t_ast						*new_cmd_node(char **argv, t_redir *redirs, t_data *data);
+t_ast 						*ft_init_cmd_node(t_data *data);
 t_ast						*new_op_node(t_node_type type, t_ast *left, t_ast *right, t_data *data);
 t_redir						*new_redir_node(const char *target, t_redir_type type, t_data *data);
 void						add_redir(t_redir **redir, t_redir *new);

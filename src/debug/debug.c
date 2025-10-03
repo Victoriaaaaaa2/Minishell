@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   debug.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/01 18:12:47 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/03 14:40:35 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,10 +95,10 @@ void print_ast(t_ast *n,int d){
     switch(n->type){
         case NODE_COMMAND:
             printf("COMMAND");
-            for(int i=0;n->u_data.cmd.argv && n->u_data.cmd.argv[i];i++)
-                printf(" %s", n->u_data.cmd.argv[i]);
+            for(int i=0;n->u_ast.cmd.argv && n->u_ast.cmd.argv[i];i++)
+                printf(" %s", n->u_ast.cmd.argv[i]);
             printf("\n");
-            for(t_redir *r=n->u_data.cmd.redirs;r;r=r->next){
+            for(t_redir *r=n->u_ast.cmd.redirs;r;r=r->next){
                 for(int i=0;i<d+1;i++) printf("  ");
                 printf("REDIR %d -> %s\n", r->redir_type, r->target);
             }
@@ -106,20 +106,20 @@ void print_ast(t_ast *n,int d){
 
         case NODE_PIPE:
             printf("PIPE\n");
-            print_ast(n->u_data.s_op.left,d+1);
-            print_ast(n->u_data.s_op.right,d+1);
+            print_ast(n->u_ast.s_op.left,d+1);
+            print_ast(n->u_ast.s_op.right,d+1);
             break;
 
         case NODE_AND:
             printf("AND\n");
-            print_ast(n->u_data.s_op.left,d+1);
-            print_ast(n->u_data.s_op.right,d+1);
+            print_ast(n->u_ast.s_op.left,d+1);
+            print_ast(n->u_ast.s_op.right,d+1);
             break;
 
         case NODE_OR:
             printf("OR\n");
-            print_ast(n->u_data.s_op.left,d+1);
-            print_ast(n->u_data.s_op.right,d+1);
+            print_ast(n->u_ast.s_op.left,d+1);
+            print_ast(n->u_ast.s_op.right,d+1);
             break;
     }
 }

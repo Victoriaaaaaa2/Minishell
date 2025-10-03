@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 14:11:36 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/03 14:43:25 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ t_redir	*redirection_list(t_data *data, char *redir, t_redir *redir_list)
 	return (redir_list);
 }
 
-t_redir	*redirection(char **args, t_redir *redir_list, t_data *data)
+t_redir	*ft_save_cmds(char **args, t_redir *redir_list, t_data *data)
 {
 	char	*redir;
 	int		i;
@@ -83,16 +83,15 @@ t_redir	*redirection(char **args, t_redir *redir_list, t_data *data)
 
 t_ast	*cmd_node_ast(t_data *data)
 {
-    char	**args;
-    int		argc;
-    t_redir *redir_list;
+	t_ast	*cmd;
 
-	argc = count_argc(data);
-	args = (char **)malloc(sizeof(char *) * (argc + 1));
-	if (!args)
+	cmd = ft_init_cmd_node(data);
+
+	cmd->u_ast.cmd.argc = count_argc(data);
+	cmd->u_ast.cmd.argv = (char **)malloc(sizeof(char *) * (cmd->u_ast.cmd.argc + 1));
+	cmd->u_ast.cmd.argv[cmd->u_ast.cmd.argc] = NULL; //NULL terminating argv
+	if (!cmd->u_ast.cmd.argv)
 		return (NULL);
-	redir_list = NULL;
-	redir_list = redirection(args, redir_list, data);
-	args[argc] = NULL;
-	return (new_cmd_node(args, redir_list, data));
+	ft_get_cmd_data(cmd, data);
+	return (new_cmd_node(cmd, data));
 }

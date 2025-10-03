@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/03 11:09:05 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/03 11:50:19 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/03 14:15:07 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void	ft_save_redirs(t_data *data, t_cmd *cmd)
 	{
 		while (token && !ft_is_a_redir(token))
 			token = token->next;
-		if (!token->next || token->next->type != WORD)
+		if (token && (!token->next || token->next->type != WORD))
 			ft_handle_syntax_error(token); // need an intermediate function
 		// before error_exit() to generate a personalized message
 		// example: bash: syntax error near unexpected token `|'
