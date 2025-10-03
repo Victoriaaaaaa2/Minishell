@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   grammar_June.c                                     :+:      :+:    :+:   */
+/*   grammar.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 15:53:00 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/03 16:33:04 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,9 +32,9 @@ t_ast	*group(t_data *data)
 	return (inside);
 }
 
-t_redir	*ft_save_redir(t_data *data, t_ast *cmd)
+t_redir	*ft_save_redir(t_data *data)
 {
-	t_list	*redir_list;
+	// t_list	*redir_list;
 	t_redir	*r;
 
 	r = malloc(sizeof(t_redir));
@@ -49,7 +49,7 @@ t_redir	*ft_save_redir(t_data *data, t_ast *cmd)
 	if (data->token->type == HEREDOC)
 	{
 		r->redir_type = R_HEREDOC;
-		ft_save_heredoc(); // need to do it even if syntax errors after so it
+		write_temp(data->token->next->name); // need to do it even if syntax errors after so it
 	}
 	data->token = data->token->next;
 	r->target = ft_strdup(data->token->name);
@@ -58,23 +58,31 @@ t_redir	*ft_save_redir(t_data *data, t_ast *cmd)
 	return (r);
 }
 
+
+void	ft_handle_syntax_error(t_data *data)
+{
+	error_exit("handle_syntax_error\n", data);
+}
+
 static void	ft_get_cmd_data(t_ast *cmd, t_data *data)
 {
 	t_list	*redir_list;
 	t_redir	*r;
+	t_token	*redir;
 	int	i;
 
 	i = 0;
-	while (data->token && !ft_is_token_control_operator(data->token->name))
+	while (data->token && !ft_is_token_control_operator(data->token))
 	{
 		if (ft_is_a_redir(data->token))
 		{
+			redir = data->token;
 			if (!data->token->next || data->token->next->type != WORD)
 				ft_handle_syntax_error(data);
 					// to print syntax error msg then call error_exit()
-			r = ft_save_redir(data, cmd);
+			r = ft_save_redir(data);
 			redir_list = ft_lstnew(r);
-			if (ft_is_a_redir_in(r))
+			if (ft_is_a_redir_in(redir))
 				ft_lstadd_back(&cmd->u_ast.cmd.redirs_in, redir_list);
 			else
 				ft_lstadd_back(&cmd->u_ast.cmd.redirs_out, redir_list);
@@ -94,9 +102,9 @@ t_ast	*cmd_node_ast(t_data *data)
 	cmd->u_ast.cmd.argc = count_argc(data);
 	cmd->u_ast.cmd.argv = (char **)malloc(sizeof(char *) * (cmd->u_ast.cmd.argc
 				+ 1));
-	cmd->u_ast.cmd.argv[cmd->u_ast.cmd.argc] = NULL; // NULL terminating argv
 	if (!cmd->u_ast.cmd.argv)
 		return (NULL);
+	cmd->u_ast.cmd.argv[cmd->u_ast.cmd.argc] = NULL; // NULL terminating argv
 	ft_get_cmd_data(cmd, data);
-	return (new_cmd_node(cmd, data));
+	return (cmd);
 }

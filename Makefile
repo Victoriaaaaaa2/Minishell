@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
+#    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/10/02 21:12:34 by zhwu             ###   ########.fr        #
+#    Updated: 2025/10/03 16:19:05 by bkaras-g         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -48,6 +48,7 @@ SRC = src/lexer/lexer.c\
 	src/parser/parser_lst_utils.c\
 	src/utils/init.c\
 	src/utils/cleanup_exit.c\
+	src/exec/exec_heredoc.c
 
 OBJ = $(SRC:.c=.o)
 

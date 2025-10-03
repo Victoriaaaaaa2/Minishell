@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   exec_heredoc.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/02 21:17:36 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/03 16:43:36 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	write_temp(char **argv)
+int	write_temp(char *delim)
 {
 	char	*line;
 	int		temp_fd;
@@ -29,9 +29,9 @@ int	write_temp(char **argv)
 		line = get_next_line(STDIN_FILENO);
 		if (!line)
 			break ;
-		if (!ft_strncmp(line, argv[2], ft_strlen(argv[2]))
-			&& (line[ft_strlen(argv[2])] == '\n'
-				|| line[ft_strlen(argv[2])] == '\0'))
+		if (!ft_strncmp(line, delim, ft_strlen(delim))
+			&& (line[ft_strlen(delim)] == '\n'
+				|| line[ft_strlen(delim)] == '\0'))
 		{
 			free(line);
 			break ;
@@ -43,40 +43,40 @@ int	write_temp(char **argv)
 	return (open(".heredoc.temp", O_RDONLY));
 }
 
-void	close_fds(int fd_in, int fd_out)
-{
-	if (fd_in != -1)
-		close(fd_in);
-	if (fd_out != -1)
-		close(fd_out);
-}
+// void	close_fds(int fd_in, int fd_out)
+// {
+// 	if (fd_in != -1)
+// 		close(fd_in);
+// 	if (fd_out != -1)
+// 		close(fd_out);
+// }
 
-void	cmd_not_found(char *argv)
-{
-	write(2, argv, ft_strlen(argv));
-	write(2, ": command not found\n", 20);
-}
+// void	cmd_not_found(char *argv)
+// {
+// 	write(2, argv, ft_strlen(argv));
+// 	write(2, ": command not found\n", 20);
+// }
 
-void	check_cmd(char *argv, char **envp)
-{
-	char	**cmd_args;
-	char	*cmd_path;
+// void	check_cmd(char *argv, char **envp)
+// {
+// 	char	**cmd_args;
+// 	char	*cmd_path;
 
-	if (!argv || !argv[0])
-		cmd_not_found(argv);
-	else
-	{
-		cmd_args = ft_split(argv, ' ');
-		if (!cmd_args || !cmd_args[0])
-			cmd_not_found(argv);
-		else
-		{
-			cmd_path = get_cmd_path(cmd_args[0], envp);
-			if (!cmd_path)
-				cmd_not_found(argv);
-			else
-				free(cmd_path);
-		}
-		free_split(cmd_args);
-	}
-}
+// 	if (!argv || !argv[0])
+// 		cmd_not_found(argv);
+// 	else
+// 	{
+// 		cmd_args = ft_split(argv, ' ');
+// 		if (!cmd_args || !cmd_args[0])
+// 			cmd_not_found(argv);
+// 		else
+// 		{
+// 			cmd_path = get_cmd_path(cmd_args[0], envp);
+// 			if (!cmd_path)
+// 				cmd_not_found(argv);
+// 			else
+// 				free(cmd_path);
+// 		}
+// 		free_split(cmd_args);
+// 	}
+// }

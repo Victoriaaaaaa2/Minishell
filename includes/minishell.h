@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 15:52:26 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/03 16:25:13 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@
 
 # include "../libft/libft.h"
 # include <fcntl.h>
-# include <readline/history.h>
 # include <readline/history.h>
 # include <readline/readline.h>
 # include <stdio.h>
@@ -78,8 +77,8 @@ typedef struct s_redir
 {
 	char					*target;
 	t_redir_type			redir_type;
-	int						heredoc_fd; //generalize to fd ?
-	//to save the file descriptor for the infiles and outfiles too
+	int heredoc_fd; // generalize to fd ?
+	// to save the file descriptor for the infiles and outfiles too
 	int						to_expand;
 }							t_redir;
 
@@ -88,8 +87,8 @@ typedef struct s_cmd
 	char					**argv;
 	int						argc;
 	// t_redir					*redirs;
-	t_redir					*redirs_in;
-	t_redir					*redirs_out;
+	t_list					*redirs_in;
+	t_list					*redirs_out;
 	char					*path;
 	pid_t					pid;
 	int						infile;
@@ -124,7 +123,6 @@ typedef struct s_data
 }							t_data;
 
 typedef int					(*t_builtin_func)(char **);
-
 
 /* ---------- Builtins ---------- */
 int							mysh_cd(char **args);
@@ -163,9 +161,11 @@ void						create_token_operator(t_data *data);
 
 /* ---------- Parser_lst_utils ---------- */
 // t_ast						*new_cmd_node(char **argv, t_redir *redirs, t_data *data);
-t_ast 						*ft_init_cmd_node(t_data *data);
-t_ast						*new_op_node(t_node_type type, t_ast *left, t_ast *right, t_data *data);
-t_redir						*new_redir_node(const char *target, t_redir_type type, t_data *data);
+t_ast						*ft_init_cmd_node(t_data *data);
+t_ast						*new_op_node(t_node_type type, t_ast *left,
+								t_ast *right, t_data *data);
+t_redir						*new_redir_node(const char *target,
+								t_redir_type type, t_data *data);
 void						add_redir(t_redir **redir, t_redir *new);
 
 /* ---------- Grammar ---------- */
@@ -179,11 +179,17 @@ t_ast						*parse_command(t_data *data);
 
 /* ---------- Parser ---------- */
 int							ft_is_token_control_operator(t_token *token);
+int							ft_is_a_redir(t_token *token);
 int							ft_is_a_redir_in(t_token *token);
 int							ft_is_a_redir_out(t_token *token);
 int							count_argc(t_data *data);
 t_ast						*parser(char *line);
 
 t_data						lexer(char *line);
+
+/* ---------- Exec_heredoc ---------- */
+int	write_temp(char *delim);
+
+
 
 #endif

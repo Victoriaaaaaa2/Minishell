@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 14:40:35 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/03 16:43:09 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ void ft_lstclear_token(t_token **token_list)
 void free_cmd(t_cmd *cmd)
 {
 	int		i;
-	t_redir	*next;
+	t_list	*next;
 
 	i = 0;
     if (!cmd)
@@ -65,12 +65,19 @@ void free_cmd(t_cmd *cmd)
 		}
         free(cmd->argv);
     }
-	while (cmd->redirs)
+	while (cmd->redirs_in)
 	{
-		next = cmd->redirs->next;
-		free(cmd->redirs->target);
-		free(cmd->redirs);
-		cmd->redirs = next;
+		next = ((cmd->redirs_in))->next;
+		free(((t_redir *)(cmd->redirs_in->content))->target);
+		free(((t_redir *)(cmd->redirs_in->content)));
+		cmd->redirs_in = next;
+	}
+	while (cmd->redirs_out)
+	{
+		next = cmd->redirs_out->next;
+		free(((t_redir *)(cmd->redirs_out->content))->target);
+		free(((t_redir *)(cmd->redirs_in->content)));
+		cmd->redirs_out = next;
 	}
 	if (cmd->path)
 		free(cmd->path);

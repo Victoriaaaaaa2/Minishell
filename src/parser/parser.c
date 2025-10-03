@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 16:14:06 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 15:51:16 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/03 16:08:35 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,15 @@ int	ft_is_token_control_operator(t_token *token)
 {
 	if (token->type == PIPE || token->type == AND || token->type == OR
 		|| token->type == PAREN_OPEN || token->type == PAREN_CLOSE)
+		return (1);
+	else
+		return (0);
+}
+
+int	ft_is_a_redir(t_token *token)
+{
+	if (token->type == REDIR_IN || token->type == REDIR_OUT
+		|| token->type == REDIR_APPEND || token->type == HEREDOC)
 		return (1);
 	else
 		return (0);
@@ -44,16 +53,15 @@ int	count_argc(t_data *data)
 
 	argc = 0;
 	token = data->token;
-	while (token && !is_operator(token->name) && ft_strncmp(token->name, ")", 2))
+	while (token && !ft_is_token_control_operator(token))
     {
-        if (!ft_strncmp(token->name, ">", 2) || !ft_strncmp(token->name, ">>", 3)
-            || !ft_strncmp(token->name, "<", 2) || !ft_strncmp(token->name, "<<", 3))
+        if (ft_is_a_redir(token))
         {
             token = token->next; //jump the redir sign
             if (token)
 				token = token->next; //jump the filename/endsign of heredoc
-            else
-				error_exit("syntax error near redir\n", data);
+            // else
+			// 	error_exit("syntax error near redir\n", data);
 			continue;
         }
         argc++;
