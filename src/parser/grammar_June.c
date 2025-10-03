@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 14:43:25 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/03 14:59:41 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,31 +54,29 @@ t_redir	*redirection_list(t_data *data, char *redir, t_redir *redir_list)
 	return (redir_list);
 }
 
-t_redir	*ft_save_cmds(char **args, t_redir *redir_list, t_data *data)
+static void	ft_get_cmd_data(t_ast *cmd, t_data *data)
 {
 	char	*redir;
 	int		i;
 
 	i = 0;
-	while (data->token && !is_operator(data->token->name))
+	while (data->token && !ft_is_token_control_operator(data->token->name))
 	{
-		if (!ft_strncmp(data->token->name, ">", 2) || !ft_strncmp(data->token->name, ">>", 3)
-		|| !ft_strncmp(data->token->name, "<", 2) || !ft_strncmp(data->token->name, "<<", 3))
+		if (ft_is_a_redir(data->token))
 		{
 			redir = data->token->name; //stock the redir sign
 			data->token = (data->token)->next; //go to the filename
 			if (!data->token)
 			{
-				fprintf(stderr, "syntax error near redir\n");
+				ft_handle_syntax_error(data); //to print syntax error msg
 				break;
 			}
-			redir_list = redirection_list(data, redir, redir_list);
+			redirection_list(data, redir, cmd);
 			continue;
 		}
-		args[i++] = data->token->name;
+		cmd->u_ast.cmd.argv[i++] = data->token->name;
 		data->token = (data->token)->next;
 	}
-	return (redir_list);
 }
 
 t_ast	*cmd_node_ast(t_data *data)

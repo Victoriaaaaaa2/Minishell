@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/03 11:09:05 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/03 14:15:07 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/03 14:48:11 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ void	ft_new_redirection(t_data *data, t_token *token, t_cmd *cmd)
 	ft_lstadd_back(&cmd->redirs_in, redir_list);
 }
 
-int	ft_is_control_operator(t_token *token)
+int	ft_is_token_control_operator(t_token *token)
 {
 	if (token->type == PIPE || token->type == AND || token->type == OR
 		|| token->type == PAREN_OPEN || token->type == PAREN_CLOSE)

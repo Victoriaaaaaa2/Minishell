@@ -3,21 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 16:14:06 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/02 21:03:16 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/03 14:48:46 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	is_operator(char *name)
+int	ft_is_token_control_operator(t_token *token)
 {
-	if (name && (!ft_strncmp(name, "|", 2) || !ft_strncmp(name, "&&", 3)
-		|| !ft_strncmp(name, "||", 3) || !ft_strncmp(name, ")", 2)))
+	if (token->type == PIPE || token->type == AND || token->type == OR
+		|| token->type == PAREN_OPEN || token->type == PAREN_CLOSE)
 		return (1);
-	return (0);
+	else
+		return (0);
 }
 
 int	count_argc(t_data *data)
