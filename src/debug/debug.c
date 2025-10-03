@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 14:40:35 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/03 15:58:26 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,9 +98,13 @@ void print_ast(t_ast *n,int d){
             for(int i=0;n->u_ast.cmd.argv && n->u_ast.cmd.argv[i];i++)
                 printf(" %s", n->u_ast.cmd.argv[i]);
             printf("\n");
-            for(t_redir *r=n->u_ast.cmd.redirs;r;r=r->next){
+            for(t_list *r=n->u_ast.cmd.redirs_in; r ; r=r->next){
                 for(int i=0;i<d+1;i++) printf("  ");
-                printf("REDIR %d -> %s\n", r->redir_type, r->target);
+                printf("REDIRS IN %d -> %s\n", ((t_redir *)(r->content))->redir_type, ((t_redir *)(r->content))->target);
+            }
+			for(t_list *r=n->u_ast.cmd.redirs_out; r ; r=r->next){
+                for(int i=0;i<d+1;i++) printf("  ");
+                printf("REDIRS OUT %d -> %s\n", ((t_redir *)(r->content))->redir_type, ((t_redir *)(r->content))->target);
             }
             break;
 

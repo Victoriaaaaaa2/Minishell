@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/03 11:09:05 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/03 14:48:11 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/03 15:24:59 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,10 +58,8 @@ void	ft_new_redirection(t_data *data, t_token *token, t_cmd *cmd)
 	if (token->type == HEREDOC)
 	{
 		redir->redir_type = R_HEREDOC;
-		//ft_open_heredoc() ? need to do it even if syntax errors after so it
-		//makes sense
+		ft_save_heredoc(); //need to do it even if syntax errors after so it
 	}
-
 	redir_list = ft_lstnew((t_redir *)redir);
 	ft_lstadd_back(&cmd->redirs_in, redir_list);
 }

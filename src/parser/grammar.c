@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 14:59:41 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/03 15:53:00 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,47 +32,54 @@ t_ast	*group(t_data *data)
 	return (inside);
 }
 
-t_redir	*redirection_list(t_data *data, char *redir, t_redir *redir_list)
+t_redir	*ft_save_redir(t_data *data, t_ast *cmd)
 {
-	t_redir_type	rtype;
-	t_redir			*r;
-	char			*fname;
+	t_list	*redir_list;
+	t_redir	*r;
 
-	fname = (data->token)->name;
-	data->token = (data->token)->next; //go to the next token
-	rtype = R_NONE;
-	if (!ft_strncmp(redir, ">", 2))
-	rtype = R_OUT;
-	else if (!ft_strncmp(redir, ">>", 3))
-	rtype = R_APPEND;
-	else if (!ft_strncmp(redir, "<", 2))
-	rtype = R_IN;
-	else if (!ft_strncmp(redir, "<<", 3))
-	rtype = R_HEREDOC;
-	r = new_redir_node(fname, rtype, data);
-	add_redir(&redir_list, r);
-	return (redir_list);
+	r = malloc(sizeof(t_redir));
+	if (!r)
+		error_exit("ft_new_redirection: redir malloc failed", data);
+	if (data->token->type == REDIR_IN)
+		r->redir_type = R_IN;
+	if (data->token->type == REDIR_OUT)
+		r->redir_type = R_OUT;
+	if (data->token->type == REDIR_APPEND)
+		r->redir_type = R_APPEND;
+	if (data->token->type == HEREDOC)
+	{
+		r->redir_type = R_HEREDOC;
+		ft_save_heredoc(); // need to do it even if syntax errors after so it
+	}
+	data->token = data->token->next;
+	r->target = ft_strdup(data->token->name);
+	if (!r->target)
+		error_exit("ft_new_redirection: redir->target malloc failed", data);
+	return (r);
 }
 
 static void	ft_get_cmd_data(t_ast *cmd, t_data *data)
 {
-	char	*redir;
-	int		i;
+	t_list	*redir_list;
+	t_redir	*r;
+	int	i;
 
 	i = 0;
 	while (data->token && !ft_is_token_control_operator(data->token->name))
 	{
 		if (ft_is_a_redir(data->token))
 		{
-			redir = data->token->name; //stock the redir sign
-			data->token = (data->token)->next; //go to the filename
-			if (!data->token)
-			{
-				ft_handle_syntax_error(data); //to print syntax error msg
-				break;
-			}
-			redirection_list(data, redir, cmd);
-			continue;
+			if (!data->token->next || data->token->next->type != WORD)
+				ft_handle_syntax_error(data);
+					// to print syntax error msg then call error_exit()
+			r = ft_save_redir(data, cmd);
+			redir_list = ft_lstnew(r);
+			if (ft_is_a_redir_in(r))
+				ft_lstadd_back(&cmd->u_ast.cmd.redirs_in, redir_list);
+			else
+				ft_lstadd_back(&cmd->u_ast.cmd.redirs_out, redir_list);
+			data->token = (data->token)->next;
+			continue ;
 		}
 		cmd->u_ast.cmd.argv[i++] = data->token->name;
 		data->token = (data->token)->next;
@@ -84,10 +91,10 @@ t_ast	*cmd_node_ast(t_data *data)
 	t_ast	*cmd;
 
 	cmd = ft_init_cmd_node(data);
-
 	cmd->u_ast.cmd.argc = count_argc(data);
-	cmd->u_ast.cmd.argv = (char **)malloc(sizeof(char *) * (cmd->u_ast.cmd.argc + 1));
-	cmd->u_ast.cmd.argv[cmd->u_ast.cmd.argc] = NULL; //NULL terminating argv
+	cmd->u_ast.cmd.argv = (char **)malloc(sizeof(char *) * (cmd->u_ast.cmd.argc
+				+ 1));
+	cmd->u_ast.cmd.argv[cmd->u_ast.cmd.argc] = NULL; // NULL terminating argv
 	if (!cmd->u_ast.cmd.argv)
 		return (NULL);
 	ft_get_cmd_data(cmd, data);

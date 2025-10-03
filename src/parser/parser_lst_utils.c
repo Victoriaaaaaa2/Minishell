@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 20:26:47 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 14:40:35 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/03 15:55:36 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,32 +63,31 @@ t_ast *new_op_node(t_node_type type, t_ast *left, t_ast *right, t_data *data)
     return node;
 }
 
-t_redir *new_redir_node(const char *target, t_redir_type type, t_data *data)
-{
-    t_redir	*r;
+// t_redir *new_redir_node(const char *target, t_redir_type type, t_data *data)
+// {
+//     t_redir	*r;
 
-	r = malloc(sizeof(t_redir));
-    if (!r)
-		error_exit("redir node creation failed\n", data);
-    r->target = ft_strdup(target);
-    r->redir_type = type;
-    r->heredoc_fd = -1;
-    r->to_expand = 1;
-    r->next = NULL;
-    return r;
-}
+// 	r = malloc(sizeof(t_redir));
+//     if (!r)
+// 		error_exit("redir node creation failed\n", data);
+//     r->target = ft_strdup(target);
+//     r->redir_type = type;
+//     r->heredoc_fd = -1;
+//     r->to_expand = 1;
+//     return r;
+// }
 
-void add_redir(t_redir **redir, t_redir *new)
-{
-	t_redir	*tmp;
+// void add_redir(t_redir **redir, t_redir *new)
+// {
+// 	t_redir	*tmp;
 
-    tmp = *redir;
-    if (!tmp)
-        *redir = new;
-    else
-    {
-        while (tmp->next)
-            tmp = tmp->next;
-        tmp->next = new;
-    }
-}
+//     tmp = *redir;
+//     if (!tmp)
+//         *redir = new;
+//     else
+//     {
+//         while (tmp->next)
+//             tmp = tmp->next;
+//         tmp->next = new;
+//     }
+// }

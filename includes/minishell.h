@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 14:46:08 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/03 15:52:26 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,6 @@ typedef struct s_redir
 	int						heredoc_fd; //generalize to fd ?
 	//to save the file descriptor for the infiles and outfiles too
 	int						to_expand;
-	struct s_redir			*next;
 }							t_redir;
 
 typedef struct s_cmd
@@ -178,7 +177,10 @@ t_ast						*parse_and_or(t_data *data);
 t_ast						*parse_pipeline(t_data *data);
 t_ast						*parse_command(t_data *data);
 
-int							is_operator(char *name);
+/* ---------- Parser ---------- */
+int							ft_is_token_control_operator(t_token *token);
+int							ft_is_a_redir_in(t_token *token);
+int							ft_is_a_redir_out(t_token *token);
 int							count_argc(t_data *data);
 t_ast						*parser(char *line);
 
