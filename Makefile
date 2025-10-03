@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
+#    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/09/30 18:14:23 by bkaras-g         ###   ########.fr        #
+#    Updated: 2025/10/02 21:12:34 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -42,9 +42,11 @@ SRC = src/lexer/lexer.c\
 	src/lexer/lexer_utils.c\
 	src/lexer/token_lst_utils.c\
 	src/lexer/tokens.c\
+	src/parser/ast_builder.c\
 	src/parser/parser.c\
 	src/parser/grammar.c\
 	src/parser/parser_lst_utils.c\
+	src/utils/init.c\
 	src/utils/cleanup_exit.c\
 
 OBJ = $(SRC:.c=.o)

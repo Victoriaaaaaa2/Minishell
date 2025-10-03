@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   redirections.c                                     :+:      :+:    :+:   */
+/*   parser_lst_utils.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 20:26:47 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/28 20:37:55 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/02 16:17:28 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,17 +59,17 @@ t_redir *new_redir_node(const char *target, t_redir_type type, t_data *data)
     return r;
 }
 
-void add_redir(t_cmd *cmd, t_redir *redir)
+void add_redir(t_redir **redir, t_redir *new)
 {
 	t_redir	*tmp;
 
-    if (!cmd->redirs)
-        cmd->redirs = redir;
+    tmp = *redir;
+    if (!tmp)
+        *redir = new;
     else
     {
-        tmp = cmd->redirs;
         while (tmp->next)
             tmp = tmp->next;
-        tmp->next = redir;
+        tmp->next = new;
     }
 }

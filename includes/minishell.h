@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 11:57:58 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/03 14:10:24 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,17 +74,6 @@ typedef enum e_redir_type
 	R_HEREDOC // <<
 }							t_redir_type;
 
-typedef struct s_data
-{
-	char					*line;
-	t_token					*token_begin;
-	t_token					*token;
-	int						cur;
-	int						building_word;
-	int						status;
-	t_list					*part_begin;
-}							t_data;
-
 typedef struct s_redir
 {
 	char					*target;
@@ -99,8 +88,8 @@ typedef struct s_cmd
 {
 	char					**argv;
 	// t_redir					*redirs;
-	t_redir					*redirs_in;
-	t_redir					*redirs_out;
+	t_redir				*redirs_in;
+	t_redir				*redirs_out
 	char					*path;
 	pid_t					pid;
 	int						infile;
@@ -122,6 +111,18 @@ typedef struct s_ast
 		t_cmd				cmd;
 	} u_data;
 }							t_ast;
+
+typedef struct s_data
+{
+	char					*line;
+	t_token					*token_begin;
+	t_token					*token;
+	int						cur;
+	int						building_word;
+	int						status;
+	t_list					*part_begin;
+	t_ast					*ast;
+}							t_data;
 
 typedef int					(*t_builtin_func)(char **);
 
@@ -165,16 +166,19 @@ void						create_token_operator(t_data *data);
 t_ast						*new_cmd_node(char **argv, t_redir *redirs, t_data *data);
 t_ast						*new_op_node(t_node_type type, t_ast *left, t_ast *right, t_data *data);
 t_redir						*new_redir_node(const char *target, t_redir_type type, t_data *data);
-void						add_redir(t_cmd *cmd, t_redir *redir);
+void						add_redir(t_redir **redir, t_redir *new);
 
 /* ---------- Grammar ---------- */
 t_ast						*group(t_data *data);
 t_ast						*cmd_node_ast(t_data *data);
 
-/* ---------- Parser ---------- */
+/* ---------- Ast_builder ---------- */
 t_ast						*parse_and_or(t_data *data);
 t_ast						*parse_pipeline(t_data *data);
 t_ast						*parse_command(t_data *data);
+
+int							is_operator(char *name);
+int							count_argc(t_data *data);
 t_ast						*parser(char *line);
 
 t_data						lexer(char *line);

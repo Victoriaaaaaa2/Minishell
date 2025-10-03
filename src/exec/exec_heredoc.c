@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/17 14:21:43 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/02 21:17:36 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,10 @@ int	write_temp(char **argv)
 
 	temp_fd = open(".heredoc.temp", O_CREAT | O_WRONLY | O_TRUNC, 0644);
 	if (temp_fd == -1)
-		error_exit("file open failed\n");
+	{
+		printf("file open failed\n");
+		exit(1);
+	}
 	while (1)
 	{
 		write(1, "> ", 2);
@@ -46,33 +49,6 @@ void	close_fds(int fd_in, int fd_out)
 		close(fd_in);
 	if (fd_out != -1)
 		close(fd_out);
-}
-
-void	execute(char *argv, char **envp)
-{
-	char	**cmd_args;
-	char	*cmd_path;
-
-	if (!argv || !argv[0])
-		exit(127);
-	cmd_args = ft_split(argv, ' ');
-	if (!cmd_args)
-		error_exit("split\n");
-	if (!cmd_args[0])
-	{
-		free_split(cmd_args);
-		exit(EXIT_FAILURE);
-	}
-	cmd_path = get_cmd_path(cmd_args[0], envp);
-	if (!cmd_path)
-	{
-		free_split(cmd_args);
-		exit(127);
-	}
-	execve(cmd_path, cmd_args, envp);
-	free_split(cmd_args);
-	free(cmd_path);
-	error_exit("execve failed\n");
 }
 
 void	cmd_not_found(char *argv)

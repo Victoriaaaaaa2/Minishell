@@ -54,10 +54,10 @@ t_token	*ft_new_metachar_token(t_data *data)
 
 	token = (t_token *)malloc(sizeof(t_token));
 	if (!token)
-		error_exit("token malloc\n", data); // fonction cleanup a coder
+		error_exit("token malloc\n", data);
 	token->name = ft_substr(data->line, data->cur, 1);
 	if (!token->name)
-		error_exit("token->name malloc\n", data); // fonction cleanup a coder
+		error_exit("token->name malloc\n", data);
 	if (data->line[data->cur] == '|')
 		token->type = PIPE;
 	else if (data->line[data->cur] == '<')
@@ -75,35 +75,41 @@ t_token	*ft_new_metachar_token(t_data *data)
 	return (token);
 }
 
-t_token	*ft_new_word_token(t_data *data)
+char	*ft_partjoin(t_data *data)
 {
-	t_list	*current;
 	char	*string;
 	char	*tmp;
-	t_token	*token;
-
-	current = data->part_begin;
+	t_list	*current;
+	
 	tmp = NULL;
 	string = malloc(sizeof(char));
 	if (!string)
 		error_exit("ft_new_word_token: string malloc error\n", data);
 	string[0] = '\0';
+	current = data->part_begin;
 	while (current)
 	{
 		tmp = ft_strjoin(string, ((t_part *)(current->content))->str);
 		if (!tmp)
+		{
+			free(string);
 			error_exit("strjoin error\n", data);
+		}
 		free(string);
-		// free(((t_part *)(current->content))->str);
 		string = tmp;
-		// printf("string new word token: %s\n", string);
 		current = current->next;
 	}
-	// besoin de gerer le cas
+	return (string);
+}
+
+t_token	*ft_new_word_token(t_data *data)
+{
+	t_token	*token;
+
 	token = (t_token *)malloc(sizeof(t_token));
 	if (!token)
-		error_exit("token malloc\n", data); // fonction cleanup a coder
-	token->name = string;
+		error_exit("token malloc\n", data);
+	token->name = ft_partjoin(data);
 	token->part_begin = data->part_begin;
 	data->part_begin = NULL;
 	token->type = WORD;
