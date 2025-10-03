@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 16:33:04 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/03 16:47:27 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ static void	ft_get_cmd_data(t_ast *cmd, t_data *data)
 {
 	t_list	*redir_list;
 	t_redir	*r;
-	t_token	*redir;
+	t_token	*redir; //change this c'est moche
 	int	i;
 
 	i = 0;
