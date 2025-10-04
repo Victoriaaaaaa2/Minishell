@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   grammar.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 16:47:27 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/04 15:23:37 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,8 @@ t_redir	*ft_save_redir(t_data *data)
 
 void	ft_handle_syntax_error(t_data *data)
 {
-	error_exit("handle_syntax_error\n", data);
+	printf("syntax error near unexpected token '%s", data->token->name);
+	error_exit("'\n", data); //qd heredoc : le error msg avant demande entree
 }
 
 static void	ft_get_cmd_data(t_ast *cmd, t_data *data)
