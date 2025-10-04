@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/04 16:05:41 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/04 16:09:45 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,6 @@ t_redir	*ft_save_redir(t_ast *cmd, t_data *data)
 	{
 		r->redir_type = R_HEREDOC;
 		write_temp(data->token->next->name);
-		cmd->u_ast.cmd.infile = open(".heredoc.temp", O_RDONLY);
 		// need to do it even if syntax errors after so it
 	}
 	data->token = data->token->next;
