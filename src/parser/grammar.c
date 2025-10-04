@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/04 15:23:37 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/04 15:42:59 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ t_ast	*group(t_data *data)
 	return (inside);
 }
 
-t_redir	*ft_save_redir(t_data *data)
+t_redir	*ft_save_redir(t_ast *cmd, t_data *data)
 {
 	// t_list	*redir_list;
 	t_redir	*r;
@@ -49,7 +49,8 @@ t_redir	*ft_save_redir(t_data *data)
 	if (data->token->type == HEREDOC)
 	{
 		r->redir_type = R_HEREDOC;
-		write_temp(data->token->next->name); // need to do it even if syntax errors after so it
+		cmd->u_ast.cmd.infile = write_temp(data->token->next->name);
+		// need to do it even if syntax errors after so it
 	}
 	data->token = data->token->next;
 	r->target = ft_strdup(data->token->name);
@@ -59,10 +60,12 @@ t_redir	*ft_save_redir(t_data *data)
 }
 
 
-void	ft_handle_syntax_error(t_data *data)
+void	ft_handle_syntax_error(t_ast *cmd, t_data *data)
 {
-	printf("syntax error near unexpected token '%s", data->token->name);
-	error_exit("'\n", data); //qd heredoc : le error msg avant demande entree
+	printf("syntax error near unexpected token '%s'", data->token->name);
+	if (data->token->type == HEREDOC)
+		cmd->u_ast.cmd.infile = write_temp(data->token->next->name);
+	error_exit("", data); //qd heredoc : le error msg avant demande entree
 }
 
 static void	ft_get_cmd_data(t_ast *cmd, t_data *data)
@@ -70,7 +73,7 @@ static void	ft_get_cmd_data(t_ast *cmd, t_data *data)
 	t_list	*redir_list;
 	t_redir	*r;
 	t_token	*redir; //change this c'est moche
-	int	i;
+	int		i;
 
 	i = 0;
 	while (data->token && !ft_is_token_control_operator(data->token))
@@ -81,7 +84,7 @@ static void	ft_get_cmd_data(t_ast *cmd, t_data *data)
 			if (!data->token->next || data->token->next->type != WORD)
 				ft_handle_syntax_error(data);
 					// to print syntax error msg then call error_exit()
-			r = ft_save_redir(data);
+			r = ft_save_redir(cmd, data);
 			redir_list = ft_lstnew(r);
 			if (ft_is_a_redir_in(redir))
 				ft_lstadd_back(&cmd->u_ast.cmd.redirs_in, redir_list);
