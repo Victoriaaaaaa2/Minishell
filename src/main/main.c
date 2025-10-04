@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/26 14:51:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/03 12:30:25 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,5 +93,6 @@ int	main(int argc, char **argv, char **envp)
 		free(line);
 		free(args);
 	}
+	rl_clear_history();
 	return (0);
 }

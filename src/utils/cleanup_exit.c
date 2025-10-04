@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 16:43:09 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/04 14:35:44 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,6 +107,7 @@ void	error_exit(char *msg, t_data *data)
 		ft_free_ast(data->ast);
 	free(data->line);
 	write(2, msg, ft_strlen(msg));
+	rl_clear_history();
 	exit(EXIT_FAILURE);
 }
 
