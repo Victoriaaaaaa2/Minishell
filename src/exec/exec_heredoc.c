@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   exec_heredoc.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 16:43:36 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/04 16:02:29 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	write_temp(char *delim)
+void	write_temp(char *delim)
 {
 	char	*line;
 	int		temp_fd;
@@ -40,7 +40,6 @@ int	write_temp(char *delim)
 		free(line);
 	}
 	close(temp_fd);
-	return (open(".heredoc.temp", O_RDONLY));
 }
 
 // void	close_fds(int fd_in, int fd_out)

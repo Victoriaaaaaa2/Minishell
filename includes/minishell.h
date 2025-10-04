@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 16:25:13 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/04 16:01:06 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -188,7 +188,7 @@ t_ast						*parser(char *line);
 t_data						lexer(char *line);
 
 /* ---------- Exec_heredoc ---------- */
-int	write_temp(char *delim);
+void	write_temp(char *delim);
 
 
 
