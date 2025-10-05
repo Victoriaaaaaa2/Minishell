@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/05 21:37:11 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/05 22:46:50 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -188,7 +188,10 @@ t_data						parser(char *line);
 t_data						lexer(char *line);
 
 /* ---------- Exec_heredoc ---------- */
-void	write_temp(char *delim, t_data *data);
+void						write_temp(char *delim, t_data *data);
+
+/* ---------- Exec_pipe ---------- */
+int							exec_pipe(t_ast *ast, t_data *data);
 
 
 

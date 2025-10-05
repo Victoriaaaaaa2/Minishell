@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/05 21:47:21 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/05 21:59:28 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	free_split(char **cmd_args)
 	free(cmd_args);
 }
 
-char	**get_paths(char **envp)
+char	**get_paths(void)
 {
 	char	**paths;
 	char	*path_env;
@@ -40,14 +40,14 @@ char	**get_paths(char **envp)
 	return (paths);
 }
 
-char	*get_complete_path(char *cmd, char **envp)
+char	*get_complete_path(char *cmd)
 {
 	char	**paths;
 	char	*cmd_path;
 	char	*temp;
 	int		i;
 
-	paths = get_paths(envp);
+	paths = get_paths();
 	if (!paths)
 		return (NULL);
 	i = 0;
@@ -64,7 +64,7 @@ char	*get_complete_path(char *cmd, char **envp)
 	return (free_split(paths), NULL);
 }
 
-char	*get_cmd_path(char *cmd, char **envp)
+char	*get_cmd_path(char *cmd)
 {
 	if (cmd[0] == '/' || (cmd[0] == '.' && cmd[1] == '/'))
     {
@@ -74,7 +74,7 @@ char	*get_cmd_path(char *cmd, char **envp)
             return (NULL);
     }
 	else
-		return (get_complete_path(cmd, envp));
+		return (get_complete_path(cmd));
 }
 
 void	execute(char *argv, char **envp)
@@ -95,7 +95,7 @@ void	execute(char *argv, char **envp)
 		free_split(cmd_args);
 		exit(EXIT_FAILURE);
 	}
-	cmd_path = get_cmd_path(cmd_args[0], envp);
+	cmd_path = get_cmd_path(cmd_args[0]);
 	if (!cmd_path)
 	{
 		free_split(cmd_args);
