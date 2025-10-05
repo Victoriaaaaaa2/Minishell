@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 21:21:27 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/01 21:22:35 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/05 17:38:29 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,10 @@ t_ast	*parse_and_or(t_data *data)
 	if (!left)
 		return (NULL);
 	while (data->token && (!ft_strncmp((data->token)->name, "&&", 3)
-		|| !strcmp((data->token)->name, "||")))
+		|| !ft_strncmp((data->token)->name, "||", 3)))
 	{
 		op = (data->token)->name;
-		data->token = (data->token)->next;
+		data->token = (data->token)->next;//jump and/or
 		right = parse_pipeline(data);
 		if (!right)
 		{
@@ -50,7 +50,7 @@ t_ast	*parse_pipeline(t_data *data)
 		return (NULL);
 	while (data->token && !ft_strncmp((data->token)->name, "|", 2))
 	{
-		data->token = (data->token)->next;
+		data->token = (data->token)->next;//jump pipe
 		right = parse_command(data);
 		if (!right)
 		{

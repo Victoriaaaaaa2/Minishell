@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/04 16:01:06 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/04 18:04:44 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -164,9 +164,9 @@ void						create_token_operator(t_data *data);
 t_ast						*ft_init_cmd_node(t_data *data);
 t_ast						*new_op_node(t_node_type type, t_ast *left,
 								t_ast *right, t_data *data);
-t_redir						*new_redir_node(const char *target,
-								t_redir_type type, t_data *data);
-void						add_redir(t_redir **redir, t_redir *new);
+// t_redir						*new_redir_node(const char *target,
+// 								t_redir_type type, t_data *data);
+// void						add_redir(t_redir **redir, t_redir *new);
 
 /* ---------- Grammar ---------- */
 t_ast						*group(t_data *data);

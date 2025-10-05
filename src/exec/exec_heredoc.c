@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/04 16:02:29 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/05 19:26:09 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,9 @@ void	write_temp(char *delim)
 	}
 	while (1)
 	{
-		write(1, "> ", 2);
-		line = get_next_line(STDIN_FILENO);
+		// write(1, "> ", 2);
+		// line = get_next_line(STDIN_FILENO);
+		line = readline("> ");
 		if (!line)
 			break ;
 		if (!ft_strncmp(line, delim, ft_strlen(delim))

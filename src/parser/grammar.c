@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/04 16:09:45 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/05 17:39:27 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ t_ast	*group(t_data *data)
 {
 	t_ast	*inside;
 
-	data->token = (data->token)->next;
+	data->token = (data->token)->next;//jump '('
 	inside = parse_and_or(data);
 	if (!inside)
 	{
@@ -28,7 +28,7 @@ t_ast	*group(t_data *data)
 		fprintf(stderr, "syntax error: expected ')'\n");
 		return (inside);
 	}
-	data->token = (data->token)->next;
+	data->token = (data->token)->next;//jump ')'
 	return (inside);
 }
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser_lst_utils.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 20:26:47 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 15:55:36 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/04 18:24:19 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ t_ast *new_op_node(t_node_type type, t_ast *left, t_ast *right, t_data *data)
 {
     t_ast	*node;
 
-	node = calloc(1, sizeof(t_ast));
+	  node = calloc(1, sizeof(t_ast));
     if (!node)
 		error_exit("op node creation failed\n", data);
     node->type = type;
