@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/25 19:29:04 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/05 21:47:21 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,20 +31,9 @@ char	**get_paths(char **envp)
 {
 	char	**paths;
 	char	*path_env;
-	int		i;
 
 	paths = NULL;
-	path_env = NULL;
-	i = 0;
-	while (envp[i])
-	{
-		if (ft_strncmp(envp[i], "PATH=", 5) == 0)
-		{
-			path_env = envp[i] + 5;
-			break ;
-		}
-		i++;
-	}
+	path_env = getenv("PATH");
 	if (!path_env)
 		return (NULL);
 	paths = ft_split(path_env, ':');

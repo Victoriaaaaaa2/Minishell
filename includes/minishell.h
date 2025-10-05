@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/04 18:04:44 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/05 21:37:11 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -183,12 +183,12 @@ int							ft_is_a_redir(t_token *token);
 int							ft_is_a_redir_in(t_token *token);
 int							ft_is_a_redir_out(t_token *token);
 int							count_argc(t_data *data);
-t_ast						*parser(char *line);
+t_data						parser(char *line);
 
 t_data						lexer(char *line);
 
 /* ---------- Exec_heredoc ---------- */
-void	write_temp(char *delim);
+void	write_temp(char *delim, t_data *data);
 
 
 

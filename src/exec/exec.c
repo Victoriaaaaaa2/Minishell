@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 18:37:31 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/05 19:05:03 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/05 20:00:13 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,11 @@ int	exec(t_ast *ast, t_data *data)
 	if (data->ast->type == NODE_OR)
 		exec_or(ast, data);
 	if (data->ast->type == NODE_PIPE)
+	{
+		open_infile(ast, data);
+		open_outfile(ast, data);	
 		exec_pipe(data->ast);
+	}
 	if (data->ast->type == NODE_COMMAND)
 		exec_cmd(data->ast);
 }

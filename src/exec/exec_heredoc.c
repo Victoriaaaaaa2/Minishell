@@ -6,23 +6,20 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/05 19:26:09 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/05 21:37:43 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-void	write_temp(char *delim)
+void	write_temp(char *delim, t_data *data)
 {
 	char	*line;
 	int		temp_fd;
 
 	temp_fd = open(".heredoc.temp", O_CREAT | O_WRONLY | O_TRUNC, 0644);
 	if (temp_fd == -1)
-	{
-		printf("file open failed\n");
-		exit(1);
-	}
+		error_exit("file open failed\n", data);
 	while (1)
 	{
 		// write(1, "> ", 2);
@@ -42,14 +39,6 @@ void	write_temp(char *delim)
 	}
 	close(temp_fd);
 }
-
-// void	close_fds(int fd_in, int fd_out)
-// {
-// 	if (fd_in != -1)
-// 		close(fd_in);
-// 	if (fd_out != -1)
-// 		close(fd_out);
-// }
 
 // void	cmd_not_found(char *argv)
 // {

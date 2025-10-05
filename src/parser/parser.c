@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 16:14:06 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 16:08:35 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/05 21:35:41 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,14 +70,14 @@ int	count_argc(t_data *data)
 	return (argc);
 }
 
-t_ast	*parser(char *line)
+t_data	parser(char *line)
 {
 	t_data	data;
 
 	data = lexer(line);
 	data.token = data.token_begin;
 	data.ast = parse_and_or(&data);
-	return (data.ast);
+	return (data);
 }
 
 
