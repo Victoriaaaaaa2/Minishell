@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/05 21:40:46 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/06 15:07:41 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,11 +74,9 @@ int	main(int argc, char **argv, char **envp)
 {
 	t_data		data;
 	char		*line;
-	char		**args;
 	int			status;
 
 	line = NULL;
-	args = NULL;
 	status = 1;
 	(void)(argc);
 	(void)(argv);
@@ -92,10 +90,10 @@ int	main(int argc, char **argv, char **envp)
 		}
 		if (line && line[0] != '\0')
 			add_history(line);
-		data = parser(line);
-		status = exec(args, envp);
-		free(line);
-		free(args);
+		init_data(&data, line);
+		parser(&data, line);
+		status = exec(data.ast, &data);
+		error_exit("", &data);
 	}
 	rl_clear_history();
 	return (status);

@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 21:11:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/02 21:12:14 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/06 14:49:30 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,49 @@ void	init_data(t_data *data, char *line)
 	data->cur = 0;
 	data->building_word = 0;
 	data->status = 0;
+	data->envp_list = NULL;
 	data->part_begin = NULL;
 	data->ast = NULL;
 }
+
+int	key_len(char *v)
+{
+	int	i;
+
+	i = 0;
+	while (v[i] && v[i] != '=')
+		i++;
+	return (i);
+}
+
+int	value_len(char *v)
+{
+	int	i;
+
+	i = ft_strlen(v) - key_len(v) - 1;
+	return (i);
+}
+
+void	init_envp_list(char **envp, t_data *data)
+{
+	int		i;
+	t_env	*env;
+	t_list	*new;
+
+	i = 0;
+	while (envp[i])
+	{
+		env = (t_env *)malloc(sizeof(t_env));
+		if (!env)
+			error_exit("env malloc error\n", data);
+		env->key = ft_substr(envp[i], 0, key_len(envp[i]));
+		if (!env->key)
+			error_exit("env->key malloc error\n", data);
+		env->value = ft_substr(envp[i], key_len(envp[i] + 1), value_len(envp[i]));
+			error_exit("env->value malloc error\n", data);
+		new = ft_lstnew(env);
+		ft_lstadd_back(&data->envp_list, new);
+		i++;
+	}
+}
+

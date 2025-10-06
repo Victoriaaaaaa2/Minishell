@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/05 22:46:50 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/06 15:06:00 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@
 # include <sys/types.h>
 # include <sys/wait.h>
 # include <unistd.h>
+
+
 
 typedef enum e_token_type
 {
@@ -49,6 +51,12 @@ typedef enum e_root_type
 	NODE_PIPE,
 	NODE_COMMAND
 }							t_node_type;
+
+typedef struct s_env
+{
+	char					*key;
+	char					*value;
+}							t_env;
 
 typedef struct s_part
 {
@@ -118,6 +126,7 @@ typedef struct s_data
 	int						cur;
 	int						building_word;
 	int						status;
+	t_list					*envp_list;
 	t_list					*part_begin;
 	t_ast					*ast;
 }							t_data;
@@ -183,9 +192,9 @@ int							ft_is_a_redir(t_token *token);
 int							ft_is_a_redir_in(t_token *token);
 int							ft_is_a_redir_out(t_token *token);
 int							count_argc(t_data *data);
-t_data						parser(char *line);
+void						parser(t_data *data, char *line);
 
-t_data						lexer(char *line);
+void						lexer(t_data *data, char *line);
 
 /* ---------- Exec_heredoc ---------- */
 void						write_temp(char *delim, t_data *data);
@@ -193,6 +202,7 @@ void						write_temp(char *delim, t_data *data);
 /* ---------- Exec_pipe ---------- */
 int							exec_pipe(t_ast *ast, t_data *data);
 
-
+/* ---------- Exec ---------- */
+int							exec(t_ast *ast, t_data *data);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/05 19:15:38 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/06 14:30:23 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,7 +133,7 @@ void print_ast(t_ast *n,int d){
 int	main(void)
 {
 	char	*line;
-	// t_data	data;
+	t_data	data;
 	t_ast	*ast;
 
 	while (1)
@@ -143,10 +143,10 @@ int	main(void)
 			break ;
 		if (line && line[0] != '\0')
 			add_history(line);
-		ast = parser(line);
+		data = parser(line);
 		// ft_print_token_list(data.token_begin);
 		// ft_lstclear_token(&data.token_begin);
-		print_ast(ast, 0);
+		print_ast(data.ast, 0);
 		free(line);
 	}
 	rl_clear_history();

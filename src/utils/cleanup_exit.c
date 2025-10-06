@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup_exit.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/04 14:35:44 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/06 14:46:39 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,17 @@ void ft_lstclear_token(t_token **token_list)
 		*token_list = next;
 	}
 	*token_list = NULL;
+}
+
+void ft_free_env(void *content)
+{
+	if (!content)
+		return ;
+	if (((t_env *)(content))->key)
+		free(((t_env *)(content))->key);
+	if (((t_env *)(content))->value)
+		free(((t_env *)(content))->value);
+	free(content);
 }
 
 void free_cmd(t_cmd *cmd)
@@ -105,6 +116,8 @@ void	error_exit(char *msg, t_data *data)
 		ft_lstclear_token(&data->token_begin);
 	if (data->ast)
 		ft_free_ast(data->ast);
+	if (data->envp_list)
+		ft_lstclear(&data->envp_list, ft_free_env);
 	free(data->line);
 	write(2, msg, ft_strlen(msg));
 	rl_clear_history();
