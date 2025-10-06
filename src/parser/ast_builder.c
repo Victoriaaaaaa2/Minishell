@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 21:21:27 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/05 17:38:29 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/06 18:48:01 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,9 +33,9 @@ t_ast	*parse_and_or(t_data *data)
 			return (left);
 		}
 		if (!ft_strncmp(op, "&&", 3))
-			left = new_op_node(NODE_AND, left, right, data);
+			left = new_op_node(NODE_AND, left, right, data);//post_order
 		else
-			left = new_op_node(NODE_OR, left, right, data);
+			left = new_op_node(NODE_OR, left, right, data);//post_order
 	}
 	return (left);
 }
@@ -57,7 +57,7 @@ t_ast	*parse_pipeline(t_data *data)
 			printf("syntax error near '|'\n");
 			return (left);
 		}
-		left = new_op_node(NODE_PIPE, left, right, data);
+		left = new_op_node(NODE_PIPE, left, right, data);//post_order
 	}
 	return (left);
 }
