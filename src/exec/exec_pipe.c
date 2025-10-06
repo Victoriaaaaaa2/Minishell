@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/06 12:35:12 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/06 16:15:24 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ int	multi_wait(pid_t pid)
 	return (last_status);
 }
 
-int	exec_pipe(t_ast *ast, t_data *data)
+int	exec_pipe(t_ast *ast, t_data *data, char **envp)
 {
 	int		pipefd[2];
 	pid_t	left_pid;
@@ -86,7 +86,7 @@ int	exec_pipe(t_ast *ast, t_data *data)
 			error_exit("dup2 pipe write\n", data);
 		}
 		close_fds(pipefd[0], pipefd[1]);
-		exit(exec(ast->u_ast.s_op.left, data));
+		exit(exec(ast->u_ast.s_op.left, data, envp));
 	}
 	right_pid = fork_and_check(pipefd, data);
 	if (right_pid == 0)
@@ -97,7 +97,7 @@ int	exec_pipe(t_ast *ast, t_data *data)
 			error_exit("dup2 pipe read\n", data);
 		}
 		close_fds(pipefd[0], pipefd[1]);
-		exit(exec(ast->u_ast.s_op.right, data));
+		exit(exec(ast->u_ast.s_op.right, data, envp));
 	}
 	close_fds(pipefd[0], pipefd[1]);
 	waitpid(left_pid, NULL, 0);

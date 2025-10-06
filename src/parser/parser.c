@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 16:14:06 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/06 14:55:47 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/06 15:19:18 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,9 +70,9 @@ int	count_argc(t_data *data)
 	return (argc);
 }
 
-void	parser(t_data *data, char *line)
+void	parser(t_data *data)
 {
-	lexer(data, line);
+	lexer(data);
 	data->token = data->token_begin;
 	data->ast = parse_and_or(data);
 }

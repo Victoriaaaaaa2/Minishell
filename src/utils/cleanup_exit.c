@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/06 14:46:39 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/06 17:52:01 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,11 +69,11 @@ void free_cmd(t_cmd *cmd)
 		return;
     if (cmd->argv)
 	{
-        while (cmd->argv[i])
-		{
-            free(cmd->argv[i]);
-			i++;
-		}
+        // while (cmd->argv[i])
+		// {
+        //     free(cmd->argv[i]);
+		// 	i++;
+		// }
         free(cmd->argv);
     }
 	while (cmd->redirs_in)
@@ -81,13 +81,15 @@ void free_cmd(t_cmd *cmd)
 		next = ((cmd->redirs_in))->next;
 		free(((t_redir *)(cmd->redirs_in->content))->target);
 		free(((t_redir *)(cmd->redirs_in->content)));
+		free(cmd->redirs_in);
 		cmd->redirs_in = next;
 	}
 	while (cmd->redirs_out)
 	{
 		next = cmd->redirs_out->next;
 		free(((t_redir *)(cmd->redirs_out->content))->target);
-		free(((t_redir *)(cmd->redirs_in->content)));
+		free(((t_redir *)(cmd->redirs_out->content)));
+		free(cmd->redirs_out);
 		cmd->redirs_out = next;
 	}
 	if (cmd->path)

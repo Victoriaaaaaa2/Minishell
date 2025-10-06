@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/06 15:06:00 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/06 16:20:51 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,6 @@
 # include <sys/types.h>
 # include <sys/wait.h>
 # include <unistd.h>
-
-
 
 typedef enum e_token_type
 {
@@ -137,8 +135,8 @@ typedef int					(*t_builtin_func)(char **);
 int							mysh_cd(char **args);
 int							mysh_help(char **builtin_cmd);
 int							mysh_exit(char **args);
-int							mysh_execute(char **args, char **envp);
-void						execute(char *argv, char **envp);
+// int							mysh_execute(char **args, char **envp);
+// void						execute(char **cmd_args, char **envp);
 
 /* ---------- Cleanup_exit ---------- */
 void						ft_lstclear_part(t_list **part_begin);
@@ -157,8 +155,11 @@ t_token						*ft_lstnew_token(t_data *data);
 t_token						*ft_new_metachar_token(t_data *data);
 t_token						*ft_new_word_token(t_data *data);
 
-/* ---------- Lexer_utils ---------- */
+/* ---------- Init ---------- */
 void						init_data(t_data *data, char *line);
+void						init_envp_list(char **envp, t_data *data);
+
+/* ---------- Lexer_utils ---------- */
 int							is_meta_char(char c);
 int							is_control_operator(char c);
 int							is_valid_char(char c);
@@ -192,17 +193,21 @@ int							ft_is_a_redir(t_token *token);
 int							ft_is_a_redir_in(t_token *token);
 int							ft_is_a_redir_out(t_token *token);
 int							count_argc(t_data *data);
-void						parser(t_data *data, char *line);
+void						parser(t_data *data);
 
-void						lexer(t_data *data, char *line);
+/* ---------- Lexer ---------- */
+void						lexer(t_data *data);
 
 /* ---------- Exec_heredoc ---------- */
 void						write_temp(char *delim, t_data *data);
 
 /* ---------- Exec_pipe ---------- */
-int							exec_pipe(t_ast *ast, t_data *data);
+int							exec_pipe(t_ast *ast, t_data *data, char **envp);
 
 /* ---------- Exec ---------- */
-int							exec(t_ast *ast, t_data *data);
+int							exec(t_ast *ast, t_data *data, char **envp);
+
+/* ---------- Exec_cmd ---------- */
+int							exec_cmd(t_ast *ast, t_data *data, char **envp);
 
 #endif

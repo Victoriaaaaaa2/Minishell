@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/06 12:33:22 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/06 17:32:21 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,6 +110,7 @@ int	exec_cmd(t_ast *ast, t_data *data, char **envp)
 	pid_t	pid;
 	int		status;
 
+	status = 0;
 	if (!ast || !ast->u_ast.cmd.argv || !ast->u_ast.cmd.argv[0])
 		return (1);
 	pid = fork();

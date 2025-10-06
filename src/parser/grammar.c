@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/05 17:39:27 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/06 15:24:07 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ t_ast	*group(t_data *data)
 	return (inside);
 }
 
-t_redir	*ft_save_redir(t_ast *cmd, t_data *data)
+t_redir	*ft_save_redir(t_data *data)
 {
 	// t_list	*redir_list;
 	t_redir	*r;
@@ -49,7 +49,7 @@ t_redir	*ft_save_redir(t_ast *cmd, t_data *data)
 	if (data->token->type == HEREDOC)
 	{
 		r->redir_type = R_HEREDOC;
-		write_temp(data->token->next->name);
+		write_temp(data->token->next->name, data);
 		// need to do it even if syntax errors after so it
 	}
 	data->token = data->token->next;
@@ -59,12 +59,12 @@ t_redir	*ft_save_redir(t_ast *cmd, t_data *data)
 	return (r);
 }
 
-void	ft_handle_syntax_error(t_ast *cmd, t_data *data)
+void	ft_handle_syntax_error(t_data *data)
 {
 	printf("syntax error near unexpected token '%s'", data->token->name);
 	if (data->token->type == HEREDOC)
 	{
-		write_temp(data->token->next->name);
+		write_temp(data->token->next->name, data);
 		unlink(".heredoc.temp");
 	}
 	error_exit("", data); //qd heredoc : le error msg avant demande entree
@@ -72,7 +72,7 @@ void	ft_handle_syntax_error(t_ast *cmd, t_data *data)
 
 static void	ft_get_cmd_data(t_ast *cmd, t_data *data)
 {
-	t_list	*redir_list;
+	t_list	*redir_node;
 	t_redir	*r;
 	t_token	*redir; //change this c'est moche
 	int		i;
@@ -84,14 +84,14 @@ static void	ft_get_cmd_data(t_ast *cmd, t_data *data)
 		{
 			redir = data->token;
 			if (!data->token->next || data->token->next->type != WORD)
-				ft_handle_syntax_error(cmd, data);
+				ft_handle_syntax_error(data);
 					// to print syntax error msg then call error_exit()
-			r = ft_save_redir(cmd, data);
-			redir_list = ft_lstnew(r);
+			r = ft_save_redir(data);
+			redir_node = ft_lstnew(r);
 			if (ft_is_a_redir_in(redir))
-				ft_lstadd_back(&cmd->u_ast.cmd.redirs_in, redir_list);
+				ft_lstadd_back(&cmd->u_ast.cmd.redirs_in, redir_node);
 			else
-				ft_lstadd_back(&cmd->u_ast.cmd.redirs_out, redir_list);
+				ft_lstadd_back(&cmd->u_ast.cmd.redirs_out, redir_node);
 			data->token = (data->token)->next;
 			continue ;
 		}

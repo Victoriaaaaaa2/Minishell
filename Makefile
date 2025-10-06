@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
+#    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/10/03 16:19:05 by bkaras-g         ###   ########.fr        #
+#    Updated: 2025/10/06 15:13:43 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -37,8 +37,8 @@ DFLAGS = -ggdb
 # 	src/lexer/debug.c
 
 #mode vrai
-SRC = src/lexer/lexer.c\
-	src/debug/debug.c\
+SRC = src/main/main.c\
+	src/lexer/lexer.c\
 	src/lexer/lexer_utils.c\
 	src/lexer/token_lst_utils.c\
 	src/lexer/tokens.c\
@@ -48,7 +48,11 @@ SRC = src/lexer/lexer.c\
 	src/parser/parser_lst_utils.c\
 	src/utils/init.c\
 	src/utils/cleanup_exit.c\
-	src/exec/exec_heredoc.c
+	src/exec/exec_heredoc.c\
+	src/exec/exec.c\
+	src/exec/exec_cmd.c\
+	src/exec/exec_pipe.c\
+	src/exec/redirection.c
 
 OBJ = $(SRC:.c=.o)
 
