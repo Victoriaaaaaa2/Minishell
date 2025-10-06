@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/05 22:45:48 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/06 12:35:12 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,7 @@ int	exec_pipe(t_ast *ast, t_data *data)
 	int		pipefd[2];
 	pid_t	left_pid;
 	pid_t	right_pid;
+	int		status;
 
 	left_pid = pipe_and_fork(pipefd, data);
 	if (left_pid == 0)
@@ -99,5 +100,7 @@ int	exec_pipe(t_ast *ast, t_data *data)
 		exit(exec(ast->u_ast.s_op.right, data));
 	}
 	close_fds(pipefd[0], pipefd[1]);
-	return (multi_wait(right_pid));
+	waitpid(left_pid, NULL, 0);
+	waitpid(right_pid, &status, 0);
+	return (WEXITSTATUS(status));
 }
