@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 20:26:47 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/04 18:24:19 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/07 18:08:04 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ t_ast *ft_init_cmd_node(t_data *data)
 {
     t_ast	*node;
 
-	node = malloc(sizeof(t_ast));
+	  node = malloc(sizeof(t_ast));
     if (!node)
 		error_exit("cmd node creation failed\n", data);
     node->type = NODE_COMMAND;

@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/06 17:52:01 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/07 16:38:21 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,3 +126,15 @@ void	error_exit(char *msg, t_data *data)
 	exit(EXIT_FAILURE);
 }
 
+void	clean_up(t_data *data)
+{
+	if (data->part_begin)
+		ft_lstclear_part(&data->part_begin);
+	if (data->token_begin)
+		ft_lstclear_token(&data->token_begin);
+	if (data->ast)
+		ft_free_ast(data->ast);
+	if (data->envp_list)
+		ft_lstclear(&data->envp_list, ft_free_env);
+	free(data->line);
+}

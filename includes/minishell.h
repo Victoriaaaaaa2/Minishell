@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/06 16:20:51 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/07 16:38:52 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -142,6 +142,7 @@ int							mysh_exit(char **args);
 void						ft_lstclear_part(t_list **part_begin);
 void						ft_lstclear_token(t_token **token_list);
 void						error_exit(char *msg, t_data *data);
+void						clean_up(t_data *data);
 // char				**mysh_split_line(char *line);
 
 /* ---------- Debug ---------- */
@@ -169,6 +170,9 @@ void						ft_create_part(t_data *data);
 void						create_word(t_data *data);
 void						create_token_operator(t_data *data);
 
+/* ---------- Lexer ---------- */
+void						lexer(t_data *data);
+
 /* ---------- Parser_lst_utils ---------- */
 // t_ast						*new_cmd_node(char **argv, t_redir *redirs, t_data *data);
 t_ast						*ft_init_cmd_node(t_data *data);
@@ -195,19 +199,21 @@ int							ft_is_a_redir_out(t_token *token);
 int							count_argc(t_data *data);
 void						parser(t_data *data);
 
-/* ---------- Lexer ---------- */
-void						lexer(t_data *data);
-
 /* ---------- Exec_heredoc ---------- */
 void						write_temp(char *delim, t_data *data);
 
 /* ---------- Exec_pipe ---------- */
+void						close_fds(int fd_in, int fd_out);
 int							exec_pipe(t_ast *ast, t_data *data, char **envp);
-
-/* ---------- Exec ---------- */
-int							exec(t_ast *ast, t_data *data, char **envp);
 
 /* ---------- Exec_cmd ---------- */
 int							exec_cmd(t_ast *ast, t_data *data, char **envp);
+
+/* ---------- Redirection ---------- */
+void						open_infile(t_ast *cmd, t_data *data);
+void						open_outfile(t_ast *cmd, t_data *data);
+
+/* ---------- Exec ---------- */
+int							exec(t_ast *ast, t_data *data, char **envp);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/06 16:15:24 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/07 17:06:03 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,8 @@ int	exec_pipe(t_ast *ast, t_data *data, char **envp)
 			error_exit("dup2 pipe write\n", data);
 		}
 		close_fds(pipefd[0], pipefd[1]);
-		exit(exec(ast->u_ast.s_op.left, data, envp));
+		status = exec(ast->u_ast.s_op.left, data, envp);
+		exit(status);
 	}
 	right_pid = fork_and_check(pipefd, data);
 	if (right_pid == 0)
@@ -97,7 +98,8 @@ int	exec_pipe(t_ast *ast, t_data *data, char **envp)
 			error_exit("dup2 pipe read\n", data);
 		}
 		close_fds(pipefd[0], pipefd[1]);
-		exit(exec(ast->u_ast.s_op.right, data, envp));
+		status = exec(ast->u_ast.s_op.right, data, envp);
+		exit(status);
 	}
 	close_fds(pipefd[0], pipefd[1]);
 	waitpid(left_pid, NULL, 0);

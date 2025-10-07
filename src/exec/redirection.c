@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:34:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/05 19:50:44 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/07 16:54:05 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,14 +20,16 @@ void	open_infile(t_ast *cmd, t_data *data)
 			cmd->u_ast.cmd.infile = open(".heredoc.temp", O_RDONLY);
 		else
 		{
-			cmd->u_ast.cmd.infile =
-				open(((t_redir *)(cmd->u_ast.cmd.redirs_in->content))->target, O_RDONLY);
+			cmd->u_ast.cmd.infile = open(((t_redir *)(cmd->u_ast.cmd.redirs_in->content))->target,
+					O_RDONLY);
 			if (cmd->u_ast.cmd.infile == -1)
 			{
 				perror(((t_redir *)(cmd->u_ast.cmd.redirs_in->content))->target);
 				error_exit("", data);
 			}
 		}
+		if (cmd->u_ast.cmd.redirs_in->next)
+			close(cmd->u_ast.cmd.infile);
 		cmd->u_ast.cmd.redirs_in = cmd->u_ast.cmd.redirs_in->next;
 	}
 }
@@ -37,9 +39,13 @@ void	open_outfile(t_ast *cmd, t_data *data)
 	while (cmd->u_ast.cmd.redirs_out)
 	{
 		if (((t_redir *)(cmd->u_ast.cmd.redirs_out->content))->redir_type == REDIR_APPEND)
-			cmd->u_ast.cmd.outfile = open(((t_redir *)(cmd->u_ast.cmd.redirs_out->content))->target, O_CREAT | O_WRONLY | O_APPEND, 0644);
+			cmd->u_ast.cmd.outfile = open(((t_redir *)(cmd->u_ast.cmd.redirs_out->content))->target,
+					O_CREAT | O_WRONLY | O_APPEND, 0644);
 		else
-			cmd->u_ast.cmd.outfile = open(((t_redir *)(cmd->u_ast.cmd.redirs_out->content))->target, O_CREAT | O_WRONLY | O_TRUNC, 0644);
+			cmd->u_ast.cmd.outfile = open(((t_redir *)(cmd->u_ast.cmd.redirs_out->content))->target,
+					O_CREAT | O_WRONLY | O_TRUNC, 0644);
+		// write(1, &"c", 1);
+		// printf("outfile:%s", ((t_redir *)(cmd->u_ast.cmd.redirs_out->content))->target);
 		if (cmd->u_ast.cmd.outfile == -1)
 		{
 			perror(((t_redir *)(cmd->u_ast.cmd.redirs_out->content))->target);

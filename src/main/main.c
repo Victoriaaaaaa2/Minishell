@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/06 16:20:29 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/07 16:39:07 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ int	main(int argc, char **argv, char **envp)
 	int			status;
 
 	line = NULL;
-	status = 1;
+	status = 0;
 	(void)(argc);
 	(void)(argv);
 	while (1)
@@ -94,7 +94,7 @@ int	main(int argc, char **argv, char **envp)
 		init_envp_list(envp, &data);
 		parser(&data);
 		status = exec(data.ast, &data, envp);
-		error_exit("", &data);
+		clean_up(&data);
 	}
 	rl_clear_history();
 	return (status);

@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/06 17:32:21 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/07 17:41:18 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,7 +117,30 @@ int	exec_cmd(t_ast *ast, t_data *data, char **envp)
 	if (pid == -1)
 		error_exit("fork\n", data);
 	if (pid == 0)
+	{
+		open_infile(ast, data);
+		// ft_putchar_fd('a', 1);
+		open_outfile(ast, data);
+		if (ast->u_ast.cmd.infile != -1)
+		{
+			if (dup2(STDIN_FILENO, ast->u_ast.cmd.infile) == -1)
+			{
+				close_fds(ast->u_ast.cmd.infile, ast->u_ast.cmd.outfile);
+				error_exit("dup2 infile\n", data);
+			}
+			close(ast->u_ast.cmd.infile);
+		}
+		if (ast->u_ast.cmd.outfile != -1)
+		{
+			if (dup2(STDOUT_FILENO, ast->u_ast.cmd.outfile) == -1)
+			{
+				close_fds(ast->u_ast.cmd.infile, ast->u_ast.cmd.outfile);
+				error_exit("dup2 outfile\n", data);
+			}
+			close(ast->u_ast.cmd.outfile);
+		}
 		execute(ast->u_ast.cmd.argv, envp);
+	}
 	else
 		waitpid(pid, &status, 0);
 	return (WEXITSTATUS(status));

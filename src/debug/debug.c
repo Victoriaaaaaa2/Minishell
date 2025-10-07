@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/06 17:55:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/07 18:20:26 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,14 +128,14 @@ void print_ast(t_ast *n,int d){
     }
 }
 
-
-
 int	main(int argc, char **argv, char **envp)
 {
 	char	*line;
 	t_data	data;
-	t_ast	*ast;
+	// t_ast	*ast;
 
+	(void)argc;
+	(void)argv;
 	while (1)
 	{
 		line = readline("minishell>");
@@ -149,7 +149,7 @@ int	main(int argc, char **argv, char **envp)
 		// ft_print_token_list(data.token_begin);
 		// ft_lstclear_token(&data.token_begin);
 		print_ast(data.ast, 0);
-		error_exit("", &data);
+		clean_up(&data);
 	}
 	rl_clear_history();
 	return (0);

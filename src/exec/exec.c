@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 18:37:31 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/06 18:52:44 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/07 18:27:33 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,13 +44,13 @@ int	exec(t_ast *ast, t_data *data, char **envp)
 {
 	if (!data->ast)
 		return (0);
-	if (data->ast->type == NODE_AND)
+	if (ast->type == NODE_AND)
 		return (exec_and(ast, data, envp));
-	if (data->ast->type == NODE_OR)
+	if (ast->type == NODE_OR)
 		return (exec_or(ast, data, envp));
-	if (data->ast->type == NODE_PIPE)
-		return (exec_pipe(data->ast, data, envp));
-	if (data->ast->type == NODE_COMMAND)
-		return (exec_cmd(data->ast, data, envp));
+	if (ast->type == NODE_PIPE)
+		return (exec_pipe(ast, data, envp));
+	if (ast->type == NODE_COMMAND)
+		return (exec_cmd(ast, data, envp));
 	return (0);
 }
