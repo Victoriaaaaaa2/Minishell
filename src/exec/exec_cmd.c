@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/07 17:41:18 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/07 18:37:20 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,7 +123,7 @@ int	exec_cmd(t_ast *ast, t_data *data, char **envp)
 		open_outfile(ast, data);
 		if (ast->u_ast.cmd.infile != -1)
 		{
-			if (dup2(STDIN_FILENO, ast->u_ast.cmd.infile) == -1)
+			if (dup2(ast->u_ast.cmd.infile, STDIN_FILENO) == -1)
 			{
 				close_fds(ast->u_ast.cmd.infile, ast->u_ast.cmd.outfile);
 				error_exit("dup2 infile\n", data);
@@ -132,7 +132,7 @@ int	exec_cmd(t_ast *ast, t_data *data, char **envp)
 		}
 		if (ast->u_ast.cmd.outfile != -1)
 		{
-			if (dup2(STDOUT_FILENO, ast->u_ast.cmd.outfile) == -1)
+			if (dup2(ast->u_ast.cmd.outfile, STDOUT_FILENO) == -1)
 			{
 				close_fds(ast->u_ast.cmd.infile, ast->u_ast.cmd.outfile);
 				error_exit("dup2 outfile\n", data);
