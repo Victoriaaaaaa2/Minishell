@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/08 15:26:57 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/08 16:52:35 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,19 +108,19 @@ void print_ast(t_ast *n,int d){
             }
             break;
 
-        case PIPE:
+        case NODE_PIPE:
             printf("PIPE\n");
             print_ast(n->u_ast.s_op.left,d+1);
             print_ast(n->u_ast.s_op.right,d+1);
             break;
 
-        case AND:
+        case NODE_AND:
             printf("AND\n");
             print_ast(n->u_ast.s_op.left,d+1);
             print_ast(n->u_ast.s_op.right,d+1);
             break;
 
-        case OR:
+        case NODE_OR:
             printf("OR\n");
             print_ast(n->u_ast.s_op.left,d+1);
             print_ast(n->u_ast.s_op.right,d+1);
@@ -128,7 +128,41 @@ void print_ast(t_ast *n,int d){
     }
 }
 
+t_token  *ft_search_and_or_root(t_token *t_begin, size_t len, size_t *root_idx)
+{
+	t_token	*cur;
+	t_token	*root;
+	size_t	idx;
 
+	idx = 0;
+	cur = t_begin;
+	root = NULL;
+		while (cur && idx < len && cur->type != AND && cur->type != OR)
+		{
+			// printf("current token: %s\n", cur->name);
+			if (cur->type == PAREN_OPEN)
+			{
+				while (cur->type != PAREN_CLOSE)
+				{
+					cur = cur->next;
+					idx++;
+				}
+			}
+			cur = cur->next;
+			idx++;
+			if (cur && idx < len && (cur->type == AND || cur->type == OR))
+			{
+				root = cur;
+				*root_idx = idx;
+				cur = cur->next;
+				idx++;
+				// printf("root token is: %s\n", root->name);
+			}
+		}
+	if (!root)
+		(*root_idx) = 0;
+	return (root);
+}
 
 int	main(void)
 {
@@ -138,12 +172,13 @@ int	main(void)
 	size_t	len;
 	size_t	root_idx;
 
-	root_idx = 0;
-	len = 0;
 	// t_ast	*ast;
 
 	while (1)
 	{
+		root_idx = 0;
+		len = 9;
+		root = NULL;
 		line = readline("minishell>");
 		if (line && line[0] != '\0')
 			add_history(line);
@@ -151,16 +186,20 @@ int	main(void)
 			break ;
 		// ast = parser(line);
 		data = lexer(line);
-		ft_print_token_list(data.token_begin);
-		while (data.token)
-		{
-			data.token = data.token->next;
-			len++;
-		}
+		// ft_print_token_list(data.token_begin);
 		data.token = data.token_begin;
+		// while (data.token)
+		// {
+		// 	data.token = data.token->next;
+		// 	len++;
+		// }
+		// data.token = data.token_begin;
+		printf("len: %zu\n", len);
 		root = ft_search_and_or_root(data.token, len, &root_idx);
-		printf("\nroot node: %s\n", token_type_to_str(root->type));
-		printf("root index: %d\n", root_idx);
+		printf("root: %p\n", root);
+		if (root)
+			printf("\nroot node: %s\n", token_type_to_str(root->type));
+		printf("root index: %zu\n", root_idx);
 		// root = ft_
 		// ft_lstclear_token(&data.token_begin);
 		// print_ast(ast, 0);

@@ -6,7 +6,7 @@
 #    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/10/08 15:14:52 by bkaras-g         ###   ########.fr        #
+#    Updated: 2025/10/08 15:31:14 by bkaras-g         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -42,7 +42,7 @@ SRC = src/lexer/lexer.c\
 	src/lexer/lexer_utils.c\
 	src/lexer/token_lst_utils.c\
 	src/lexer/tokens.c\
-	src/parser/ast_builder_Ben.c\
+	src/parser/ast_builder.c\
 	src/parser/parser.c\
 	src/parser/grammar.c\
 	src/parser/parser_lst_utils.c\
