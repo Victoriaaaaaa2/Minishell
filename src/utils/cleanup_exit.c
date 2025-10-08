@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 16:43:09 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/08 10:46:52 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,8 @@ void ft_lstclear_token(t_token **token_list)
 	while (*token_list)
 	{
 		next = (*token_list)->next;
-		free((*token_list)->name);
+		if ((*token_list)->name)
+			free((*token_list)->name);
 		if ((*token_list)->part_begin)
 			ft_lstclear_part(&((*token_list)->part_begin));
 		free(*token_list);
@@ -68,14 +69,16 @@ void free_cmd(t_cmd *cmd)
 	while (cmd->redirs_in)
 	{
 		next = ((cmd->redirs_in))->next;
-		free(((t_redir *)(cmd->redirs_in->content))->target);
+		if (((t_redir *)(cmd->redirs_in->content))->target)
+			free(((t_redir *)(cmd->redirs_in->content))->target);
 		free(((t_redir *)(cmd->redirs_in->content)));
 		cmd->redirs_in = next;
 	}
 	while (cmd->redirs_out)
 	{
 		next = cmd->redirs_out->next;
-		free(((t_redir *)(cmd->redirs_out->content))->target);
+		if (((t_redir *)(cmd->redirs_out->content))->target)
+			free(((t_redir *)(cmd->redirs_out->content))->target);
 		free(((t_redir *)(cmd->redirs_in->content)));
 		cmd->redirs_out = next;
 	}
@@ -87,7 +90,7 @@ void ft_free_ast(t_ast *node)
 {
     if (!node)
 		return;
-    if (node->type == NODE_COMMAND)
+    if (node->type == COMMAND)
         free_cmd(&node->u_ast.cmd);
 	else
 	{
@@ -107,6 +110,7 @@ void	error_exit(char *msg, t_data *data)
 		ft_free_ast(data->ast);
 	free(data->line);
 	write(2, msg, ft_strlen(msg));
-	exit(EXIT_FAILURE);
+	exit(EXIT_FAILURE); //get the correct exit code here
+	//for example for a multipipe --> exit code of the last cmd of the input line
 }
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ast_builder.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 21:21:27 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/01 21:22:35 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/08 10:41:01 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,9 +33,9 @@ t_ast	*parse_and_or(t_data *data)
 			return (left);
 		}
 		if (!ft_strncmp(op, "&&", 3))
-			left = new_op_node(NODE_AND, left, right, data);
+			left = new_op_node(AND, left, right, data);
 		else
-			left = new_op_node(NODE_OR, left, right, data);
+			left = new_op_node(OR, left, right, data);
 	}
 	return (left);
 }
@@ -57,7 +57,7 @@ t_ast	*parse_pipeline(t_data *data)
 			printf("syntax error near '|'\n");
 			return (left);
 		}
-		left = new_op_node(NODE_PIPE, left, right, data);
+		left = new_op_node(PIPE, left, right, data);
 	}
 	return (left);
 }

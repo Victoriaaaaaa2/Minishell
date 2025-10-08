@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 15:58:26 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/08 10:41:00 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,7 @@ void print_ast(t_ast *n,int d){
     if(!n) return;
     for(int i=0;i<d;i++) printf("  ");
     switch(n->type){
-        case NODE_COMMAND:
+        case COMMAND:
             printf("COMMAND");
             for(int i=0;n->u_ast.cmd.argv && n->u_ast.cmd.argv[i];i++)
                 printf(" %s", n->u_ast.cmd.argv[i]);
@@ -108,19 +108,19 @@ void print_ast(t_ast *n,int d){
             }
             break;
 
-        case NODE_PIPE:
+        case PIPE:
             printf("PIPE\n");
             print_ast(n->u_ast.s_op.left,d+1);
             print_ast(n->u_ast.s_op.right,d+1);
             break;
 
-        case NODE_AND:
+        case AND:
             printf("AND\n");
             print_ast(n->u_ast.s_op.left,d+1);
             print_ast(n->u_ast.s_op.right,d+1);
             break;
 
-        case NODE_OR:
+        case OR:
             printf("OR\n");
             print_ast(n->u_ast.s_op.left,d+1);
             print_ast(n->u_ast.s_op.right,d+1);

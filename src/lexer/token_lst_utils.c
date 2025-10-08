@@ -80,7 +80,7 @@ char	*ft_partjoin(t_data *data)
 	char	*string;
 	char	*tmp;
 	t_list	*current;
-	
+
 	tmp = NULL;
 	string = malloc(sizeof(char));
 	if (!string)

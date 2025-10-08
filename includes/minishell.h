@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/07 16:42:55 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/08 10:40:08 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ typedef enum e_root_type
 	// NODE_AND,
 	// NODE_OR,
 	// NODE_PIPE,
-	// NODE_COMMAND
+	// COMMAND
 	AND,
 	OR,
 	PIPE,
@@ -99,7 +99,9 @@ typedef struct s_cmd
 	int						outfile;
 	int						is_builtin;
 }							t_cmd;
-
+/*
+* before freeing
+*/
 typedef struct s_ast
 {
 	t_node_type				type;

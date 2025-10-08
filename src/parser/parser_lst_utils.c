@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 20:26:47 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 15:55:36 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/08 10:40:08 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 // 	node = malloc(sizeof(t_ast));
 //     if (!node)
 // 		error_exit("cmd node creation failed\n", data);
-//     node->type = NODE_COMMAND;
+//     node->type = COMMAND;
 //     node->u_ast.cmd.argv = argv;
 //     node->u_ast.cmd.redirs = redirs;
 //     node->u_ast.cmd.path = NULL;
@@ -38,7 +38,7 @@ t_ast *ft_init_cmd_node(t_data *data)
 	node = malloc(sizeof(t_ast));
     if (!node)
 		error_exit("cmd node creation failed\n", data);
-    node->type = NODE_COMMAND;
+    node->type = COMMAND;
     node->u_ast.cmd.argv = NULL;
     node->u_ast.cmd.redirs_in = NULL;
     node->u_ast.cmd.redirs_out = NULL;
