@@ -137,30 +137,37 @@ t_ast	*ft_parse_cmd(t_data *data, t_token *t_begin)
 t_token  *ft_search_and_or_root(t_token *t_begin, size_t len, size_t *root_idx)
 {
 	t_token	*cur;
+	t_token	*root;
+	size_t	idx;
 
+	idx = 0;
 	cur = t_begin;
-	while (cur)
-	{
-		while (cur && cur->type != AND && cur->type != OR)
+	root = NULL;
+		while (cur && idx < len && cur->type != AND && cur->type != OR)
 		{
+			// printf("current token: %s\n", cur->name);
 			if (cur->type == PAREN_OPEN)
 			{
 				while (cur->type != PAREN_CLOSE)
 				{
 					cur = cur->next;
-					(*root_idx)++;
+					idx++;
 				}
-				cur = cur->next;
-				(*root_idx)++;
-				continue; //useful if PAREN_CLOSE was the last token so cur == NULL here
 			}
 			cur = cur->next;
-			(*root_idx)++;
+			idx++;
+			if (cur && idx < len && (cur->type == AND || cur->type == OR))
+			{
+				root = cur;
+				*root_idx = idx;
+				cur = cur->next;
+				idx++;
+				// printf("root token is: %s\n", root->name);
+			}
 		}
-	}
-	if (!cur)
+	if (!root)
 		(*root_idx) = 0;
-	return (cur);
+	return (root);
 }
 
 /*

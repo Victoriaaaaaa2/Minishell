@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/08 16:52:35 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/08 16:53:31 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,42 +126,6 @@ void print_ast(t_ast *n,int d){
             print_ast(n->u_ast.s_op.right,d+1);
             break;
     }
-}
-
-t_token  *ft_search_and_or_root(t_token *t_begin, size_t len, size_t *root_idx)
-{
-	t_token	*cur;
-	t_token	*root;
-	size_t	idx;
-
-	idx = 0;
-	cur = t_begin;
-	root = NULL;
-		while (cur && idx < len && cur->type != AND && cur->type != OR)
-		{
-			// printf("current token: %s\n", cur->name);
-			if (cur->type == PAREN_OPEN)
-			{
-				while (cur->type != PAREN_CLOSE)
-				{
-					cur = cur->next;
-					idx++;
-				}
-			}
-			cur = cur->next;
-			idx++;
-			if (cur && idx < len && (cur->type == AND || cur->type == OR))
-			{
-				root = cur;
-				*root_idx = idx;
-				cur = cur->next;
-				idx++;
-				// printf("root token is: %s\n", root->name);
-			}
-		}
-	if (!root)
-		(*root_idx) = 0;
-	return (root);
 }
 
 int	main(void)
