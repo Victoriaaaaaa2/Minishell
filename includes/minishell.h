@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/08 10:40:08 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/08 15:17:31 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,13 +44,9 @@ typedef enum e_token_type
 
 typedef enum e_root_type
 {
-	// NODE_AND,
-	// NODE_OR,
-	// NODE_PIPE,
-	// COMMAND
-	AND,
-	OR,
-	PIPE,
+	NODE_AND,
+	NODE_OR,
+	NODE_PIPE,
 	COMMAND
 }							t_node_type;
 
@@ -190,6 +186,9 @@ int							ft_is_a_redir_in(t_token *token);
 int							ft_is_a_redir_out(t_token *token);
 int							count_argc(t_data *data);
 t_ast						*parser(char *line);
+
+t_token  					*ft_search_and_or_root(t_token *t_begin, size_t len, size_t *root_idx);
+
 
 t_data						lexer(char *line);
 

@@ -41,7 +41,10 @@ t_ast *ft_parse_and_or(t_data *data, t_token *t_begin, size_t len)
 			root_ast = ft_parse_cmd(data, t_begin); //parse_and_or inside parse_cmd
 		return (free(root_token), root_ast);
 	}
-	root_ast->type = root_token->type; //t_node_type changed to correspond to t_token_type
+	if (root_token->type == AND)
+		root_ast->type = NODE_AND;
+	else
+		root_ast->type = NODE_OR;
 	root_ast->u_ast.s_op.left = ft_parse_and_or(data, t_begin, root_idx);
 	root_ast->u_ast.s_op.right = ft_parse_and_or(data, root_token->next, len - root_idx - 1);
 	return (free(root_token), root_ast);
@@ -96,7 +99,7 @@ t_ast	*ft_parse_pipe(t_data *data, t_token *t_begin, size_t len)
 		return (free(root_token), root_ast);
 	}
 	//if root_token is a pipe
-	root_ast->type = root_token->type;
+	root_ast->type = NODE_PIPE;
 	//processing right-side of the root pipe
 	if (root_token->next->type == PAREN_OPEN)
 		root_ast->u_ast.s_op.right = ft_parse_and_or(data, root_token->next->next, len - root_idx - 3); //skipping parenthesis
@@ -138,16 +141,26 @@ t_token  *ft_search_and_or_root(t_token *t_begin, size_t len, size_t *root_idx)
 	cur = t_begin;
 	while (cur)
 	{
-		if (cur->type == PAREN_OPEN)
+		while (cur && cur->type != AND && cur->type != OR)
 		{
-			cur = cur->next;
-			while (cur->type != PAREN_CLOSE)
+			if (cur->type == PAREN_OPEN)
+			{
+				while (cur->type != PAREN_CLOSE)
+				{
+					cur = cur->next;
+					(*root_idx)++;
+				}
 				cur = cur->next;
+				(*root_idx)++;
+				continue; //useful if PAREN_CLOSE was the last token so cur == NULL here
+			}
 			cur = cur->next;
-			continue;
+			(*root_idx)++;
 		}
-		// while (cur->)
 	}
+	if (!cur)
+		(*root_idx) = 0;
+	return (cur);
 }
 
 /*
