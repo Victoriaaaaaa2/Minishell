@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/08 16:53:31 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/08 17:41:20 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,46 +131,66 @@ void print_ast(t_ast *n,int d){
 int	main(void)
 {
 	char	*line;
-	t_data	data;
-	t_token	*root;
-	size_t	len;
-	size_t	root_idx;
-
-	// t_ast	*ast;
+	t_ast	*ast;
 
 	while (1)
 	{
-		root_idx = 0;
-		len = 9;
-		root = NULL;
 		line = readline("minishell>");
 		if (line && line[0] != '\0')
 			add_history(line);
 		if (!line)
 			break ;
-		// ast = parser(line);
-		data = lexer(line);
-		// ft_print_token_list(data.token_begin);
-		data.token = data.token_begin;
-		// while (data.token)
-		// {
-		// 	data.token = data.token->next;
-		// 	len++;
-		// }
-		// data.token = data.token_begin;
-		printf("len: %zu\n", len);
-		root = ft_search_and_or_root(data.token, len, &root_idx);
-		printf("root: %p\n", root);
-		if (root)
-			printf("\nroot node: %s\n", token_type_to_str(root->type));
-		printf("root index: %zu\n", root_idx);
-		// root = ft_
-		// ft_lstclear_token(&data.token_begin);
-		// print_ast(ast, 0);
+		ast = parser(line);
+		print_ast(ast, 0);
 		free(line);
 	}
 	return (0);
 }
+
+//main to check the ft_search_and_or_root() function
+// int	main(void)
+// {
+// 	char	*line;
+// 	t_data	data;
+// 	t_token	*root;
+// 	size_t	len;
+// 	size_t	root_idx;
+
+// 	// t_ast	*ast;
+
+// 	while (1)
+// 	{
+// 		root_idx = 0;
+// 		len = 9;
+// 		root = NULL;
+// 		line = readline("minishell>");
+// 		if (line && line[0] != '\0')
+// 			add_history(line);
+// 		if (!line)
+// 			break ;
+// 		// ast = parser(line);
+// 		data = lexer(line);
+// 		// ft_print_token_list(data.token_begin);
+// 		data.token = data.token_begin;
+// 		// while (data.token)
+// 		// {
+// 		// 	data.token = data.token->next;
+// 		// 	len++;
+// 		// }
+// 		// data.token = data.token_begin;
+// 		printf("len: %zu\n", len);
+// 		root = ft_search_and_or_root(data.token, len, &root_idx);
+// 		printf("root: %p\n", root);
+// 		if (root)
+// 			printf("\nroot node: %s\n", token_type_to_str(root->type));
+// 		printf("root index: %zu\n", root_idx);
+// 		// root = ft_
+// 		// ft_lstclear_token(&data.token_begin);
+// 		// print_ast(ast, 0);
+// 		free(line);
+// 	}
+// 	return (0);
+// }
 
 // char	**mysh_split_line(char *line)
 // {

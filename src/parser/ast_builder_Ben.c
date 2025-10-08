@@ -2,18 +2,16 @@
 #include "../../includes/minishell.h"
 
 t_token  *ft_search_and_or_root(t_token *t_begin, size_t len, size_t *root_idx);
-//searches for the root AND/OR node (so it logically avoids the tokens under parenthesis)
-//returns NULL if no AND/OR node found, or the token of the AND/OR root node found
-//saves the root index in the root_idx var
+
 t_token	*ft_search_pipe(t_token *t_begin, size_t len,size_t *root_idx);
 t_ast *ft_parse_and_or(t_data *data, t_token *t_begin, size_t len);
-//len indicates the length of the token list to analyze
-//len == 0 means to search through the entire list
 t_ast	*ft_parse_pipe(t_data *data, t_token *t_begin, size_t len);
-//both parse pipe and parse_and_or functions return a t_ast root node
 t_ast   *ft_parse_cmd(t_data *data, t_token *cmd_begin);
 //returns a t_ast t_cmd node
 
+/*
+*len indicates the length of the token list to analyze
+*/
 t_ast *ft_parse_and_or(t_data *data, t_token *t_begin, size_t len)
 {
 	size_t	root_idx;
@@ -24,12 +22,12 @@ t_ast *ft_parse_and_or(t_data *data, t_token *t_begin, size_t len)
 	root_ast = malloc(sizeof(t_ast)); //init function to free if not NULL ?
 	if (!root_ast)
 		error_exit("ft_parse_and_or: root_ast malloc fail", data);
-	root_token = malloc(sizeof(t_token)); //need to do it here because !root_token
-	//can be an expected result after
-	if (!root_token)
+	//need to move the parenthesis checking to parse_cmd func
+	if (t_begin->type == PAREN_OPEN) //if the tokens to analyze are between parenthesis
+	//we skip them
 	{
-		free(root_ast);
-		error_exit("ft_parse_and_or: root_token malloc fail", data);
+		t_begin = t_begin->next;
+		len--;
 	}
 	root_token = ft_search_and_or_root(t_begin, len, &root_idx);
 	if (!root_token) //if no AND OR root
@@ -39,7 +37,7 @@ t_ast *ft_parse_and_or(t_data *data, t_token *t_begin, size_t len)
 			root_ast = ft_parse_pipe(data, t_begin, len); //parse_and_or inside parse_pipe
 		else
 			root_ast = ft_parse_cmd(data, t_begin); //parse_and_or inside parse_cmd
-		return (free(root_token), root_ast);
+		return (root_ast);
 	}
 	if (root_token->type == AND)
 		root_ast->type = NODE_AND;
@@ -47,7 +45,7 @@ t_ast *ft_parse_and_or(t_data *data, t_token *t_begin, size_t len)
 		root_ast->type = NODE_OR;
 	root_ast->u_ast.s_op.left = ft_parse_and_or(data, t_begin, root_idx);
 	root_ast->u_ast.s_op.right = ft_parse_and_or(data, root_token->next, len - root_idx - 1);
-	return (free(root_token), root_ast);
+	return (root_ast);
 }
 
 // t_ast	*ft_parse_pipe(t_data *data, t_token *t_begin, t_token *root_token, size_t len)
@@ -85,18 +83,22 @@ t_ast	*ft_parse_pipe(t_data *data, t_token *t_begin, size_t len)
 	root_ast = malloc(sizeof(t_ast)); //init function to free if not NULL ?
 	if (!root_ast)
 		error_exit("ft_parse_pipe: root_ast malloc fail", data);
-	root_token = malloc(sizeof(t_token)); //need to do it here because !root_token
-	//can be an expected result after
-	if (!root_token)
-	{
-		free(root_ast);
-		error_exit("ft_parse_and_or: root_token malloc fail", data);
-	}
+
+	// root_token = malloc(sizeof(t_token)); //need to do it here because !root_token
+	// //can be an expected result after
+	// if (!root_token)
+	// {
+	// 	free(root_ast);
+	// 	error_exit("ft_parse_and_or: root_token malloc fail", data);
+	// }
 	root_token = ft_search_pipe(t_begin, len, &root_idx);
-	if (!root_token)
+	if (!root_token) //pipe not found
 	{
-		root_ast = ft_parse_cmd(data, t_begin); //need to handle the parenthesis in ft_parse_cmd()
-		return (free(root_token), root_ast);
+		if (t_begin->type == PAREN_OPEN)
+			root_ast = ft_parse_and_or(data, t_begin, len - 2);
+		else
+			root_ast = ft_parse_cmd(data, t_begin); //need to handle the parenthesis in ft_parse_cmd()
+		return (root_ast);
 	}
 	//if root_token is a pipe
 	root_ast->type = NODE_PIPE;
@@ -106,19 +108,29 @@ t_ast	*ft_parse_pipe(t_data *data, t_token *t_begin, size_t len)
 	else
 		root_ast->u_ast.s_op.right = ft_parse_cmd(data, root_token->next);
 	//processing left-side of the root pipe
-	if (ft_left_part_parenthesis(t_begin, root_idx)) //if left part between parenthesis
-		root_ast->u_ast.s_op.left = ft_parse_and_or(data, t_begin->next, root_idx - 2); //skipping parenthesis
-	else
-		root_ast->u_ast.s_op.left = ft_parse_pipe(data, t_begin, root_idx);
-	return (free(root_token), root_ast);
+	root_ast->u_ast.s_op.left = ft_parse_pipe(data, t_begin, root_idx);
+	// if (ft_left_part_parenthesis(t_begin, root_idx)) //if left part between parenthesis
+	// 	root_ast->u_ast.s_op.left = ft_parse_and_or(data, t_begin->next, root_idx - 2); //skipping parenthesis
+	// else
+	// 	root_ast->u_ast.s_op.left = ft_parse_pipe(data, t_begin, root_idx);
+	return (root_ast);
 }
 
+/*
+* creating a cmd node. When this function is called we expect that the only parenthesis
+* left are between a cmd, since other parenthesis have been treated in parse_pipe
+*/
 t_ast	*ft_parse_cmd(t_data *data, t_token *t_begin)
 {
 	t_ast	*cmd;
 
 	if (t_begin->type == PAREN_OPEN)
-		t_begin = t_begin->next; //skipping the opening parenthesis
+	{
+		cmd = ft_parse_and_or(data, t_begin->next, len - 2);
+		//need to add len to the ft_parse_cmd() function
+		return (cmd);
+	}
+		// t_begin = t_begin->next; //skipping the opening parenthesis
 	//no need to skip the closing one as the cmd creation functions use it
 	//as an end point
 	data->token = t_begin;
@@ -132,7 +144,6 @@ t_ast	*ft_parse_cmd(t_data *data, t_token *t_begin)
 * at the most far right position that is not between parenthesis
 * The search is made from t_begin with at most len tokens. The root index
 * is saved in *root_idx.
-* reinitialize root_idx to 0 if no and_or root token is found
 */
 t_token  *ft_search_and_or_root(t_token *t_begin, size_t len, size_t *root_idx)
 {
@@ -175,6 +186,37 @@ t_token  *ft_search_and_or_root(t_token *t_begin, size_t len, size_t *root_idx)
 */
 t_token	*ft_search_pipe(t_token *t_begin, size_t len,size_t *root_idx)
 {
+	t_token	*cur;
+	t_token	*root;
+	size_t	idx;
 
+	idx = 0;
+	cur = t_begin;
+	root = NULL;
+		while (cur && idx < len && cur->type != PIPE)
+		{
+			// printf("current token: %s\n", cur->name);
+			if (cur->type == PAREN_OPEN)
+			{
+				while (cur->type != PAREN_CLOSE)
+				{
+					cur = cur->next;
+					idx++;
+				}
+			}
+			cur = cur->next;
+			idx++;
+			if (cur && idx < len && cur->type == PIPE)
+			{
+				root = cur;
+				*root_idx = idx;
+				cur = cur->next;
+				idx++;
+				// printf("root token is: %s\n", root->name);
+			}
+		}
+	if (!root)
+		(*root_idx) = 0;
+	return (root);
 }
 

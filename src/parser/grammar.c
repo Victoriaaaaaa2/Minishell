@@ -6,31 +6,31 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 16:47:27 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/08 17:36:22 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-t_ast	*group(t_data *data)
-{
-	t_ast	*inside;
+// t_ast	*group(t_data *data)
+// {
+// 	t_ast	*inside;
 
-	data->token = (data->token)->next;
-	inside = parse_and_or(data);
-	if (!inside)
-	{
-		printf("syntax error : empty ()\n");
-		return (NULL);
-	}
-	if (!data->token || ft_strncmp((data->token)->name, ")", 2))
-	{
-		fprintf(stderr, "syntax error: expected ')'\n");
-		return (inside);
-	}
-	data->token = (data->token)->next;
-	return (inside);
-}
+// 	data->token = (data->token)->next;
+// 	inside = parse_and_or(data);
+// 	if (!inside)
+// 	{
+// 		printf("syntax error : empty ()\n");
+// 		return (NULL);
+// 	}
+// 	if (!data->token || ft_strncmp((data->token)->name, ")", 2))
+// 	{
+// 		fprintf(stderr, "syntax error: expected ')'\n");
+// 		return (inside);
+// 	}
+// 	data->token = (data->token)->next;
+// 	return (inside);
+// }
 
 t_redir	*ft_save_redir(t_data *data)
 {
