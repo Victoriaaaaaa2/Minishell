@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/07 16:38:21 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/08 14:43:39 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,8 +54,8 @@ void ft_free_env(void *content)
 		return ;
 	if (((t_env *)(content))->key)
 		free(((t_env *)(content))->key);
-	if (((t_env *)(content))->value)
-		free(((t_env *)(content))->value);
+	// if (((t_env *)(content))->value)
+	// 	free(((t_env *)(content))->value);
 	free(content);
 }
 
