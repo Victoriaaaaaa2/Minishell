@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 16:25:13 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/07 16:42:55 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,10 +44,14 @@ typedef enum e_token_type
 
 typedef enum e_root_type
 {
-	NODE_AND,
-	NODE_OR,
-	NODE_PIPE,
-	NODE_COMMAND
+	// NODE_AND,
+	// NODE_OR,
+	// NODE_PIPE,
+	// NODE_COMMAND
+	AND,
+	OR,
+	PIPE,
+	COMMAND
 }							t_node_type;
 
 typedef struct s_part
