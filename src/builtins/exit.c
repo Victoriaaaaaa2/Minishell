@@ -6,14 +6,35 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:40:57 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/14 19:59:44 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/09 18:52:43 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	mysh_exit(char **args)
+int	ft_is_number(char *s)
 {
-	(void)(args);
-	return (0);
+	while (*s)
+	{
+		if (!ft_isdigit(*s))
+			return (0);
+		s++;
+	}
+	return (1);
+}
+
+int	exit(int argc, char **argv)
+{
+	if (argc != 2)
+	{
+		ft_putendl_fd("minishell: exit: too many arguments", 2);
+		return (0);
+	}
+	else if (!ft_is_number(argv[1]))
+	{
+		ft_putendl_fd("minishell: exit: numeric argument required", 2);
+		return (255);
+	}
+	else
+		return (ft_atoi(argv[1]));
 }

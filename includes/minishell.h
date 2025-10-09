@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/07 16:38:52 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/09 18:38:43 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,6 +141,7 @@ int							mysh_exit(char **args);
 /* ---------- Cleanup_exit ---------- */
 void						ft_lstclear_part(t_list **part_begin);
 void						ft_lstclear_token(t_token **token_list);
+void 						ft_free_env(void *content);
 void						error_exit(char *msg, t_data *data);
 void						clean_up(t_data *data);
 // char				**mysh_split_line(char *line);
@@ -158,6 +159,8 @@ t_token						*ft_new_word_token(t_data *data);
 
 /* ---------- Init ---------- */
 void						init_data(t_data *data, char *line);
+int							key_len(char *v);
+int							value_len(char *v);
 void						init_envp_list(char **envp, t_data *data);
 
 /* ---------- Lexer_utils ---------- */
@@ -215,5 +218,11 @@ void						open_outfile(t_ast *cmd, t_data *data);
 
 /* ---------- Exec ---------- */
 int							exec(t_ast *ast, t_data *data, char **envp);
+
+/* ---------- Export_utils ---------- */
+void						ft_list_sort(t_list **begin_list, int (*cmp)());
+int							ft_cmp(void *a, void *b);
+int							print_sorted_env(t_list *envp_list);
+int							is_valid_identifier(char *s);
 
 #endif

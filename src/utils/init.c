@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 21:11:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/08 14:47:58 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/09 14:07:00 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,13 +35,13 @@ int	key_len(char *v)
 	return (i);
 }
 
-// int	value_len(char *v)
-// {
-// 	int	i;
+int	value_len(char *v)
+{
+	int	i;
 
-// 	i = ft_strlen(v) - key_len(v) - 1;
-// 	return (i);
-// }
+	i = ft_strlen(v) - key_len(v) - 1;
+	return (i);
+}
 
 void	init_envp_list(char **envp, t_data *data)
 {
