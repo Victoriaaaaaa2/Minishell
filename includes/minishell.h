@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/08 17:26:17 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/09 11:11:08 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -191,7 +191,7 @@ t_token						*ft_search_and_or_root(t_token *t_begin, size_t len, size_t *root_i
 t_token						*ft_search_pipe(t_token *t_begin, size_t len,size_t *root_idx);
 t_ast						*ft_parse_and_or(t_data *data, t_token *t_begin, size_t len);
 t_ast						*ft_parse_pipe(t_data *data, t_token *t_begin, size_t len);
-t_ast						*ft_parse_cmd(t_data *data, t_token *cmd_begin);
+t_ast						*ft_parse_cmd(t_data *data, t_token *cmd_begin, size_t len);
 
 t_data						lexer(char *line);
 

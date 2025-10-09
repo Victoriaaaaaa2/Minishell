@@ -1,14 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ast_builder_Ben.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/09 11:01:18 by bkaras-g          #+#    #+#             */
+/*   Updated: 2025/10/09 11:15:03 by bkaras-g         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-
-t_token  *ft_search_and_or_root(t_token *t_begin, size_t len, size_t *root_idx);
-
-t_token	*ft_search_pipe(t_token *t_begin, size_t len,size_t *root_idx);
-t_ast *ft_parse_and_or(t_data *data, t_token *t_begin, size_t len);
-t_ast	*ft_parse_pipe(t_data *data, t_token *t_begin, size_t len);
-t_ast   *ft_parse_cmd(t_data *data, t_token *cmd_begin);
-//returns a t_ast t_cmd node
-
 /*
 *len indicates the length of the token list to analyze
 */
@@ -22,13 +24,6 @@ t_ast *ft_parse_and_or(t_data *data, t_token *t_begin, size_t len)
 	root_ast = malloc(sizeof(t_ast)); //init function to free if not NULL ?
 	if (!root_ast)
 		error_exit("ft_parse_and_or: root_ast malloc fail", data);
-	//need to move the parenthesis checking to parse_cmd func
-	if (t_begin->type == PAREN_OPEN) //if the tokens to analyze are between parenthesis
-	//we skip them
-	{
-		t_begin = t_begin->next;
-		len--;
-	}
 	root_token = ft_search_and_or_root(t_begin, len, &root_idx);
 	if (!root_token) //if no AND OR root
 	{
@@ -36,15 +31,15 @@ t_ast *ft_parse_and_or(t_data *data, t_token *t_begin, size_t len)
 		if (root_token) //if pipe found
 			root_ast = ft_parse_pipe(data, t_begin, len); //parse_and_or inside parse_pipe
 		else
-			root_ast = ft_parse_cmd(data, t_begin); //parse_and_or inside parse_cmd
+			root_ast = ft_parse_cmd(data, t_begin, len); //parse_and_or inside parse_cmd
 		return (root_ast);
 	}
 	if (root_token->type == AND)
 		root_ast->type = NODE_AND;
 	else
 		root_ast->type = NODE_OR;
-	root_ast->u_ast.s_op.left = ft_parse_and_or(data, t_begin, root_idx);
 	root_ast->u_ast.s_op.right = ft_parse_and_or(data, root_token->next, len - root_idx - 1);
+	root_ast->u_ast.s_op.left = ft_parse_and_or(data, t_begin, root_idx);
 	return (root_ast);
 }
 
@@ -94,19 +89,19 @@ t_ast	*ft_parse_pipe(t_data *data, t_token *t_begin, size_t len)
 	root_token = ft_search_pipe(t_begin, len, &root_idx);
 	if (!root_token) //pipe not found
 	{
-		if (t_begin->type == PAREN_OPEN)
-			root_ast = ft_parse_and_or(data, t_begin, len - 2);
-		else
-			root_ast = ft_parse_cmd(data, t_begin); //need to handle the parenthesis in ft_parse_cmd()
+		// if (t_begin->type == PAREN_OPEN)
+		// 	root_ast = ft_parse_and_or(data, t_begin, len - 2);
+		// else
+		root_ast = ft_parse_cmd(data, t_begin, len); //need to handle the parenthesis in ft_parse_cmd()
 		return (root_ast);
 	}
 	//if root_token is a pipe
 	root_ast->type = NODE_PIPE;
 	//processing right-side of the root pipe
-	if (root_token->next->type == PAREN_OPEN)
-		root_ast->u_ast.s_op.right = ft_parse_and_or(data, root_token->next->next, len - root_idx - 3); //skipping parenthesis
-	else
-		root_ast->u_ast.s_op.right = ft_parse_cmd(data, root_token->next);
+	// if (root_token->next->type == PAREN_OPEN)
+	// 	root_ast->u_ast.s_op.right = ft_parse_and_or(data, root_token->next->next, len - root_idx - 3); //skipping parenthesis
+	// else
+	root_ast->u_ast.s_op.right = ft_parse_cmd(data, root_token->next, len - root_idx - 1);
 	//processing left-side of the root pipe
 	root_ast->u_ast.s_op.left = ft_parse_pipe(data, t_begin, root_idx);
 	// if (ft_left_part_parenthesis(t_begin, root_idx)) //if left part between parenthesis
@@ -120,7 +115,7 @@ t_ast	*ft_parse_pipe(t_data *data, t_token *t_begin, size_t len)
 * creating a cmd node. When this function is called we expect that the only parenthesis
 * left are between a cmd, since other parenthesis have been treated in parse_pipe
 */
-t_ast	*ft_parse_cmd(t_data *data, t_token *t_begin)
+t_ast	*ft_parse_cmd(t_data *data, t_token *t_begin, size_t len)
 {
 	t_ast	*cmd;
 
