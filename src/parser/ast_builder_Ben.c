@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 11:01:18 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/10 13:51:14 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/10 14:12:56 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -134,6 +134,23 @@ t_ast	*ft_parse_cmd(t_data *data, t_token *t_begin, size_t len)
 	return (cmd);
 }
 
+t_token	*ft_ignore_parenthesis(t_token *cur, size_t *idx)
+{
+	size_t	paren_open;
+
+	paren_open = 1;
+	while (paren_open)
+	{
+		cur = cur->next;
+		(*idx)++;
+		if (cur->type == PAREN_OPEN)
+			paren_open++;
+		if (cur->type == PAREN_CLOSE)
+			paren_open--;
+	}
+	return (cur);
+}
+
 /*
 * searching for the AND / OR root if applicable, that is the AND / OR
 * at the most far right position that is not between parenthesis
@@ -145,28 +162,15 @@ t_token  *ft_search_and_or_root(t_token *t_begin, size_t len, size_t *root_idx)
 	t_token	*cur;
 	t_token	*root;
 	size_t	idx;
-	size_t	paren_open;
 
 	idx = 0;
-	paren_open = 0;
 	cur = t_begin;
 	root = NULL;
 		while (cur && idx < len && cur->type != AND && cur->type != OR)
 		{
 			// printf("current token: %s\n", cur->name);
 			if (cur->type == PAREN_OPEN)
-			{
-				paren_open++;
-				while (paren_open)
-				{
-					cur = cur->next;
-					idx++;
-					if (cur->type == PAREN_OPEN)
-						paren_open++;
-					if (cur->type == PAREN_CLOSE)
-						paren_open--;
-				}
-			}
+				cur = ft_ignore_parenthesis(cur, &idx);
 			cur = cur->next;
 			idx++;
 			if (cur && idx < len && (cur->type == AND || cur->type == OR))
@@ -199,13 +203,7 @@ t_token	*ft_search_pipe(t_token *t_begin, size_t len,size_t *root_idx)
 		{
 			// printf("current token: %s\n", cur->name);
 			if (cur->type == PAREN_OPEN)
-			{
-				while (cur->type != PAREN_CLOSE)
-				{
-					cur = cur->next;
-					idx++;
-				}
-			}
+				cur = ft_ignore_parenthesis(cur, &idx);
 			cur = cur->next;
 			idx++;
 			if (cur && idx < len && cur->type == PIPE)
