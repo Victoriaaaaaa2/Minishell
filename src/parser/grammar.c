@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/08 17:36:22 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/10 15:51:17 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ t_redir	*ft_save_redir(t_data *data)
 	if (data->token->type == HEREDOC)
 	{
 		r->redir_type = R_HEREDOC;
-		write_temp(data->token->next->name); // need to do it even if syntax errors after so it
+		write_temp(data->token->next->name); // need to do it even if syntax errors after
 	}
 	data->token = data->token->next;
 	r->target = ft_strdup(data->token->name);
@@ -57,7 +57,6 @@ t_redir	*ft_save_redir(t_data *data)
 		error_exit("ft_new_redirection: redir->target malloc failed", data);
 	return (r);
 }
-
 
 void	ft_handle_syntax_error(t_data *data)
 {
