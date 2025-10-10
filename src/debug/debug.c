@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/09 13:13:43 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/10 11:06:16 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,21 @@ const char	*token_type_to_str(t_token_type type)
 		return ("PAREN_CLOSE");
 	default:
 		return ("UNKNOWN");
+	}
+}
+
+const char	*ast_type_to_str(t_token_type type)
+{
+	switch (type)
+	{
+	case NODE_AND:
+		return ("NODE_AND");
+	case NODE_OR:
+		return ("NODE_OR");
+	case NODE_PIPE:
+		return ("NODE_PIPE");
+	case COMMAND:
+		return ("COMMAND");
 	}
 }
 
@@ -129,25 +144,59 @@ void print_ast(t_ast *n,int d){
     }
 }
 
-void	ft_print_ast_simple(t_ast *root, size_t depth, size_t is_last_child, char *prefix_lines)
+size_t	ft_get_nb_childs_left(t_ast	*root)
 {
+	size_t	res;
 
+	res = 0;
+	if (root->type == COMMAND)
+		return (0);
+	while (root->type != COMMAND)
+	{
+		root = root->u_ast.s_op.left;
+		res++;
+	}
+	return (res);
+}
 
+void	ft_print_ast_simple(t_ast *root, size_t depth)
+{
+	size_t	nb_childs_left;
+	size_t	blank_width;
+	size_t	i;
+
+	//writing blanks before the root node
+	blank_width = 4;
+	nb_childs_left = ft_get_nb_childs_left(root);
+	printf("node type ")
+	i = nb_childs_left * blank_width;
+	write(1, " ", i);
+	write(1, "\n", 1);
+	//writing the root node
 	if (root->type == COMMAND) //base case
 	{
-		printf("COMMAND\n");
+		printf("COMMAND");
 		printf("%s\n", root->u_ast.cmd.argv[0]);
 		return ;
 	}
 	else
 	{
 		if (root->type == NODE_AND)
-			printf("AND\n");
+			printf("AND");
 		else if (root->type == NODE_OR)
-			printf("OR\n");
+			printf("OR");
 		else if (root->type == NODE_PIPE)
-			printf("PIPE\n");
-
+			printf("PIPE");
+		//writing the links between the nodes (branches between levels)
+		i = (blank_width / 2 * nb_childs_left) + (blank_width * depth);
+		write(1, " ", i);
+		write(1, "/", 1);
+		write(1, " ", blank_width);
+		write(1, "\\", 1);
+		write(1, "\n", 1);
+		//recursive call
+		ft_print_ast_simple(root->u_ast.s_op.left, depth + 1);
+		ft_print_ast_simple(root->u_ast.s_op.right, depth + 1);
 	}
 }
 
@@ -164,7 +213,8 @@ int	main(void)
 		if (!line)
 			break ;
 		ast = parser(line);
-		print_ast(ast, 0);
+		// print_ast(ast, 0);
+		ft_print_ast_simple(ast, 0);
 		free(line);
 	}
 	return (0);
