@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:40:57 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/09 18:52:43 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/10 13:17:25 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	ft_is_number(char *s)
 	return (1);
 }
 
-int	exit(int argc, char **argv)
+int	ft_exit(int argc, char **argv)
 {
 	if (argc != 2)
 	{
@@ -36,5 +36,5 @@ int	exit(int argc, char **argv)
 		return (255);
 	}
 	else
-		return (ft_atoi(argv[1]));
+		exit(ft_atoi(argv[1]));
 }

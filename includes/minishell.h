@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/09 18:38:43 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/10 13:30:24 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,9 +132,14 @@ typedef struct s_data
 typedef int					(*t_builtin_func)(char **);
 
 /* ---------- Builtins ---------- */
-int							mysh_cd(char **args);
-int							mysh_help(char **builtin_cmd);
-int							mysh_exit(char **args);
+int							ft_echo(char **argv);
+int							ft_cd(int argc, char **argv, t_list *envp_list, t_data *data);
+// int							mysh_help(char **builtin_cmd);
+int							ft_pwd(char **argv, t_list *envp_list);
+int							ft_export(char **argv, t_list *envp_list, t_data *data);
+int							ft_unset(char **argv, t_list *envp_list);
+int							ft_env(t_list *envp);
+int							ft_exit(int argc, char **argv);
 // int							mysh_execute(char **args, char **envp);
 // void						execute(char **cmd_args, char **envp);
 

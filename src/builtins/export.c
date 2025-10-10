@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 14:06:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/09 15:45:38 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/10 13:29:40 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ void	add_env(t_list *envp_list, char *key, char *value, t_data *data)
 	ft_lstadd_back(&envp_list, new);
 }
 
-int	export(char **argv, t_list *envp_list, t_data *data)
+int	ft_export(char **argv, t_list *envp_list, t_data *data)
 {
 	int		i;
 	char	*key;

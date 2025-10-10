@@ -6,13 +6,13 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 15:23:12 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/08 15:24:49 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/10 13:30:10 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	env(t_list *envp)
+int	ft_env(t_list *envp)
 {
 	t_list	*current;
 

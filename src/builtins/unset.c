@@ -6,13 +6,13 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 17:21:21 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/09 18:40:19 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/10 13:29:54 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	unset(char **argv, t_list *envp_list)
+int	ft_unset(char **argv, t_list *envp_list)
 {
 	t_list	*current;
 	char	*key;

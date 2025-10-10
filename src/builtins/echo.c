@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 12:07:38 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/08 14:08:02 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/10 13:28:13 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	is_option_n(char *arg)
 	return (0);
 }
 
-int	echo(char **argv)
+int	ft_echo(char **argv)
 {
 	int	i;
 
