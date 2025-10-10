@@ -6,9 +6,11 @@
 #    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/10/08 17:24:06 by bkaras-g         ###   ########.fr        #
+#    Updated: 2025/10/10 13:59:53 by bkaras-g         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
+
+.SILENT:
 
 NAME = minishell
 
@@ -58,20 +60,22 @@ all: $(LIBFT) $(NAME)
 
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) -o $(NAME) $(OBJ) $(LIBFT) $(INC) $(GNU_FLAGS)
+	@echo  "Mandatory part compilation ok"
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(LIBFT):
-	make -C $(LIBFT_DIR)
+	make -C $(LIBFT_DIR) 1>/dev/null
 
 clean:
 	rm -rf $(OBJ) $(DEP)
-	make clean -C $(LIBFT_DIR)
+	make clean -C $(LIBFT_DIR) 1>/dev/null
+	@echo  "Clean done"
 
 fclean: clean
 	rm -rf $(NAME)
-	make fclean -C $(LIBFT_DIR)
+	make fclean -C $(LIBFT_DIR) 1>/dev/null
 
 re: fclean all
 
