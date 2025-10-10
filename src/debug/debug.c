@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/10 11:38:55 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/10 13:29:54 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -165,12 +165,19 @@ size_t	ft_nb_nodes_per_depth(t_ast *root, size_t depth)
 	size_t	res;
 
 	i = 0;
+	res = 0;
+	(void)root;
 	while (i < depth)
 	{
 
 	}
+	return (res);
 }
-
+/*
+* function not finished: handling of line printing to improve (need to print all
+* the nodes before printing a newline), blanks printing to modify (need to use
+* the total depth of the tree and not the nb of childs at the far left side of the tree)
+*/
 void	ft_print_ast_simple(t_ast *main_root, t_ast *cur_root, size_t depth, size_t nb_nodes_printed)
 {
 	size_t	nb_childs_left;
@@ -238,7 +245,7 @@ int	main(void)
 		if (!line)
 			break ;
 		ast = parser(line);
-		// print_ast(ast, 0);
+		print_ast(ast, 0);
 		// ft_print_ast_simple(ast, 0);
 		free(line);
 	}
