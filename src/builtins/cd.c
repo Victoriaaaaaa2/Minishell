@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/10 13:26:59 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/10 14:45:57 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,23 @@
 // 	}
 // 	return (1);//wrong exit code
 // }
+
+// void	ft_update_path(char *path, t_list *envp_list)
+// {
+// 	int		i;
+// 	char	*tmp;
+// 	char	*res;
+
+// 	i = 0;
+// 	while (path[i])
+// 	{
+// 		if (path[i] == '.' && path[i + 1] != '.')
+// 		{
+// 			tmp = 
+// 		}
+// 	}
+// }
+
 
 void	ft_update_pwd(t_list *envp_list, t_data *data)
 {
@@ -71,6 +88,7 @@ int	ft_cd(int argc, char **argv, t_list *envp_list, t_data *data)
 	}
 	else
 	{
+		// ft_update_path(argv[1]);
 		if (chdir(argv[1]))
 		{
 			ft_putstr_fd(argv[1], 2);

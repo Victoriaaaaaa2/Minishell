@@ -6,13 +6,13 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 14:51:39 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/10 13:28:26 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/10 16:46:10 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	ft_pwd(char **argv, t_list *envp_list)
+int	ft_pwd(char **argv)
 {
 	char	*cwd;
 	

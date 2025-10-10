@@ -6,113 +6,63 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/07 18:37:20 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/10 18:02:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-void	free_split(char **cmd_args)
+int	is_builtin(char *s)
 {
-	int	i;
-
-	i = 0;
-	if (!cmd_args)
-		return ;
-	while (cmd_args && cmd_args[i])
-	{
-		free(cmd_args[i]);
-		i++;
-	}
-	free(cmd_args);
+	if (!ft_strncmp(s, "echo", 5))
+		return (1);
+	if (!ft_strncmp(s, "cd", 3))
+		return (1);
+	if (!ft_strncmp(s, "pwd", 4))
+		return (1);
+	if (!ft_strncmp(s, "export", 7))
+		return (1);
+	if (!ft_strncmp(s, "unset", 6))
+		return (1);
+	if (!ft_strncmp(s, "env", 4))
+		return (1);
+	if (!ft_strncmp(s, "exit", 5))
+		return (1);
+	return (0);
 }
 
-char	**get_paths(char **envp)
+int	exec_builtin(t_ast *ast, t_data *data, t_list *envp_list)
 {
-	char	**paths;
-	char	*path_env;
-	int		i;
+	int		 argc;
+	char	**argv;
 
-	paths = NULL;
-	path_env = NULL;
-	i = 0;
-	while (envp[i])
-	{
-		if (ft_strncmp(envp[i], "PATH=", 5) == 0)
-		{
-			path_env = envp[i] + 5;
-			break ;
-		}
-		i++;
-	}
-	if (!path_env)
-		return (NULL);
-	paths = ft_split(path_env, ':');
-	return (paths);
+	argc = ast->u_ast.cmd.argc;
+	argv = ast->u_ast.cmd.argv;
+	if (!ft_strncmp(argv[0], "echo", 5))
+		return (ft_echo(argv));
+	if (!ft_strncmp(argv[0], "cd", 3))
+		return (ft_cd(argc, argv, envp_list, data));
+	if (!ft_strncmp(argv[0], "pwd", 4))
+		return (ft_pwd(argv));
+	if (!ft_strncmp(argv[0], "export", 7))
+		return (ft_export(argv, envp_list, data));
+	if (!ft_strncmp(argv[0], "unset", 6))
+		return (ft_unset(argv, envp_list));
+	if (!ft_strncmp(argv[0], "env", 4))
+		return (ft_env(envp_list));
+	if (!ft_strncmp(argv[0], "exit", 5))
+		return (ft_exit(argc, argv));
+	return (0);
 }
 
-char	*get_complete_path(char *cmd, char **envp)
-{
-	char	**paths;
-	char	*cmd_path;
-	char	*temp;
-	int		i;
-
-	paths = get_paths(envp);
-	if (!paths)
-		return (NULL);
-	i = 0;
-	while (paths[i])
-	{
-		temp = ft_strjoin(paths[i], "/");
-		cmd_path = ft_strjoin(temp, cmd);
-		free(temp);
-		if (access(cmd_path, X_OK) == 0)
-			return (free_split(paths), cmd_path);
-		free(cmd_path);
-		i++;
-	}
-	return (free_split(paths), NULL);
-}
-
-char	*get_cmd_path(char *cmd, char **envp)
-{
-	if (cmd[0] == '/' || (cmd[0] == '.' && cmd[1] == '/'))
-    {
-        if (access(cmd, X_OK) == 0)
-            return (ft_strdup(cmd));
-        else
-            return (NULL);
-    }
-	else
-		return (get_complete_path(cmd, envp));
-}
-
-void	execute(char **cmd_args, char **envp)
-{
-	char	*cmd_path;
-
-	cmd_path = get_cmd_path(cmd_args[0], envp);
-	if (!cmd_path)
-	{
-		free_split(cmd_args);
-		exit(127);
-	}
-	execve(cmd_path, cmd_args, envp);
-	free_split(cmd_args);
-	free(cmd_path);
-	printf("execve failed\n");
-	exit(1);
-}
-
-int	exec_cmd(t_ast *ast, t_data *data, char **envp)
+int	exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	pid_t	pid;
-	int		status;
 
-	status = 0;
 	if (!ast || !ast->u_ast.cmd.argv || !ast->u_ast.cmd.argv[0])
 		return (1);
+	if (is_builtin(ast->u_ast.cmd.argv[0]))
+		return (exec_builtin(ast, data, envp_list));
 	pid = fork();
 	if (pid == -1)
 		error_exit("fork\n", data);
@@ -139,10 +89,10 @@ int	exec_cmd(t_ast *ast, t_data *data, char **envp)
 			}
 			close(ast->u_ast.cmd.outfile);
 		}
-		execute(ast->u_ast.cmd.argv, envp);
+		execute(ast->u_ast.cmd.argv, envp_list, data);
 	}
 	else
-		waitpid(pid, &status, 0);
-	return (WEXITSTATUS(status));
+		waitpid(pid, &g_exit_status, 0);
+	return (WEXITSTATUS(g_exit_status));
 }
 

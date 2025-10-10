@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/07 17:06:03 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/10 16:27:21 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,29 +48,29 @@ pid_t	fork_and_check(int *pipefd, t_data *data)
 	return (pid);
 }
 
-int	multi_wait(pid_t pid)
-{
-	int		status;
-	int		last_status;
-	pid_t	ret;
+// int	multi_wait(pid_t pid)
+// {
+// 	int		status;
+// 	int		last_status;
+// 	pid_t	ret;
 
-	last_status = EXIT_FAILURE;
-	ret = waitpid(-1, &status, 0);
-	while (ret > 0)
-	{
-		if (ret == pid)
-		{
-			if (WIFEXITED(status))
-				last_status = WEXITSTATUS(status);
-			else if (WIFSIGNALED(status))
-				last_status = 128 + WTERMSIG(status);
-		}
-		ret = waitpid(-1, &status, 0);
-	}
-	return (last_status);
-}
+// 	last_status = EXIT_FAILURE;
+// 	ret = waitpid(-1, &status, 0);
+// 	while (ret > 0)
+// 	{
+// 		if (ret == pid)
+// 		{
+// 			if (WIFEXITED(status))
+// 				last_status = WEXITSTATUS(status);
+// 			else if (WIFSIGNALED(status))
+// 				last_status = 128 + WTERMSIG(status);
+// 		}
+// 		ret = waitpid(-1, &status, 0);
+// 	}
+// 	return (last_status);
+// }
 
-int	exec_pipe(t_ast *ast, t_data *data, char **envp)
+int	exec_pipe(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	int		pipefd[2];
 	pid_t	left_pid;
@@ -86,7 +86,7 @@ int	exec_pipe(t_ast *ast, t_data *data, char **envp)
 			error_exit("dup2 pipe write\n", data);
 		}
 		close_fds(pipefd[0], pipefd[1]);
-		status = exec(ast->u_ast.s_op.left, data, envp);
+		status = exec(ast->u_ast.s_op.left, data, envp_list);
 		exit(status);
 	}
 	right_pid = fork_and_check(pipefd, data);
@@ -98,7 +98,7 @@ int	exec_pipe(t_ast *ast, t_data *data, char **envp)
 			error_exit("dup2 pipe read\n", data);
 		}
 		close_fds(pipefd[0], pipefd[1]);
-		status = exec(ast->u_ast.s_op.right, data, envp);
+		status = exec(ast->u_ast.s_op.right, data, envp_list);
 		exit(status);
 	}
 	close_fds(pipefd[0], pipefd[1]);

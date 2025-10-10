@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/10 13:30:24 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/10 18:09:24 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@
 # include <sys/types.h>
 # include <sys/wait.h>
 # include <unistd.h>
+
+extern int	g_exit_status;
 
 typedef enum e_token_type
 {
@@ -135,13 +137,19 @@ typedef int					(*t_builtin_func)(char **);
 int							ft_echo(char **argv);
 int							ft_cd(int argc, char **argv, t_list *envp_list, t_data *data);
 // int							mysh_help(char **builtin_cmd);
-int							ft_pwd(char **argv, t_list *envp_list);
+int							ft_pwd(char **argv);
 int							ft_export(char **argv, t_list *envp_list, t_data *data);
 int							ft_unset(char **argv, t_list *envp_list);
 int							ft_env(t_list *envp);
 int							ft_exit(int argc, char **argv);
 // int							mysh_execute(char **args, char **envp);
 // void						execute(char **cmd_args, char **envp);
+
+/* ---------- Export_utils ---------- */
+void						ft_list_sort(t_list **begin_list, int (*cmp)());
+int							ft_cmp(void *a, void *b);
+int							print_sorted_env(t_list *envp_list);
+int							is_valid_identifier(char *s);
 
 /* ---------- Cleanup_exit ---------- */
 void						ft_lstclear_part(t_list **part_begin);
@@ -212,22 +220,20 @@ void						write_temp(char *delim, t_data *data);
 
 /* ---------- Exec_pipe ---------- */
 void						close_fds(int fd_in, int fd_out);
-int							exec_pipe(t_ast *ast, t_data *data, char **envp);
+int							exec_pipe(t_ast *ast, t_data *data, t_list *envp_list);
 
 /* ---------- Exec_cmd ---------- */
-int							exec_cmd(t_ast *ast, t_data *data, char **envp);
+char						**list_to_array(t_list *envp_list, t_data *data);
+void						execute(char **cmd_args, t_list *envp_list, t_data *data);
+int							exec_cmd(t_ast *ast, t_data *data, t_list *envp_list);
 
 /* ---------- Redirection ---------- */
 void						open_infile(t_ast *cmd, t_data *data);
 void						open_outfile(t_ast *cmd, t_data *data);
 
 /* ---------- Exec ---------- */
-int							exec(t_ast *ast, t_data *data, char **envp);
+int							exec(t_ast *ast, t_data *data, t_list *envp_list);
 
-/* ---------- Export_utils ---------- */
-void						ft_list_sort(t_list **begin_list, int (*cmp)());
-int							ft_cmp(void *a, void *b);
-int							print_sorted_env(t_list *envp_list);
-int							is_valid_identifier(char *s);
+
 
 #endif

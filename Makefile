@@ -6,7 +6,7 @@
 #    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/10/07 18:23:02 by zhwu             ###   ########.fr        #
+#    Updated: 2025/10/10 18:07:15 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -50,9 +50,30 @@ SRC = src/main/main.c\
 	src/utils/cleanup_exit.c\
 	src/exec/exec_heredoc.c\
 	src/exec/exec.c\
+	src/exec/list_to_array.c\
 	src/exec/exec_cmd.c\
 	src/exec/exec_pipe.c\
-	src/exec/redirection.c
+	src/exec/redirection.c\
+	src/exec/exec_utils.c\
+	src/builtins/echo.c\
+	src/builtins/cd.c\
+	src/builtins/pwd.c\
+	src/builtins/export.c\
+	src/builtins/export_utils.c\
+	src/builtins/unset.c\
+	src/builtins/env.c\
+	src/builtins/exit.c\
+	src/signals/global.c
+
+
+# int							ft_echo(char **argv);
+# int							ft_cd(int argc, char **argv, t_list *envp_list, t_data *data);
+# // int							mysh_help(char **builtin_cmd);
+# int							ft_pwd(char **argv, t_list *envp_list);
+# int							ft_export(char **argv, t_list *envp_list, t_data *data);
+# int							ft_unset(char **argv, t_list *envp_list);
+# int							ft_env(t_list *envp);
+# int							ft_exit(int argc, char **argv);
 
 OBJ = $(SRC:.c=.o)
 

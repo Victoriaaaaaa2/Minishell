@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 14:06:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/10 13:29:40 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/10 16:48:04 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ char	*get_key(char *s, t_data *data)
 	key = ft_substr(s, 0, key_len(s));
 	if (!key)
 		error_exit("malloc error key\n", data);
-		return (key);
+	return (key);
 }
 
 char	*get_value(char *s, t_data *data)
@@ -35,7 +35,6 @@ char	*get_value(char *s, t_data *data)
 int	update_env(t_list *envp_list, char *key, char *value)
 {
 	t_list	*current;
-	t_env	*env;
 	int		updated;
 	
 	current = envp_list;
