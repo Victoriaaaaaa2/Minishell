@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/10 18:02:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/12 18:13:42 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,44 @@ int	is_builtin(char *s)
 	return (0);
 }
 
-int	exec_builtin(t_ast *ast, t_data *data, t_list *envp_list)
+int	save_fds(int saved[2], t_data *data)
+{
+	saved[0] = dup(STDIN_FILENO);
+	saved[1] = dup(STDOUT_FILENO);
+	if (saved[0] == -1 || saved[1] == -1)
+	{
+		if (saved[0] != -1)
+			close(saved[0]);
+		if (saved[1] != -1)
+			close(saved[1]);
+		error_exit("dup\n", data);
+	}
+	return (0);
+}
+
+void	restore_fds(int saved[2], t_data *data)
+{
+	if (saved[0] != -1)
+	{
+		if (dup2(saved[0], STDIN_FILENO) == -1)
+		{
+			close_fds(saved[0], saved[1]);
+			error_exit("dup2 error\n", data);
+		}
+		close(saved[0]);
+	}
+	if (saved[1] != -1)
+	{
+		if (dup2(saved[1], STDOUT_FILENO) == -1)
+		{
+			close_fds(saved[0], saved[1]);
+			error_exit("dup2 error\n", data);
+		}
+		close(saved[1]);
+	}
+}
+
+int	run_builtin(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	int		 argc;
 	char	**argv;
@@ -55,6 +92,19 @@ int	exec_builtin(t_ast *ast, t_data *data, t_list *envp_list)
 	return (0);
 }
 
+int	exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list)
+{
+	int	saved[2];
+	int	status;
+
+	save_fds(saved, data);
+	open_infile(ast, data);
+	open_outfile(ast, data);
+	status = run_builtin(ast, data, envp_list);
+	restore_fds(saved, data);
+	return (status);
+}
+
 int	exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	pid_t	pid;
@@ -62,14 +112,13 @@ int	exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 	if (!ast || !ast->u_ast.cmd.argv || !ast->u_ast.cmd.argv[0])
 		return (1);
 	if (is_builtin(ast->u_ast.cmd.argv[0]))
-		return (exec_builtin(ast, data, envp_list));
+		return (exec_builtin_with_redirs(ast, data, envp_list));
 	pid = fork();
 	if (pid == -1)
 		error_exit("fork\n", data);
 	if (pid == 0)
 	{
 		open_infile(ast, data);
-		// ft_putchar_fd('a', 1);
 		open_outfile(ast, data);
 		if (ast->u_ast.cmd.infile != -1)
 		{

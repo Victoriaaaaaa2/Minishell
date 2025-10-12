@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/10 16:27:21 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/12 17:51:23 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,13 @@ pid_t	fork_and_check(int *pipefd, t_data *data)
 // 	return (last_status);
 // }
 
+void	exec_cmd_exec(t_ast *ast, t_data *data, t_list *envp_list)
+{
+	open_infile(ast, data);
+	open_outfile(ast, data);
+	execute(ast->u_ast.cmd.argv, envp_list, data);
+}
+
 int	exec_pipe(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	int		pipefd[2];
@@ -86,8 +93,13 @@ int	exec_pipe(t_ast *ast, t_data *data, t_list *envp_list)
 			error_exit("dup2 pipe write\n", data);
 		}
 		close_fds(pipefd[0], pipefd[1]);
-		status = exec(ast->u_ast.s_op.left, data, envp_list);
-		exit(status);
+		if (ast->u_ast.s_op.left->type == NODE_COMMAND)
+			exec_cmd_exec(ast->u_ast.s_op.left, data, envp_list);
+		else
+		{
+			status = exec(ast->u_ast.s_op.left, data, envp_list);
+			exit(status);
+		}
 	}
 	right_pid = fork_and_check(pipefd, data);
 	if (right_pid == 0)
@@ -98,8 +110,13 @@ int	exec_pipe(t_ast *ast, t_data *data, t_list *envp_list)
 			error_exit("dup2 pipe read\n", data);
 		}
 		close_fds(pipefd[0], pipefd[1]);
-		status = exec(ast->u_ast.s_op.right, data, envp_list);
-		exit(status);
+		if (ast->u_ast.s_op.right->type == NODE_COMMAND)
+			exec_cmd_exec(ast->u_ast.s_op.right, data, envp_list);
+		else
+		{
+			status = exec(ast->u_ast.s_op.right, data, envp_list);
+			exit(status);
+		}
 	}
 	close_fds(pipefd[0], pipefd[1]);
 	waitpid(left_pid, NULL, 0);
