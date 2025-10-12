@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/10 18:09:24 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/12 20:59:42 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,8 @@ typedef struct s_redir
 {
 	char					*target;
 	t_redir_type			redir_type;
-	int heredoc_fd; // generalize to fd ?
+	int						near_newline;
+	// int heredoc_fd; // generalize to fd ?
 	// to save the file descriptor for the infiles and outfiles too
 	int						to_expand;
 }							t_redir;
