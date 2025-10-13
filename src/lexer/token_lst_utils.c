@@ -12,6 +12,35 @@
 
 #include "../../includes/minishell.h"
 
+static int     ft_word_len(t_data *data)
+{
+    int len;
+
+    len = 0;
+	while (data->line[data->cur + len] && !is_meta_char(data->line[data->cur + len]))
+	{
+		if (data->line[data->cur + len] == '\'')
+		{
+			len++;
+			while(data->line[data->cur + len] && data->line[data->cur + len] != '\'')
+				len++;
+			if (!data->line[data->cur + len])
+				error_exit("single quote not closed", data);
+		}
+		if (data->line[data->cur + len] == '"')
+		{
+			len++;
+			while(data->line[data->cur + len] && data->line[data->cur + len] != '"')
+				len++;
+			// printf("%s\n", data->line + len);
+			if (!data->line[data->cur + len])
+				error_exit("double quote not closed", data);
+		}
+		len++;
+	}
+    return (len);
+}
+
 void	ft_lstadd_back_token(t_token **lst, t_token *new)
 {
 	t_token	*current;
@@ -75,33 +104,6 @@ t_token	*ft_new_metachar_token(t_data *data)
 	return (token);
 }
 
-char	*ft_partjoin(t_data *data)
-{
-	char	*string;
-	char	*tmp;
-	t_list	*current;
-
-	tmp = NULL;
-	string = malloc(sizeof(char));
-	if (!string)
-		error_exit("ft_new_word_token: string malloc error\n", data);
-	string[0] = '\0';
-	current = data->part_begin;
-	while (current)
-	{
-		tmp = ft_strjoin(string, ((t_part *)(current->content))->str);
-		if (!tmp)
-		{
-			free(string);
-			error_exit("strjoin error\n", data);
-		}
-		free(string);
-		string = tmp;
-		current = current->next;
-	}
-	return (string);
-}
-
 t_token	*ft_new_word_token(t_data *data)
 {
 	t_token	*token;
@@ -109,7 +111,8 @@ t_token	*ft_new_word_token(t_data *data)
 	token = (t_token *)malloc(sizeof(t_token));
 	if (!token)
 		error_exit("token malloc\n", data);
-	token->name = ft_partjoin(data);
+	token->name = ft_substr(data->line, data->cur, ft_word_len(data));
+	data->cur += ft_word_len(data);
 	token->part_begin = data->part_begin;
 	data->part_begin = NULL;
 	token->type = WORD;

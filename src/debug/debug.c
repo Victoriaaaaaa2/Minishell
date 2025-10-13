@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/13 16:24:59 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/13 18:41:34 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -235,7 +235,8 @@ void	ft_print_ast_simple(t_ast *main_root, t_ast *cur_root, size_t depth, size_t
 int	main(void)
 {
 	char	*line;
-	t_ast	*ast;
+	// t_ast	*ast;
+	t_data	data;
 
 	while (1)
 	{
@@ -244,7 +245,9 @@ int	main(void)
 			add_history(line);
 		if (!line)
 			break ;
-		ast = parser(line);
+		// ast = parser(line);
+		data = lexer(line);
+		ft_print_token_list(data.token_begin);
 		// print_ast(ast, 0);
 		// ft_print_ast_simple(ast, 0);
 		free(line);

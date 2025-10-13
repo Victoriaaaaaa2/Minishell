@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/13 18:21:08 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/13 18:31:11 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,4 +101,31 @@ t_data	lexer(char *line)
 			create_token_operator(&data);
     }
     return (data);
+}
+
+char	*ft_partjoin(t_data *data)
+{
+	char	*string;
+	char	*tmp;
+	t_list	*current;
+
+	tmp = NULL;
+	string = malloc(sizeof(char));
+	if (!string)
+		error_exit("ft_new_word_token: string malloc error\n", data);
+	string[0] = '\0';
+	current = data->part_begin;
+	while (current)
+	{
+		tmp = ft_strjoin(string, ((t_part *)(current->content))->str);
+		if (!tmp)
+		{
+			free(string);
+			error_exit("strjoin error\n", data);
+		}
+		free(string);
+		string = tmp;
+		current = current->next;
+	}
+	return (string);
 }

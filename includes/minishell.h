@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/13 17:35:32 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/13 18:39:19 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -155,11 +155,6 @@ void						init_data(t_data *data, char *line);
 int							is_meta_char(char c);
 int							is_control_operator(char c);
 int							is_valid_char(char c);
-
-/* ---------- Tokens ---------- */
-void						ft_create_part(t_data *data);
-void						create_word(t_data *data);
-void						create_token_operator(t_data *data);
 
 /* ---------- Parser_lst_utils ---------- */
 t_ast						*ft_init_cmd_node(t_data *data);
