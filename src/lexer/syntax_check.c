@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 16:47:22 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/10 18:15:39 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/13 15:02:20 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,21 +28,18 @@ int		ft_is_pipe_and_or(t_token *token)
 		return (0);
 }
 
-void	ft_save_heredoc(size_t idx, size_t **tab)
+void	ft_save_heredoc(char *str, char ***res)
 {
 	size_t	*new_tab;
 
 
 }
-
+//check also if pipe/and/or after PAREN_OPEN and before PAREN_CLOSE
 void	ft_check_syntax(t_list *token)
 {
-	size_t	*heredoc_mask;
 	size_t	i;
+	t_list	*heredocs; //caster le content en char*
 
-	heredoc_mask = calloc(ft_lstsize(token), sizeof(int));
-	if (!heredoc_mask)
-		error_exit("ft_check_syntax: malloc error");
 	i = 0;
 	if (!token)
 		return ;
@@ -63,18 +60,23 @@ void	ft_check_syntax(t_list *token)
 		{
 			if (token->next == NULL)
 				ft_handle_heredocs_and_exit();
-			if (((t_token *)(token->content))->type == HEREDOC && token->next->type == WORD)
+			if (((t_token *)(token->content))->type == HEREDOC && ((t_token *)(token->next->content))->type == WORD)
 			{
-				ft_save_heredoc();
 				token = token->next;
+				ft_save_heredoc(((t_token *)(token->content))->name);
 				continue;
 			}
 			token = token->next;
-			if (token->type != WORD)
+			if (((t_token *)(token->content))->type != WORD)
 			{
-				ft_print_syntax_error(token->name);
+				ft_print_syntax_error(((t_token *)(token->content))->name);
 				ft_handle_heredocs_and_exit();
 			}
+		}
+		if (((t_token *)(token->content))->type == WORD && token->next && ((t_token *)(token->next->content))->type == PAREN_OPEN)
+		{
+			ft_print_syntax_error(((t_token *)(token->next->content))->name);
+			ft_handle_heredocs_and_exit();
 		}
 		token = token->next;
 	}
