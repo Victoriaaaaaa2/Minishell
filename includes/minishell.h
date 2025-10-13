@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/10 13:58:04 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/13 16:15:34 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,8 +96,8 @@ typedef struct s_cmd
 	int						is_builtin;
 }							t_cmd;
 /*
-* before freeing
-*/
+ * before freeing
+ */
 typedef struct s_ast
 {
 	t_node_type				type;
@@ -162,7 +162,6 @@ void						create_word(t_data *data);
 void						create_token_operator(t_data *data);
 
 /* ---------- Parser_lst_utils ---------- */
-// t_ast						*new_cmd_node(char **argv, t_redir *redirs, t_data *data);
 t_ast						*ft_init_cmd_node(t_data *data);
 t_ast						*new_op_node(t_node_type type, t_ast *left,
 								t_ast *right, t_data *data);
@@ -185,19 +184,23 @@ int							ft_is_a_redir(t_token *token);
 int							ft_is_a_redir_in(t_token *token);
 int							ft_is_a_redir_out(t_token *token);
 int							count_argc(t_data *data);
+void						ft_check_syntax(t_data *data, t_token *token);
 t_ast						*parser(char *line);
 
-t_token						*ft_search_and_or_root(t_token *t_begin, size_t len, size_t *root_idx);
-t_token						*ft_search_pipe(t_token *t_begin, size_t len,size_t *root_idx);
-t_ast						*ft_parse_and_or(t_data *data, t_token *t_begin, size_t len);
-t_ast						*ft_parse_pipe(t_data *data, t_token *t_begin, size_t len);
-t_ast						*ft_parse_cmd(t_data *data, t_token *cmd_begin, size_t len);
+t_token						*ft_search_and_or_root(t_token *t_begin, size_t len,
+								size_t *root_idx);
+t_token						*ft_search_pipe(t_token *t_begin, size_t len,
+								size_t *root_idx);
+t_ast						*ft_parse_and_or(t_data *data, t_token *t_begin,
+								size_t len);
+t_ast						*ft_parse_pipe(t_data *data, t_token *t_begin,
+								size_t len);
+t_ast						*ft_parse_cmd(t_data *data, t_token *cmd_begin,
+								size_t len);
 
 t_data						lexer(char *line);
 
 /* ---------- Exec_heredoc ---------- */
-int	write_temp(char *delim);
-
-
+int							write_temp(char *delim);
 
 #endif

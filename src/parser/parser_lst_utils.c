@@ -6,30 +6,11 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 20:26:47 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/08 10:40:08 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/13 16:12:29 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-
-// t_ast *new_cmd_node(char **argv, t_redir *redirs, t_data *data)
-// {
-//     t_ast	*node;
-
-// 	node = malloc(sizeof(t_ast));
-//     if (!node)
-// 		error_exit("cmd node creation failed\n", data);
-//     node->type = COMMAND;
-//     node->u_ast.cmd.argv = argv;
-//     node->u_ast.cmd.redirs = redirs;
-//     node->u_ast.cmd.path = NULL;
-//     node->u_ast.cmd.pid = -1;
-//     node->u_ast.cmd.infile = STDIN_FILENO;
-//     node->u_ast.cmd.outfile = STDOUT_FILENO;
-//     node->u_ast.cmd.to_expand = 1;
-//     node->u_ast.cmd.is_builtin = 0;
-//     return node;
-// }
 
 t_ast *ft_init_cmd_node(t_data *data)
 {

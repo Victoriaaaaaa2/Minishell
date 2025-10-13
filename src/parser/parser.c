@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 16:14:06 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/08 17:42:20 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/13 16:07:05 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,13 +78,15 @@ t_ast	*parser(char *line)
 	len = 0;
 	data = lexer(line);
 	data.token = data.token_begin;
-	while (data.token)
-	{
-		data.token = data.token->next;
-		len++;
-	}
-	data.token = data.token_begin;
-	data.ast = ft_parse_and_or(&data, data.token, len);
+	ft_check_syntax(&data, data.token);
+	// while (data.token)
+	// {
+	// 	data.token = data.token->next;
+	// 	len++;
+	// }
+	// data.token = data.token_begin;
+	// data.ast = ft_parse_and_or(&data, data.token, len);
+	data.ast = NULL;
 	return (data.ast);
 }
 
