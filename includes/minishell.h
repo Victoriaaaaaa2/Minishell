@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 14:26:02 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 14:50:27 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,15 +20,15 @@
 # include <fcntl.h>
 # include <readline/history.h>
 # include <readline/readline.h>
+# include <signal.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
 # include <sys/types.h>
 # include <sys/wait.h>
 # include <unistd.h>
-# include <signal.h>
 
-extern int	g_exit_status;
+extern int					g_exit_status;
 
 typedef enum e_token_type
 {
@@ -139,10 +139,12 @@ typedef int					(*t_builtin_func)(char **);
 
 /* ---------- Builtins ---------- */
 int							ft_echo(char **argv);
-int							ft_cd(int argc, char **argv, t_list *envp_list, t_data *data);
+int							ft_cd(int argc, char **argv, t_list *envp_list,
+								t_data *data);
 // int							mysh_help(char **builtin_cmd);
 int							ft_pwd(char **argv);
-int							ft_export(char **argv, t_list *envp_list, t_data *data);
+int							ft_export(char **argv, t_list *envp_list,
+								t_data *data);
 int							ft_unset(char **argv, t_list *envp_list);
 int							ft_env(t_list *envp);
 int							ft_exit(int argc, char **argv);
@@ -158,9 +160,9 @@ int							is_valid_identifier(char *s);
 /* ---------- Cleanup_exit ---------- */
 void						ft_lstclear_part(t_list **part_begin);
 void						ft_lstclear_token(t_token **token_list);
-void 						ft_free_env(void *content);
+void						ft_free_env(void *content);
 void						error_exit(char *msg, t_data *data);
-void						clean_up(t_data *data);
+void						ft_clean_up(t_data *data);
 // char				**mysh_split_line(char *line);
 
 /* ---------- Debug ---------- */
@@ -194,13 +196,7 @@ t_ast						*new_op_node(t_node_type type, t_ast *left,
 // void						add_redir(t_redir **redir, t_redir *new);
 
 /* ---------- Grammar ---------- */
-t_ast						*group(t_data *data);
 t_ast						*cmd_node_ast(t_data *data);
-
-/* ---------- Ast_builder ---------- */
-t_ast						*parse_and_or(t_data *data);
-t_ast						*parse_pipeline(t_data *data);
-t_ast						*parse_command(t_data *data);
 
 /* ---------- Parser ---------- */
 int							ft_is_token_control_operator(t_token *token);
@@ -208,7 +204,15 @@ int							ft_is_a_redir(t_token *token);
 int							ft_is_a_redir_in(t_token *token);
 int							ft_is_a_redir_out(t_token *token);
 int							count_argc(t_data *data);
+
 void						ft_check_syntax(t_data *data, t_token *token);
+void						ft_print_syntax_error(char *token_name);
+void						ft_save_heredoc(t_data *data, char *str,
+								t_list **heredocs);
+void						ft_get_heredoc(char *delim);
+void						ft_handle_syntax_error(t_data *data,
+								t_list *heredocs, t_token *err_token);
+
 t_ast						*parser(char *line, t_data *data);
 
 t_token						*ft_search_and_or_root(t_token *t_begin, size_t len,
@@ -227,12 +231,15 @@ void						write_temp(char *delim, t_data *data);
 
 /* ---------- Exec_pipe ---------- */
 void						close_fds(int fd_in, int fd_out);
-int							exec_pipe(t_ast *ast, t_data *data, t_list *envp_list);
+int							exec_pipe(t_ast *ast, t_data *data,
+								t_list *envp_list);
 
 /* ---------- Exec_cmd ---------- */
 char						**list_to_array(t_list *envp_list, t_data *data);
-void						execute(char **cmd_args, t_list *envp_list, t_data *data);
-int							exec_cmd(t_ast *ast, t_data *data, t_list *envp_list);
+void						execute(char **cmd_args, t_list *envp_list,
+								t_data *data);
+int							exec_cmd(t_ast *ast, t_data *data,
+								t_list *envp_list);
 
 /* ---------- Redirection ---------- */
 void						open_infile(t_ast *cmd, t_data *data);
@@ -240,7 +247,5 @@ void						open_outfile(t_ast *cmd, t_data *data);
 
 /* ---------- Exec ---------- */
 int							exec(t_ast *ast, t_data *data, t_list *envp_list);
-
-
 
 #endif

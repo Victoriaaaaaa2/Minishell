@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 14:31:52 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 14:40:30 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,7 +129,7 @@ void	error_exit(char *msg, t_data *data)
 	//for example for a multipipe --> exit code of the last cmd of the input line
 }
 
-void	clean_up(t_data *data)
+void	ft_clean_up(t_data *data)
 {
 	if (data->part_begin)
 		ft_lstclear_part(&data->part_begin);

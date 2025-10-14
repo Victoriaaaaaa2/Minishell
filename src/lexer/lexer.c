@@ -45,7 +45,7 @@ void	lexer(char *line, t_data *data)
         if (data->line[data->cur] && !is_meta_char(data->line[data->cur]))
 		{
 			if (create_word(data) == -1)
-				return ; //implement cleanup
+				return (ft_clean_up(data));
 		}
 		else if (data->line[data->cur] && data->line[data->cur] != ' ')
 			create_token_operator(data);

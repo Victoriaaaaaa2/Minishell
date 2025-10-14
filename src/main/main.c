@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/10 17:59:44 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/14 14:40:30 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,7 @@ int	main(int argc, char **argv, char **envp)
 		init_envp_list(envp, &data);
 		parser(&data);
 		g_exit_status = exec(data.ast, &data, data.envp_list);
-		clean_up(&data);
+		ft_clean_up(&data);
 	}
 	rl_clear_history();
 	return (g_exit_status);
