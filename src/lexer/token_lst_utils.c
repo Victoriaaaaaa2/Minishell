@@ -25,7 +25,7 @@ static int     ft_word_len(t_data *data)
 			while(data->line[data->cur + len] && data->line[data->cur + len] != '\'')
 				len++;
 			if (!data->line[data->cur + len])
-				error_exit("single quote not closed", data);
+				return (ft_putendl_fd("single quote not closed", 2), -1);
 		}
 		if (data->line[data->cur + len] == '"')
 		{
@@ -34,7 +34,7 @@ static int     ft_word_len(t_data *data)
 				len++;
 			// printf("%s\n", data->line + len);
 			if (!data->line[data->cur + len])
-				error_exit("double quote not closed", data);
+				return (ft_putendl_fd("double quote not closed", 2), -1);
 		}
 		len++;
 	}
@@ -107,10 +107,14 @@ t_token	*ft_new_metachar_token(t_data *data)
 t_token	*ft_new_word_token(t_data *data)
 {
 	t_token	*token;
+	int		word_len;
 
 	token = (t_token *)malloc(sizeof(t_token));
 	if (!token)
 		error_exit("token malloc\n", data);
+	word_len = ft_word_len(data);
+	if (word_len == -1)
+		return (NULL);
 	token->name = ft_substr(data->line, data->cur, ft_word_len(data));
 	data->cur += ft_word_len(data);
 	token->part_begin = data->part_begin;

@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/13 18:39:19 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 11:56:43 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -151,6 +151,7 @@ t_token						*ft_new_metachar_token(t_data *data);
 t_token						*ft_new_word_token(t_data *data);
 
 /* ---------- Lexer_utils ---------- */
+void						lexer(char *line, t_data *data);
 void						init_data(t_data *data, char *line);
 int							is_meta_char(char c);
 int							is_control_operator(char c);
@@ -180,7 +181,7 @@ int							ft_is_a_redir_in(t_token *token);
 int							ft_is_a_redir_out(t_token *token);
 int							count_argc(t_data *data);
 void						ft_check_syntax(t_data *data, t_token *token);
-t_ast						*parser(char *line);
+t_ast						*parser(char *line, t_data *data);
 
 t_token						*ft_search_and_or_root(t_token *t_begin, size_t len,
 								size_t *root_idx);
@@ -192,8 +193,6 @@ t_ast						*ft_parse_pipe(t_data *data, t_token *t_begin,
 								size_t len);
 t_ast						*ft_parse_cmd(t_data *data, t_token *cmd_begin,
 								size_t len);
-
-t_data						lexer(char *line);
 
 /* ---------- Exec_heredoc ---------- */
 int							write_temp(char *delim);

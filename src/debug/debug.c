@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/13 18:41:34 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 11:53:02 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -246,11 +246,14 @@ int	main(void)
 		if (!line)
 			break ;
 		// ast = parser(line);
-		data = lexer(line);
+		lexer(line, &data);
+		if (!data.line) //if quotes not closing
+			continue;
 		ft_print_token_list(data.token_begin);
 		// print_ast(ast, 0);
 		// ft_print_ast_simple(ast, 0);
-		free(line);
+
+		//cleanup
 	}
 	return (0);
 }
