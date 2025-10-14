@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 14:21:43 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 15:41:20 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,8 +53,8 @@ const char	*ast_type_to_str(t_node_type type)
 		return ("NODE_OR");
 	case NODE_PIPE:
 		return ("NODE_PIPE");
-	case COMMAND:
-		return ("COMMAND");
+	case NODE_COMMAND:
+		return ("NODE_COMMAND");
 	}
 }
 
@@ -109,8 +109,8 @@ void print_ast(t_ast *n,int d){
     for(int i=0; i < d; i++)
 		printf("  ");
     switch(n->type){
-        case COMMAND:
-            printf("COMMAND");
+        case NODE_COMMAND:
+            printf("NODE_COMMAND");
             for(int i=0;n->u_ast.cmd.argv && n->u_ast.cmd.argv[i];i++)
                 printf(" %s", n->u_ast.cmd.argv[i]);
             printf("\n");
@@ -149,9 +149,9 @@ size_t	ft_get_nb_childs_left(t_ast	*root)
 	size_t	res;
 
 	res = 0;
-	if (root->type == COMMAND)
+	if (root->type == NODE_COMMAND)
 		return (0);
-	while (root->type != COMMAND)
+	while (root->type != NODE_COMMAND)
 	{
 		root = root->u_ast.s_op.left;
 		res++;
@@ -192,9 +192,9 @@ void	ft_print_ast_simple(t_ast *main_root, t_ast *cur_root, size_t depth, size_t
 	printf("i: %zu\n", i);
 	write(1, " ", i);
 	//writing the root node
-	if (cur_root->type == COMMAND) //base case
+	if (cur_root->type == NODE_COMMAND) //base case
 	{
-		// write(1, "COMMAND\n", 8);
+		// write(1, "NODE_COMMAND\n", 8);
 		printf("%s", cur_root->u_ast.cmd.argv[0]);
 		fflush(stdout);
 		nb_nodes_printed++;
@@ -238,8 +238,6 @@ int	main(void)
 	// t_ast	*ast;
 	t_data	data;
 
-	(void)argc;
-	(void)argv;
 	while (1)
 	{
 		line = readline("minishell>");

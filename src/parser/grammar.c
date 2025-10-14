@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 14:50:11 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 15:37:55 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,11 +36,6 @@ t_redir	*ft_save_redir(t_data *data)
 	if (!r->target)
 		error_exit("ft_new_redirection: redir->target malloc failed", data);
 	return (r);
-}
-
-void	ft_handle_syntax_error(t_data *data)
-{
-	error_exit("handle_syntax_error\n", data);
 }
 
 static void	ft_get_cmd_data(t_ast *cmd, t_data *data)

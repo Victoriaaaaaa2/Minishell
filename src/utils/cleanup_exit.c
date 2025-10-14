@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 14:40:30 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 15:41:40 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,7 +102,7 @@ void ft_free_ast(t_ast *node)
 {
     if (!node)
 		return;
-    if (node->type == COMMAND)
+    if (node->type == NODE_COMMAND)
         free_cmd(&node->u_ast.cmd);
 	else
 	{

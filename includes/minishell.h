@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 14:50:27 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 15:40:40 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ typedef enum e_root_type
 	NODE_AND,
 	NODE_OR,
 	NODE_PIPE,
-	COMMAND
+	NODE_COMMAND
 }							t_node_type;
 
 typedef struct s_env
@@ -187,6 +187,9 @@ int							is_meta_char(char c);
 int							is_control_operator(char c);
 int							is_valid_char(char c);
 
+/* ---------- Lexer ---------- */
+int							lexer(char *line, t_data *data);
+
 /* ---------- Parser_lst_utils ---------- */
 t_ast						*ft_init_cmd_node(t_data *data);
 t_ast						*new_op_node(t_node_type type, t_ast *left,
@@ -201,11 +204,13 @@ t_ast						*cmd_node_ast(t_data *data);
 /* ---------- Parser ---------- */
 int							ft_is_token_control_operator(t_token *token);
 int							ft_is_a_redir(t_token *token);
+int							ft_is_pipe_and_or(t_token *token);
 int							ft_is_a_redir_in(t_token *token);
 int							ft_is_a_redir_out(t_token *token);
 int							count_argc(t_data *data);
 
-void						ft_check_syntax(t_data *data, t_token *token);
+int							ft_check_parenthesis(t_token *token);
+int							ft_check_syntax(t_data *data, t_token *token);
 void						ft_print_syntax_error(char *token_name);
 void						ft_save_heredoc(t_data *data, char *str,
 								t_list **heredocs);

@@ -62,7 +62,7 @@ t_token	*ft_lstnew_token(t_data *data)
 
 	p = (t_token *)malloc(sizeof(t_token));
 	if (!p)
-		return (NULL);
+		error_exit("ft_lstnew_token: malloc error", data);
 	p->name = ft_substr(data->line, data->cur, 2);
 	if (data->line[data->cur] == '&')
 		p->type = AND;
@@ -83,10 +83,10 @@ t_token	*ft_new_metachar_token(t_data *data)
 
 	token = (t_token *)malloc(sizeof(t_token));
 	if (!token)
-		error_exit("token malloc\n", data);
+		error_exit("ft_new_metachar_token: token malloc error", data);
 	token->name = ft_substr(data->line, data->cur, 1);
 	if (!token->name)
-		error_exit("token->name malloc\n", data);
+		error_exit("ft_new_metachar_token: token->name malloc error", data);
 	if (data->line[data->cur] == '|')
 		token->type = PIPE;
 	else if (data->line[data->cur] == '<')
