@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/12 21:13:04 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/14 10:27:48 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,6 @@ void	ft_init_redir(t_redir *r)
 	r->target = NULL;
 	r->to_expand = 0;
 }
-
 
 t_redir	*ft_save_redir(t_data *data)
 {
@@ -105,7 +104,6 @@ static void	ft_get_cmd_data(t_ast *cmd, t_data *data)
 		cmd->u_ast.cmd.argv[i++] = data->token->name;
 		data->token = (data->token)->next;
 	}
-	heredoc_after_syntax_error(cmd); //redir_in redir_out in the same linked list ?
 }
 
 t_ast	*cmd_node_ast(t_data *data)
