@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 16:14:06 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 15:31:57 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 16:34:02 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,9 @@ int	count_argc(t_data *data)
     }
 	return (argc);
 }
-
+/*
+* returns -1 if
+*/
 t_ast	*parser(char *line, t_data *data)
 {
 	size_t	len;

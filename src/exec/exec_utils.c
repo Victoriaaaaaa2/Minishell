@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 14:59:52 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/10 17:13:27 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/14 16:47:24 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,10 +74,10 @@ char	*get_complete_path(char *cmd, t_list *envp_list)
 	}
 	return (free_split(paths), NULL);
 }
-
+// dossier/exec.exe
 char	*get_cmd_path(char *cmd, t_list *envp_list)
 {
-	if (cmd[0] == '/' || (cmd[0] == '.' && cmd[1] == '/'))
+	if (!ft_strchr(cmd, '/'))
     {
         if (access(cmd, X_OK) == 0)
             return (ft_strdup(cmd));
@@ -96,6 +96,9 @@ void	execute(char **cmd_args, t_list *envp_list, t_data *data)
 	if (!cmd_path)
 	{
 		free_split(cmd_args);
+		ft_putstr_fd("minishell: ", 2);
+		ft_putstr_fd(cmd_args[0], 2);
+		ft_putendl_fd(": command not found", 2);
 		exit(127);
 	}
 	execve(cmd_path, cmd_args, list_to_array(envp_list, data));
