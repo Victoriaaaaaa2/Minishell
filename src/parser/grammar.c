@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/13 17:50:15 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 14:37:39 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ t_redir	*ft_save_redir(t_data *data)
 	if (data->token->type == HEREDOC)
 	{
 		r->redir_type = R_HEREDOC;
-		write_temp(data->token->next->name); // need to do it even if syntax errors after
+		write_temp(data->token->next->name, data); // need to do it even if syntax errors after
 	}
 	data->token = data->token->next;
 	r->target = ft_strdup(data->token->name);
@@ -76,9 +76,6 @@ static void	ft_get_cmd_data(t_ast *cmd, t_data *data)
 		if (ft_is_a_redir(data->token))
 		{
 			redir = data->token;
-			if (!data->token->next || data->token->next->type != WORD)
-				ft_handle_syntax_error(data);
-					// to print syntax error msg then call error_exit()
 			r = ft_save_redir(data);
 			redir_list = ft_lstnew(r);
 			if (ft_is_a_redir_in(redir))
