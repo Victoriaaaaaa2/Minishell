@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 11:56:43 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 14:26:02 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,9 @@
 # include <sys/types.h>
 # include <sys/wait.h>
 # include <unistd.h>
+# include <signal.h>
+
+extern int	g_exit_status;
 
 typedef enum e_token_type
 {
@@ -49,6 +52,12 @@ typedef enum e_root_type
 	NODE_PIPE,
 	COMMAND
 }							t_node_type;
+
+typedef struct s_env
+{
+	char					*key;
+	char					*value;
+}							t_env;
 
 typedef struct s_part
 {
@@ -77,7 +86,8 @@ typedef struct s_redir
 {
 	char					*target;
 	t_redir_type			redir_type;
-	int heredoc_fd; // generalize to fd ?
+	int						near_newline;
+	// int heredoc_fd; // generalize to fd ?
 	// to save the file descriptor for the infiles and outfiles too
 	int						to_expand;
 }							t_redir;
@@ -120,6 +130,7 @@ typedef struct s_data
 	int						cur;
 	int						building_word;
 	int						status;
+	t_list					*envp_list;
 	t_list					*part_begin;
 	t_ast					*ast;
 }							t_data;
@@ -127,16 +138,29 @@ typedef struct s_data
 typedef int					(*t_builtin_func)(char **);
 
 /* ---------- Builtins ---------- */
-int							mysh_cd(char **args);
-int							mysh_help(char **builtin_cmd);
-int							mysh_exit(char **args);
-int							mysh_execute(char **args, char **envp);
-void						execute(char *argv, char **envp);
+int							ft_echo(char **argv);
+int							ft_cd(int argc, char **argv, t_list *envp_list, t_data *data);
+// int							mysh_help(char **builtin_cmd);
+int							ft_pwd(char **argv);
+int							ft_export(char **argv, t_list *envp_list, t_data *data);
+int							ft_unset(char **argv, t_list *envp_list);
+int							ft_env(t_list *envp);
+int							ft_exit(int argc, char **argv);
+// int							mysh_execute(char **args, char **envp);
+// void						execute(char **cmd_args, char **envp);
+
+/* ---------- Export_utils ---------- */
+void						ft_list_sort(t_list **begin_list, int (*cmp)());
+int							ft_cmp(void *a, void *b);
+int							print_sorted_env(t_list *envp_list);
+int							is_valid_identifier(char *s);
 
 /* ---------- Cleanup_exit ---------- */
 void						ft_lstclear_part(t_list **part_begin);
 void						ft_lstclear_token(t_token **token_list);
+void 						ft_free_env(void *content);
 void						error_exit(char *msg, t_data *data);
+void						clean_up(t_data *data);
 // char				**mysh_split_line(char *line);
 
 /* ---------- Debug ---------- */
@@ -150,9 +174,13 @@ t_token						*ft_lstnew_token(t_data *data);
 t_token						*ft_new_metachar_token(t_data *data);
 t_token						*ft_new_word_token(t_data *data);
 
-/* ---------- Lexer_utils ---------- */
-void						lexer(char *line, t_data *data);
+/* ---------- Init ---------- */
 void						init_data(t_data *data, char *line);
+int							key_len(char *v);
+int							value_len(char *v);
+void						init_envp_list(char **envp, t_data *data);
+
+/* ---------- Lexer_utils ---------- */
 int							is_meta_char(char c);
 int							is_control_operator(char c);
 int							is_valid_char(char c);
@@ -161,9 +189,9 @@ int							is_valid_char(char c);
 t_ast						*ft_init_cmd_node(t_data *data);
 t_ast						*new_op_node(t_node_type type, t_ast *left,
 								t_ast *right, t_data *data);
-t_redir						*new_redir_node(const char *target,
-								t_redir_type type, t_data *data);
-void						add_redir(t_redir **redir, t_redir *new);
+// t_redir						*new_redir_node(const char *target,
+// 								t_redir_type type, t_data *data);
+// void						add_redir(t_redir **redir, t_redir *new);
 
 /* ---------- Grammar ---------- */
 t_ast						*group(t_data *data);
@@ -195,6 +223,24 @@ t_ast						*ft_parse_cmd(t_data *data, t_token *cmd_begin,
 								size_t len);
 
 /* ---------- Exec_heredoc ---------- */
-int							write_temp(char *delim);
+void						write_temp(char *delim, t_data *data);
+
+/* ---------- Exec_pipe ---------- */
+void						close_fds(int fd_in, int fd_out);
+int							exec_pipe(t_ast *ast, t_data *data, t_list *envp_list);
+
+/* ---------- Exec_cmd ---------- */
+char						**list_to_array(t_list *envp_list, t_data *data);
+void						execute(char **cmd_args, t_list *envp_list, t_data *data);
+int							exec_cmd(t_ast *ast, t_data *data, t_list *envp_list);
+
+/* ---------- Redirection ---------- */
+void						open_infile(t_ast *cmd, t_data *data);
+void						open_outfile(t_ast *cmd, t_data *data);
+
+/* ---------- Exec ---------- */
+int							exec(t_ast *ast, t_data *data, t_list *envp_list);
+
+
 
 #endif

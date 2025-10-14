@@ -1,0 +1,36 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   unset.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/09 17:21:21 by zhwu              #+#    #+#             */
+/*   Updated: 2025/10/10 13:29:54 by zhwu             ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/minishell.h"
+
+int	ft_unset(char **argv, t_list *envp_list)
+{
+	t_list	*current;
+	char	*key;
+
+	if (!argv[1])
+	return (0);
+	argv++;
+	while (*argv)
+	{
+		current = envp_list;
+		while (current)
+		{
+			key = ((t_env *)(current->content))->key;
+			if (!ft_strncmp(*argv, key, ft_strlen(*argv) + 1))
+				ft_lstdelone(envp_list, &ft_free_env);
+			current = current->next;
+		}
+		argv++;
+	}
+	return (0);
+}

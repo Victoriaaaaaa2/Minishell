@@ -6,92 +6,95 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/09/26 14:51:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/10 17:59:44 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	mysh_launch(char **args, char **envp)
-{
-	pid_t	pid;
-	pid_t	wpid;
-	int		status;
+// int	mysh_launch(char **args, char **envp)
+// {
+// 	pid_t	pid;
+// 	pid_t	wpid;
+// 	int		status;
 
-	pid = fork();
-	if (!pid)
-		execute(args[0], envp);
-	else
-	{
-		wpid = waitpid(pid, &status, WUNTRACED);
-		if (wpid == -1)
-		{
-			printf("waitpid\n");
-			exit(1);
-		}
-		while (!WIFEXITED(status) && !WIFSIGNALED(status))
-		{
-			wpid = waitpid(pid, &status, WUNTRACED);
-			if (wpid == -1)
-			{
-				printf("waitpid\n");
-				exit(1);
-			}
-		}
-	}
-	return (1);
-}
+// 	pid = fork();
+// 	if (!pid)
+// 		execute(args[0], envp);
+// 	else
+// 	{
+// 		wpid = waitpid(pid, &status, WUNTRACED);
+// 		if (wpid == -1)
+// 		{
+// 			printf("waitpid\n");
+// 			exit(1);
+// 		}
+// 		while (!WIFEXITED(status) && !WIFSIGNALED(status))
+// 		{
+// 			wpid = waitpid(pid, &status, WUNTRACED);
+// 			if (wpid == -1)
+// 			{
+// 				printf("waitpid\n");
+// 				exit(1);
+// 			}
+// 		}
+// 	}
+// 	return (1);
+// }
 
-int	mysh_execute(char **args, char **envp)
-{
-	int				i;
-	const char		*builtin_cmd[] = {
-		"cd",
-		"help",
-		"exit"
-	};
-	t_builtin_func	*builtin_func;
+// int	mysh_execute(char **args, char **envp)
+// {
+// 	int				i;
+// 	const char		*builtin_cmd[] = {
+// 		"cd",
+// 		"help",
+// 		"exit"
+// 	};
+// 	t_builtin_func	*builtin_func;
 
-	builtin_func = (t_builtin_func *)malloc(sizeof(t_builtin_func) * 3);
-	if (!builtin_func)
-		return (1);
-	builtin_func[0] = mysh_cd;
-	builtin_func[1] = mysh_help;
-	builtin_func[2] = mysh_exit;
-	if (args[0] == NULL)
-		return (1);
-	i = 0;
-	while (i < 3)
-	{
-		if (!ft_strncmp(args[0], builtin_cmd[i], ft_strlen(args[0])))
-			return ((*builtin_func[i])(args));
-		i++;
-	}
-	return(mysh_launch(args, envp));
-}
+// 	builtin_func = (t_builtin_func *)malloc(sizeof(t_builtin_func) * 3);
+// 	if (!builtin_func)
+// 		return (1);
+// 	builtin_func[0] = mysh_cd;
+// 	builtin_func[1] = mysh_help;
+// 	builtin_func[2] = mysh_exit;
+// 	if (args[0] == NULL)
+// 		return (1);
+// 	i = 0;
+// 	while (i < 3)
+// 	{
+// 		if (!ft_strncmp(args[0], builtin_cmd[i], ft_strlen(args[0])))
+// 			return ((*builtin_func[i])(args));
+// 		i++;
+// 	}
+// 	return(mysh_launch(args, envp));
+// }
 
 int	main(int argc, char **argv, char **envp)
 {
+	t_data		data;
 	char		*line;
-	char		**args;
-	int			status;
 
 	line = NULL;
-	args = NULL;
-	status = 1;
+	g_exit_status = 0;
 	(void)(argc);
 	(void)(argv);
-	while (status)
+	while (1)
 	{
 		line = readline("minishell>");
 		if (!line)
+		{
+			error_exit("", &data);
 			break;
+		}
 		if (line && line[0] != '\0')
 			add_history(line);
-		args = mysh_split_line(line);
-		status = mysh_execute(args, envp);
-		free(line);
-		free(args);
+		init_data(&data, line);
+		init_envp_list(envp, &data);
+		parser(&data);
+		g_exit_status = exec(data.ast, &data, data.envp_list);
+		clean_up(&data);
 	}
-	return (0);
+	rl_clear_history();
+	return (g_exit_status);
 }

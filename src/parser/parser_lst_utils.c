@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 20:26:47 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/13 16:12:29 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 14:29:46 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ t_ast *ft_init_cmd_node(t_data *data)
 {
     t_ast	*node;
 
-	node = malloc(sizeof(t_ast));
+	  node = malloc(sizeof(t_ast));
     if (!node)
 		error_exit("cmd node creation failed\n", data);
     node->type = COMMAND;
@@ -35,7 +35,7 @@ t_ast *new_op_node(t_node_type type, t_ast *left, t_ast *right, t_data *data)
 {
     t_ast	*node;
 
-	node = calloc(1, sizeof(t_ast));
+	  node = calloc(1, sizeof(t_ast));
     if (!node)
 		error_exit("op node creation failed\n", data);
     node->type = type;

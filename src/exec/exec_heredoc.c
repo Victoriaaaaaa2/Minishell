@@ -3,30 +3,29 @@
 /*                                                        :::      ::::::::   */
 /*   exec_heredoc.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/03 16:43:36 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 10:28:04 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	write_temp(char *delim)
+void	write_temp(char *delim, t_data *data)
 {
 	char	*line;
 	int		temp_fd;
+	// pid_t	pid;
 
 	temp_fd = open(".heredoc.temp", O_CREAT | O_WRONLY | O_TRUNC, 0644);
 	if (temp_fd == -1)
-	{
-		printf("file open failed\n");
-		exit(1);
-	}
+		error_exit("file open failed\n", data);
 	while (1)
 	{
-		write(1, "> ", 2);
-		line = get_next_line(STDIN_FILENO);
+		// write(1, "> ", 2);
+		// line = get_next_line(STDIN_FILENO);
+		line = readline("> ");
 		if (!line)
 			break ;
 		if (!ft_strncmp(line, delim, ft_strlen(delim))
@@ -40,16 +39,7 @@ int	write_temp(char *delim)
 		free(line);
 	}
 	close(temp_fd);
-	return (open(".heredoc.temp", O_RDONLY));
 }
-
-// void	close_fds(int fd_in, int fd_out)
-// {
-// 	if (fd_in != -1)
-// 		close(fd_in);
-// 	if (fd_out != -1)
-// 		close(fd_out);
-// }
 
 // void	cmd_not_found(char *argv)
 // {

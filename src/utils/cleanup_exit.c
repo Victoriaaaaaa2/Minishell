@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/08 10:46:52 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 14:31:52 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,17 @@ void ft_lstclear_token(t_token **token_list)
 	*token_list = NULL;
 }
 
+void ft_free_env(void *content)
+{
+	if (!content)
+		return ;
+	if (((t_env *)(content))->key)
+		free(((t_env *)(content))->key);
+	if (((t_env *)(content))->value)
+		free(((t_env *)(content))->value);
+	free(content);
+}
+
 void free_cmd(t_cmd *cmd)
 {
 	int		i;
@@ -59,11 +70,11 @@ void free_cmd(t_cmd *cmd)
 		return;
     if (cmd->argv)
 	{
-        while (cmd->argv[i])
-		{
-            free(cmd->argv[i]);
-			i++;
-		}
+        // while (cmd->argv[i])
+		// {
+        //     free(cmd->argv[i]);
+		// 	i++;
+		// }
         free(cmd->argv);
     }
 	while (cmd->redirs_in)
@@ -72,14 +83,15 @@ void free_cmd(t_cmd *cmd)
 		if (((t_redir *)(cmd->redirs_in->content))->target)
 			free(((t_redir *)(cmd->redirs_in->content))->target);
 		free(((t_redir *)(cmd->redirs_in->content)));
+		free(cmd->redirs_in);
 		cmd->redirs_in = next;
 	}
 	while (cmd->redirs_out)
 	{
 		next = cmd->redirs_out->next;
-		if (((t_redir *)(cmd->redirs_out->content))->target)
-			free(((t_redir *)(cmd->redirs_out->content))->target);
+		free(((t_redir *)(cmd->redirs_out->content))->target);
 		free(((t_redir *)(cmd->redirs_in->content)));
+		free(cmd->redirs_out);
 		cmd->redirs_out = next;
 	}
 	if (cmd->path)
@@ -108,9 +120,24 @@ void	error_exit(char *msg, t_data *data)
 		ft_lstclear_token(&data->token_begin);
 	if (data->ast)
 		ft_free_ast(data->ast);
+	if (data->envp_list)
+		ft_lstclear(&data->envp_list, ft_free_env);
 	free(data->line);
 	write(2, msg, ft_strlen(msg));
-	exit(EXIT_FAILURE); //get the correct exit code here
+	rl_clear_history();
+	exit(EXIT_FAILURE);//get the correct exit code here
 	//for example for a multipipe --> exit code of the last cmd of the input line
 }
 
+void	clean_up(t_data *data)
+{
+	if (data->part_begin)
+		ft_lstclear_part(&data->part_begin);
+	if (data->token_begin)
+		ft_lstclear_token(&data->token_begin);
+	if (data->ast)
+		ft_free_ast(data->ast);
+	if (data->envp_list)
+		ft_lstclear(&data->envp_list, ft_free_env);
+	free(data->line);
+}

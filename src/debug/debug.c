@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 11:53:02 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 14:21:43 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -238,9 +238,13 @@ int	main(void)
 	// t_ast	*ast;
 	t_data	data;
 
+	(void)argc;
+	(void)argv;
 	while (1)
 	{
 		line = readline("minishell>");
+		if (!line)
+			break ;
 		if (line && line[0] != '\0')
 			add_history(line);
 		if (!line)
@@ -255,6 +259,7 @@ int	main(void)
 
 		//cleanup
 	}
+	rl_clear_history();
 	return (0);
 }
 

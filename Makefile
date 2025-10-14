@@ -6,7 +6,7 @@
 #    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/10/13 18:42:11 by bkaras-g         ###   ########.fr        #
+#    Updated: 2025/10/14 14:22:45 by bkaras-g         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,8 +39,8 @@ DFLAGS = -ggdb
 # 	src/lexer/debug.c
 
 #mode vrai
-SRC = src/lexer/lexer.c\
-	src/debug/debug.c\
+SRC = src/main/main.c\
+	src/lexer/lexer.c\
 	src/lexer/lexer_utils.c\
 	src/lexer/token_lst_utils.c\
 	src/parser/syntax_check.c\
@@ -50,7 +50,22 @@ SRC = src/lexer/lexer.c\
 	src/parser/parser_lst_utils.c\
 	src/utils/init.c\
 	src/utils/cleanup_exit.c\
-	src/exec/exec_heredoc.c
+	src/exec/exec_heredoc.c\
+	src/exec/exec.c\
+	src/exec/list_to_array.c\
+	src/exec/exec_cmd.c\
+	src/exec/exec_pipe.c\
+	src/exec/redirection.c\
+	src/exec/exec_utils.c\
+	src/builtins/echo.c\
+	src/builtins/cd.c\
+	src/builtins/pwd.c\
+	src/builtins/export.c\
+	src/builtins/export_utils.c\
+	src/builtins/unset.c\
+	src/builtins/env.c\
+	src/builtins/exit.c\
+	src/signals/global.c
 
 OBJ = $(SRC:.c=.o)
 
