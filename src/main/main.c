@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 15:28:04 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 15:47:51 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,8 @@ int	main(int argc, char **argv, char **envp)
 			add_history(line);
 		init_data(&data, line);
 		init_envp_list(envp, &data);
-		parser(line, &data);
+		if (parser(line, &data) == NULL)
+			continue;
 		// g_exit_status = exec(data.ast, &data, data.envp_list);
 		ft_clean_up(&data);
 	}

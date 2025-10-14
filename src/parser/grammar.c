@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 15:37:55 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 15:45:22 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ static void	ft_get_cmd_data(t_ast *cmd, t_data *data)
 			continue ;
 		}
 		cmd->u_ast.cmd.argv[i++] = ft_strdup(data->token->name);
-		if (cmd->u_ast.cmd.argv[i - 1])
+		if (!cmd->u_ast.cmd.argv[i - 1])
 			error_exit("ft_get_cmd_data: malloc error", data);
 		data->token = (data->token)->next;
 	}
