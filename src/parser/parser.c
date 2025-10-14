@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 16:14:06 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 16:34:02 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 18:06:17 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,25 +38,28 @@ int	count_argc(t_data *data)
 /*
 * returns -1 if
 */
-t_ast	*parser(char *line, t_data *data)
+t_ast	*parser(t_data *data)
 {
 	size_t	len;
 
 	len = 0;
-	if (lexer(line, data) == -1) //single or double quote not closed
-		return (ft_clean_up(data), NULL);
+	ft_print_envp_list(data->envp_list);
+	if (lexer(data) == -1) //single or double quote not closed
+	return (ft_clean_up(data), NULL);
 	data->token = data->token_begin;
 	if (ft_check_parenthesis(data->token) == -1)
-		return (ft_clean_up(data), NULL);
+	return (ft_clean_up(data), NULL);
 	if (ft_check_syntax(data, data->token) == -1) //syntax error or no tokens
-		return (ft_clean_up(data), NULL);
+	return (ft_clean_up(data), NULL);
 	while (data->token)
 	{
 		data->token = data->token->next;
 		len++;
 	}
+	// ft_print_envp_list(data->envp_list);
 	data->token = data->token_begin;
 	data->ast = ft_parse_and_or(data, data->token, len);
+	// ft_print_envp_list(data->envp_list);
 	return (data->ast);
 }
 

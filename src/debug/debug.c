@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 15:41:20 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 18:05:32 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -248,7 +248,7 @@ int	main(void)
 		if (!line)
 			break ;
 		// ast = parser(line);
-		lexer(line, &data);
+		lexer(&data);
 		if (!data.line) //if quotes not closing
 			continue;
 		ft_print_token_list(data.token_begin);

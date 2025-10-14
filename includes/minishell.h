@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 15:40:40 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 18:06:17 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,15 +141,12 @@ typedef int					(*t_builtin_func)(char **);
 int							ft_echo(char **argv);
 int							ft_cd(int argc, char **argv, t_list *envp_list,
 								t_data *data);
-// int							mysh_help(char **builtin_cmd);
 int							ft_pwd(char **argv);
 int							ft_export(char **argv, t_list *envp_list,
 								t_data *data);
 int							ft_unset(char **argv, t_list *envp_list);
 int							ft_env(t_list *envp);
 int							ft_exit(int argc, char **argv);
-// int							mysh_execute(char **args, char **envp);
-// void						execute(char **cmd_args, char **envp);
 
 /* ---------- Export_utils ---------- */
 void						ft_list_sort(t_list **begin_list, int (*cmp)());
@@ -163,12 +160,13 @@ void						ft_lstclear_token(t_token **token_list);
 void						ft_free_env(void *content);
 void						error_exit(char *msg, t_data *data);
 void						ft_clean_up(t_data *data);
-// char				**mysh_split_line(char *line);
+void						free_split(char **cmd_args);
 
 /* ---------- Debug ---------- */
 const char					*token_type_to_str(t_token_type type);
 void						ft_print_token_list(t_token *token_list);
 void						ft_print_part_list(t_list *list_begin);
+void						ft_print_envp_list(t_list *envp_list);
 
 /* ---------- Lexer_lst_utils ---------- */
 void						ft_lstadd_back_token(t_token **lst, t_token *new);
@@ -188,7 +186,7 @@ int							is_control_operator(char c);
 int							is_valid_char(char c);
 
 /* ---------- Lexer ---------- */
-int							lexer(char *line, t_data *data);
+int							lexer(t_data *data);
 
 /* ---------- Parser_lst_utils ---------- */
 t_ast						*ft_init_cmd_node(t_data *data);
@@ -218,7 +216,7 @@ void						ft_get_heredoc(char *delim);
 void						ft_handle_syntax_error(t_data *data,
 								t_list *heredocs, t_token *err_token);
 
-t_ast						*parser(char *line, t_data *data);
+t_ast						*parser(t_data *data);
 
 t_token						*ft_search_and_or_root(t_token *t_begin, size_t len,
 								size_t *root_idx);

@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 15:41:40 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 18:04:17 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,21 @@ void ft_free_env(void *content)
 	free(content);
 }
 
+void	free_split(char **cmd_args)
+{
+	int	i;
+
+	i = 0;
+	if (!cmd_args)
+		return ;
+	while (cmd_args && cmd_args[i])
+	{
+		free(cmd_args[i]);
+		i++;
+	}
+	free(cmd_args);
+}
+
 void free_cmd(t_cmd *cmd)
 {
 	int		i;
@@ -69,14 +84,7 @@ void free_cmd(t_cmd *cmd)
     if (!cmd)
 		return;
     if (cmd->argv)
-	{
-        // while (cmd->argv[i])
-		// {
-        //     free(cmd->argv[i]);
-		// 	i++;
-		// }
-        free(cmd->argv);
-    }
+		free_split(cmd->argv);
 	while (cmd->redirs_in)
 	{
 		next = ((cmd->redirs_in))->next;
@@ -131,13 +139,18 @@ void	error_exit(char *msg, t_data *data)
 
 void	ft_clean_up(t_data *data)
 {
+	// printf("ft_clean_up\n");
 	if (data->part_begin)
 		ft_lstclear_part(&data->part_begin);
 	if (data->token_begin)
 		ft_lstclear_token(&data->token_begin);
 	if (data->ast)
 		ft_free_ast(data->ast);
+	// ft_print_envp_list(data->envp_list);
 	if (data->envp_list)
+	{
+		printf("envp cleaning if\n");
 		ft_lstclear(&data->envp_list, ft_free_env);
+	}
 	free(data->line);
 }

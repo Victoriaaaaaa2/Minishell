@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 21:11:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/09 14:07:00 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/14 17:39:45 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,8 @@ void	init_envp_list(char **envp, t_data *data)
 		if (!env->value)
 			error_exit("env->value malloc error\n", data);
 		new = ft_lstnew(env);
+		if (!new)
+			error_exit("new malloc error\n", data);
 		ft_lstadd_back(&data->envp_list, new);
 		i++;
 	}

@@ -6,26 +6,11 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 14:59:52 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 16:47:24 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/14 17:25:32 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-
-void	free_split(char **cmd_args)
-{
-	int	i;
-
-	i = 0;
-	if (!cmd_args)
-		return ;
-	while (cmd_args && cmd_args[i])
-	{
-		free(cmd_args[i]);
-		i++;
-	}
-	free(cmd_args);
-}
 
 char	**get_paths(t_list *envp_list)
 {
@@ -95,10 +80,10 @@ void	execute(char **cmd_args, t_list *envp_list, t_data *data)
 	cmd_path = get_cmd_path(cmd_args[0], envp_list);
 	if (!cmd_path)
 	{
-		free_split(cmd_args);
 		ft_putstr_fd("minishell: ", 2);
 		ft_putstr_fd(cmd_args[0], 2);
 		ft_putendl_fd(": command not found", 2);
+		ft_clean_up(data);
 		exit(127);
 	}
 	execve(cmd_path, cmd_args, list_to_array(envp_list, data));

@@ -6,7 +6,7 @@
 #    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/10/14 14:47:23 by bkaras-g         ###   ########.fr        #
+#    Updated: 2025/10/14 17:13:45 by bkaras-g         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -96,13 +96,16 @@ fclean: clean
 
 re: fclean all
 
-debug: CFLAS += $(DFLAGS)
+debug: CFLAGS += $(DFLAGS)
 
 debug: re
 
-valgrind: debug
-	valgrind --leak-check=full --show-leak-kinds=all \
-		--track-origins=yes --quiet ./$(NAME)
+valgrind: all
+	valgrind --suppressions=./_dev_tools/.ignore_rl_leaks.supp --leak-check=full --show-leak-kinds=all \
+		--track-origins=yes --track-fds=yes ./$(NAME)
+
+# valgrind: all
+#     valgrind --suppressions=./_dev_tools/.ignore_rl_leaks.supp --trace-children=yes --leak-check=full --track-origins=yes --track-fds=yes -s ./minishell
 
 -include $(DEP)
 

@@ -36,9 +36,8 @@ static void	create_token_operator(t_data *data)
 	data->cur++;
 }
 
-int	lexer(char *line, t_data *data)
+int	lexer(t_data *data)
 {
-	init_data(data, line);
     while(data->line[data->cur])
     {
         jump_spaces(data);
