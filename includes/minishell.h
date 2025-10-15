@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 14:07:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/15 14:15:06 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -164,7 +164,7 @@ void						free_split(char **cmd_args);
 
 /* ---------- Debug ---------- */
 const char					*token_type_to_str(t_token_type type);
-void						ft_print_token_list(t_token *token_list);
+void						ft_print_token_list(t_list *token_list);
 void						ft_print_part_list(t_list *list_begin);
 void						ft_print_envp_list(t_list *envp_list);
 

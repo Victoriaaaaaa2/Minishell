@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 14:09:46 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/15 14:13:28 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -140,7 +140,7 @@ void	ft_clean_up(t_data *data)
 	// ft_print_envp_list(data->envp_list);
 	if (data->envp_list)
 	{
-		printf("envp cleaning if\n");
+		// printf("envp cleaning if\n");
 		ft_lstclear(&data->envp_list, ft_free_env);
 	}
 	free(data->line);

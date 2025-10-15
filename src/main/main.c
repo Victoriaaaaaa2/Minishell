@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 12:20:09 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/15 14:24:10 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,7 +118,7 @@ int	main(int argc, char **argv, char **envp)
 		init_envp_list(envp, &data);
 		if (parser(&data) == NULL)
 			continue;
-		// g_exit_status = exec(data.ast, &data, data.envp_list);
+		g_exit_status = exec(data.ast, &data, data.envp_list);
 		ft_clean_up(&data);
 	}
 	rl_clear_history();
