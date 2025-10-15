@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 21:11:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 17:39:45 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/15 11:51:40 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,17 +55,17 @@ void	init_envp_list(char **envp, t_data *data)
 	{
 		env = (t_env *)malloc(sizeof(t_env));
 		if (!env)
-			error_exit("env malloc error\n", data);
+			error_exit("env malloc error", data);
 		env->key = ft_substr(envp[i], 0, key_len(envp[i]));
 		if (!env->key)
-			error_exit("env->key malloc error\n", data);
+			error_exit("env->key malloc error", data);
 		value = getenv(env->key);
 		env->value = ft_strdup(value);
 		if (!env->value)
-			error_exit("env->value malloc error\n", data);
+			error_exit("env->value malloc error", data);
 		new = ft_lstnew(env);
 		if (!new)
-			error_exit("new malloc error\n", data);
+			error_exit("new malloc error", data);
 		ft_lstadd_back(&data->envp_list, new);
 		i++;
 	}

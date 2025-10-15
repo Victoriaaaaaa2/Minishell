@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/12 17:51:23 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/15 11:34:04 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,12 +25,12 @@ pid_t	pipe_and_fork(int *pipefd, t_data *data)
 	pid_t	pid;
 
 	if (pipe(pipefd) == -1)
-		error_exit("pipe failed\n", data);
+		error_exit("pipe failed", data);
 	pid = fork();
 	if (pid == -1)
 	{
 		close_fds(pipefd[0], pipefd[1]);
-		error_exit("fork failed\n", data);
+		error_exit("fork failed", data);
 	}
 	return (pid);
 }
@@ -43,7 +43,7 @@ pid_t	fork_and_check(int *pipefd, t_data *data)
 	if (pid == -1)
 	{
 		close_fds(pipefd[0], pipefd[1]);
-		error_exit("fork\n", data);
+		error_exit("fork failed", data);
 	}
 	return (pid);
 }
@@ -90,7 +90,7 @@ int	exec_pipe(t_ast *ast, t_data *data, t_list *envp_list)
 		if (dup2(pipefd[1], STDOUT_FILENO) == -1)
 		{
 			close_fds(pipefd[0], pipefd[1]);
-			error_exit("dup2 pipe write\n", data);
+			error_exit("dup2 pipe write failed", data);
 		}
 		close_fds(pipefd[0], pipefd[1]);
 		if (ast->u_ast.s_op.left->type == NODE_COMMAND)
@@ -107,7 +107,7 @@ int	exec_pipe(t_ast *ast, t_data *data, t_list *envp_list)
 		if (dup2(pipefd[0], STDIN_FILENO) == -1)
 		{
 			close_fds(pipefd[0], pipefd[1]);
-			error_exit("dup2 pipe read\n", data);
+			error_exit("dup2 pipe read failed", data);
 		}
 		close_fds(pipefd[0], pipefd[1]);
 		if (ast->u_ast.s_op.right->type == NODE_COMMAND)

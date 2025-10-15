@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup_exit.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 18:04:17 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/15 11:30:20 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,7 +131,8 @@ void	error_exit(char *msg, t_data *data)
 	if (data->envp_list)
 		ft_lstclear(&data->envp_list, ft_free_env);
 	free(data->line);
-	write(2, msg, ft_strlen(msg));
+	// write(2, msg, ft_strlen(msg));
+	ft_putendl_fd(msg, 2);
 	rl_clear_history();
 	exit(EXIT_FAILURE);//get the correct exit code here
 	//for example for a multipipe --> exit code of the last cmd of the input line

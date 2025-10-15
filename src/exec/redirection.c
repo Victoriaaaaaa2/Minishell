@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:34:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/12 18:18:02 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/15 11:37:50 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,8 @@ void	open_infile(t_ast *cmd, t_data *data)
 			if (cmd->u_ast.cmd.infile == -1)
 			{
 				perror(((t_redir *)(cmd->u_ast.cmd.redirs_in->content))->target);
-				error_exit("", data);
+				ft_clean_up(data);
+				exit(EXIT_FAILURE);
 			}
 		}
 		if (cmd->u_ast.cmd.redirs_in->next)
@@ -49,7 +50,8 @@ void	open_outfile(t_ast *cmd, t_data *data)
 		if (cmd->u_ast.cmd.outfile == -1)
 		{
 			perror(((t_redir *)(cmd->u_ast.cmd.redirs_out->content))->target);
-			error_exit("", data);
+			ft_clean_up(data);
+			exit(EXIT_FAILURE);
 		}
 		if (cmd->u_ast.cmd.redirs_out->next)
 			close(cmd->u_ast.cmd.outfile);

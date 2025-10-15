@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 17:12:47 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/10 17:20:34 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/15 11:35:34 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,10 +23,10 @@ char	*envp_join(t_list *current, t_data *data)
 	value = ((t_env *)(current->content))->value;
 	tmp = ft_strjoin(key, "=");
 	if (!tmp)
-		error_exit("malloc error in envp_join\n", data);
+		error_exit("malloc error in envp_join", data);
 	res = ft_strjoin(tmp, value);
 	if (!res)
-		error_exit("malloc error in envp_join\n", data);
+		error_exit("malloc error in envp_join", data);
 	return (res);
 }
 
@@ -42,7 +42,7 @@ char	**list_to_array(t_list *envp_list, t_data *data)
 	current = envp_list;
 	envp = (char **)malloc(sizeof(char *) * (size + 1));
 	if (!envp)
-		error_exit("list_to_array malloc error\n", data);
+		error_exit("list_to_array malloc error", data);
 	while (current)
 	{
 		envp[i] = envp_join(current, data);

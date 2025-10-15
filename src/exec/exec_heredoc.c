@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 10:28:04 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/15 11:33:31 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	write_temp(char *delim, t_data *data)
 
 	temp_fd = open(".heredoc.temp", O_CREAT | O_WRONLY | O_TRUNC, 0644);
 	if (temp_fd == -1)
-		error_exit("file open failed\n", data);
+		error_exit("file open failed", data);
 	while (1)
 	{
 		// write(1, "> ", 2);

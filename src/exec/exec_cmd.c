@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/12 18:13:42 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/15 11:33:24 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	save_fds(int saved[2], t_data *data)
 			close(saved[0]);
 		if (saved[1] != -1)
 			close(saved[1]);
-		error_exit("dup\n", data);
+		error_exit("dup error in save_fds", data);
 	}
 	return (0);
 }
@@ -53,7 +53,7 @@ void	restore_fds(int saved[2], t_data *data)
 		if (dup2(saved[0], STDIN_FILENO) == -1)
 		{
 			close_fds(saved[0], saved[1]);
-			error_exit("dup2 error\n", data);
+			error_exit("dup2 error in restore_fds", data);
 		}
 		close(saved[0]);
 	}
@@ -62,7 +62,7 @@ void	restore_fds(int saved[2], t_data *data)
 		if (dup2(saved[1], STDOUT_FILENO) == -1)
 		{
 			close_fds(saved[0], saved[1]);
-			error_exit("dup2 error\n", data);
+			error_exit("dup2 error in restore_fds", data);
 		}
 		close(saved[1]);
 	}
@@ -115,7 +115,7 @@ int	exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 		return (exec_builtin_with_redirs(ast, data, envp_list));
 	pid = fork();
 	if (pid == -1)
-		error_exit("fork\n", data);
+		error_exit("fork error in exec_cmd", data);
 	if (pid == 0)
 	{
 		open_infile(ast, data);
@@ -125,7 +125,7 @@ int	exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 			if (dup2(ast->u_ast.cmd.infile, STDIN_FILENO) == -1)
 			{
 				close_fds(ast->u_ast.cmd.infile, ast->u_ast.cmd.outfile);
-				error_exit("dup2 infile\n", data);
+				error_exit("dup2 infile error", data);
 			}
 			close(ast->u_ast.cmd.infile);
 		}
@@ -134,7 +134,7 @@ int	exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 			if (dup2(ast->u_ast.cmd.outfile, STDOUT_FILENO) == -1)
 			{
 				close_fds(ast->u_ast.cmd.infile, ast->u_ast.cmd.outfile);
-				error_exit("dup2 outfile\n", data);
+				error_exit("dup2 outfile error", data);
 			}
 			close(ast->u_ast.cmd.outfile);
 		}

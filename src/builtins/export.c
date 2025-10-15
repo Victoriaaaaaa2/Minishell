@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 14:06:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/10 16:48:04 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/15 11:31:57 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ char	*get_key(char *s, t_data *data)
 	
 	key = ft_substr(s, 0, key_len(s));
 	if (!key)
-		error_exit("malloc error key\n", data);
+		error_exit("malloc error key", data);
 	return (key);
 }
 
@@ -28,7 +28,7 @@ char	*get_value(char *s, t_data *data)
 	
 	value = ft_substr(s, key_len(s) + 1, value_len(s));
 	if (!value)
-		error_exit("malloc error value\n", data);
+		error_exit("malloc error value", data);
 	return (value);
 }
 
@@ -59,12 +59,12 @@ void	add_env(t_list *envp_list, char *key, char *value, t_data *data)
 	
 	env = (t_env *)malloc(sizeof(t_env));
 	if (!env)
-		error_exit("malloc error in export\n", data);
+		error_exit("malloc error in export", data);
 	env->key = key;
 	env->value = value;
 	new = ft_lstnew(env);
 	if (!new)
-		error_exit("env new malloc error\n", data);
+		error_exit("env new malloc error", data);
 	ft_lstadd_back(&envp_list, new);
 }
 
@@ -84,7 +84,7 @@ int	ft_export(char **argv, t_list *envp_list, t_data *data)
 		{
 			ft_putstr_fd("minishell: export: ", 2);
 			ft_putstr_fd(argv[i], 2);
-			error_exit(": not a valid identifier\n", data);
+			error_exit(": not a valid identifier", data);
 		}
 		key = get_key(argv[i], data);
 		value = get_value(argv[i], data);

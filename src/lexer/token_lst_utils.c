@@ -111,7 +111,7 @@ t_token	*ft_new_word_token(t_data *data)
 
 	token = (t_token *)malloc(sizeof(t_token));
 	if (!token)
-		error_exit("token malloc\n", data);
+		error_exit("token malloc error", data);
 	word_len = ft_word_len(data);
 	if (word_len == -1)
 		return (NULL);
