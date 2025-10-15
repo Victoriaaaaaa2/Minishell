@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 19:00:36 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/15 21:24:17 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,7 @@ int	btree_level_count(t_ast *root)
 	int	j;
 
 	i = 0;
+	j = 0;
 	if (root->type == NODE_COMMAND)
 		return (0);
 	i = btree_level_count(root->u_ast.s_op.left);
@@ -63,19 +64,19 @@ int	btree_level_count(t_ast *root)
 		return (j + 1);
 }
 
-void	apply_at_level(t_ast *root, t_app self)
+void	apply_at_level(t_ast *root, t_app *self)
 {
 	if (root == 0)
 		return ;
-	if (!self.level_i)
+	if (!self->level_i)
 	{
-		self.applyf(root->type, self.level, *self.is_first);
-		if (*self.is_first)
-		       *self.is_first = 0;
+		self->applyf(root->type, self->level, *self->is_first);
+		if (*self->is_first)
+		       *self->is_first = 0;
 	}
-	else if (self.level_i > 0)
+	else if (self->level_i > 0)
 	{
-		self.level_i--;
+		self->level_i--;
 		apply_at_level(root->u_ast.s_op.left, self);
 		apply_at_level(root->u_ast.s_op.right, self);
 	}
@@ -98,7 +99,7 @@ void	btree_apply_by_level(t_ast *root,
 		self.level = level;
 		self.level_i = level;
 		self.is_first = &is_first;
-		apply_at_level(root, self);
+		apply_at_level(root, &self);
 		level++;
 	}
 }
