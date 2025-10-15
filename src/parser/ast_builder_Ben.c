@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ast_builder_Ben.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 11:01:18 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/10 15:53:28 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/15 13:50:12 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,10 @@
 /*
 *len indicates the length of the token list to analyze
 */
-t_ast *ft_parse_and_or(t_data *data, t_token *t_begin, size_t len)
+t_ast *ft_parse_and_or(t_data *data, t_list *t_begin, size_t len)
 {
 	size_t	root_idx;
-	t_token	*root_token;
+	t_list	*root_token;
 	t_ast	*root_ast;
 
 	root_idx = 0;
@@ -34,7 +34,7 @@ t_ast *ft_parse_and_or(t_data *data, t_token *t_begin, size_t len)
 			root_ast = ft_parse_cmd(data, t_begin, len); //parse_and_or inside parse_cmd
 		return (root_ast);
 	}
-	if (root_token->type == AND)
+	if (((t_token *)(root_token->content))->type == AND)
 		root_ast->type = NODE_AND;
 	else
 		root_ast->type = NODE_OR;
@@ -43,11 +43,11 @@ t_ast *ft_parse_and_or(t_data *data, t_token *t_begin, size_t len)
 	return (root_ast);
 }
 
-t_ast	*ft_parse_pipe(t_data *data, t_token *t_begin, size_t len)
+t_ast	*ft_parse_pipe(t_data *data, t_list *t_begin, size_t len)
 {
 	size_t	root_idx;
 	t_ast	*root_ast;
-	t_token	*root_token;
+	t_list	*root_token;
 
 	root_idx = 0;
 	root_ast = malloc(sizeof(t_ast)); //init function to free if not NULL ?
@@ -69,11 +69,11 @@ t_ast	*ft_parse_pipe(t_data *data, t_token *t_begin, size_t len)
 * creating a cmd node. When this function is called we expect that the only parenthesis
 * left are between a cmd, since other parenthesis have been treated in parse_pipe
 */
-t_ast	*ft_parse_cmd(t_data *data, t_token *t_begin, size_t len)
+t_ast	*ft_parse_cmd(t_data *data, t_list *t_begin, size_t len)
 {
 	t_ast	*cmd;
 
-	if (t_begin->type == PAREN_OPEN)
+	if (((t_token *)(t_begin->content))->type == PAREN_OPEN)
 	{
 		cmd = ft_parse_and_or(data, t_begin->next, len - 2);
 		return (cmd);
@@ -84,7 +84,7 @@ t_ast	*ft_parse_cmd(t_data *data, t_token *t_begin, size_t len)
 	return (cmd);
 }
 
-t_token	*ft_ignore_parenthesis(t_token *cur, size_t *idx)
+t_list	*ft_ignore_parenthesis(t_list *cur, size_t *idx)
 {
 	size_t	paren_open;
 
@@ -93,9 +93,9 @@ t_token	*ft_ignore_parenthesis(t_token *cur, size_t *idx)
 	{
 		cur = cur->next;
 		(*idx)++;
-		if (cur->type == PAREN_OPEN)
+		if (((t_token *)(cur->content))->type == PAREN_OPEN)
 			paren_open++;
-		if (cur->type == PAREN_CLOSE)
+		if (((t_token *)(cur->content))->type == PAREN_CLOSE)
 			paren_open--;
 	}
 	return (cur);
@@ -107,23 +107,25 @@ t_token	*ft_ignore_parenthesis(t_token *cur, size_t *idx)
 * The search is made from t_begin with at most len tokens. The root index
 * is saved in *root_idx.
 */
-t_token  *ft_search_and_or_root(t_token *t_begin, size_t len, size_t *root_idx)
+t_list  *ft_search_and_or_root(t_list* t_begin, size_t len, size_t *root_idx)
 {
-	t_token	*cur;
-	t_token	*root;
+	t_list	*cur;
+	t_list	*root;
 	size_t	idx;
 
 	idx = 0;
 	cur = t_begin;
 	root = NULL;
-		while (cur && idx < len && cur->type != AND && cur->type != OR)
+		while (cur && idx < len && ((t_token *)(cur->content))->type != AND
+			&& ((t_token *)(cur->content))->type != OR)
 		{
 			// printf("current token: %s\n", cur->name);
-			if (cur->type == PAREN_OPEN)
+			if (((t_token *)(cur->content))->type == PAREN_OPEN)
 				cur = ft_ignore_parenthesis(cur, &idx);
 			cur = cur->next;
 			idx++;
-			if (cur && idx < len && (cur->type == AND || cur->type == OR))
+			if (cur && idx < len && (((t_token *)(cur->content))->type == AND
+				|| ((t_token *)(cur->content))->type == OR))
 			{
 				root = cur;
 				*root_idx = idx;
@@ -140,23 +142,23 @@ t_token  *ft_search_and_or_root(t_token *t_begin, size_t len, size_t *root_idx)
 /*
 * reinitialize root_idx to 0 if no pipe root token is found
 */
-t_token	*ft_search_pipe(t_token *t_begin, size_t len,size_t *root_idx)
+t_list	*ft_search_pipe(t_list *t_begin, size_t len,size_t *root_idx)
 {
-	t_token	*cur;
-	t_token	*root;
+	t_list	*cur;
+	t_list	*root;
 	size_t	idx;
 
 	idx = 0;
 	cur = t_begin;
 	root = NULL;
-		while (cur && idx < len && cur->type != PIPE)
+		while (cur && idx < len && ((t_token *)(cur->content))->type != PIPE)
 		{
 			// printf("current token: %s\n", cur->name);
-			if (cur->type == PAREN_OPEN)
+			if (((t_token *)(cur->content))->type == PAREN_OPEN)
 				cur = ft_ignore_parenthesis(cur, &idx);
 			cur = cur->next;
 			idx++;
-			if (cur && idx < len && cur->type == PIPE)
+			if (cur && idx < len && ((t_token *)(cur->content))->type == PIPE)
 			{
 				root = cur;
 				*root_idx = idx;

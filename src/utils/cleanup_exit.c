@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 11:30:20 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/15 14:09:46 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,23 +30,13 @@ void	ft_lstclear_part(t_list **part_begin)
 	*part_begin = NULL;
 }
 
-void ft_lstclear_token(t_token **token_list)
+void ft_free_token(void *content)
 {
-	t_token	*next;
-
-	if (!(*token_list))
+	if (!content)
 		return ;
-	while (*token_list)
-	{
-		next = (*token_list)->next;
-		if ((*token_list)->name)
-			free((*token_list)->name);
-		if ((*token_list)->part_begin)
-			ft_lstclear_part(&((*token_list)->part_begin));
-		free(*token_list);
-		*token_list = next;
-	}
-	*token_list = NULL;
+	if (((t_token *)(content))->name)
+		free(((t_env *)(content))->key);
+	free(content);
 }
 
 void ft_free_env(void *content)
@@ -125,7 +115,7 @@ void	error_exit(char *msg, t_data *data)
 	if (data->part_begin)
 		ft_lstclear_part(&data->part_begin);
 	if (data->token_begin)
-		ft_lstclear_token(&data->token_begin);
+		ft_free_token(&data->token_begin);
 	if (data->ast)
 		ft_free_ast(data->ast);
 	if (data->envp_list)
@@ -141,10 +131,10 @@ void	error_exit(char *msg, t_data *data)
 void	ft_clean_up(t_data *data)
 {
 	// printf("ft_clean_up\n");
-	if (data->part_begin)
-		ft_lstclear_part(&data->part_begin);
+	// if (data->part_begin)
+	// 	ft_lstclear_part(&data->part_begin);
 	if (data->token_begin)
-		ft_lstclear_token(&data->token_begin);
+		ft_lstclear(&data->token_begin, ft_free_token);
 	if (data->ast)
 		ft_free_ast(data->ast);
 	// ft_print_envp_list(data->envp_list);

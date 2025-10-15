@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 16:14:06 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 11:51:11 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/15 13:50:43 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	count_argc(t_data *data)
 {
 	int		argc;
-	t_token	*token;
+	t_list	*token;
 
 	argc = 0;
 	token = data->token;

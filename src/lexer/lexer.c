@@ -9,29 +9,44 @@ static void	jump_spaces(t_data *data)
 
 static int	create_word(t_data *data)
 {
-	data->token = ft_new_word_token(data);
+	t_token	*new;
+
+	new = ft_new_word_token(data);
+	if (!new)
+		error_exit("new malloc error in create_word", data);
+	data->token = ft_lstnew(new);
+	// if (!data->token)
+	// 	return (-1);
 	if (!data->token)
-		return (-1);
-	ft_lstadd_back_token(&data->token_begin, data->token);
+		error_exit("data->token malloc error in create_word", data);
+	ft_lstadd_back(&data->token_begin, data->token);
 	data->building_word = 0;
 	return (0);
 }
 
 static void	create_token_operator(t_data *data)
 {
+	t_token	*new;
+
 	if ((data->line[data->cur] == '&' && data->line[data->cur + 1] == '&')
 		|| (data->line[data->cur] == '|' && data->line[data->cur + 1] == '|')
 		|| (data->line[data->cur] == '<' && data->line[data->cur + 1] == '<')
 		|| (data->line[data->cur] == '>' && data->line[data->cur + 1] == '>'))
 	{
-		data->token = ft_lstnew_token(data);
-		ft_lstadd_back_token(&data->token_begin, data->token);
+		new = ft_new_token(data);
+		data->token = ft_lstnew(new);
+		if (!data->token)
+			error_exit("malloc error in create_token_operator", data);
+		ft_lstadd_back(&data->token_begin, data->token);
 		data->cur++;
 	}
 	else
 	{
-		data->token = ft_new_metachar_token(data);
-		ft_lstadd_back_token(&data->token_begin, data->token);
+		new = ft_new_metachar_token(data);
+		data->token = ft_lstnew(new);
+		if (!data->token)
+			error_exit("malloc error in create_token_operator", data);
+		ft_lstadd_back(&data->token_begin, data->token);
 	}
 	data->cur++;
 }

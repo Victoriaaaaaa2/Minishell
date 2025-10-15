@@ -41,29 +41,31 @@ static int     ft_word_len(t_data *data)
     return (len);
 }
 
-void	ft_lstadd_back_token(t_token **lst, t_token *new)
-{
-	t_token	*current;
+// void	ft_lstadd_back_token(t_token **lst, t_token *new)
+// {
+// 	t_token	*current;
 
-	current = *lst;
-	if (!current)
-		*lst = new;
-	else
-	{
-		while (current->next)
-			current = current->next;
-		current->next = new;
-	}
-}
+// 	current = *lst;
+// 	if (!current)
+// 		*lst = new;
+// 	else
+// 	{
+// 		while (current->next)
+// 			current = current->next;
+// 		current->next = new;
+// 	}
+// }
 
-t_token	*ft_lstnew_token(t_data *data)
+t_token	*ft_new_token(t_data *data)
 {
 	t_token	*p;
 
 	p = (t_token *)malloc(sizeof(t_token));
 	if (!p)
-		error_exit("ft_lstnew_token: malloc error", data);
+		error_exit("ft_new_token: malloc error", data);
 	p->name = ft_substr(data->line, data->cur, 2);
+	if (!p->name)
+		error_exit("malloc error in ft_new_token", data);
 	if (data->line[data->cur] == '&')
 		p->type = AND;
 	if (data->line[data->cur] == '|')
@@ -72,8 +74,8 @@ t_token	*ft_lstnew_token(t_data *data)
 		p->type = HEREDOC;
 	if (data->line[data->cur] == '>')
 		p->type = REDIR_APPEND;
-	p->part_begin = NULL;
-	p->next = NULL;
+	// p->part_begin = NULL;
+	// p->next = NULL;
 	return (p);
 }
 
@@ -99,8 +101,8 @@ t_token	*ft_new_metachar_token(t_data *data)
 		token->type = PAREN_CLOSE;
 	else if (data->line[data->cur] == '&')
 		token->type = SINGLE_AND;
-	token->part_begin = NULL;
-	token->next = NULL;
+	// token->part_begin = NULL;
+	// token->next = NULL;
 	return (token);
 }
 
@@ -117,9 +119,9 @@ t_token	*ft_new_word_token(t_data *data)
 		return (NULL);
 	token->name = ft_substr(data->line, data->cur, ft_word_len(data));
 	data->cur += ft_word_len(data);
-	token->part_begin = data->part_begin;
-	data->part_begin = NULL;
+	// token->part_begin = data->part_begin;
+	// data->part_begin = NULL;
 	token->type = WORD;
-	token->next = NULL;
+	// token->next = NULL;
 	return (token);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   grammar.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 17:13:18 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/15 13:53:16 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,19 +20,19 @@ t_redir	*ft_save_redir(t_data *data)
 	r = malloc(sizeof(t_redir));
 	if (!r)
 		error_exit("ft_new_redirection: redir malloc failed", data);
-	if (data->token->type == REDIR_IN)
+	if (((t_token *)(data->token->content))->type == REDIR_IN)
 		r->redir_type = R_IN;
-	if (data->token->type == REDIR_OUT)
+	if (((t_token *)(data->token->content))->type == REDIR_OUT)
 		r->redir_type = R_OUT;
-	if (data->token->type == REDIR_APPEND)
+	if (((t_token *)(data->token->content))->type == REDIR_APPEND)
 		r->redir_type = R_APPEND;
-	if (data->token->type == HEREDOC)
+	if (((t_token *)(data->token->content))->type == HEREDOC)
 	{
 		r->redir_type = R_HEREDOC;
-		write_temp(data->token->next->name, data); // need to do it even if syntax errors after
+		write_temp(((t_token *)(data->token->next->content))->name, data); // need to do it even if syntax errors after
 	}
 	data->token = data->token->next;
-	r->target = ft_strdup(data->token->name);
+	r->target = ft_strdup(((t_token *)(data->token->content))->name);
 	if (!r->target)
 		error_exit("ft_new_redirection: redir->target malloc failed", data);
 	return (r);
@@ -42,7 +42,7 @@ static void	ft_get_cmd_data(t_ast *cmd, t_data *data)
 {
 	t_list	*redir_list;
 	t_redir	*r;
-	t_token	*redir; //change this c'est moche
+	t_list	*redir; //change this c'est moche
 	int	i;
 
 	i = 0;
@@ -60,7 +60,7 @@ static void	ft_get_cmd_data(t_ast *cmd, t_data *data)
 			data->token = (data->token)->next;
 			continue ;
 		}
-		cmd->u_ast.cmd.argv[i++] = ft_strdup(data->token->name);
+		cmd->u_ast.cmd.argv[i++] = ft_strdup(((t_token *)(data->token->content))->name);
 		if (!cmd->u_ast.cmd.argv[i - 1])
 			error_exit("ft_get_cmd_data: malloc error", data);
 		data->token = (data->token)->next;
