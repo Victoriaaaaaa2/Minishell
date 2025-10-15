@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 11:33:24 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/15 15:43:15 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ int	run_builtin(t_ast *ast, t_data *data, t_list *envp_list)
 	if (!ft_strncmp(argv[0], "env", 4))
 		return (ft_env(envp_list));
 	if (!ft_strncmp(argv[0], "exit", 5))
-		return (ft_exit(argc, argv));
+		return (ft_exit(argc, argv, data));
 	return (0);
 }
 
@@ -97,7 +97,8 @@ int	exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list)
 	int	saved[2];
 	int	status;
 
-	save_fds(saved, data);
+	if (ft_strncmp(ast->u_ast.cmd.argv[0], "exit", 5))
+		save_fds(saved, data);
 	open_infile(ast, data);
 	open_outfile(ast, data);
 	status = run_builtin(ast, data, envp_list);

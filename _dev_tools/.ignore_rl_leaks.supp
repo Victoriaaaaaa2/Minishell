@@ -1,0 +1,46 @@
+{
+   ignore_readline_leaks
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   obj:/libreadline.so.*
+   ...
+}
+
+{
+	<readline>
+   Memcheck:Leak
+   match-leak-kinds: reachable
+...
+   fun:readline
+...
+}
+
+
+{
+   ignore_bin_functions
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   obj:/usr/bin/*
+   ...
+}
+
+{
+   ncurses_termcap
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   fun:rl_make_bare_keymap
+   ...
+   fun:rl_generic_bind
+   ...
+   fun:rl_parse_and_bind
+   ...
+   obj:/usr/lib/x86_64-linux-gnu/libreadline.so.*
+   ...
+   fun:rl_initialize
+   ...
+   fun:readline
+   ...
+}
