@@ -6,29 +6,29 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 15:39:26 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/15 16:51:14 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-void	ft_lstclear_part(t_list **part_begin)
-{
-	t_list	*next;
+// void	ft_lstclear_part(t_list **part_begin)
+// {
+// 	t_list	*next;
 
-	if (!(*part_begin))
-		return ;
-	while (*part_begin)
-	{
-		next = (*part_begin)->next;
-		if (((t_part *)((*part_begin)->content))->str)
-			free(((t_part *)((*part_begin)->content))->str);
-		free((*part_begin)->content);
-		free(*part_begin);
-		*part_begin = next;
-	}
-	*part_begin = NULL;
-}
+// 	if (!(*part_begin))
+// 		return ;
+// 	while (*part_begin)
+// 	{
+// 		next = (*part_begin)->next;
+// 		if (((t_part *)((*part_begin)->content))->str)
+// 			free(((t_part *)((*part_begin)->content))->str);
+// 		free((*part_begin)->content);
+// 		free(*part_begin);
+// 		*part_begin = next;
+// 	}
+// 	*part_begin = NULL;
+// }
 
 void ft_free_token(void *content)
 {
@@ -144,5 +144,5 @@ void	ft_clean_up(t_data *data)
 		ft_lstclear(&data->envp_list, ft_free_env);
 	}
 	free(data->line);
-	rl_clear_history();
+	// rl_clear_history();
 }

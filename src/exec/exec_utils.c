@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 14:59:52 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 17:25:32 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/15 17:59:27 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ char	*get_complete_path(char *cmd, t_list *envp_list)
 // dossier/exec.exe
 char	*get_cmd_path(char *cmd, t_list *envp_list)
 {
-	if (!ft_strchr(cmd, '/'))
+	if (ft_strchr(cmd, '/'))
     {
         if (access(cmd, X_OK) == 0)
             return (ft_strdup(cmd));
