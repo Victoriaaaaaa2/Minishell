@@ -6,29 +6,29 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 16:51:14 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/15 18:28:07 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-// void	ft_lstclear_part(t_list **part_begin)
-// {
-// 	t_list	*next;
+void	ft_lstclear_part(t_list **part_begin)
+{
+	t_list	*next;
 
-// 	if (!(*part_begin))
-// 		return ;
-// 	while (*part_begin)
-// 	{
-// 		next = (*part_begin)->next;
-// 		if (((t_part *)((*part_begin)->content))->str)
-// 			free(((t_part *)((*part_begin)->content))->str);
-// 		free((*part_begin)->content);
-// 		free(*part_begin);
-// 		*part_begin = next;
-// 	}
-// 	*part_begin = NULL;
-// }
+	if (!(*part_begin))
+		return ;
+	while (*part_begin)
+	{
+		next = (*part_begin)->next;
+		if (((t_part *)((*part_begin)->content))->str)
+			free(((t_part *)((*part_begin)->content))->str);
+		free((*part_begin)->content);
+		free(*part_begin);
+		*part_begin = next;
+	}
+	*part_begin = NULL;
+}
 
 void ft_free_token(void *content)
 {
@@ -88,7 +88,7 @@ void free_cmd(t_cmd *cmd)
 	{
 		next = cmd->redirs_out->next;
 		free(((t_redir *)(cmd->redirs_out->content))->target);
-		free(((t_redir *)(cmd->redirs_in->content)));
+		free(((t_redir *)(cmd->redirs_out->content)));
 		free(cmd->redirs_out);
 		cmd->redirs_out = next;
 	}
@@ -112,8 +112,8 @@ void ft_free_ast(t_ast *node)
 
 void	error_exit(char *msg, t_data *data)
 {
-	// if (data->part_begin)
-	// 	ft_lstclear_part(&data->part_begin);
+	if (data->part_begin)
+		ft_lstclear_part(&data->part_begin);
 	if (data->token_begin)
 		ft_free_token(&data->token_begin);
 	if (data->ast)

@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 15:43:05 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/15 18:37:39 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -169,7 +169,7 @@ void						ft_print_part_list(t_list *list_begin);
 void						ft_print_envp_list(t_list *envp_list);
 
 /* ---------- Lexer_lst_utils ---------- */
-void						ft_lstadd_back_token(t_token **lst, t_token *new);
+// void						ft_lstadd_back_token(t_token **lst, t_token *new);
 t_token						*ft_new_token(t_data *data);
 t_token						*ft_new_metachar_token(t_data *data);
 t_token						*ft_new_word_token(t_data *data);

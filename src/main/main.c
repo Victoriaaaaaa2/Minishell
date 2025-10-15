@@ -6,69 +6,102 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 17:13:30 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/15 19:00:36 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-// int	mysh_launch(char **args, char **envp)
-// {
-// 	pid_t	pid;
-// 	pid_t	wpid;
-// 	int		status;
+const char	*ast_type_to_str(t_node_type type)
+{
+	switch (type)
+	{
+	case NODE_AND:
+		return ("NODE_AND");
+	case NODE_OR:
+		return ("NODE_OR");
+	case NODE_PIPE:
+		return ("NODE_PIPE");
+	case NODE_COMMAND:
+		return ("NODE_COMMAND");
+	default:
+		return ("NO_TYPE");
+	}
+}
 
-// 	pid = fork();
-// 	if (!pid)
-// 		execute(args[0], envp);
-// 	else
-// 	{
-// 		wpid = waitpid(pid, &status, WUNTRACED);
-// 		if (wpid == -1)
-// 		{
-// 			printf("waitpid\n");
-// 			exit(1);
-// 		}
-// 		while (!WIFEXITED(status) && !WIFSIGNALED(status))
-// 		{
-// 			wpid = waitpid(pid, &status, WUNTRACED);
-// 			if (wpid == -1)
-// 			{
-// 				printf("waitpid\n");
-// 				exit(1);
-// 			}
-// 		}
-// 	}
-// 	return (1);
-// }
+void print_item(int item, int current_level, int is_first_elem)
+{
+	const char	*type;
 
-// int	mysh_execute(char **args, char **envp)
-// {
-// 	int				i;
-// 	const char		*builtin_cmd[] = {
-// 		"cd",
-// 		"help",
-// 		"exit"
-// 	};
-// 	t_builtin_func	*builtin_func;
+	type = ast_type_to_str(item);
+	if (!type)
+		return ;
+	printf("Value: %s, Level: %d, Is First: %d\n", type, current_level, is_first_elem);
+}
 
-// 	builtin_func = (t_builtin_func *)malloc(sizeof(t_builtin_func) * 3);
-// 	if (!builtin_func)
-// 		return (1);
-// 	builtin_func[0] = mysh_cd;
-// 	builtin_func[1] = mysh_help;
-// 	builtin_func[2] = mysh_exit;
-// 	if (args[0] == NULL)
-// 		return (1);
-// 	i = 0;
-// 	while (i < 3)
-// 	{
-// 		if (!ft_strncmp(args[0], builtin_cmd[i], ft_strlen(args[0])))
-// 			return ((*builtin_func[i])(args));
-// 		i++;
-// 	}
-// 	return(mysh_launch(args, envp));
-// }
+typedef struct s_app
+{
+	int		level;
+	int		level_i;
+	int		*is_first;
+	void	(*applyf)(int a, int b, int c);
+}	t_app;
+
+int	btree_level_count(t_ast *root)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	if (root->type == NODE_COMMAND)
+		return (0);
+	i = btree_level_count(root->u_ast.s_op.left);
+	j = btree_level_count(root->u_ast.s_op.right);
+	if (i > j)
+		return (i + 1);
+	else
+		return (j + 1);
+}
+
+void	apply_at_level(t_ast *root, t_app self)
+{
+	if (root == 0)
+		return ;
+	if (!self.level_i)
+	{
+		self.applyf(root->type, self.level, *self.is_first);
+		if (*self.is_first)
+		       *self.is_first = 0;
+	}
+	else if (self.level_i > 0)
+	{
+		self.level_i--;
+		apply_at_level(root->u_ast.s_op.left, self);
+		apply_at_level(root->u_ast.s_op.right, self);
+	}
+}
+
+void	btree_apply_by_level(t_ast *root,
+		void (*applyf)(int item, int current_level, int is_first_elem))
+{
+	int		count;
+	int		level;
+	int		is_first;
+	t_app	self;
+
+	level = 0;
+	count = btree_level_count(root);
+	while (level < count)
+	{
+		is_first = 1;
+		self.applyf = applyf;
+		self.level = level;
+		self.level_i = level;
+		self.is_first = &is_first;
+		apply_at_level(root, self);
+		level++;
+	}
+}
 
 void	ft_print_envp_list(t_list *envp_list)
 {
@@ -118,7 +151,8 @@ int	main(int argc, char **argv, char **envp)
 		init_envp_list(envp, &data);
 		if (parser(&data) == NULL)
 			continue;
-		g_exit_status = exec(data.ast, &data, data.envp_list);
+		btree_apply_by_level(data.ast, print_item);
+		// g_exit_status = exec(data.ast, &data, data.envp_list);
 		ft_clean_up(&data);
 	}
 	rl_clear_history();
