@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 21:31:06 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/16 13:57:01 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,8 +43,8 @@ typedef struct s_app
 {
 	int		level;
 	int		level_i;
-	// int		*is_first;
-	int		is_first;
+	int		*is_first;
+	// int		is_first;
 	void	(*applyf)(int a, int b, int c);
 }	t_app;
 
@@ -65,25 +65,25 @@ int	btree_level_count(t_ast *root)
 		return (j + 1);
 }
 
-void	apply_at_level(t_ast *root, t_app *self)
+void	apply_at_level(t_ast *root, t_app self)
 {
 	if (root == 0)
 		return ;
+	if (!self.level_i)
+	{
+		self.applyf(root->type, self.level, *self.is_first);
+		if (*self.applyf)
+		       *self.is_first = 0;
+	}
 	// if (!self->level_i)
 	// {
-	// 	self->applyf(root->type, self->level, *self->is_first);
-	// 	if (*self->is_first)
-	// 	       *self->is_first = 0;
+	// 	self->applyf(root->type, self->level, self->is_first);
+	// 	if (self->is_first)
+	// 	       self->is_first = 0;
 	// }
-	if (!self->level_i)
+	else if (self.level_i > 0)
 	{
-		self->applyf(root->type, self->level, self->is_first);
-		if (self->is_first)
-		       self->is_first = 0;
-	}
-	else if (self->level_i > 0)
-	{
-		self->level_i--;
+		self.level_i--;
 		apply_at_level(root->u_ast.s_op.left, self);
 		apply_at_level(root->u_ast.s_op.right, self);
 	}
@@ -94,20 +94,20 @@ void	btree_apply_by_level(t_ast *root,
 {
 	int		count;
 	int		level;
-	// int		is_first;
+	int		is_first;
 	t_app	self;
 
 	level = 0;
 	count = btree_level_count(root);
-	self.applyf = applyf;
 	while (level < count)
 	{
-		// is_first = 1;
+		self.applyf = applyf;
+		is_first = 1;
 		self.level = level;
 		self.level_i = level;
-		// self.is_first = &is_first;
-		self.is_first = 1;
-		apply_at_level(root, &self);
+		self.is_first = &is_first;
+		// self.is_first = 1;
+		apply_at_level(root, self);
 		level++;
 	}
 }
