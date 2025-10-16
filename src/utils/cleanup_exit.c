@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup_exit.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 18:28:07 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/16 16:10:09 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,15 +112,7 @@ void ft_free_ast(t_ast *node)
 
 void	error_exit(char *msg, t_data *data)
 {
-	if (data->part_begin)
-		ft_lstclear_part(&data->part_begin);
-	if (data->token_begin)
-		ft_free_token(&data->token_begin);
-	if (data->ast)
-		ft_free_ast(data->ast);
-	if (data->envp_list)
-		ft_lstclear(&data->envp_list, ft_free_env);
-	free(data->line);
+	ft_clean_up(data);
 	// write(2, msg, ft_strlen(msg));
 	ft_putendl_fd(msg, 2);
 	rl_clear_history();
@@ -130,19 +122,13 @@ void	error_exit(char *msg, t_data *data)
 
 void	ft_clean_up(t_data *data)
 {
-	// printf("ft_clean_up\n");
-	// if (data->part_begin)
-	// 	ft_lstclear_part(&data->part_begin);
+	if (data->part_begin)
+		ft_lstclear_part(&data->part_begin);
 	if (data->token_begin)
 		ft_lstclear(&data->token_begin, ft_free_token);
 	if (data->ast)
 		ft_free_ast(data->ast);
-	// ft_print_envp_list(data->envp_list);
 	if (data->envp_list)
-	{
-		// printf("envp cleaning if\n");
 		ft_lstclear(&data->envp_list, ft_free_env);
-	}
 	free(data->line);
-	// rl_clear_history();
 }
