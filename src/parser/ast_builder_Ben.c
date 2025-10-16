@@ -3,45 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ast_builder_Ben.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 11:01:18 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/15 19:18:07 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/16 16:20:15 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-/*
-*len indicates the length of the token list to analyze
-*/
-// t_ast *ft_parse_and_or(t_data *data, t_list *t_begin, size_t len)
-// {
-// 	size_t	root_idx;
-// 	t_list	*root_token;
-// 	t_ast	*root_ast;
-
-// 	root_idx = 0;
-// 	root_ast = malloc(sizeof(t_ast)); //init function to free if not NULL ?
-// 	if (!root_ast)
-// 		error_exit("ft_parse_and_or: root_ast malloc fail", data);
-// 	root_token = ft_search_and_or_root(t_begin, len, &root_idx);
-// 	if (!root_token) //if no AND OR root
-// 	{
-// 		root_token = ft_search_pipe(t_begin, len, &root_idx);
-// 		if (root_token) //if pipe found
-// 			root_ast = ft_parse_pipe(data, t_begin, len); //parse_and_or inside parse_pipe
-// 		else
-// 			root_ast = ft_parse_cmd(data, t_begin, len); //parse_and_or inside parse_cmd
-// 		return (root_ast);
-// 	}
-// 	if (((t_token *)(root_token->content))->type == AND)
-// 		root_ast->type = NODE_AND;
-// 	else
-// 		root_ast->type = NODE_OR;
-// 	root_ast->u_ast.s_op.left = ft_parse_and_or(data, t_begin, root_idx);
-// 	root_ast->u_ast.s_op.right = ft_parse_and_or(data, root_token->next, len - root_idx - 1);
-// 	return (root_ast);
-// }
 
 t_ast *ft_parse_and_or(t_data *data, t_list *t_begin, size_t len)
 {
@@ -75,28 +44,6 @@ t_ast *ft_parse_and_or(t_data *data, t_list *t_begin, size_t len)
 	}
 
 }
-
-// t_ast	*ft_parse_pipe(t_data *data, t_list *t_begin, size_t len)
-// {
-// 	size_t	root_idx;
-// 	t_ast	*root_ast;
-// 	t_list	*root_token;
-
-// 	root_idx = 0;
-// 	root_ast = malloc(sizeof(t_ast)); //init function to free if not NULL ?
-// 	if (!root_ast)
-// 		error_exit("ft_parse_pipe: root_ast malloc fail", data);
-// 	root_token = ft_search_pipe(t_begin, len, &root_idx);
-// 	if (!root_token) //pipe not found
-// 	{
-// 		root_ast = ft_parse_cmd(data, t_begin, len);
-// 		return (root_ast);
-// 	}
-// 	root_ast->type = NODE_PIPE;
-// 	root_ast->u_ast.s_op.left = ft_parse_pipe(data, t_begin, root_idx);
-// 	root_ast->u_ast.s_op.right = ft_parse_cmd(data, root_token->next, len - root_idx - 1);
-// 	return (root_ast);
-// }
 
 t_ast	*ft_parse_pipe(t_data *data, t_list *t_begin, size_t len)
 {
