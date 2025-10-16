@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   debug.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 18:05:32 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/15 18:14:26 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ const char	*ast_type_to_str(t_node_type type)
 	}
 }
 
-void	ft_print_token_list(t_token *token_list)
+void	ft_print_token_list(t_list *token_list)
 {
 	int	i;
 
@@ -71,10 +71,10 @@ void	ft_print_token_list(t_token *token_list)
 		{
 			printf("\n");
 			printf("token list node num %d:\n", i);
-			printf("token type: %s\n", token_type_to_str(token_list->type));
-			printf("token name: %s\n", token_list->name);
-			printf("parts:\n");
-			ft_print_part_list(token_list->part_begin);
+			printf("token type: %s\n", token_type_to_str(((t_token *)(token_list->content))->type));
+			printf("token name: %s\n", ((t_token *)(token_list->content))->name);
+			// printf("parts:\n");
+			// ft_print_part_list(token_list->part_begin);
 			token_list = token_list->next;
 			i++;
 		}
@@ -299,7 +299,7 @@ int	main(void)
 // 			printf("\nroot node: %s\n", token_type_to_str(root->type));
 // 		printf("root index: %zu\n", root_idx);
 // 		// root = ft_
-// 		// ft_lstclear_token(&data.token_begin);
+// 		// ft_free_token(&data.token_begin);
 // 		// print_ast(ast, 0);
 // 		free(line);
 // 	}

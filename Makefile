@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
+#    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/10/14 17:13:45 by bkaras-g         ###   ########.fr        #
+#    Updated: 2025/10/15 14:58:13 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -103,6 +103,12 @@ debug: re
 valgrind: all
 	valgrind --suppressions=./_dev_tools/.ignore_rl_leaks.supp --leak-check=full --show-leak-kinds=all \
 		--track-origins=yes --track-fds=yes ./$(NAME)
+
+
+# valgrind: all
+# 	valgrind --leak-check=full --show-leak-kinds=all \
+# 		--track-origins=yes --track-fds=yes ./$(NAME)
+
 
 # valgrind: all
 #     valgrind --suppressions=./_dev_tools/.ignore_rl_leaks.supp --trace-children=yes --leak-check=full --track-origins=yes --track-fds=yes -s ./minishell

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   syntax_error_handling.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 14:45:38 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/14 15:10:03 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/15 13:27:14 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,16 +56,16 @@ void	ft_get_heredoc(char *delim)
 	}
 }
 
-void	ft_handle_syntax_error(t_data *data, t_list *heredocs, t_token *err_token)
+void	ft_handle_syntax_error(t_data *data, t_list *heredocs, t_list *err_token)
 {
 	t_list	*cur;
 
 	cur = heredocs;
 	(void)data;
-	if (err_token->next && err_token->type == PAREN_OPEN)
-		ft_print_syntax_error(err_token->next->name);
+	if (err_token->next && ((t_token *)(err_token->content))->type == PAREN_OPEN)
+		ft_print_syntax_error(((t_token *)(err_token->next->content))->name);
 	else if (err_token->next)
-		ft_print_syntax_error(err_token->name);
+		ft_print_syntax_error(((t_token *)(err_token->content))->name);
 	while (cur)
 	{
 		ft_get_heredoc((char *)(cur->content));

@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/10 14:45:57 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/15 11:31:31 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ void	ft_update_pwd(t_list *envp_list, t_data *data)
 			value = getenv("PWD");
 			((t_env *)(current->content))->value = ft_strdup(value);
 			if (!((t_env *)(current->content))->value)
-				error_exit("malloc error\n", data);
+				error_exit("malloc error", data);
 		}
 		current = current->next;
 	}

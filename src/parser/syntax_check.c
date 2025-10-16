@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   syntax_check.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 16:47:22 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/14 15:32:48 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/15 13:23:01 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	ft_check_parenthesis(t_token *token)
+int	ft_check_parenthesis(t_list *token)
 {
 	int	open;
 	int	close;
@@ -21,9 +21,9 @@ int	ft_check_parenthesis(t_token *token)
 	close = 0;
 	while (token)
 	{
-		if (token->type == PAREN_OPEN)
+		if (((t_token *)(token->content))->type == PAREN_OPEN)
 			open++;
-		if (token->type == PAREN_CLOSE)
+		if (((t_token *)(token->content))->type == PAREN_CLOSE)
 		{
 			close++;
 			if (open - close < 0)
@@ -40,7 +40,7 @@ int	ft_check_parenthesis(t_token *token)
 /*
 * returns -1 if no tokens or if syntax error detected
 */
-int	ft_check_syntax(t_data *data, t_token *token)
+int	ft_check_syntax(t_data *data, t_list *token)
 {
 	size_t	i;
 
@@ -63,19 +63,19 @@ int	ft_check_syntax(t_data *data, t_token *token)
 		{
 			if (token->next == NULL)
 				return(ft_handle_syntax_error(data, heredocs, token), -1);
-			if (token->type == HEREDOC
-				&& token->next->type == WORD)
+			if (((t_token *)(token->content))->type == HEREDOC
+				&& ((t_token *)(token->next->content))->type == WORD)
 			{
 				token = token->next;
-				ft_save_heredoc(data, token->name, &heredocs);
+				ft_save_heredoc(data, ((t_token *)(token->content))->name, &heredocs);
 				continue ;
 			}
 			token = token->next;
-			if (token->type != WORD)
+			if (((t_token *)(token->content))->type != WORD)
 				return(ft_handle_syntax_error(data, heredocs, token), -1);
 		}
-		if (token->type == WORD && token->next
-			&& token->next->type == PAREN_OPEN)
+		if (((t_token *)(token->content))->type == WORD && token->next
+			&& ((t_token *)(token->next->content))->type == PAREN_OPEN)
 			return(ft_handle_syntax_error(data, heredocs, token->next), -1);
 		token = token->next;
 	}

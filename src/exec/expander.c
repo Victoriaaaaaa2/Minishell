@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/13 18:31:11 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/15 11:34:56 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,21 +46,21 @@ void	   ft_create_part(t_data *data)
 
 	part = (t_part *)malloc(sizeof(t_part));
 	if (!part)
-		error_exit("ft_create_part: t_part malloc error\n", data);
+		error_exit("ft_create_part: t_part malloc error", data);
     if (data->status != 0) //skip the opening quote
         data->cur++;
     part_len = ft_part_len(data->line, data->cur, data->status);
     if (part_len == -1 && data->status == 1)
-        error_exit("single quote not closed\n", data);
+        error_exit("single quote not closed", data);
     if (part_len == -1 && data->status == 2)
-        error_exit("double quote not closed\n", data);
+        error_exit("double quote not closed", data);
     part->str = ft_substr(data->line, data->cur, part_len);
     if (!part->str)
-        error_exit("ft_create_part: part->str malloc error\n", data);
+        error_exit("ft_create_part: part->str malloc error", data);
     part->status = data->status;
 	new = ft_lstnew(part);
 	if (!new)
-		error_exit("ft_create_part: t_list for t_part malloc error\n", data);
+		error_exit("ft_create_part: t_list for t_part malloc error", data);
 	ft_lstadd_back(&data->part_begin, new);
     data->cur += part_len; //updating the current index to the end of the part
     if (data->status != 0) //skip the closing quote
@@ -112,7 +112,7 @@ char	*ft_partjoin(t_data *data)
 	tmp = NULL;
 	string = malloc(sizeof(char));
 	if (!string)
-		error_exit("ft_new_word_token: string malloc error\n", data);
+		error_exit("ft_new_word_token: string malloc error", data);
 	string[0] = '\0';
 	current = data->part_begin;
 	while (current)
@@ -121,7 +121,7 @@ char	*ft_partjoin(t_data *data)
 		if (!tmp)
 		{
 			free(string);
-			error_exit("strjoin error\n", data);
+			error_exit("strjoin error", data);
 		}
 		free(string);
 		string = tmp;

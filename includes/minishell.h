@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 18:06:17 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/15 18:37:39 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,8 +69,8 @@ typedef struct s_token
 {
 	char					*name;
 	t_token_type			type;
-	t_list					*part_begin;
-	struct s_token			*next;
+	// t_list					*part_begin;
+	// struct s_token			*next;
 }							t_token;
 
 typedef enum e_redir_type
@@ -125,8 +125,8 @@ typedef struct s_ast
 typedef struct s_data
 {
 	char					*line;
-	t_token					*token_begin;
-	t_token					*token;
+	t_list					*token_begin;
+	t_list					*token;
 	int						cur;
 	int						building_word;
 	int						status;
@@ -146,7 +146,7 @@ int							ft_export(char **argv, t_list *envp_list,
 								t_data *data);
 int							ft_unset(char **argv, t_list *envp_list);
 int							ft_env(t_list *envp);
-int							ft_exit(int argc, char **argv);
+int							ft_exit(int argc, char **argv, t_data *data);
 
 /* ---------- Export_utils ---------- */
 void						ft_list_sort(t_list **begin_list, int (*cmp)());
@@ -156,7 +156,7 @@ int							is_valid_identifier(char *s);
 
 /* ---------- Cleanup_exit ---------- */
 void						ft_lstclear_part(t_list **part_begin);
-void						ft_lstclear_token(t_token **token_list);
+void						ft_free_token(void *content);
 void						ft_free_env(void *content);
 void						error_exit(char *msg, t_data *data);
 void						ft_clean_up(t_data *data);
@@ -164,13 +164,13 @@ void						free_split(char **cmd_args);
 
 /* ---------- Debug ---------- */
 const char					*token_type_to_str(t_token_type type);
-void						ft_print_token_list(t_token *token_list);
+void						ft_print_token_list(t_list *token_list);
 void						ft_print_part_list(t_list *list_begin);
 void						ft_print_envp_list(t_list *envp_list);
 
 /* ---------- Lexer_lst_utils ---------- */
-void						ft_lstadd_back_token(t_token **lst, t_token *new);
-t_token						*ft_lstnew_token(t_data *data);
+// void						ft_lstadd_back_token(t_token **lst, t_token *new);
+t_token						*ft_new_token(t_data *data);
 t_token						*ft_new_metachar_token(t_data *data);
 t_token						*ft_new_word_token(t_data *data);
 
@@ -200,33 +200,33 @@ t_ast						*new_op_node(t_node_type type, t_ast *left,
 t_ast						*cmd_node_ast(t_data *data);
 
 /* ---------- Parser ---------- */
-int							ft_is_token_control_operator(t_token *token);
-int							ft_is_a_redir(t_token *token);
-int							ft_is_pipe_and_or(t_token *token);
-int							ft_is_a_redir_in(t_token *token);
-int							ft_is_a_redir_out(t_token *token);
+int							ft_is_token_control_operator(t_list *token);
+int							ft_is_a_redir(t_list *token);
+int							ft_is_pipe_and_or(t_list *token);
+int							ft_is_a_redir_in(t_list *token);
+int							ft_is_a_redir_out(t_list *token);
 int							count_argc(t_data *data);
 
-int							ft_check_parenthesis(t_token *token);
-int							ft_check_syntax(t_data *data, t_token *token);
+int							ft_check_parenthesis(t_list *token);
+int							ft_check_syntax(t_data *data, t_list *token);
 void						ft_print_syntax_error(char *token_name);
 void						ft_save_heredoc(t_data *data, char *str,
 								t_list **heredocs);
 void						ft_get_heredoc(char *delim);
 void						ft_handle_syntax_error(t_data *data,
-								t_list *heredocs, t_token *err_token);
+								t_list *heredocs, t_list *err_token);
 
 t_ast						*parser(t_data *data);
 
-t_token						*ft_search_and_or_root(t_token *t_begin, size_t len,
+t_list						*ft_search_and_or_root(t_list* t_begin, size_t len,
 								size_t *root_idx);
-t_token						*ft_search_pipe(t_token *t_begin, size_t len,
+t_list						*ft_search_pipe(t_list *t_begin, size_t len,
 								size_t *root_idx);
-t_ast						*ft_parse_and_or(t_data *data, t_token *t_begin,
+t_ast						*ft_parse_and_or(t_data *data, t_list *t_begin,
 								size_t len);
-t_ast						*ft_parse_pipe(t_data *data, t_token *t_begin,
+t_ast						*ft_parse_pipe(t_data *data, t_list *t_begin,
 								size_t len);
-t_ast						*ft_parse_cmd(t_data *data, t_token *cmd_begin,
+t_ast						*ft_parse_cmd(t_data *data, t_list *cmd_begin,
 								size_t len);
 
 /* ---------- Exec_heredoc ---------- */

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 16:14:06 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 18:06:17 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/15 14:12:50 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	count_argc(t_data *data)
 {
 	int		argc;
-	t_token	*token;
+	t_list	*token;
 
 	argc = 0;
 	token = data->token;
@@ -27,7 +27,7 @@ int	count_argc(t_data *data)
             if (token)
 				token = token->next; //jump the filename/endsign of heredoc
             // else
-			// 	error_exit("syntax error near redir\n", data);
+			// 	error_exit("syntax error near redir", data);
 			continue;
         }
         argc++;
@@ -43,7 +43,7 @@ t_ast	*parser(t_data *data)
 	size_t	len;
 
 	len = 0;
-	ft_print_envp_list(data->envp_list);
+	// ft_print_envp_list(data->envp_list);
 	if (lexer(data) == -1) //single or double quote not closed
 	return (ft_clean_up(data), NULL);
 	data->token = data->token_begin;
