@@ -1,0 +1,47 @@
+{
+   readline_leaks_1
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   obj:*/libreadline.so.*
+}
+
+{
+   readline_leaks_2
+   Memcheck:Leak
+   match-leak-kinds: definite,indirect,possible,reachable
+   ...
+   fun:*readline*
+}
+
+{
+   readline_leaks_3
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   obj:*/libtinfo.so.*
+}
+
+{
+   readline_leaks_4
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   obj:*/libncurses.so.*
+}
+
+{
+   readline_history
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   fun:*history*
+}
+
+{
+   readline_tilde
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   fun:tilde_expand
+}
