@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 18:37:39 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/17 12:46:57 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -167,6 +167,11 @@ const char					*token_type_to_str(t_token_type type);
 void						ft_print_token_list(t_list *token_list);
 void						ft_print_part_list(t_list *list_begin);
 void						ft_print_envp_list(t_list *envp_list);
+void	btree_apply_by_level(t_ast *root,
+		void (*applyf)(int item, int current_level, int is_first_elem, t_ast *ast, int count));
+void print_item(int item, int current_level, int is_first_elem, t_ast *ast, int count);
+
+
 
 /* ---------- Lexer_lst_utils ---------- */
 // void						ft_lstadd_back_token(t_token **lst, t_token *new);
