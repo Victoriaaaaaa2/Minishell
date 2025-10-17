@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 15:43:15 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/17 16:21:48 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,6 +110,7 @@ int	exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	pid_t	pid;
 
+	// printf("%s\n", ast->u_ast.cmd.argv[0]);
 	if (!ast || !ast->u_ast.cmd.argv || !ast->u_ast.cmd.argv[0])
 		return (1);
 	if (is_builtin(ast->u_ast.cmd.argv[0]))
