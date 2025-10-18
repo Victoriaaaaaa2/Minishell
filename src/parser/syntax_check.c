@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 16:47:22 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/18 18:46:19 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/18 18:51:43 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ int	ft_check_syntax(t_data *data, t_list *token)
 			if (token->next == NULL)
 				return(ft_handle_syntax_error(data, heredocs, token), -1);
 			token = token->next;
-			if (ft_is_pipe_and_or(token) || ft_is_a_redir(token))
+			if (ft_is_pipe_and_or(token))
 				return(ft_handle_syntax_error(data, heredocs, token), -1);
 		}
 		if (ft_is_a_redir(token))
@@ -80,6 +80,7 @@ int	ft_check_syntax(t_data *data, t_list *token)
 			&& ((t_token *)(token->next->content))->type == PAREN_OPEN)
 			return(ft_handle_syntax_error(data, heredocs, token->next), -1);
 		token = token->next;
+		i++;
 	}
 	return (0);
 }
