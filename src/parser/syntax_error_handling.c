@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 14:45:38 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/15 13:27:14 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/18 18:41:14 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@ void	ft_save_heredoc(t_data *data, char *str, t_list **heredocs)
 	new->content = ft_strdup(str);
 	if (!new->content)
 		error_exit("ft_save_heredoc: malloc error", data);
+	new->next = NULL;
 	ft_lstadd_back(heredocs, new);
 }
 /*
@@ -62,7 +63,7 @@ void	ft_handle_syntax_error(t_data *data, t_list *heredocs, t_list *err_token)
 
 	cur = heredocs;
 	(void)data;
-	if (err_token->next && ((t_token *)(err_token->content))->type == PAREN_OPEN)
+	if (err_token->next && ((t_token *)(err_token->next->content))->type == PAREN_OPEN)
 		ft_print_syntax_error(((t_token *)(err_token->next->content))->name);
 	else if (err_token->next)
 		ft_print_syntax_error(((t_token *)(err_token->content))->name);
@@ -74,5 +75,5 @@ void	ft_handle_syntax_error(t_data *data, t_list *heredocs, t_list *err_token)
 	if (err_token->next == NULL)
 		ft_putstr_fd("minishell: syntax error near unexpected token `newline'\n", 2);
 	ft_lstclear(&heredocs, free);
-	ft_clean_up(data);
+	// ft_clean_up(data);
 }
