@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 16:47:22 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/15 13:23:01 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/18 18:46:19 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,8 @@ int	ft_check_syntax(t_data *data, t_list *token)
 	{
 		if (ft_is_pipe_and_or(token))
 		{
+			if (!i)
+				return(ft_handle_syntax_error(data, heredocs, token), -1);
 			if (token->next == NULL)
 				return(ft_handle_syntax_error(data, heredocs, token), -1);
 			token = token->next;
