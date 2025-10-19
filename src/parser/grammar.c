@@ -29,7 +29,7 @@ t_redir	*ft_save_redir(t_data *data)
 	if (((t_token *)(data->token->content))->type == HEREDOC)
 	{
 		r->redir_type = R_HEREDOC;
-		write_temp(((t_token *)(data->token->next->content))->name, data); // need to do it even if syntax errors after
+		ft_write_tmp_hdoc(((t_token *)(data->token->next->content))->name, data); // need to do it even if syntax errors after
 	}
 	data->token = data->token->next;
 	r->target = ft_strdup(((t_token *)(data->token->content))->name);
