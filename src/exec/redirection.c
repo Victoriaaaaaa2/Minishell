@@ -12,7 +12,7 @@
 
 #include "../../includes/minishell.h"
 
-void	open_infile(t_ast *cmd, t_data *data)
+void	ft_open_all_infiles(t_ast *cmd, t_data *data)
 {
 	while (cmd->u_ast.cmd.redirs_in)
 	{
@@ -35,7 +35,7 @@ void	open_infile(t_ast *cmd, t_data *data)
 	}
 }
 
-void	open_outfile(t_ast *cmd, t_data *data)
+void	ft_open_all_outfiles(t_ast *cmd, t_data *data)
 {
 	while (cmd->u_ast.cmd.redirs_out)
 	{

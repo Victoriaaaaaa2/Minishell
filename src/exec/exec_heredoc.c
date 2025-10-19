@@ -12,7 +12,7 @@
 
 #include "../../includes/minishell.h"
 
-void	write_temp(char *delim, t_data *data)
+void	ft_write_tmp_hdoc(char *delim, t_data *data)
 {
 	char	*line;
 	int		temp_fd;
@@ -61,7 +61,7 @@ void	write_temp(char *delim, t_data *data)
 // 			cmd_not_found(argv);
 // 		else
 // 		{
-// 			cmd_path = get_cmd_path(cmd_args[0], envp);
+// 			cmd_path = ft_get_cmd_path(cmd_args[0], envp);
 // 			if (!cmd_path)
 // 				cmd_not_found(argv);
 // 			else
