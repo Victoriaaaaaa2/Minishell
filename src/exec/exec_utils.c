@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 14:59:52 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 17:59:27 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/19 15:53:31 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,10 +73,12 @@ char	*ft_get_cmd_path(char *cmd, t_list *envp_list)
 		return (ft_get_complete_path(cmd, envp_list));
 }
 
-void	execute(char **cmd_args, t_list *envp_list, t_data *data)
+void	execute(t_ast *ast, char **cmd_args, t_list *envp_list, t_data *data)
 {
 	char	*cmd_path;
 
+	ft_open_all_infiles(ast, data);
+	ft_open_all_outfiles(ast, data);
 	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list);
 	if (!cmd_path)
 	{

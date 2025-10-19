@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/17 16:30:20 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/19 15:53:52 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -218,7 +218,7 @@ void						ft_handle_syntax_error(t_data *data,
 
 t_ast						*parser(t_data *data);
 
-t_list						*ft_search_and_or_root(t_list* t_begin, size_t len,
+t_list						*ft_search_and_or_root(t_list *t_begin, size_t len,
 								size_t *root_idx);
 t_list						*ft_search_pipe(t_list *t_begin, size_t len,
 								size_t *root_idx);
@@ -239,8 +239,8 @@ int							ft_exec_pipe(t_ast *ast, t_data *data,
 
 /* ---------- Exec_cmd ---------- */
 char						**ft_list_to_array(t_list *envp_list, t_data *data);
-void						execute(char **cmd_args, t_list *envp_list,
-								t_data *data);
+void						execute(t_ast *ast, char **cmd_args,
+								t_list *envp_list, t_data *data);
 int							ft_exec_cmd(t_ast *ast, t_data *data,
 								t_list *envp_list);
 
@@ -249,6 +249,7 @@ void						ft_open_all_infiles(t_ast *cmd, t_data *data);
 void						ft_open_all_outfiles(t_ast *cmd, t_data *data);
 
 /* ---------- Exec ---------- */
-int							ft_recursive_exec(t_ast *ast, t_data *data, t_list *envp_list);
+int							ft_recursive_exec(t_ast *ast, t_data *data,
+								t_list *envp_list);
 
 #endif

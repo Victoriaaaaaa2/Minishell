@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/19 15:02:54 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/19 15:55:38 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,13 +70,6 @@ pid_t	ft_fork_and_check(int *pipefd, t_data *data)
 // 	return (last_status);
 // }
 
-void	ft_redirect_and_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
-{
-	ft_open_all_infiles(ast, data);
-	ft_open_all_outfiles(ast, data);
-	execute(ast->u_ast.cmd.argv, envp_list, data);
-}
-
 int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	int		pipefd[2];
@@ -94,7 +87,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list)
 		}
 		ft_close_fds(pipefd[0], pipefd[1]);
 		if (ast->u_ast.s_op.left->type == NODE_COMMAND)
-			ft_redirect_and_exec_cmd(ast->u_ast.s_op.left, data, envp_list);
+			execute(ast, ast->u_ast.cmd.argv, envp_list, data);
 		else
 		{
 			status = ft_recursive_exec(ast->u_ast.s_op.left, data, envp_list);
