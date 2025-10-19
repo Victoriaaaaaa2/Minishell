@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 11:34:04 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/17 16:41:12 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,6 +74,24 @@ void	exec_cmd_exec(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	open_infile(ast, data);
 	open_outfile(ast, data);
+	if (ast->u_ast.cmd.infile != -1)
+	{
+		if (dup2(ast->u_ast.cmd.infile, STDIN_FILENO) == -1)
+		{
+			close_fds(ast->u_ast.cmd.infile, ast->u_ast.cmd.outfile);
+			error_exit("dup2 infile error", data);
+		}
+		close(ast->u_ast.cmd.infile);
+	}
+	if (ast->u_ast.cmd.outfile != -1)
+	{
+		if (dup2(ast->u_ast.cmd.outfile, STDOUT_FILENO) == -1)
+		{
+			close_fds(ast->u_ast.cmd.infile, ast->u_ast.cmd.outfile);
+			error_exit("dup2 outfile error", data);
+		}
+		close(ast->u_ast.cmd.outfile);
+	}
 	execute(ast->u_ast.cmd.argv, envp_list, data);
 }
 
