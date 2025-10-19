@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 12:13:14 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/17 13:24:31 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/19 17:59:15 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,7 @@ void print_item(int item, int current_level,
 			printf(" %s", ast->u_ast.cmd.argv[i]);
 			i++;
 		}
+		printf("   ");
 	}
 	else
 	{
