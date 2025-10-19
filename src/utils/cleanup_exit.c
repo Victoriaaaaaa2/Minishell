@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup_exit.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/16 16:10:09 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/19 17:55:38 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void ft_free_token(void *content)
 	if (!content)
 		return ;
 	if (((t_token *)(content))->name)
-		free(((t_env *)(content))->key);
+		free(((t_token *)(content))->name);
 	free(content);
 }
 

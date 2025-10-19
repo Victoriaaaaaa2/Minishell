@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/19 15:55:38 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/19 17:55:14 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list)
 		}
 		ft_close_fds(pipefd[0], pipefd[1]);
 		if (ast->u_ast.s_op.left->type == NODE_COMMAND)
-			execute(ast, ast->u_ast.cmd.argv, envp_list, data);
+			execute(ast->u_ast.s_op.left, ast->u_ast.s_op.left->u_ast.cmd.argv, envp_list, data);
 		else
 		{
 			status = ft_recursive_exec(ast->u_ast.s_op.left, data, envp_list);
@@ -104,7 +104,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list)
 		}
 		ft_close_fds(pipefd[0], pipefd[1]);
 		if (ast->u_ast.s_op.right->type == NODE_COMMAND)
-			ft_redirect_and_exec_cmd(ast->u_ast.s_op.right, data, envp_list);
+			execute(ast->u_ast.s_op.right, ast->u_ast.s_op.right->u_ast.cmd.argv, envp_list, data);
 		else
 		{
 			status = ft_recursive_exec(ast->u_ast.s_op.right, data, envp_list);
