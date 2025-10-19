@@ -122,24 +122,6 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 	{
 		ft_open_all_infiles(ast, data);
 		ft_open_all_outfiles(ast, data);
-		if (ast->u_ast.cmd.infile != -1)
-		{
-			if (dup2(ast->u_ast.cmd.infile, STDIN_FILENO) == -1)
-			{
-				ft_close_fds(ast->u_ast.cmd.infile, ast->u_ast.cmd.outfile);
-				error_exit("dup2 infile error", data);
-			}
-			close(ast->u_ast.cmd.infile);
-		}
-		if (ast->u_ast.cmd.outfile != -1)
-		{
-			if (dup2(ast->u_ast.cmd.outfile, STDOUT_FILENO) == -1)
-			{
-				ft_close_fds(ast->u_ast.cmd.infile, ast->u_ast.cmd.outfile);
-				error_exit("dup2 outfile error", data);
-			}
-			close(ast->u_ast.cmd.outfile);
-		}
 		execute(ast->u_ast.cmd.argv, envp_list, data);
 	}
 	else
