@@ -30,7 +30,7 @@ char	*envp_join(t_list *current, t_data *data)
 	return (res);
 }
 
-char	**list_to_array(t_list *envp_list, t_data *data)
+char	**ft_list_to_array(t_list *envp_list, t_data *data)
 {
 	char	**envp;
 	int		i;

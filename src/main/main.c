@@ -60,8 +60,8 @@ int	main(int argc, char **argv, char **envp)
 		init_envp_list(envp, &data);
 		if (parser(&data) == NULL)
 			continue;
-		btree_apply_by_level(data.ast, print_item);
-		// g_exit_status = exec(data.ast, &data, data.envp_list);
+		// btree_apply_by_level(data.ast, print_item);
+		g_exit_status = ft_recursive_exec(data.ast, &data, data.envp_list);
 		ft_clean_up(&data);
 	}
 	rl_clear_history();

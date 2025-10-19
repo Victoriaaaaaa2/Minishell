@@ -6,13 +6,13 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 11:34:04 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/19 15:55:38 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-void	close_fds(int fd_in, int fd_out)
+void	ft_close_fds(int fd_in, int fd_out)
 {
 	if (fd_in != -1)
 		close(fd_in);
@@ -20,7 +20,7 @@ void	close_fds(int fd_in, int fd_out)
 		close(fd_out);
 }
 
-pid_t	pipe_and_fork(int *pipefd, t_data *data)
+pid_t	ft_pipe_and_fork(int *pipefd, t_data *data)
 {
 	pid_t	pid;
 
@@ -29,20 +29,20 @@ pid_t	pipe_and_fork(int *pipefd, t_data *data)
 	pid = fork();
 	if (pid == -1)
 	{
-		close_fds(pipefd[0], pipefd[1]);
+		ft_close_fds(pipefd[0], pipefd[1]);
 		error_exit("fork failed", data);
 	}
 	return (pid);
 }
 
-pid_t	fork_and_check(int *pipefd, t_data *data)
+pid_t	ft_fork_and_check(int *pipefd, t_data *data)
 {
 	pid_t	pid;
 
 	pid = fork();
 	if (pid == -1)
 	{
-		close_fds(pipefd[0], pipefd[1]);
+		ft_close_fds(pipefd[0], pipefd[1]);
 		error_exit("fork failed", data);
 	}
 	return (pid);
@@ -70,55 +70,48 @@ pid_t	fork_and_check(int *pipefd, t_data *data)
 // 	return (last_status);
 // }
 
-void	exec_cmd_exec(t_ast *ast, t_data *data, t_list *envp_list)
-{
-	open_infile(ast, data);
-	open_outfile(ast, data);
-	execute(ast->u_ast.cmd.argv, envp_list, data);
-}
-
-int	exec_pipe(t_ast *ast, t_data *data, t_list *envp_list)
+int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	int		pipefd[2];
 	pid_t	left_pid;
 	pid_t	right_pid;
 	int		status;
 
-	left_pid = pipe_and_fork(pipefd, data);
+	left_pid = ft_pipe_and_fork(pipefd, data);
 	if (left_pid == 0)
 	{
 		if (dup2(pipefd[1], STDOUT_FILENO) == -1)
 		{
-			close_fds(pipefd[0], pipefd[1]);
+			ft_close_fds(pipefd[0], pipefd[1]);
 			error_exit("dup2 pipe write failed", data);
 		}
-		close_fds(pipefd[0], pipefd[1]);
+		ft_close_fds(pipefd[0], pipefd[1]);
 		if (ast->u_ast.s_op.left->type == NODE_COMMAND)
-			exec_cmd_exec(ast->u_ast.s_op.left, data, envp_list);
+			execute(ast, ast->u_ast.cmd.argv, envp_list, data);
 		else
 		{
-			status = exec(ast->u_ast.s_op.left, data, envp_list);
+			status = ft_recursive_exec(ast->u_ast.s_op.left, data, envp_list);
 			exit(status);
 		}
 	}
-	right_pid = fork_and_check(pipefd, data);
+	right_pid = ft_fork_and_check(pipefd, data);
 	if (right_pid == 0)
 	{
 		if (dup2(pipefd[0], STDIN_FILENO) == -1)
 		{
-			close_fds(pipefd[0], pipefd[1]);
+			ft_close_fds(pipefd[0], pipefd[1]);
 			error_exit("dup2 pipe read failed", data);
 		}
-		close_fds(pipefd[0], pipefd[1]);
+		ft_close_fds(pipefd[0], pipefd[1]);
 		if (ast->u_ast.s_op.right->type == NODE_COMMAND)
-			exec_cmd_exec(ast->u_ast.s_op.right, data, envp_list);
+			ft_redirect_and_exec_cmd(ast->u_ast.s_op.right, data, envp_list);
 		else
 		{
-			status = exec(ast->u_ast.s_op.right, data, envp_list);
+			status = ft_recursive_exec(ast->u_ast.s_op.right, data, envp_list);
 			exit(status);
 		}
 	}
-	close_fds(pipefd[0], pipefd[1]);
+	ft_close_fds(pipefd[0], pipefd[1]);
 	waitpid(left_pid, NULL, 0);
 	waitpid(right_pid, &status, 0);
 	return (WEXITSTATUS(status));

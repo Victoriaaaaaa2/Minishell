@@ -6,13 +6,13 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:34:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 11:37:50 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/19 15:02:34 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-void	open_infile(t_ast *cmd, t_data *data)
+void	ft_open_all_infiles(t_ast *cmd, t_data *data)
 {
 	while (cmd->u_ast.cmd.redirs_in)
 	{
@@ -29,13 +29,17 @@ void	open_infile(t_ast *cmd, t_data *data)
 				exit(EXIT_FAILURE);
 			}
 		}
-		if (cmd->u_ast.cmd.redirs_in->next)
-			close(cmd->u_ast.cmd.infile);
+		if (dup2(cmd->u_ast.cmd.infile, STDIN_FILENO) == -1)
+		{
+			ft_close_fds(cmd->u_ast.cmd.infile, cmd->u_ast.cmd.outfile);
+			error_exit("dup2 infile error", data);
+		}
+		close(cmd->u_ast.cmd.infile);
 		cmd->u_ast.cmd.redirs_in = cmd->u_ast.cmd.redirs_in->next;
 	}
 }
 
-void	open_outfile(t_ast *cmd, t_data *data)
+void	ft_open_all_outfiles(t_ast *cmd, t_data *data)
 {
 	while (cmd->u_ast.cmd.redirs_out)
 	{
@@ -53,8 +57,12 @@ void	open_outfile(t_ast *cmd, t_data *data)
 			ft_clean_up(data);
 			exit(EXIT_FAILURE);
 		}
-		if (cmd->u_ast.cmd.redirs_out->next)
-			close(cmd->u_ast.cmd.outfile);
+		if (dup2(cmd->u_ast.cmd.outfile, STDOUT_FILENO) == -1)
+		{
+			ft_close_fds(cmd->u_ast.cmd.infile, cmd->u_ast.cmd.outfile);
+			error_exit("dup2 outfile error", data);
+		}
+		close(cmd->u_ast.cmd.outfile);
 		cmd->u_ast.cmd.redirs_out = cmd->u_ast.cmd.redirs_out->next;
 	}
 }

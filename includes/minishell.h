@@ -86,7 +86,7 @@ typedef struct s_redir
 {
 	char					*target;
 	t_redir_type			redir_type;
-	int						near_newline;
+	// int						near_newline;
 	// int heredoc_fd; // generalize to fd ?
 	// to save the file descriptor for the infiles and outfiles too
 	int						to_expand;
@@ -223,7 +223,7 @@ void						ft_handle_syntax_error(t_data *data,
 
 t_ast						*parser(t_data *data);
 
-t_list						*ft_search_and_or_root(t_list* t_begin, size_t len,
+t_list						*ft_search_and_or_root(t_list *t_begin, size_t len,
 								size_t *root_idx);
 t_list						*ft_search_pipe(t_list *t_begin, size_t len,
 								size_t *root_idx);
@@ -235,25 +235,26 @@ t_ast						*ft_parse_cmd(t_data *data, t_list *cmd_begin,
 								size_t len);
 
 /* ---------- Exec_heredoc ---------- */
-void						write_temp(char *delim, t_data *data);
+void						ft_write_tmp_hdoc(char *delim, t_data *data);
 
 /* ---------- Exec_pipe ---------- */
-void						close_fds(int fd_in, int fd_out);
-int							exec_pipe(t_ast *ast, t_data *data,
+void						ft_close_fds(int fd_in, int fd_out);
+int							ft_exec_pipe(t_ast *ast, t_data *data,
 								t_list *envp_list);
 
 /* ---------- Exec_cmd ---------- */
-char						**list_to_array(t_list *envp_list, t_data *data);
-void						execute(char **cmd_args, t_list *envp_list,
-								t_data *data);
-int							exec_cmd(t_ast *ast, t_data *data,
+char						**ft_list_to_array(t_list *envp_list, t_data *data);
+void						execute(t_ast *ast, char **cmd_args,
+								t_list *envp_list, t_data *data);
+int							ft_exec_cmd(t_ast *ast, t_data *data,
 								t_list *envp_list);
 
 /* ---------- Redirection ---------- */
-void						open_infile(t_ast *cmd, t_data *data);
-void						open_outfile(t_ast *cmd, t_data *data);
+void						ft_open_all_infiles(t_ast *cmd, t_data *data);
+void						ft_open_all_outfiles(t_ast *cmd, t_data *data);
 
 /* ---------- Exec ---------- */
-int							exec(t_ast *ast, t_data *data, t_list *envp_list);
+int							ft_recursive_exec(t_ast *ast, t_data *data,
+								t_list *envp_list);
 
 #endif

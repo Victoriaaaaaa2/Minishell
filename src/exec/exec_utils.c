@@ -6,13 +6,13 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 14:59:52 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 17:59:27 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/19 15:53:31 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-char	**get_paths(t_list *envp_list)
+char	**ft_get_env_paths(t_list *envp_list)
 {
 	char	**paths;
 	char	*path_env;
@@ -36,14 +36,14 @@ char	**get_paths(t_list *envp_list)
 	return (paths);
 }
 
-char	*get_complete_path(char *cmd, t_list *envp_list)
+char	*ft_get_complete_path(char *cmd, t_list *envp_list)
 {
 	char	**paths;
 	char	*cmd_path;
 	char	*temp;
 	int		i;
 
-	paths = get_paths(envp_list);
+	paths = ft_get_env_paths(envp_list);
 	if (!paths)
 		return (NULL);
 	i = 0;
@@ -60,7 +60,7 @@ char	*get_complete_path(char *cmd, t_list *envp_list)
 	return (free_split(paths), NULL);
 }
 // dossier/exec.exe
-char	*get_cmd_path(char *cmd, t_list *envp_list)
+char	*ft_get_cmd_path(char *cmd, t_list *envp_list)
 {
 	if (ft_strchr(cmd, '/'))
     {
@@ -70,14 +70,16 @@ char	*get_cmd_path(char *cmd, t_list *envp_list)
             return (NULL);
     }
 	else
-		return (get_complete_path(cmd, envp_list));
+		return (ft_get_complete_path(cmd, envp_list));
 }
 
-void	execute(char **cmd_args, t_list *envp_list, t_data *data)
+void	execute(t_ast *ast, char **cmd_args, t_list *envp_list, t_data *data)
 {
 	char	*cmd_path;
 
-	cmd_path = get_cmd_path(cmd_args[0], envp_list);
+	ft_open_all_infiles(ast, data);
+	ft_open_all_outfiles(ast, data);
+	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list);
 	if (!cmd_path)
 	{
 		ft_putstr_fd("minishell: ", 2);
@@ -86,7 +88,7 @@ void	execute(char **cmd_args, t_list *envp_list, t_data *data)
 		ft_clean_up(data);
 		exit(127);
 	}
-	execve(cmd_path, cmd_args, list_to_array(envp_list, data));
+	execve(cmd_path, cmd_args, ft_list_to_array(envp_list, data));
 	free_split(cmd_args);
 	free(cmd_path);
 	printf("execve failed\n");

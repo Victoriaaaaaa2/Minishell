@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   exec_cmd.c                                         :+:      :+:    :+:   */
+/*   ft_exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 15:43:15 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/17 16:21:48 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	is_builtin(char *s)
+int	ft_is_builtin(char *s)
 {
 	if (!ft_strncmp(s, "echo", 5))
 		return (1);
@@ -31,7 +31,7 @@ int	is_builtin(char *s)
 	return (0);
 }
 
-int	save_fds(int saved[2], t_data *data)
+int	ft_save_fds(int saved[2], t_data *data)
 {
 	saved[0] = dup(STDIN_FILENO);
 	saved[1] = dup(STDOUT_FILENO);
@@ -46,13 +46,13 @@ int	save_fds(int saved[2], t_data *data)
 	return (0);
 }
 
-void	restore_fds(int saved[2], t_data *data)
+void	ft_restore_fds(int saved[2], t_data *data)
 {
 	if (saved[0] != -1)
 	{
 		if (dup2(saved[0], STDIN_FILENO) == -1)
 		{
-			close_fds(saved[0], saved[1]);
+			ft_close_fds(saved[0], saved[1]);
 			error_exit("dup2 error in restore_fds", data);
 		}
 		close(saved[0]);
@@ -61,7 +61,7 @@ void	restore_fds(int saved[2], t_data *data)
 	{
 		if (dup2(saved[1], STDOUT_FILENO) == -1)
 		{
-			close_fds(saved[0], saved[1]);
+			ft_close_fds(saved[0], saved[1]);
 			error_exit("dup2 error in restore_fds", data);
 		}
 		close(saved[1]);
@@ -92,55 +92,34 @@ int	run_builtin(t_ast *ast, t_data *data, t_list *envp_list)
 	return (0);
 }
 
-int	exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list)
+int	ft_exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	int	saved[2];
 	int	status;
 
 	if (ft_strncmp(ast->u_ast.cmd.argv[0], "exit", 5))
-		save_fds(saved, data);
-	open_infile(ast, data);
-	open_outfile(ast, data);
+		ft_save_fds(saved, data);
+	ft_open_all_infiles(ast, data);
+	ft_open_all_outfiles(ast, data);
 	status = run_builtin(ast, data, envp_list);
-	restore_fds(saved, data);
+	ft_restore_fds(saved, data);
 	return (status);
 }
 
-int	exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
+int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	pid_t	pid;
 
+	// printf("%s\n", ast->u_ast.cmd.argv[0]);
 	if (!ast || !ast->u_ast.cmd.argv || !ast->u_ast.cmd.argv[0])
 		return (1);
-	if (is_builtin(ast->u_ast.cmd.argv[0]))
-		return (exec_builtin_with_redirs(ast, data, envp_list));
+	if (ft_is_builtin(ast->u_ast.cmd.argv[0]))
+		return (ft_exec_builtin_with_redirs(ast, data, envp_list));
 	pid = fork();
 	if (pid == -1)
-		error_exit("fork error in exec_cmd", data);
+		error_exit("fork error in ft_exec_cmd", data);
 	if (pid == 0)
-	{
-		open_infile(ast, data);
-		open_outfile(ast, data);
-		if (ast->u_ast.cmd.infile != -1)
-		{
-			if (dup2(ast->u_ast.cmd.infile, STDIN_FILENO) == -1)
-			{
-				close_fds(ast->u_ast.cmd.infile, ast->u_ast.cmd.outfile);
-				error_exit("dup2 infile error", data);
-			}
-			close(ast->u_ast.cmd.infile);
-		}
-		if (ast->u_ast.cmd.outfile != -1)
-		{
-			if (dup2(ast->u_ast.cmd.outfile, STDOUT_FILENO) == -1)
-			{
-				close_fds(ast->u_ast.cmd.infile, ast->u_ast.cmd.outfile);
-				error_exit("dup2 outfile error", data);
-			}
-			close(ast->u_ast.cmd.outfile);
-		}
-		execute(ast->u_ast.cmd.argv, envp_list, data);
-	}
+		execute(ast, ast->u_ast.cmd.argv, envp_list, data);
 	else
 		waitpid(pid, &g_exit_status, 0);
 	return (WEXITSTATUS(g_exit_status));

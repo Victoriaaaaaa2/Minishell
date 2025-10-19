@@ -125,7 +125,7 @@ debug: re
 
 valgrind: all
 	valgrind --suppressions=./_dev_tools/.ignore_rl_leaks.supp --leak-check=full --show-leak-kinds=all \
-		--track-origins=yes --track-fds=yes ./$(NAME)
+		--track-origins=yes --track-fds=yes -q ./$(NAME)
 
 
 # valgrind: all
