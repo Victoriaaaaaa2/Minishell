@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/17 16:41:12 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/19 15:02:54 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,24 +74,6 @@ void	ft_redirect_and_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	ft_open_all_infiles(ast, data);
 	ft_open_all_outfiles(ast, data);
-	if (ast->u_ast.cmd.infile != -1)
-	{
-		if (dup2(ast->u_ast.cmd.infile, STDIN_FILENO) == -1)
-		{
-			ft_close_fds(ast->u_ast.cmd.infile, ast->u_ast.cmd.outfile);
-			error_exit("dup2 infile error", data);
-		}
-		close(ast->u_ast.cmd.infile);
-	}
-	if (ast->u_ast.cmd.outfile != -1)
-	{
-		if (dup2(ast->u_ast.cmd.outfile, STDOUT_FILENO) == -1)
-		{
-			ft_close_fds(ast->u_ast.cmd.infile, ast->u_ast.cmd.outfile);
-			error_exit("dup2 outfile error", data);
-		}
-		close(ast->u_ast.cmd.outfile);
-	}
 	execute(ast->u_ast.cmd.argv, envp_list, data);
 }
 
