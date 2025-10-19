@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/19 17:55:14 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/19 18:31:11 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,19 +20,10 @@ void	ft_close_fds(int fd_in, int fd_out)
 		close(fd_out);
 }
 
-pid_t	ft_pipe_and_fork(int *pipefd, t_data *data)
+void	ft_pipe(int *pipefd, t_data *data)
 {
-	pid_t	pid;
-
 	if (pipe(pipefd) == -1)
 		error_exit("pipe failed", data);
-	pid = fork();
-	if (pid == -1)
-	{
-		ft_close_fds(pipefd[0], pipefd[1]);
-		error_exit("fork failed", data);
-	}
-	return (pid);
 }
 
 pid_t	ft_fork_and_check(int *pipefd, t_data *data)
@@ -77,7 +68,9 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list)
 	pid_t	right_pid;
 	int		status;
 
-	left_pid = ft_pipe_and_fork(pipefd, data);
+	// ft_pipe(pipefd, data);
+	if (pipe(pipefd) == -1)
+		error_exit("pipe failed", data);
 	if (left_pid == 0)
 	{
 		if (dup2(pipefd[1], STDOUT_FILENO) == -1)
