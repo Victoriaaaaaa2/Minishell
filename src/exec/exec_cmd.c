@@ -119,7 +119,12 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 	if (pid == -1)
 		error_exit("fork error in ft_exec_cmd", data);
 	if (pid == 0)
+	{
+		ft_open_dup_infiles(ast, data);
+		ft_open_dup_outfiles(ast, data);
+		ft_close_all_fds(data, ast);
 		execute(ast->u_ast.cmd.argv, envp_list, data);
+	}
 	else
 		waitpid(pid, &g_exit_status, 0);
 	return (WEXITSTATUS(g_exit_status));

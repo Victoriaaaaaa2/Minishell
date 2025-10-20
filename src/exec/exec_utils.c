@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 14:59:52 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/20 18:11:35 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/20 19:18:38 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,8 +77,6 @@ void	execute(char **cmd_args, t_list *envp_list, t_data *data)
 {
 	char	*cmd_path;
 
-	// ft_open_dup_infiles(ast, data);
-	// ft_open_dup_outfiles(ast, data);
 	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list);
 	if (!cmd_path)
 	{

@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:34:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/20 17:33:19 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/20 19:17:16 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,8 @@ void	ft_open_dup_infiles(t_ast *cmd, t_data *data)
 			ft_close_fds(cmd->u_ast.cmd.infile, cmd->u_ast.cmd.outfile);
 			error_exit("dup2 infile error", data);
 		}
-		close(cmd->u_ast.cmd.infile);
+		if (cmd->u_ast.cmd.redirs_in->next)
+			close(cmd->u_ast.cmd.infile);
 		cmd->u_ast.cmd.redirs_in = cmd->u_ast.cmd.redirs_in->next;
 	}
 }
@@ -62,7 +63,8 @@ void	ft_open_dup_outfiles(t_ast *cmd, t_data *data)
 			ft_close_fds(cmd->u_ast.cmd.infile, cmd->u_ast.cmd.outfile);
 			error_exit("dup2 outfile error", data);
 		}
-		close(cmd->u_ast.cmd.outfile);
+		if (cmd->u_ast.cmd.redirs_out->next)
+			close(cmd->u_ast.cmd.outfile);
 		cmd->u_ast.cmd.redirs_out = cmd->u_ast.cmd.redirs_out->next;
 	}
 }

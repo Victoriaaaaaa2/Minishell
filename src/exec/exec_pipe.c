@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/20 18:23:40 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/20 19:26:16 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -142,6 +142,16 @@ void	ft_dup(t_ast *cmd, t_data *data)
 	ft_close_all_fds(data, cmd);
 }
 
+void	ft_print_pfd(t_list *pfd)
+{
+	while (pfd)
+	{
+		printf("pfd[0]: %d, ", ((t_pfd *)(pfd->content))->pfd[0]);
+		printf("pfd[1]: %d\n", ((t_pfd *)(pfd->content))->pfd[1]);
+		pfd = pfd->next;
+	}
+}
+
 int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 		int previous_pfd_write)
 {
@@ -159,6 +169,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	if (!pfd)
 		error_exit("ft_exec_pipe: malloc fail", data);
 	ft_lstadd_back(&data->pfd_list, pfd);
+	// ft_print_pfd(data->pfd_list);
 	if (ast->u_ast.s_op.left->type == NODE_COMMAND)
 	{
 		left_pid = ft_fork_and_check(ast->u_ast.s_op.left, data);
@@ -184,7 +195,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 			execute(ast->u_ast.s_op.left->u_ast.cmd.argv, envp_list, data);
 		}
 	}
-	ft_close_all_fds(data, NULL);
+	// ft_close_all_fds(data, NULL);
 	waitpid(left_pid, NULL, 0);
 	waitpid(right_pid, &status, 0);
 	return (WEXITSTATUS(status));
