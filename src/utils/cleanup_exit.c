@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup_exit.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/19 17:55:38 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/20 17:06:06 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,4 +131,26 @@ void	ft_clean_up(t_data *data)
 	if (data->envp_list)
 		ft_lstclear(&data->envp_list, ft_free_env);
 	free(data->line);
+}
+
+void	ft_close_all_fds(t_data *data, t_ast *ast)
+{
+	t_list	*next;
+
+	if (ast->type == NODE_COMMAND)
+	{
+		if (ast->u_ast.cmd.infile >= 0 && close(ast->u_ast.cmd.infile) == -1)
+			error_exit("ft_close_all_fds: close fail", data);
+		if (ast->u_ast.cmd.outfile >= 0 && close(ast->u_ast.cmd.outfile) == -1)
+			error_exit("ft_close_all_fds: close fail", data);
+	}
+	if (!data->pfd_list)
+		return ;
+	while (data->pfd_list)
+	{
+		next = (data->pfd_list)->next;
+		free(data->pfd_list);
+		data->pfd_list = next;
+	}
+	data->pfd_list = NULL;
 }

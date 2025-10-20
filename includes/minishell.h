@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/17 12:46:57 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/20 16:52:17 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,11 @@ typedef struct s_redir
 	int						to_expand;
 }							t_redir;
 
+typedef struct s_pfd
+{
+	int						pfd[2];
+}							t_pfd;
+
 typedef struct s_cmd
 {
 	char					**argv;
@@ -133,6 +138,7 @@ typedef struct s_data
 	t_list					*envp_list;
 	t_list					*part_begin;
 	t_ast					*ast;
+	t_list					*pfd_list;
 }							t_data;
 
 typedef int					(*t_builtin_func)(char **);
