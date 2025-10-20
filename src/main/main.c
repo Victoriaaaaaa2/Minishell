@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/19 17:57:09 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/20 18:15:32 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,8 +60,8 @@ int	main(int argc, char **argv, char **envp)
 		init_envp_list(envp, &data);
 		if (parser(&data) == NULL)
 			continue;
-		btree_apply_by_level(data.ast, print_item);
-		g_exit_status = ft_recursive_exec(data.ast, &data, data.envp_list);
+		// btree_apply_by_level(data.ast, print_item);
+		g_exit_status = ft_recursive_exec(data.ast, &data, data.envp_list, -1);
 		ft_clean_up(&data);
 	}
 	rl_clear_history();

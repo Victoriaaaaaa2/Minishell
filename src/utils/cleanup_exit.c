@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/20 17:24:07 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/20 18:37:17 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -151,24 +151,30 @@ void	ft_clean_up(t_data *data)
 	free(data->line);
 }
 
-void	ft_close_all_fds(t_data *data, t_ast *ast)
+void	ft_close_all_fds(t_data *data, t_ast *cmd)
 {
 	t_list	*pfd_cur;
 
 	pfd_cur = data->pfd_list;
-	if (ast->type == NODE_COMMAND)
+	if (cmd && cmd->type == NODE_COMMAND)
 	{
-		if (ast->u_ast.cmd.infile >= 0 && close(ast->u_ast.cmd.infile) == -1)
-			error_exit("ft_close_all_fds: close fail", data);
-		if (ast->u_ast.cmd.outfile >= 0 && close(ast->u_ast.cmd.outfile) == -1)
-			error_exit("ft_close_all_fds: close fail", data);
+		// if (cmd->u_ast.cmd.infile >= 0 && close(cmd->u_ast.cmd.infile) == -1)
+		// 	error_exit("ft_close_all_fds: close fail", data);
+		// if (cmd->u_ast.cmd.outfile >= 0 && close(cmd->u_ast.cmd.outfile) == -1)
+		// 	error_exit("ft_close_all_fds: close fail", data);
+		if (cmd->u_ast.cmd.infile >= 0)
+			close(cmd->u_ast.cmd.infile);
+		if (cmd->u_ast.cmd.outfile >= 0)
+			close(cmd->u_ast.cmd.outfile);
 	}
 	while (pfd_cur)
 	{
-		if(close(((t_pfd *)(pfd_cur->content))->pfd[0]) == -1)
-			error_exit("ft_close_all_fds: close fail", data);
-		if (close(((t_pfd *)(pfd_cur->content))->pfd[1]) == -1)
-			error_exit("ft_close_all_fds: close fail", data);
+		// if(close(((t_pfd *)(pfd_cur->content))->pfd[0]) == -1)
+		// 	error_exit("ft_close_all_fds: close fail", data);
+		// if (close(((t_pfd *)(pfd_cur->content))->pfd[1]) == -1)
+		// 	error_exit("ft_close_all_fds: close fail", data);
+		close(((t_pfd *)(pfd_cur->content))->pfd[0]);
+		close(((t_pfd *)(pfd_cur->content))->pfd[1]);
 		pfd_cur = pfd_cur->next;
 	}
 }

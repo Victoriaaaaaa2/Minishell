@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/20 17:10:28 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/20 18:11:48 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -227,22 +227,22 @@ void						ft_write_tmp_hdoc(char *delim, t_data *data);
 /* ---------- Exec_pipe ---------- */
 void						ft_close_fds(int fd_in, int fd_out);
 int							ft_exec_pipe(t_ast *ast, t_data *data,
-								t_list *envp_list);
+								t_list *envp_list, int previous_pfd_write);
 
 /* ---------- Exec_cmd ---------- */
 char						**ft_list_to_array(t_list *envp_list, t_data *data);
-void						execute(t_ast *ast, char **cmd_args,
-								t_list *envp_list, t_data *data);
+void						execute(char **cmd_args, t_list *envp_list,
+								t_data *data);
 int							ft_exec_cmd(t_ast *ast, t_data *data,
 								t_list *envp_list);
 
 /* ---------- Redirection ---------- */
-void						ft_open_all_infiles(t_ast *cmd, t_data *data);
-void						ft_open_all_outfiles(t_ast *cmd, t_data *data);
+void						ft_open_dup_infiles(t_ast *cmd, t_data *data);
+void						ft_open_dup_outfiles(t_ast *cmd, t_data *data);
 
 /* ---------- Exec ---------- */
 int							ft_recursive_exec(t_ast *ast, t_data *data,
-								t_list *envp_list);
+								t_list *envp_list, int previous_pfd_write);
 
 /* ---------- Cleanup_exit ---------- */
 void						ft_lstclear_part(t_list **part_begin);
@@ -251,7 +251,7 @@ void						ft_free_env(void *content);
 void						error_exit(char *msg, t_data *data);
 void						ft_clean_up(t_data *data);
 void						free_split(char **cmd_args);
-void						ft_close_all_fds(t_data *data, t_ast *ast);
+void						ft_close_all_fds(t_data *data, t_ast *cmd);
 
 /* ---------- Debug ---------- */
 const char					*token_type_to_str(t_token_type type);

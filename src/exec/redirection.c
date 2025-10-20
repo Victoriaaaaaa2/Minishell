@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   redirection.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:34:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/19 15:02:34 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/20 17:33:19 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-void	ft_open_all_infiles(t_ast *cmd, t_data *data)
+void	ft_open_dup_infiles(t_ast *cmd, t_data *data)
 {
 	while (cmd->u_ast.cmd.redirs_in)
 	{
@@ -39,7 +39,7 @@ void	ft_open_all_infiles(t_ast *cmd, t_data *data)
 	}
 }
 
-void	ft_open_all_outfiles(t_ast *cmd, t_data *data)
+void	ft_open_dup_outfiles(t_ast *cmd, t_data *data)
 {
 	while (cmd->u_ast.cmd.redirs_out)
 	{

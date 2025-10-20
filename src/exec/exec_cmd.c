@@ -99,8 +99,8 @@ int	ft_exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list)
 
 	if (ft_strncmp(ast->u_ast.cmd.argv[0], "exit", 5))
 		ft_save_fds(saved, data);
-	ft_open_all_infiles(ast, data);
-	ft_open_all_outfiles(ast, data);
+	ft_open_dup_infiles(ast, data);
+	ft_open_dup_outfiles(ast, data);
 	status = run_builtin(ast, data, envp_list);
 	ft_restore_fds(saved, data);
 	return (status);
@@ -119,7 +119,7 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 	if (pid == -1)
 		error_exit("fork error in ft_exec_cmd", data);
 	if (pid == 0)
-		execute(ast, ast->u_ast.cmd.argv, envp_list, data);
+		execute(ast->u_ast.cmd.argv, envp_list, data);
 	else
 		waitpid(pid, &g_exit_status, 0);
 	return (WEXITSTATUS(g_exit_status));
