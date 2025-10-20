@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/20 16:52:17 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/20 17:10:28 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -160,25 +160,6 @@ int							ft_cmp(void *a, void *b);
 int							print_sorted_env(t_list *envp_list);
 int							is_valid_identifier(char *s);
 
-/* ---------- Cleanup_exit ---------- */
-void						ft_lstclear_part(t_list **part_begin);
-void						ft_free_token(void *content);
-void						ft_free_env(void *content);
-void						error_exit(char *msg, t_data *data);
-void						ft_clean_up(t_data *data);
-void						free_split(char **cmd_args);
-
-/* ---------- Debug ---------- */
-const char					*token_type_to_str(t_token_type type);
-void						ft_print_token_list(t_list *token_list);
-void						ft_print_part_list(t_list *list_begin);
-void						ft_print_envp_list(t_list *envp_list);
-void	btree_apply_by_level(t_ast *root,
-		void (*applyf)(int item, int current_level, int is_first_elem, t_ast *ast, int count));
-void print_item(int item, int current_level, int is_first_elem, t_ast *ast, int count);
-
-
-
 /* ---------- Lexer_lst_utils ---------- */
 // void						ft_lstadd_back_token(t_token **lst, t_token *new);
 t_token						*ft_new_token(t_data *data);
@@ -262,5 +243,25 @@ void						ft_open_all_outfiles(t_ast *cmd, t_data *data);
 /* ---------- Exec ---------- */
 int							ft_recursive_exec(t_ast *ast, t_data *data,
 								t_list *envp_list);
+
+/* ---------- Cleanup_exit ---------- */
+void						ft_lstclear_part(t_list **part_begin);
+void						ft_free_token(void *content);
+void						ft_free_env(void *content);
+void						error_exit(char *msg, t_data *data);
+void						ft_clean_up(t_data *data);
+void						free_split(char **cmd_args);
+void						ft_close_all_fds(t_data *data, t_ast *ast);
+
+/* ---------- Debug ---------- */
+const char					*token_type_to_str(t_token_type type);
+void						ft_print_token_list(t_list *token_list);
+void						ft_print_part_list(t_list *list_begin);
+void						ft_print_envp_list(t_list *envp_list);
+void						btree_apply_by_level(t_ast *root,
+								void (*applyf)(int item, int current_level,
+									int is_first_elem, t_ast *ast, int count));
+void						print_item(int item, int current_level,
+								int is_first_elem, t_ast *ast, int count);
 
 #endif

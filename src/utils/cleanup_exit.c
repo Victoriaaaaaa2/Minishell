@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/20 17:06:06 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/20 17:24:07 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,6 +108,22 @@ void ft_free_ast(t_ast *node)
 		ft_free_ast(node->u_ast.s_op.right);
     }
     free(node);
+	node = NULL;
+}
+
+void	ft_free_pfd(t_data *data)
+{
+	t_list	*next;
+
+	if (!data->pfd_list)
+		return ;
+	while (data->pfd_list)
+	{
+		next = (data->pfd_list)->next;
+		free(data->pfd_list);
+		data->pfd_list = next;
+	}
+	data->pfd_list = NULL;
 }
 
 void	error_exit(char *msg, t_data *data)
@@ -130,13 +146,16 @@ void	ft_clean_up(t_data *data)
 		ft_free_ast(data->ast);
 	if (data->envp_list)
 		ft_lstclear(&data->envp_list, ft_free_env);
+	if (data->pfd_list)
+		ft_free_pfd(data);
 	free(data->line);
 }
 
 void	ft_close_all_fds(t_data *data, t_ast *ast)
 {
-	t_list	*next;
+	t_list	*pfd_cur;
 
+	pfd_cur = data->pfd_list;
 	if (ast->type == NODE_COMMAND)
 	{
 		if (ast->u_ast.cmd.infile >= 0 && close(ast->u_ast.cmd.infile) == -1)
@@ -144,13 +163,14 @@ void	ft_close_all_fds(t_data *data, t_ast *ast)
 		if (ast->u_ast.cmd.outfile >= 0 && close(ast->u_ast.cmd.outfile) == -1)
 			error_exit("ft_close_all_fds: close fail", data);
 	}
-	if (!data->pfd_list)
-		return ;
-	while (data->pfd_list)
+	while (pfd_cur)
 	{
-		next = (data->pfd_list)->next;
-		free(data->pfd_list);
-		data->pfd_list = next;
+		if(close(((t_pfd *)(pfd_cur->content))->pfd[0]) == -1)
+			error_exit("ft_close_all_fds: close fail", data);
+		if (close(((t_pfd *)(pfd_cur->content))->pfd[1]) == -1)
+			error_exit("ft_close_all_fds: close fail", data);
+		pfd_cur = pfd_cur->next;
 	}
-	data->pfd_list = NULL;
 }
+
+
