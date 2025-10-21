@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:34:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/21 13:16:52 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/21 13:19:59 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	ft_open_dup_infiles(t_ast *cmd, t_data *data)
 		}
 		if (dup2(cmd->u_ast.cmd.infile, STDIN_FILENO) == -1)
 		{
-			ft_close_fds(cmd->u_ast.cmd.infile, cmd->u_ast.cmd.outfile);
+			ft_close_all_fds(data, cmd);
 			error_exit("dup2 infile error", data);
 		}
 		if (cmd->u_ast.cmd.redirs_in->next)
@@ -56,12 +56,13 @@ void	ft_open_dup_outfiles(t_ast *cmd, t_data *data)
 		if (cmd->u_ast.cmd.outfile == -1)
 		{
 			perror(((t_redir *)(cmd->u_ast.cmd.redirs_out->content))->target);
+			ft_close_all_fds(data, cmd);
 			ft_clean_up(data);
 			exit(EXIT_FAILURE);
 		}
 		if (dup2(cmd->u_ast.cmd.outfile, STDOUT_FILENO) == -1)
 		{
-			ft_close_fds(cmd->u_ast.cmd.infile, cmd->u_ast.cmd.outfile);
+			ft_close_all_fds(data, cmd);
 			error_exit("dup2 outfile error", data);
 		}
 		if (cmd->u_ast.cmd.redirs_out->next)

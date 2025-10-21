@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/21 13:05:53 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/21 13:21:00 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,7 +141,7 @@ void	ft_close_all_fds(t_data *data, t_ast *cmd)
 	t_list	*pfd_cur;
 
 	pfd_cur = data->pfd_list;
-	fprintf(stderr, "ast ptr: %p\n", cmd);
+	// fprintf(stderr, "ast ptr: %p\n", cmd);
 	// printf("t_ast type: %s\n", ast_type_to_str(cmd->type));
 	if (cmd && cmd->type == NODE_COMMAND)
 	{
