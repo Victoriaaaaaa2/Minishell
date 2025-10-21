@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 14:59:52 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/20 15:08:36 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/21 17:40:08 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ char	**ft_get_env_paths(t_list *envp_list)
 	return (paths);
 }
 
-char	*ft_get_complete_path(char *cmd, t_list *envp_list)
+char	*ft_get_complete_path(char *cmd, t_list *envp_list, t_data *data)
 {
 	char	**paths;
 	char	*cmd_path;
@@ -50,7 +50,11 @@ char	*ft_get_complete_path(char *cmd, t_list *envp_list)
 	while (paths[i])
 	{
 		temp = ft_strjoin(paths[i], "/");
+		if (!temp)
+			error_exit("ft_get_complete_path: malloc failed", data);
 		cmd_path = ft_strjoin(temp, cmd);
+		if (!cmd_path)
+			error_exit("ft_get_complete_path: malloc failed", data);
 		free(temp);
 		if (access(cmd_path, X_OK) == 0)
 			return (free_split(paths), cmd_path);
@@ -60,7 +64,7 @@ char	*ft_get_complete_path(char *cmd, t_list *envp_list)
 	return (free_split(paths), NULL);
 }
 // dossier/exec.exe
-char	*ft_get_cmd_path(char *cmd, t_list *envp_list, t_data *data, int *cmd_not_found)
+char	*ft_get_cmd_path(char *cmd, t_list *envp_list, t_data *data)
 {
 	char	*cmd_dup;
 
@@ -70,45 +74,31 @@ char	*ft_get_cmd_path(char *cmd, t_list *envp_list, t_data *data, int *cmd_not_f
 		{
 			cmd_dup = ft_strdup(cmd);
 			if (!cmd_dup)
-				return (NULL);
+				error_exit("ft_get_cmd_path: malloc failed", data);
 			else
-            	return (ft_strdup(cmd));
+            	return (cmd_dup);
 		}
         else
-		{
-			*cmd_not_found = 1;
             return (NULL);
-		}
     }
 	else
-		return (ft_get_complete_path(cmd, envp_list));
+		return (ft_get_complete_path(cmd, envp_list, data));
 }
 
 void	execute(t_ast *ast, char **cmd_args, t_list *envp_list, t_data *data)
 {
 	char	*cmd_path;
-	int		cmd_not_found;
 
-	cmd_not_found = 0;
 	ft_open_all_infiles(ast, data);
 	ft_open_all_outfiles(ast, data);
-	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list, data, &cmd_not_found);
+	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list, data);
 	if (!cmd_path)
 	{
-		if (!cmd_not_found)
-		{
-			ft_putendl_fd("ft_get_cmd_path: malloc failed", 2);
-			ft_clean_up(data);
-			exit(1);
-		}
-		else
-		{
-			ft_putstr_fd("minishell: ", 2);
-			ft_putstr_fd(cmd_args[0], 2);
-			ft_putendl_fd(": command not found", 2);
-			ft_clean_up(data);
-			exit(127);
-		}
+		ft_putstr_fd("minishell: ", 2);
+		ft_putstr_fd(cmd_args[0], 2);
+		ft_putendl_fd(": command not found", 2);
+		ft_clean_up(data);
+		exit(127);
 	}
 	execve(cmd_path, cmd_args, ft_list_to_array(envp_list, data));
 	free(cmd_path);
