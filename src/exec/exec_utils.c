@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/10/21 17:47:20 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/21 18:33:09 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ char	*ft_get_complete_path(char *cmd, t_list *envp_list, t_data *data)
 
 	paths = ft_get_env_paths(envp_list);
 	if (!paths)
-		return (NULL);
+		error_exit("ft_get_complete_path: malloc failed", data);
 	i = 0;
 	while (paths[i])
 	{
@@ -64,7 +64,7 @@ char	*ft_get_complete_path(char *cmd, t_list *envp_list, t_data *data)
 	}
 	return (free_split(paths), NULL);
 }
-// dossier/exec.exe
+
 char	*ft_get_cmd_path(char *cmd, t_list *envp_list, t_data *data)
 {
 	char	*cmd_dup;
@@ -75,7 +75,7 @@ char	*ft_get_cmd_path(char *cmd, t_list *envp_list, t_data *data)
 		{
 			cmd_dup = ft_strdup(cmd);
 			if (!cmd_dup)
-				error_exit("ft_get_cmd_path: malloc failed", data);
+				return (error_exit("ft_get_cmd_path: malloc failed", data), NULL);
 			else
             	return (cmd_dup);
 		}
