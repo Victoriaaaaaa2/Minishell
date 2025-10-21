@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/21 09:47:28 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/21 10:52:08 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -169,7 +169,6 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	if (!pfd)
 		error_exit("ft_exec_pipe: malloc fail", data);
 	ft_lstadd_back(&data->pfd_list, pfd);
-	// ft_print_pfd(data->pfd_list);
 	if (ast->u_ast.s_op.left->type == NODE_COMMAND)
 	{
 		left_pid = ft_fork_and_check(ast->u_ast.s_op.left, data);
