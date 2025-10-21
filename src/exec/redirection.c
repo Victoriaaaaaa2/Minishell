@@ -3,66 +3,76 @@
 /*                                                        :::      ::::::::   */
 /*   redirection.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:34:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/19 15:02:34 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/21 16:32:40 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-void	ft_open_all_infiles(t_ast *cmd, t_data *data)
+void	ft_open_dup_infiles(t_ast *cmd, t_data *data)
 {
-	while (cmd->u_ast.cmd.redirs_in)
+	t_list	*cur;
+
+	cur = cmd->u_ast.cmd.redirs_in;
+	while (cur)
 	{
-		if (((t_redir *)(cmd->u_ast.cmd.redirs_in->content))->redir_type == HEREDOC)
+		if (((t_redir *)(cur->content))->redir_type == HEREDOC)
 			cmd->u_ast.cmd.infile = open(".heredoc.temp", O_RDONLY);
 		else
 		{
-			cmd->u_ast.cmd.infile = open(((t_redir *)(cmd->u_ast.cmd.redirs_in->content))->target,
+			cmd->u_ast.cmd.infile = open(((t_redir *)(cur->content))->target,
 					O_RDONLY);
 			if (cmd->u_ast.cmd.infile == -1)
 			{
-				perror(((t_redir *)(cmd->u_ast.cmd.redirs_in->content))->target);
+				perror(((t_redir *)(cur->content))->target);
+				ft_close_all_fds(data, cmd);
 				ft_clean_up(data);
 				exit(EXIT_FAILURE);
 			}
 		}
 		if (dup2(cmd->u_ast.cmd.infile, STDIN_FILENO) == -1)
 		{
-			ft_close_fds(cmd->u_ast.cmd.infile, cmd->u_ast.cmd.outfile);
+			ft_close_all_fds(data, cmd);
 			error_exit("dup2 infile error", data);
 		}
-		close(cmd->u_ast.cmd.infile);
-		cmd->u_ast.cmd.redirs_in = cmd->u_ast.cmd.redirs_in->next;
+		if (cur->next)
+			close(cmd->u_ast.cmd.infile);
+		cur = cur->next;
 	}
 }
 
-void	ft_open_all_outfiles(t_ast *cmd, t_data *data)
+void	ft_open_dup_outfiles(t_ast *cmd, t_data *data)
 {
-	while (cmd->u_ast.cmd.redirs_out)
+	t_list	*cur;
+
+	cur = cmd->u_ast.cmd.redirs_out;
+	while (cur)
 	{
-		if (((t_redir *)(cmd->u_ast.cmd.redirs_out->content))->redir_type == REDIR_APPEND)
-			cmd->u_ast.cmd.outfile = open(((t_redir *)(cmd->u_ast.cmd.redirs_out->content))->target,
+		if (((t_redir *)(cur->content))->redir_type == REDIR_APPEND)
+			cmd->u_ast.cmd.outfile = open(((t_redir *)(cur->content))->target,
 					O_CREAT | O_WRONLY | O_APPEND, 0644);
 		else
-			cmd->u_ast.cmd.outfile = open(((t_redir *)(cmd->u_ast.cmd.redirs_out->content))->target,
+			cmd->u_ast.cmd.outfile = open(((t_redir *)(cur->content))->target,
 					O_CREAT | O_WRONLY | O_TRUNC, 0644);
 		// write(1, &"c", 1);
-		// printf("outfile:%s", ((t_redir *)(cmd->u_ast.cmd.redirs_out->content))->target);
+		// printf("outfile:%s", ((t_redir *)(cur->content))->target);
 		if (cmd->u_ast.cmd.outfile == -1)
 		{
-			perror(((t_redir *)(cmd->u_ast.cmd.redirs_out->content))->target);
+			perror(((t_redir *)(cur->content))->target);
+			ft_close_all_fds(data, cmd);
 			ft_clean_up(data);
 			exit(EXIT_FAILURE);
 		}
 		if (dup2(cmd->u_ast.cmd.outfile, STDOUT_FILENO) == -1)
 		{
-			ft_close_fds(cmd->u_ast.cmd.infile, cmd->u_ast.cmd.outfile);
+			ft_close_all_fds(data, cmd);
 			error_exit("dup2 outfile error", data);
 		}
-		close(cmd->u_ast.cmd.outfile);
-		cmd->u_ast.cmd.redirs_out = cmd->u_ast.cmd.redirs_out->next;
+		if (cur->next)
+			close(cmd->u_ast.cmd.outfile);
+		cur = cur->next;
 	}
 }
