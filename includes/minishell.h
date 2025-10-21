@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/17 12:46:57 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/21 11:46:13 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,11 @@ typedef struct s_redir
 	int						to_expand;
 }							t_redir;
 
+typedef struct s_pfd
+{
+	int						pfd[2];
+}							t_pfd;
+
 typedef struct s_cmd
 {
 	char					**argv;
@@ -133,6 +138,7 @@ typedef struct s_data
 	t_list					*envp_list;
 	t_list					*part_begin;
 	t_ast					*ast;
+	t_list					*pfd_list;
 }							t_data;
 
 typedef int					(*t_builtin_func)(char **);
@@ -153,25 +159,6 @@ void						ft_list_sort(t_list **begin_list, int (*cmp)());
 int							ft_cmp(void *a, void *b);
 int							print_sorted_env(t_list *envp_list);
 int							is_valid_identifier(char *s);
-
-/* ---------- Cleanup_exit ---------- */
-void						ft_lstclear_part(t_list **part_begin);
-void						ft_free_token(void *content);
-void						ft_free_env(void *content);
-void						error_exit(char *msg, t_data *data);
-void						ft_clean_up(t_data *data);
-void						free_split(char **cmd_args);
-
-/* ---------- Debug ---------- */
-const char					*token_type_to_str(t_token_type type);
-void						ft_print_token_list(t_list *token_list);
-void						ft_print_part_list(t_list *list_begin);
-void						ft_print_envp_list(t_list *envp_list);
-void	btree_apply_by_level(t_ast *root,
-		void (*applyf)(int item, int current_level, int is_first_elem, t_ast *ast, int count));
-void print_item(int item, int current_level, int is_first_elem, t_ast *ast, int count);
-
-
 
 /* ---------- Lexer_lst_utils ---------- */
 // void						ft_lstadd_back_token(t_token **lst, t_token *new);
@@ -240,21 +227,42 @@ void						ft_write_tmp_hdoc(char *delim, t_data *data);
 /* ---------- Exec_pipe ---------- */
 void						ft_close_fds(int fd_in, int fd_out);
 int							ft_exec_pipe(t_ast *ast, t_data *data,
-								t_list *envp_list);
+								t_list *envp_list, int previous_pfd_write);
 
 /* ---------- Exec_cmd ---------- */
 char						**ft_list_to_array(t_list *envp_list, t_data *data);
-void						execute(t_ast *ast, char **cmd_args,
-								t_list *envp_list, t_data *data);
+void						execute(char **cmd_args, t_list *envp_list,
+								t_data *data);
 int							ft_exec_cmd(t_ast *ast, t_data *data,
 								t_list *envp_list);
 
 /* ---------- Redirection ---------- */
-void						ft_open_all_infiles(t_ast *cmd, t_data *data);
-void						ft_open_all_outfiles(t_ast *cmd, t_data *data);
+void						ft_open_dup_infiles(t_ast *cmd, t_data *data);
+void						ft_open_dup_outfiles(t_ast *cmd, t_data *data);
 
 /* ---------- Exec ---------- */
 int							ft_recursive_exec(t_ast *ast, t_data *data,
-								t_list *envp_list);
+								t_list *envp_list, int previous_pfd_write);
+
+/* ---------- Cleanup_exit ---------- */
+void						ft_lstclear_part(t_list **part_begin);
+void						ft_free_token(void *content);
+void						ft_free_env(void *content);
+void						error_exit(char *msg, t_data *data);
+void						ft_clean_up(t_data *data);
+void						free_split(char **cmd_args);
+void						ft_close_all_fds(t_data *data, t_ast *cmd);
+
+/* ---------- Debug ---------- */
+const char					*token_type_to_str(t_token_type type);
+const char					*ast_type_to_str(t_node_type type);
+void						ft_print_token_list(t_list *token_list);
+void						ft_print_part_list(t_list *list_begin);
+void						ft_print_envp_list(t_list *envp_list);
+void						btree_apply_by_level(t_ast *root,
+								void (*applyf)(int item, int current_level,
+									int is_first_elem, t_ast *ast, int count));
+void						print_item(int item, int current_level,
+								int is_first_elem, t_ast *ast, int count);
 
 #endif
