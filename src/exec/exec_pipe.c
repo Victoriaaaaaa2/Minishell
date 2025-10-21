@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/20 19:26:16 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/21 09:47:28 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -191,11 +191,11 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 			ast->u_ast.s_op.right->u_ast.cmd.infile = pipefd[0];
 			if (previous_pfd_write >= 0)
 				ast->u_ast.s_op.right->u_ast.cmd.outfile = previous_pfd_write;
-			ft_dup(ast->u_ast.s_op.left, data);
-			execute(ast->u_ast.s_op.left->u_ast.cmd.argv, envp_list, data);
+			ft_dup(ast->u_ast.s_op.right, data);
+			execute(ast->u_ast.s_op.right->u_ast.cmd.argv, envp_list, data);
 		}
 	}
-	// ft_close_all_fds(data, NULL);
+	ft_close_all_fds(data, NULL);
 	waitpid(left_pid, NULL, 0);
 	waitpid(right_pid, &status, 0);
 	return (WEXITSTATUS(status));

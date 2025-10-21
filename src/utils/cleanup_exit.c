@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/20 19:10:23 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/21 10:38:03 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	ft_lstclear_part(t_list **part_begin)
 	*part_begin = NULL;
 }
 
-void ft_free_token(void *content)
+void	ft_free_token(void *content)
 {
 	if (!content)
 		return ;
@@ -39,7 +39,7 @@ void ft_free_token(void *content)
 	free(content);
 }
 
-void ft_free_env(void *content)
+void	ft_free_env(void *content)
 {
 	if (!content)
 		return ;
@@ -65,15 +65,15 @@ void	free_split(char **cmd_args)
 	free(cmd_args);
 }
 
-void free_cmd(t_cmd *cmd)
+void	free_cmd(t_cmd *cmd)
 {
 	int		i;
 	t_list	*next;
 
 	i = 0;
-    if (!cmd)
-		return;
-    if (cmd->argv)
+	if (!cmd)
+		return ;
+	if (cmd->argv)
 		free_split(cmd->argv);
 	while (cmd->redirs_in)
 	{
@@ -96,18 +96,18 @@ void free_cmd(t_cmd *cmd)
 		free(cmd->path);
 }
 
-void ft_free_ast(t_ast *node)
+void	ft_free_ast(t_ast *node)
 {
-    if (!node)
-		return;
-    if (node->type == NODE_COMMAND)
-        free_cmd(&node->u_ast.cmd);
+	if (!node)
+		return ;
+	if (node->type == NODE_COMMAND)
+		free_cmd(&node->u_ast.cmd);
 	else
 	{
 		ft_free_ast(node->u_ast.s_op.left);
 		ft_free_ast(node->u_ast.s_op.right);
-    }
-    free(node);
+	}
+	free(node);
 	node = NULL;
 }
 
@@ -132,8 +132,8 @@ void	error_exit(char *msg, t_data *data)
 	// write(2, msg, ft_strlen(msg));
 	ft_putendl_fd(msg, 2);
 	rl_clear_history();
-	exit(EXIT_FAILURE);//get the correct exit code here
-	//for example for a multipipe --> exit code of the last cmd of the input line
+	exit(EXIT_FAILURE); // get the correct exit code here
+						// for example for a multipipe --> exit code of the last cmd of the input line
 }
 
 void	ft_clean_up(t_data *data)
@@ -158,10 +158,10 @@ void	ft_close_all_fds(t_data *data, t_ast *cmd)
 	pfd_cur = data->pfd_list;
 	if (cmd && cmd->type == NODE_COMMAND)
 	{
-		fprintf(stderr, "cmd: %s\n", cmd->u_ast.cmd.argv[0]);
-		fprintf(stderr, "cmd.infile: %d\n", cmd->u_ast.cmd.infile);
-		fprintf(stderr, "cmd.outfile: %d\n", cmd->u_ast.cmd.outfile);
-		fflush(stderr);
+		// fprintf(stderr, "cmd: %s\n", cmd->u_ast.cmd.argv[0]);
+		// fprintf(stderr, "cmd.infile: %d\n", cmd->u_ast.cmd.infile);
+		// fprintf(stderr, "cmd.outfile: %d\n", cmd->u_ast.cmd.outfile);
+		// fflush(stderr);
 		if (cmd->u_ast.cmd.infile >= 0 && close(cmd->u_ast.cmd.infile) == -1)
 			error_exit("ft_close_all_fds: infile close fail", data);
 		if (cmd->u_ast.cmd.outfile >= 0 && close(cmd->u_ast.cmd.outfile) == -1)
@@ -169,15 +169,27 @@ void	ft_close_all_fds(t_data *data, t_ast *cmd)
 	}
 	while (pfd_cur)
 	{
-		fprintf(stderr, "pfd[0]: %d, ", ((t_pfd *)(pfd_cur->content))->pfd[0]);
-		fprintf(stderr, "pfd[1]: %d\n", ((t_pfd *)(pfd_cur->content))->pfd[1]);
-		fflush(stderr);
-		if(close(((t_pfd *)(pfd_cur->content))->pfd[0]) == -1)
-			error_exit("ft_close_all_fds: pfd[0] close fail", data);
-		if (close(((t_pfd *)(pfd_cur->content))->pfd[1]) == -1)
-			error_exit("ft_close_all_fds: pfd[1] close fail", data);
+		// fprintf(stderr, "pfd[0]: %d, ",
+		// ((t_pfd *)(pfd_cur->content))->pfd[0]);
+		// fprintf(stderr, "pfd[1]: %d\n",
+		// ((t_pfd *)(pfd_cur->content))->pfd[1]);
+		// fflush(stderr);
+		if (!cmd || (cmd->u_ast.cmd.infile != ((t_pfd *)(pfd_cur->content))->pfd[0]))
+		{
+			if (close(((t_pfd *)(pfd_cur->content))->pfd[0]) == -1)
+				error_exit("ft_close_all_fds: pfd[0] close fail", data);
+		}
+		if (!cmd || cmd->u_ast.cmd.outfile != ((t_pfd *)(pfd_cur->content))->pfd[1])
+		{
+			if (close(((t_pfd *)(pfd_cur->content))->pfd[1]) == -1)
+				error_exit("ft_close_all_fds: pfd[1] close fail", data);
+		}
+		// if (cmd->u_ast.cmd.infile != ((t_pfd *)(pfd_cur->content))->pfd[0]
+		// 	&& close(((t_pfd *)(pfd_cur->content))->pfd[0]) == -1)
+		// 	error_exit("ft_close_all_fds: pfd[0] close fail", data);
+		// if (cmd->u_ast.cmd.outfile != ((t_pfd *)(pfd_cur->content))->pfd[1]
+		// 	&& close(((t_pfd *)(pfd_cur->content))->pfd[1]) == -1)
+		// 	error_exit("ft_close_all_fds: pfd[1] close fail", data);
 		pfd_cur = pfd_cur->next;
 	}
 }
-
-
