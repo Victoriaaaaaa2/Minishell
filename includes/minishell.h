@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/20 18:11:48 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/21 11:46:13 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -255,6 +255,7 @@ void						ft_close_all_fds(t_data *data, t_ast *cmd);
 
 /* ---------- Debug ---------- */
 const char					*token_type_to_str(t_token_type type);
+const char					*ast_type_to_str(t_node_type type);
 void						ft_print_token_list(t_list *token_list);
 void						ft_print_part_list(t_list *list_begin);
 void						ft_print_envp_list(t_list *envp_list);

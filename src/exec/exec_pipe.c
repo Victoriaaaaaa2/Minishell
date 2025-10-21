@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/21 10:52:08 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/21 13:04:25 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,27 +39,27 @@ pid_t	ft_fork_and_check(t_ast *ast, t_data *data)
 	return (pid);
 }
 
-// int	multi_wait(pid_t pid)
-// {
-// 	int		status;
-// 	int		last_status;
-// 	pid_t	ret;
+int	multi_wait(pid_t pid)
+{
+	int		status;
+	int		last_status;
+	pid_t	ret;
 
-// 	last_status = EXIT_FAILURE;
-// 	ret = waitpid(-1, &status, 0);
-// 	while (ret > 0)
-// 	{
-// 		if (ret == pid)
-// 		{
-// 			if (WIFEXITED(status))
-// 				last_status = WEXITSTATUS(status);
-// 			else if (WIFSIGNALED(status))
-// 				last_status = 128 + WTERMSIG(status);
-// 		}
-// 		ret = waitpid(-1, &status, 0);
-// 	}
-// 	return (last_status);
-// }
+	last_status = EXIT_FAILURE;
+	ret = waitpid(-1, &status, 0);
+	while (ret > 0)
+	{
+		if (ret == pid)
+		{
+			if (WIFEXITED(status))
+				last_status = WEXITSTATUS(status);
+			else if (WIFSIGNALED(status))
+				last_status = 128 + WTERMSIG(status);
+		}
+		ret = waitpid(-1, &status, 0);
+	}
+	return (last_status);
+}
 
 // int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list)
 // {
@@ -156,13 +156,16 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 		int previous_pfd_write)
 {
 	t_list	*pfd;
-	int		pipefd[2];
+	int		*pipefd;
 	pid_t	left_pid;
 	pid_t	right_pid;
 	int		status;
 
 	left_pid = -1;
 	right_pid = -1;
+	pipefd = malloc(sizeof(int) * 2);
+	if (!pipefd)
+		error_exit("ft_exec_pipe: malloc fail", data);
 	if (pipe(pipefd) == -1)
 		error_exit("ft_exec_pipe: pipe error", data);
 	pfd = ft_lstnew(pipefd);
@@ -194,8 +197,10 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 			execute(ast->u_ast.s_op.right->u_ast.cmd.argv, envp_list, data);
 		}
 	}
-	ft_close_all_fds(data, NULL);
-	waitpid(left_pid, NULL, 0);
-	waitpid(right_pid, &status, 0);
+	if (previous_pfd_write == -1)
+	{
+		ft_close_all_fds(data, NULL);
+		status = multi_wait(right_pid);
+	}
 	return (WEXITSTATUS(status));
 }

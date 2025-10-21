@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/21 10:51:48 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/21 13:05:53 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,21 +111,6 @@ void	ft_free_ast(t_ast *node)
 	node = NULL;
 }
 
-void	ft_free_pfd(t_data *data)
-{
-	t_list	*next;
-
-	if (!data->pfd_list)
-		return ;
-	while (data->pfd_list)
-	{
-		next = (data->pfd_list)->next;
-		free(data->pfd_list);
-		data->pfd_list = next;
-	}
-	data->pfd_list = NULL;
-}
-
 void	error_exit(char *msg, t_data *data)
 {
 	ft_clean_up(data);
@@ -147,7 +132,7 @@ void	ft_clean_up(t_data *data)
 	if (data->envp_list)
 		ft_lstclear(&data->envp_list, ft_free_env);
 	if (data->pfd_list)
-		ft_free_pfd(data);
+		ft_lstclear(&data->pfd_list, free);
 	free(data->line);
 }
 
@@ -156,8 +141,14 @@ void	ft_close_all_fds(t_data *data, t_ast *cmd)
 	t_list	*pfd_cur;
 
 	pfd_cur = data->pfd_list;
+	fprintf(stderr, "ast ptr: %p\n", cmd);
+	// printf("t_ast type: %s\n", ast_type_to_str(cmd->type));
 	if (cmd && cmd->type == NODE_COMMAND)
 	{
+		// fprintf(stderr, "cmd: %s\n", cmd->u_ast.cmd.argv[0]);
+		// fprintf(stderr, "cmd.infile: %d\n", cmd->u_ast.cmd.infile);
+		// fprintf(stderr, "cmd.outfile: %d\n", cmd->u_ast.cmd.outfile);
+		// fflush(stderr);
 		if (cmd->u_ast.cmd.infile >= 0 && close(cmd->u_ast.cmd.infile) == -1)
 			error_exit("ft_close_all_fds: infile close fail", data);
 		if (cmd->u_ast.cmd.outfile >= 0 && close(cmd->u_ast.cmd.outfile) == -1)
@@ -165,6 +156,11 @@ void	ft_close_all_fds(t_data *data, t_ast *cmd)
 	}
 	while (pfd_cur)
 	{
+		// fprintf(stderr, "pfd[0]: %d, ",
+		// ((t_pfd *)(pfd_cur->content))->pfd[0]);
+		// fprintf(stderr, "pfd[1]: %d\n",
+		// ((t_pfd *)(pfd_cur->content))->pfd[1]);
+		// fflush(stderr);
 		if (!cmd || (cmd->u_ast.cmd.infile != ((t_pfd *)(pfd_cur->content))->pfd[0]))
 		{
 			if (close(((t_pfd *)(pfd_cur->content))->pfd[0]) == -1)
@@ -177,4 +173,5 @@ void	ft_close_all_fds(t_data *data, t_ast *cmd)
 		}
 		pfd_cur = pfd_cur->next;
 	}
+	// printf("\n");
 }
