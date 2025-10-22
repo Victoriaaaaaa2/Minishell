@@ -6,12 +6,15 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/10/22 18:15:19 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/22 19:22:20 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
 #include "../../includes/minishell.h"
+
+volatile sig_atomic_t	g_sig_flag = 0;
+int						g_exit_status = 0;
 
 void	ft_print_envp_list(t_list *envp_list)
 {
@@ -38,20 +41,33 @@ void	clean_up_shell_state(void)
 	g_exit_status = 0;
 }
 
+void	ft_display_new_line()
+{
+	// rl_replace_line("");
+	// rl_redisplay();
+	printf("32\n");
+	rl_on_new_line();
+	rl_replace_line("minis32hell> ", 1);
+}
+
 int	main(int argc, char **argv, char **envp)
 {
 	t_data		data;
 	char		*line;
 
 	line = NULL;
-	g_exit_status = 0;
 	(void)(argc);
 	(void)(argv);
+	ft_set_parent_signals();
 	while (1)
 	{
-		line = readline("minishell>");
-		//handle signal global var check here
-		if (!line || ft_strchr(line, EOF))
+		line = readline("minishell> ");
+		if (g_sig_flag == SIGINT)
+		{
+			ft_display_new_line();
+			continue;
+		}
+		if (!line || ft_strchr(line, EOF)) //need to catch Ctrl + D here
 		{
 			clean_up_shell_state();
 			break;

@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 10:45:16 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/22 11:38:34 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/22 19:25:59 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,15 @@
 
 void    ft_handle_sigint()
 {
-	write(1, "SIGINT catched ! Byeee", 22);
+	int	saved_errno; //protection in case a function modifies errno inside the
+	//signal handler
+
+	saved_errno = errno;
+	g_sig_flag = SIGINT;
+	write(1, "\0", 1);
+	// write(1, "SIGINT catched !\n", 17);
 	//use the readline lib functions to replace and  create a new line
+	errno = saved_errno;
 }
 
 // struct sigaction    ft_init_sa_struct()
@@ -39,14 +46,4 @@ void	ft_set_child_signals()
 {
 	signal(SIGINT, SIG_DFL); // or not ?
 	signal(SIGQUIT, SIG_DFL);
-}
-
-int main(void)
-{
-    // struct sigaction    sa_struct;
-
-    // sa_struct = ft_init_sa_struct();
-	ft_set_parent_signals();
-    pause();
-    return(0);
 }
