@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 12:07:38 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/10 16:45:29 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/22 13:36:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	ft_echo(char **argv)
 			ft_putchar(' ');
 		i++;
 	}
-	if (!ft_strncmp(argv[1], "-n", 3))
+	if (ft_strncmp(argv[1], "-n", 3))
 		ft_putchar('\n');
 	return (0);
 }
