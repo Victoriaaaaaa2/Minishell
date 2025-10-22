@@ -58,11 +58,11 @@
 
 void	ft_update_pwd(t_list *envp_list, t_data *data)
 {
-	int		i;
+	// int		i;
 	char	*value;
 	t_list	*current;
 
-	i = 0;
+	// i = 0;
 	current = envp_list;
 	while (current)
 	{

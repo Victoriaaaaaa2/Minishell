@@ -25,15 +25,15 @@ void	ft_print_envp_list(t_list *envp_list)
 		printf("empty envp list\n");
 	else
 		printf("envp list exists\n");
-	// while (envp_list)
-	// {
-	// 	printf("node %d:\n", i);
-	// 	printf("key: %s\n", ((t_env *)(envp_list->content))->key);
-	// 	printf("value: %s\n", ((t_env *)(envp_list->content))->value);
-	// 	printf("\n");
-	// 	envp_list = envp_list->next;
-	// 	i++;
-	// }
+	while (envp_list)
+	{
+		printf("node %d:\n", i);
+		printf("key: %s\n", ((t_env *)(envp_list->content))->key);
+		printf("value: %s\n", ((t_env *)(envp_list->content))->value);
+		printf("\n");
+		envp_list = envp_list->next;
+		i++;
+	}
 }
 
 void	clean_up_shell_state(void)
@@ -43,11 +43,12 @@ void	clean_up_shell_state(void)
 
 void	ft_display_new_line()
 {
-	// rl_replace_line("");
-	// rl_redisplay();
-	printf("32\n");
 	rl_on_new_line();
-	rl_replace_line("minis32hell> ", 1);
+	rl_replace_line("", 0);
+	rl_redisplay();
+	g_sig_flag = 0;
+	// printf("32\n");
+	// rl_replace_line("minis32hell> ", 1);
 }
 
 int	main(int argc, char **argv, char **envp)
