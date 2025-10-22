@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/22 11:02:03 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/22 11:41:22 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -150,7 +150,7 @@ int	main(int argc, char **argv, char **envp)
 	{
 		line = readline("minishell>");
 		//handle signal global var check here
-		if (!line)
+		if (!line || ft_strchr(line, EOF))
 		{
 			clean_up_shell_state();
 			break;
