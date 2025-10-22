@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
+#    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/10/17 12:17:58 by zhwu             ###   ########.fr        #
+#    Updated: 2025/10/21 18:47:40 by bkaras-g         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -59,7 +59,8 @@ SRC = src/main/main.c\
 	src/builtins/env.c\
 	src/builtins/exit.c\
 	src/signals/global.c\
-	src/debug/print_ast.c
+	src/debug/print_ast.c\
+	src/debug/debug.c
 
 #mode vrai
 # SRC = src/main/main.c\

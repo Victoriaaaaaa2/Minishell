@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/21 09:40:04 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/21 18:42:16 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,8 @@ int	main(int argc, char **argv, char **envp)
 		init_envp_list(envp, &data);
 		if (parser(&data) == NULL)
 			continue;
-		// btree_apply_by_level(data.ast, print_item);
+		ft_print_token_list(data.token_begin);
+		btree_apply_by_level(data.ast, print_item);
 		g_exit_status = ft_recursive_exec(data.ast, &data, data.envp_list, -1);
 		ft_clean_up(&data);
 	}

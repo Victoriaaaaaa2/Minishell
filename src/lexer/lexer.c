@@ -3,7 +3,7 @@
 
 static void	jump_spaces(t_data *data)
 {
-	while (data->line[data->cur] == ' ')
+	while (data->line[data->cur] == ' ' || data->line[data->cur] == '\n')
         data->cur++;
 }
 
