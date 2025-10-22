@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/21 11:46:13 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/22 14:41:37 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -235,6 +235,9 @@ void						execute(char **cmd_args, t_list *envp_list,
 								t_data *data);
 int							ft_exec_cmd(t_ast *ast, t_data *data,
 								t_list *envp_list);
+int							ft_is_builtin(char *s);
+int							ft_exec_builtin_with_redirs(t_ast *ast,
+								t_data *data, t_list *envp_list, int is_child);
 
 /* ---------- Redirection ---------- */
 void						ft_open_dup_infiles(t_ast *cmd, t_data *data);
