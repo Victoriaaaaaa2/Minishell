@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/22 16:29:53 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/22 17:40:47 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,14 +141,14 @@ void	ft_close_all_fds(t_data *data, t_ast *cmd)
 	t_list	*pfd_cur;
 
 	pfd_cur = data->pfd_list;
-	fprintf(stderr, "ast ptr: %p\n", cmd);
-	if (cmd)
-		printf("t_ast type: %s\n", ast_type_to_str(cmd->type));
+	// fprintf(stderr, "ast ptr: %p\n", cmd);
+	// if (cmd)
+	// 	printf("t_ast type: %s\n", ast_type_to_str(cmd->type));
 	if (cmd && cmd->type == NODE_COMMAND)
 	{
-		fprintf(stderr, "cmd: %s\n", cmd->u_ast.cmd.argv[0]);
-		fprintf(stderr, "cmd.infile: %d\n", cmd->u_ast.cmd.infile);
-		fprintf(stderr, "cmd.outfile: %d\n", cmd->u_ast.cmd.outfile);
+		// fprintf(stderr, "cmd: %s\n", cmd->u_ast.cmd.argv[0]);
+		// fprintf(stderr, "cmd.infile: %d\n", cmd->u_ast.cmd.infile);
+		// fprintf(stderr, "cmd.outfile: %d\n", cmd->u_ast.cmd.outfile);
 		fflush(stderr);
 		if (cmd->u_ast.cmd.infile >= 0 && close(cmd->u_ast.cmd.infile) == -1)
 			error_exit("ft_close_all_fds: infile close fail", data);
@@ -157,10 +157,10 @@ void	ft_close_all_fds(t_data *data, t_ast *cmd)
 	}
 	while (pfd_cur)
 	{
-		fprintf(stderr, "pfd[0]: %d, ",
-		((t_pfd *)(pfd_cur->content))->pfd[0]);
-		fprintf(stderr, "pfd[1]: %d\n",
-		((t_pfd *)(pfd_cur->content))->pfd[1]);
+		// fprintf(stderr, "pfd[0]: %d, ",
+		// ((t_pfd *)(pfd_cur->content))->pfd[0]);
+		// fprintf(stderr, "pfd[1]: %d\n",
+		// ((t_pfd *)(pfd_cur->content))->pfd[1]);
 		fflush(stderr);
 		if (!cmd || (cmd->u_ast.cmd.infile != ((t_pfd *)(pfd_cur->content))->pfd[0]))
 		{
@@ -174,5 +174,5 @@ void	ft_close_all_fds(t_data *data, t_ast *cmd)
 		}
 		pfd_cur = pfd_cur->next;
 	}
-	printf("\n");
+	// printf("\n");
 }
