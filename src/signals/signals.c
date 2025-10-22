@@ -19,7 +19,8 @@ void    ft_handle_sigint()
 
 	saved_errno = errno;
 	g_sig_flag = SIGINT;
-	write(1, "\0", 1);
+	// write(1, "\n", 1);
+	rl_done = 1;
 	// write(1, "SIGINT catched !\n", 17);
 	//use the readline lib functions to replace and  create a new line
 	errno = saved_errno;
@@ -40,6 +41,8 @@ void	ft_set_parent_signals()
 {
 	signal(SIGINT, ft_handle_sigint); // Ctrl + C
 	signal(SIGQUIT, SIG_IGN); // Ctrl + backslash
+	rl_catch_signals = 0;
+	rl_catch_sigwinch = 1;
 }
 
 void	ft_set_child_signals()
