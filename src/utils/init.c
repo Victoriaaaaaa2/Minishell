@@ -3,27 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 21:11:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/20 16:52:49 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/22 21:33:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-void	init_data(t_data *data, char *line)
+void	init_data(t_data *data)
 {
-	data->line = line;
-    data->token_begin = NULL;
-    data->token = NULL;
-	data->cur = 0;
-	data->building_word = 0;
-	data->status = 0;
-	data->envp_list = NULL;
-	data->part_begin = NULL;
-	data->ast = NULL;
-	data->pfd_list = NULL;
+	ft_bzero(data, sizeof(t_data));
 }
 
 int	key_len(char *v)

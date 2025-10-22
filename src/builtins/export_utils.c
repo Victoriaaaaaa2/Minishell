@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 14:15:20 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/22 18:49:41 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/22 21:14:24 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,9 +34,9 @@ void	ft_list_sort(t_list **begin_list, int (*cmp)())
 	list_ptr = *begin_list;
 	while (i < size - 1)
 	{
-		j = 0;
+		j = i;
 		list_other_ptr = list_ptr->next;
-		while (j < size - i - 1)
+		while (j < size - 1)
 		{
 			if ((*cmp)(list_ptr->content, list_other_ptr->content) > 0)
 				ft_swap(list_ptr->content, list_other_ptr->content);
@@ -60,10 +60,11 @@ int	print_sorted_env(t_list *envp_list)
 {
 	t_list	*current;
 
+	// ft_list_sort(&envp_list, ft_cmp);
 	current = envp_list;
 	while (current)
 	{
-		printf("declare -x ");
+		printf("export ");
 		printf("%s", ((t_env *)(current->content))->key);
 		printf("=\"");
 		printf("%s\"\n", ((t_env *)(current->content))->value);
@@ -79,8 +80,8 @@ int	is_valid_identifier(char *s)
 	while (*s && *s != '=')
 	{
 		if(!ft_isalnum(*s) && (*s) != '_')
-			return (1);
+			return (0);
 		s++;
 	}
-	return (0);
+	return (1);
 }
