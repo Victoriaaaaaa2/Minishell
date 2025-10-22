@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/21 15:01:30 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/22 14:40:19 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,64 +61,6 @@ int	multi_wait(pid_t pid)
 	return (last_status);
 }
 
-// int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list)
-// {
-// 	int		pipefd[2];
-// 	pid_t	left_pid;
-// 	pid_t	right_pid;
-// 	int		status;
-
-// 	// ft_pipe(pipefd, data);
-// 	if (pipe(pipefd) == -1)
-// 		error_exit("pipe failed", data);
-// 	if (left_pid == 0)
-// 	{
-// 		if (dup2(pipefd[1], STDOUT_FILENO) == -1)
-// 		{
-// 			ft_close_fds(pipefd[0], pipefd[1]);
-// 			error_exit("dup2 pipe write failed", data);
-// 		}
-// 		ft_close_fds(pipefd[0], pipefd[1]);
-// 		if (ast->u_ast.s_op.left->type == NODE_COMMAND)
-// 			execute(ast->u_ast.s_op.left, ast->u_ast.s_op.left->u_ast.cmd.argv,
-// envp_list, data);
-// 		else
-// 		{
-// 			status = ft_recursive_exec(ast->u_ast.s_op.left, data, envp_list);
-// 			exit(status);
-// 		}
-// 	}
-// 	right_pid = ft_fork_and_check(pipefd, data);
-// 	if (right_pid == 0)
-// 	{
-// 		if (dup2(pipefd[0], STDIN_FILENO) == -1)
-// 		{
-// 			ft_close_fds(pipefd[0], pipefd[1]);
-// 			error_exit("dup2 pipe read failed", data);
-// 		}
-// 		ft_close_fds(pipefd[0], pipefd[1]);
-// 		if (ast->u_ast.s_op.right->type == NODE_COMMAND)
-// 			execute(ast->u_ast.s_op.right,
-// ast->u_ast.s_op.right->u_ast.cmd.argv, envp_list, data);
-// 		else
-// 		{
-// 			status = ft_recursive_exec(ast->u_ast.s_op.right, data, envp_list);
-// 			exit(status);
-// 		}
-// 	}
-// 	ft_close_fds(pipefd[0], pipefd[1]);
-// 	waitpid(left_pid, NULL, 0);
-// 	waitpid(right_pid, &status, 0);
-// 	return (WEXITSTATUS(status));
-// }
-
-/*
-
-	* At this moment this functions dups on every infile/outfile available (pipes or <infile
-
-	* or >outfile). Keep it this way ? Or dup2 only once when the correct infile/outfile is
- * identified ?
- */
 void	ft_dup(t_ast *cmd, t_data *data)
 {
 	if (cmd->u_ast.cmd.infile >= 0)
@@ -179,6 +121,8 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 		{
 			ast->u_ast.s_op.left->u_ast.cmd.outfile = pipefd[1];
 			ft_dup(ast->u_ast.s_op.left, data);
+			if (ast->u_ast.s_op.left->u_ast.cmd.argv[0] && ft_is_builtin(ast->u_ast.s_op.left->u_ast.cmd.argv[0]))
+				ft_exec_builtin_with_redirs(ast->u_ast.s_op.left, data, envp_list, 1);
 			execute(ast->u_ast.s_op.left->u_ast.cmd.argv, envp_list, data);
 		}
 	}
@@ -194,6 +138,8 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 			if (previous_pfd_write >= 0)
 				ast->u_ast.s_op.right->u_ast.cmd.outfile = previous_pfd_write;
 			ft_dup(ast->u_ast.s_op.right, data);
+			if (ast->u_ast.s_op.right->u_ast.cmd.argv[0] && ft_is_builtin(ast->u_ast.s_op.right->u_ast.cmd.argv[0]))
+				ft_exec_builtin_with_redirs(ast->u_ast.s_op.right, data, envp_list, 1);
 			execute(ast->u_ast.s_op.right->u_ast.cmd.argv, envp_list, data);
 		}
 	}

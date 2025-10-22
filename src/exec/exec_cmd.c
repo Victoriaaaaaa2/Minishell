@@ -92,17 +92,25 @@ int	run_builtin(t_ast *ast, t_data *data, t_list *envp_list)
 	return (0);
 }
 
-int	ft_exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list)
+int	ft_exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list, int is_child)
 {
 	int	saved[2];
 	int	status;
 
-	if (ft_strncmp(ast->u_ast.cmd.argv[0], "exit", 5))
+	if (!is_child && ft_strncmp(ast->u_ast.cmd.argv[0], "exit", 5))
+	{
 		ft_save_fds(saved, data);
-	ft_open_dup_infiles(ast, data);
-	ft_open_dup_outfiles(ast, data);
+		ft_open_dup_infiles(ast, data);
+		ft_open_dup_outfiles(ast, data);
+	}
 	status = run_builtin(ast, data, envp_list);
-	ft_restore_fds(saved, data);
+	if (!is_child)
+		ft_restore_fds(saved, data);
+	if (is_child)
+	{
+		ft_clean_up(data);
+		exit(status);
+	}
 	return (status);
 }
 
@@ -112,7 +120,7 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 
 	// printf("%s\n", ast->u_ast.cmd.argv[0]);
 	if (ast->u_ast.cmd.argv[0] && ft_is_builtin(ast->u_ast.cmd.argv[0]))
-		return (ft_exec_builtin_with_redirs(ast, data, envp_list));
+		return (ft_exec_builtin_with_redirs(ast, data, envp_list, 0));
 	pid = fork();
 	if (pid == -1)
 		error_exit("fork error in ft_exec_cmd", data);
