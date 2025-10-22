@@ -6,14 +6,14 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/10/21 18:33:09 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/22 11:50:48 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
 #include "../../includes/minishell.h"
 
-char	**ft_get_env_paths(t_list *envp_list)
+char	**ft_get_env_paths(t_list *envp_list, t_data *data)
 {
 	char	**paths;
 	char	*path_env;
@@ -34,6 +34,8 @@ char	**ft_get_env_paths(t_list *envp_list)
 	if (!path_env)
 		return (NULL);
 	paths = ft_split(path_env, ':');
+	if (!paths)
+		error_exit("ft_get_env_paths: malloc failed", data);
 	return (paths);
 }
 
@@ -44,9 +46,9 @@ char	*ft_get_complete_path(char *cmd, t_list *envp_list, t_data *data)
 	char	*temp;
 	int		i;
 
-	paths = ft_get_env_paths(envp_list);
+	paths = ft_get_env_paths(envp_list, data);
 	if (!paths)
-		error_exit("ft_get_complete_path: malloc failed", data);
+		return (NULL);
 	i = 0;
 	while (paths[i])
 	{
