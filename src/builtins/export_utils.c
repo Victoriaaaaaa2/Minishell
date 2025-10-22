@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 14:15:20 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/14 11:23:57 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/22 18:49:41 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,9 +74,11 @@ int	print_sorted_env(t_list *envp_list)
 
 int	is_valid_identifier(char *s)
 {
-	while (*s)
+	if (!*s || (!ft_isalpha(*s) && (*s) != '_'))
+		return (0);
+	while (*s && *s != '=')
 	{
-		if(*s == '=' && (ft_isalpha(*(s + 1)) || *(s + 1) == '_'))
+		if(!ft_isalnum(*s) && (*s) != '_')
 			return (1);
 		s++;
 	}

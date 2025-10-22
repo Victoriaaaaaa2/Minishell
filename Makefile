@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
+#    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/10/21 18:47:40 by bkaras-g         ###   ########.fr        #
+#    Updated: 2025/10/22 18:13:51 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,12 +22,11 @@ LIBFT = $(LIBFT_DIR)/libft.a
 
 INC = -L$(LIBFT_DIR) -lft
 
-CFLAGS = -Wall -Werror -Wextra -MMD -MP -ggdb
+CFLAGS = -Wall -Werror -Wextra -MMD -MP
 
 GNU_FLAGS = -lreadline
 
 DFLAGS = -ggdb
-
 
 #mode debug
 SRC = src/main/main.c\
