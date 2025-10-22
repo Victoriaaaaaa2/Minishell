@@ -5,14 +5,15 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/10 14:59:52 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/21 15:39:23 by bkaras-g         ###   ########.fr       */
+/*   Created: Invalid date        by                   #+#    #+#             */
+/*   Updated: 2025/10/22 11:50:48 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+
 #include "../../includes/minishell.h"
 
-char	**ft_get_env_paths(t_list *envp_list)
+char	**ft_get_env_paths(t_list *envp_list, t_data *data)
 {
 	char	**paths;
 	char	*path_env;
@@ -33,24 +34,30 @@ char	**ft_get_env_paths(t_list *envp_list)
 	if (!path_env)
 		return (NULL);
 	paths = ft_split(path_env, ':');
+	if (!paths)
+		error_exit("ft_get_env_paths: malloc failed", data);
 	return (paths);
 }
 
-char	*ft_get_complete_path(char *cmd, t_list *envp_list)
+char	*ft_get_complete_path(char *cmd, t_list *envp_list, t_data *data)
 {
 	char	**paths;
 	char	*cmd_path;
 	char	*temp;
 	int		i;
 
-	paths = ft_get_env_paths(envp_list);
+	paths = ft_get_env_paths(envp_list, data);
 	if (!paths)
 		return (NULL);
 	i = 0;
 	while (paths[i])
 	{
 		temp = ft_strjoin(paths[i], "/");
+		if (!temp)
+			error_exit("ft_get_complete_path: malloc failed", data);
 		cmd_path = ft_strjoin(temp, cmd);
+		if (!cmd_path)
+			error_exit("ft_get_complete_path: malloc failed", data);
 		free(temp);
 		if (access(cmd_path, X_OK) == 0)
 			return (free_split(paths), cmd_path);
@@ -59,18 +66,26 @@ char	*ft_get_complete_path(char *cmd, t_list *envp_list)
 	}
 	return (free_split(paths), NULL);
 }
-// dossier/exec.exe
-char	*ft_get_cmd_path(char *cmd, t_list *envp_list)
+
+char	*ft_get_cmd_path(char *cmd, t_list *envp_list, t_data *data)
 {
+	char	*cmd_dup;
+
 	if (ft_strchr(cmd, '/'))
     {
         if (access(cmd, X_OK) == 0)
-            return (ft_strdup(cmd));
+		{
+			cmd_dup = ft_strdup(cmd);
+			if (!cmd_dup)
+				return (error_exit("ft_get_cmd_path: malloc failed", data), NULL);
+			else
+            	return (cmd_dup);
+		}
         else
             return (NULL);
     }
 	else
-		return (ft_get_complete_path(cmd, envp_list));
+		return (ft_get_complete_path(cmd, envp_list, data));
 }
 
 void	execute(char **cmd_args, t_list *envp_list, t_data *data)
@@ -82,7 +97,7 @@ void	execute(char **cmd_args, t_list *envp_list, t_data *data)
 		ft_clean_up(data);
 		exit(0); //original Bash behavior
 	}
-	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list);
+	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list, data);
 	if (!cmd_path)
 	{
 		ft_putstr_fd("minishell: ", 2);
@@ -92,8 +107,10 @@ void	execute(char **cmd_args, t_list *envp_list, t_data *data)
 		exit(127);
 	}
 	execve(cmd_path, cmd_args, ft_list_to_array(envp_list, data));
-	free_split(cmd_args);
 	free(cmd_path);
+	ft_clean_up(data);
 	printf("execve failed\n");
 	exit(1);
 }
+
+
