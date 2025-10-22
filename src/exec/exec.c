@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/10/21 17:47:34 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/22 15:52:16 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static int	ft_exec_and(t_ast *ast, t_data *data, t_list *envp_list)
 	int	left_status;
 
 	left_status = 0;
-	if (ast->type != NODE_COMMAND)
+	if (ast->type != NODE_COMMAND) //why this check ?
 	{
 		left_status = ft_recursive_exec(ast->u_ast.s_op.left, data, envp_list, -1);
 			if (left_status == 0)

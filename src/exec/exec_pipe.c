@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/22 14:40:19 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/22 16:17:55 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -148,5 +148,6 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 		ft_close_all_fds(data, NULL);
 		status = multi_wait(right_pid);
 	}
-	return (WEXITSTATUS(status));
+	// printf("status: %d\n", status);
+	return (status);
 }
