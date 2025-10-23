@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/22 14:41:37 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/23 20:14:36 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,6 @@ typedef enum e_token_type
 	REDIR_OUT,
 	REDIR_APPEND,
 	HEREDOC,
-	SINGLE_AND,
 	AND,
 	OR,
 	PAREN_OPEN,
@@ -174,6 +173,7 @@ void						init_envp_list(char **envp, t_data *data);
 
 /* ---------- Lexer_utils ---------- */
 int							is_meta_char(char c);
+int							is_single_and(char *str, int i);
 int							is_control_operator(char c);
 int							is_valid_char(char c);
 

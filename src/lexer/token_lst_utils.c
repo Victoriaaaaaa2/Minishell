@@ -17,7 +17,8 @@ static int     ft_word_len(t_data *data)
     int len;
 
     len = 0;
-	while (data->line[data->cur + len] && !is_meta_char(data->line[data->cur + len]))
+	while (data->line[data->cur + len] && (is_single_and(data->line, len) ||
+		!is_meta_char(data->line[data->cur + len])))
 	{
 		if (data->line[data->cur + len] == '\'')
 		{
@@ -99,8 +100,6 @@ t_token	*ft_new_metachar_token(t_data *data)
 		token->type = PAREN_OPEN;
 	else if (data->line[data->cur] == ')')
 		token->type = PAREN_CLOSE;
-	else if (data->line[data->cur] == '&')
-		token->type = SINGLE_AND;
 	// token->part_begin = NULL;
 	// token->next = NULL;
 	return (token);

@@ -7,6 +7,14 @@ int	is_meta_char(char c)
 		|| c == ' ' || c == '\t' || c == '\n' || c == '&');
 }
 
+int	is_single_and(char *str, int i)
+{
+	if (str[i] == '&' && (!str[i + 1] || str[i + 1] != '&'))
+		return (1);
+	else
+		return (0);
+}
+
 int	is_control_operator(char c)
 {
 	return (c == '\n' || c == '|' || c == '&' || c == '(' || c == ')');
