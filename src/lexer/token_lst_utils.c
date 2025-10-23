@@ -17,7 +17,7 @@ static int     ft_word_len(t_data *data)
     int len;
 
     len = 0;
-	while (data->line[data->cur + len] && (is_single_and(data->line, len) ||
+	while (data->line[data->cur + len] && (is_single_and(data->line, data->cur + len) ||
 		!is_meta_char(data->line[data->cur + len])))
 	{
 		if (data->line[data->cur + len] == '\'')
@@ -39,6 +39,7 @@ static int     ft_word_len(t_data *data)
 		}
 		len++;
 	}
+	printf("len: %d\n", len);
     return (len);
 }
 
