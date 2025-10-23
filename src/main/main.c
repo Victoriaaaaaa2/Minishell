@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/10/22 19:22:20 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/23 11:13:10 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,11 +43,11 @@ void	clean_up_shell_state(void)
 
 void	ft_display_new_line()
 {
+	printf("\n");
 	rl_on_new_line();
 	rl_replace_line("", 0);
 	rl_redisplay();
 	g_sig_flag = 0;
-	// printf("32\n");
 	// rl_replace_line("minis32hell> ", 1);
 }
 
@@ -63,11 +63,11 @@ int	main(int argc, char **argv, char **envp)
 	while (1)
 	{
 		line = readline("minishell> ");
-		if (g_sig_flag == SIGINT)
-		{
-			ft_display_new_line();
-			continue;
-		}
+		// if (g_sig_flag == SIGINT)
+		// {
+		// 	ft_display_new_line();
+		// 	continue;
+		// }
 		if (!line || ft_strchr(line, EOF)) //need to catch Ctrl + D here
 		{
 			clean_up_shell_state();
