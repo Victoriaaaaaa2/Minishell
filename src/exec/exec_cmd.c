@@ -121,13 +121,13 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 	// printf("%s\n", ast->u_ast.cmd.argv[0]);
 	if (ast->u_ast.cmd.argv[0] && ft_is_builtin(ast->u_ast.cmd.argv[0]))
 		return (ft_exec_builtin_with_redirs(ast, data, envp_list, 0));
-	signal(SIGINT, ft_sigint_with_childs);
+	ft_setsig_parent();
 	pid = fork();
 	if (pid == -1)
 		error_exit("fork error in ft_exec_cmd", data);
 	if (pid == 0)
 	{
-		ft_set_child_signals();
+		ft_setsig_child();
 		ft_open_dup_infiles(ast, data);
 		ft_open_dup_outfiles(ast, data);
 		execute(ast->u_ast.cmd.argv, envp_list, data);
@@ -135,7 +135,7 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 	else
 	{
 		waitpid(pid, &g_exit_status, 0);
-		signal(SIGINT, ft_handle_sigint);
+		ft_setsig_main_process();
 	}
 	return (WEXITSTATUS(g_exit_status));
 }

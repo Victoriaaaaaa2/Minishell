@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/10/23 12:06:09 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/23 16:56:55 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,15 +49,12 @@ int	main(int argc, char **argv, char **envp)
 	line = NULL;
 	(void)(argc);
 	(void)(argv);
-	ft_set_parent_signals();
+	ft_setsig_main_process();
 	while (1)
 	{
 		line = readline("minishell> ");
-		if (!line || ft_strchr(line, EOF)) //need to catch Ctrl + D here
-		{
-			clean_up_shell_state();
-			break;
-		}
+		if (!line) //With Ctrl + D pressed, readline returns NULL
+			return (printf("exit\n"), 0);
 		if (line && line[0] != '\0')
 			add_history(line);
 		init_data(&data, line);

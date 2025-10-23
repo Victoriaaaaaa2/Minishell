@@ -6,7 +6,7 @@
 #    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/10/22 18:55:11 by bkaras-g         ###   ########.fr        #
+#    Updated: 2025/10/23 16:23:14 by bkaras-g         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -125,7 +125,7 @@ debug: CFLAGS += $(DFLAGS)
 debug: re
 
 valgrind: all
-	valgrind --suppressions=./_dev_tools/.ignore_rl_leaks.supp --leak-check=full --show-leak-kinds=all \
+	valgrind --suppressions=./_dev_tools/.ignore_rl_leaks.supp --trace-children=yes --leak-check=full --show-leak-kinds=all \
 		--track-origins=yes --track-fds=yes -q ./$(NAME)
 
 

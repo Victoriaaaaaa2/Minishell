@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 10:45:16 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/23 12:09:14 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/23 17:04:28 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,13 @@
 * displays a new line if SIGINT catched. saved_errno: protection in case a
 * function modifies errno inside the signal handler
 */
-void	ft_handle_sigint(int sig)
+void	ft_sigint_main_process(int sig)
 {
 	int	saved_errno;
 
 	(void)sig;
 	saved_errno = errno;
-	write(2, "\n", 1);
+	write(STDERR_FILENO, "\n", 1);
 	rl_on_new_line();
 	rl_replace_line("", 0);
 	rl_redisplay();
@@ -32,7 +32,7 @@ void	ft_handle_sigint(int sig)
 * only prints a \n. Handler used for parent process when one or more childs are
 forked.
 */
-void	ft_sigint_with_childs(int sig)
+void	ft_sigint_parent(int sig)
 {
 	int	saved_errno;
 
@@ -42,13 +42,29 @@ void	ft_sigint_with_childs(int sig)
 	errno = saved_errno;
 }
 
-void	ft_set_parent_signals()
+void	ft_sigquit_parent(int sig)
 {
-	signal(SIGINT, ft_handle_sigint);
+	int	saved_errno;
+
+	(void)sig;
+	saved_errno = errno;
+	write(STDERR_FILENO, "Quit (core dumped)\n", 19);
+	errno = saved_errno;
+}
+
+void	ft_setsig_parent()
+{
+	signal(SIGINT, ft_sigint_parent);
+	signal(SIGQUIT, ft_sigquit_parent);
+}
+
+void	ft_setsig_main_process()
+{
+	signal(SIGINT, ft_sigint_main_process);
 	signal(SIGQUIT, SIG_IGN);
 }
 
-void	ft_set_child_signals()
+void	ft_setsig_child()
 {
 	signal(SIGINT, SIG_DFL);
 	signal(SIGQUIT, SIG_DFL);
