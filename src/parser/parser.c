@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 16:14:06 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/18 18:41:06 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/23 18:57:46 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,10 +45,10 @@ t_ast	*parser(t_data *data)
 	len = 0;
 	// ft_print_envp_list(data->envp_list);
 	if (lexer(data) == -1) //single or double quote not closed
-	return (ft_clean_up(data), NULL);
+		return (ft_clean_up(data), NULL);
 	data->token = data->token_begin;
 	if (ft_check_parenthesis(data->token) == -1)
-	return (ft_clean_up(data), NULL);
+		return (ft_clean_up(data), NULL);
 	if (ft_check_syntax(data, data->token) == -1) //syntax error or no tokens
 		return (ft_clean_up(data), NULL);
 	while (data->token)

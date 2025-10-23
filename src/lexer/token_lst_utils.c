@@ -117,8 +117,8 @@ t_token	*ft_new_word_token(t_data *data)
 	word_len = ft_word_len(data);
 	if (word_len == -1)
 		return (NULL);
-	token->name = ft_substr(data->line, data->cur, ft_word_len(data));
-	data->cur += ft_word_len(data);
+	token->name = ft_substr(data->line, data->cur, word_len);
+	data->cur += word_len;
 	// token->part_begin = data->part_begin;
 	// data->part_begin = NULL;
 	token->type = WORD;
