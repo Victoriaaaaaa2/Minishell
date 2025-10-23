@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/22 19:13:17 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/23 12:02:09 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@
 # include <unistd.h>
 
 extern volatile sig_atomic_t	g_sig_flag;
-extern int g_exit_status;
+extern int						g_exit_status;
 
 typedef enum e_token_type
 {
@@ -276,5 +276,7 @@ void							print_item(int item, int current_level,
 /* ---------- Signals ---------- */
 void							ft_set_parent_signals(void);
 void							ft_set_child_signals(void);
+void							ft_sigint_with_childs(int sig);
+void							ft_handle_sigint(int sig);
 
 #endif
