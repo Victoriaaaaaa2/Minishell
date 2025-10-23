@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 10:45:16 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/23 17:04:28 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/23 18:11:45 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,10 @@ void	ft_sigint_parent(int sig)
 	errno = saved_errno;
 }
 
+/*
+* prints a core dumped message. Handler used for parent process when one or
+more childs are forked.
+*/
 void	ft_sigquit_parent(int sig)
 {
 	int	saved_errno;
@@ -52,6 +56,9 @@ void	ft_sigquit_parent(int sig)
 	errno = saved_errno;
 }
 
+/*
+* setting signals disposition when the main process becomes a happy parent
+*/
 void	ft_setsig_parent()
 {
 	signal(SIGINT, ft_sigint_parent);
