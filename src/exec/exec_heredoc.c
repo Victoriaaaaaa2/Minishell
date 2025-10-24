@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/24 18:03:38 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/24 18:40:40 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,8 @@ void	ft_write_tmp_hdoc(char *delim, t_data *data)
 			// write(1, "> ", 2);
 			// line = get_next_line(STDIN_FILENO);
 			line = readline("> ");
+			if (!line && !g_sig_flag)
+				write(2, "warning: heredoc delimited by end-of-file\n", 42);
 			if (g_sig_flag == SIGINT)
 			{
 				close(temp_fd); //modify when hdoc is gonna be saved in pipe
