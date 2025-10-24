@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 10:45:16 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/23 18:11:45 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/24 15:54:40 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	ft_sigint_main_process(int sig)
 
 	(void)sig;
 	saved_errno = errno;
-	write(STDERR_FILENO, "\n", 1);
+	write(1, "\n", 1);
 	rl_on_new_line();
 	rl_replace_line("", 0);
 	rl_redisplay();
@@ -38,7 +38,7 @@ void	ft_sigint_parent(int sig)
 
 	(void)sig;
 	saved_errno = errno;
-	write(2, "\n", 1);
+	write(1, "\n", 1);
 	errno = saved_errno;
 }
 
