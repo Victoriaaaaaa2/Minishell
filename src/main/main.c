@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/24 18:37:55 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/24 20:55:16 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,15 +47,15 @@ int	main(int argc, char **argv, char **envp)
 
 	init_data(&data);
 	init_envp_list(envp, &data);
-	(void)(argc);
-	(void)(argv);
+	((void)(argc), (void)(argv));
 	ft_setsig_main_process();
 	while (1)
 	{
 		clean_up_shell_state();
 		data.line = readline("minishell>");
 		if (!data.line) //With Ctrl + D pressed, readline returns NULL
-			return (printf("exit\n"), 0);
+			break;
+			// return (printf("exit\n"), ft_clean_up(&data), 0);
 		if (data.line && data.line[0] != '\0')
 			add_history(data.line);
 		if (parser(&data) == NULL)
@@ -65,7 +65,7 @@ int	main(int argc, char **argv, char **envp)
 		g_exit_status = ft_recursive_exec(data.ast, &data, data.envp_list, -1);
 		ft_light_clean_up(&data);
 	}
-	ft_clean_up(&data);
-	rl_clear_history();
-	return (0);
+	// ft_clean_up(&data);
+	// rl_clear_history();
+	return (printf("exit\n"), ft_clean_up(&data), 0);
 }

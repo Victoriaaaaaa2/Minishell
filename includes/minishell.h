@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/24 18:30:26 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/24 20:34:01 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -151,7 +151,7 @@ int								ft_cd(int argc, char **argv, t_list *envp_list,
 int								ft_pwd(char **argv);
 int								ft_export(char **argv, t_list *envp_list,
 									t_data *data);
-int								ft_unset(char **argv, t_list *envp_list);
+int								ft_unset(char **argv, t_list **envp_list);
 int								ft_env(t_list *envp);
 int								ft_exit(int argc, char **argv, t_data *data);
 

@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   exec_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/10/24 17:43:52 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/24 20:46:10 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
 #include "../../includes/minishell.h"
 
-char	**ft_get_env_paths(t_list *envp_list, t_data *data)
+char	**ft_get_env_paths(char *cmd, t_list *envp_list, t_data *data)
 {
 	char	**paths;
 	char	*path_env;
@@ -29,10 +29,17 @@ char	**ft_get_env_paths(t_list *envp_list, t_data *data)
 			path_env = ((t_env *)(current->content))->value;
 			break ;
 		}
+	// printf("get_env\n");
+		
 		current = current->next;
 	}
 	if (!path_env)
-		return (NULL);
+	{
+		write(2, cmd, ft_strlen(cmd));
+		write(2, ": No such file or directory\n", 28);
+		ft_light_clean_up(data);
+		exit(127);
+	}
 	paths = ft_split(path_env, ':');
 	if (!paths)
 		error_exit("ft_get_env_paths: malloc failed", data);
@@ -46,7 +53,7 @@ char	*ft_get_complete_path(char *cmd, t_list *envp_list, t_data *data)
 	char	*temp;
 	int		i;
 
-	paths = ft_get_env_paths(envp_list, data);
+	paths = ft_get_env_paths(cmd, envp_list, data);
 	if (!paths)
 		return (NULL);
 	i = 0;
