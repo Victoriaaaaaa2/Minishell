@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/10/22 11:50:48 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/24 17:43:52 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,9 +100,10 @@ void	execute(char **cmd_args, t_list *envp_list, t_data *data)
 	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list, data);
 	if (!cmd_path)
 	{
-		ft_putstr_fd("minishell: ", 2);
-		ft_putstr_fd(cmd_args[0], 2);
-		ft_putendl_fd(": command not found", 2);
+		// write(2, "minishell: ", 11);
+		// write(2, cmd_args[0], ft_strlen(cmd_args[0]));
+		// write(2, ": command not found\n", 20);
+		write(2, "Command not found!\n", 19);
 		ft_clean_up(data);
 		exit(127);
 	}
