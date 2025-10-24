@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 14:06:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/22 21:18:11 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/24 15:23:23 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,10 +81,10 @@ int	ft_export(char **argv, t_list *envp_list, t_data *data)
 	{
 		if (!is_valid_identifier(argv[i]))
 		{
-			ft_putstr_fd("minishell: export: ", 2);
+			ft_putstr_fd("minishell: export: `", 2);
 			ft_putstr_fd(argv[i], 2);
-			ft_putendl_fd(": not a valid identifier", 2);
-			continue;
+			ft_putendl_fd("': not a valid identifier", 2);
+			return (1);
 		}
 		key = get_key(argv[i], data);
 		value = get_value(argv[i], data);
