@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   syntax_check.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 16:47:22 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/18 18:51:43 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/23 18:39:48 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,18 +42,18 @@ int	ft_check_parenthesis(t_list *token)
 */
 int	ft_check_syntax(t_data *data, t_list *token)
 {
-	size_t	i;
+	size_t	first;
 
 	t_list *heredocs; // caster le content en char*
 	heredocs = NULL;
-	i = 0;
+	first = 1;
 	if (!token)
 		return (-1);
 	while (token)
 	{
 		if (ft_is_pipe_and_or(token))
 		{
-			if (!i)
+			if (first)
 				return(ft_handle_syntax_error(data, heredocs, token), -1);
 			if (token->next == NULL)
 				return(ft_handle_syntax_error(data, heredocs, token), -1);
@@ -80,7 +80,7 @@ int	ft_check_syntax(t_data *data, t_list *token)
 			&& ((t_token *)(token->next->content))->type == PAREN_OPEN)
 			return(ft_handle_syntax_error(data, heredocs, token->next), -1);
 		token = token->next;
-		i++;
+		first = 0;
 	}
 	return (0);
 }

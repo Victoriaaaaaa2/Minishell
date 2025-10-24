@@ -40,7 +40,6 @@ typedef enum e_token_type
 	REDIR_OUT,
 	REDIR_APPEND,
 	HEREDOC,
-	SINGLE_AND,
 	AND,
 	OR,
 	PAREN_OPEN,
@@ -175,9 +174,10 @@ int							value_len(char *v);
 void						init_envp_list(char **envp, t_data *data);
 
 /* ---------- Lexer_utils ---------- */
-int								is_meta_char(char c);
-int								is_control_operator(char c);
-int								is_valid_char(char c);
+int							is_meta_char(char c);
+int							is_single_and(char *str, int i);
+int							is_control_operator(char c);
+int							is_valid_char(char c);
 
 /* ---------- Lexer ---------- */
 int								lexer(t_data *data);

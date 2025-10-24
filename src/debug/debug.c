@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/21 18:48:00 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/23 19:51:30 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,6 @@ const char	*token_type_to_str(t_token_type type)
 		return ("REDIR_APPEND");
 	case HEREDOC:
 		return ("HEREDOC");
-	case SINGLE_AND:
-		return ("SINGLE_AND");
 	case AND:
 		return ("AND");
 	case OR:

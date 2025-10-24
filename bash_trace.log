@@ -1,0 +1,6 @@
+140831 execve("/usr/bin/bash", ["bash", "--posix"], 0x7ffcf5195a00 /* 58 vars */) = 0
+140831 write(2, "\33[?2004h", 8)        = 8
+140831 write(2, "bash-5.1$ ", 10)       = 10
+140831 write(2, "\33[?2004l\r\n", 10)   = 10
+140831 write(2, "exit\n", 5)            = 5
+140831 +++ exited with 0 +++
