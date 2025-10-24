@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 10:45:16 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/24 16:23:41 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/24 18:05:54 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,19 @@ void	ft_sigint_parent(int sig)
 	(void)sig;
 	saved_errno = errno;
 	write(1, "\n", 1);
+	errno = saved_errno;
+}
+
+/*
+* prints a ^C\n. Handler used for parent process when a heredoc is active.
+*/
+void	ft_sigint_hdoc_parent(int sig)
+{
+	int	saved_errno;
+
+	(void)sig;
+	saved_errno = errno;
+	write(1, "^C\n", 3);
 	errno = saved_errno;
 }
 
