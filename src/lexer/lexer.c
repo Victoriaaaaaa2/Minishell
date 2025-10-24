@@ -64,7 +64,6 @@ int	lexer(t_data *data)
 		}
 		else if (data->line[data->cur] && data->line[data->cur] != ' ')
 			create_token_operator(data);
-		printf("loop");
     }
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/23 18:54:03 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/24 11:50:04 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,16 @@ int	main(int argc, char **argv, char **envp)
 	(void)(argv);
 	while (1)
 	{
-		line = readline("minishell>");
+		if (isatty(STDIN_FILENO))
+			line = readline("minishell>");
+		else //necessary for the tester, may be wrong (tester segfaults all
+		//the time)
+		{
+			char *gnl_line;
+			gnl_line = get_next_line(STDIN_FILENO);
+			line = ft_strtrim(line, "\n");
+			free(gnl_line);
+		}
 		if (!line)
 		{
 			clean_up_shell_state();
@@ -60,7 +69,7 @@ int	main(int argc, char **argv, char **envp)
 		init_envp_list(envp, &data);
 		if (parser(&data) == NULL)
 			continue;
-		ft_print_token_list(data.token_begin);
+		// ft_print_token_list(data.token_begin);
 		// btree_apply_by_level(data.ast, print_item);
 		// g_exit_status = ft_recursive_exec(data.ast, &data, data.envp_list, -1);
 		ft_clean_up(&data);

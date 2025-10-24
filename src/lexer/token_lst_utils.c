@@ -39,7 +39,6 @@ static int     ft_word_len(t_data *data)
 		}
 		len++;
 	}
-	printf("len: %d\n", len);
     return (len);
 }
 
