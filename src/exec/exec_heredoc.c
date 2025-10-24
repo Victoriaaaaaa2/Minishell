@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/24 12:28:41 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/24 12:32:18 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ void	ft_write_tmp_hdoc(char *delim, t_data *data)
 			free(line);
 		}
 		close(temp_fd);
+		ft_clean_up(data);
 		exit(0);
 	}
 	else
