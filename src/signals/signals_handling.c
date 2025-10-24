@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   signals.c                                          :+:      :+:    :+:   */
+/*   signals_handling.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 10:45:16 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/23 18:11:45 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/24 12:23:27 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,23 +56,12 @@ void	ft_sigquit_parent(int sig)
 	errno = saved_errno;
 }
 
-/*
-* setting signals disposition when the main process becomes a happy parent
-*/
-void	ft_setsig_parent()
+void	ft_sigint_hdoc_child(int sig)
 {
-	signal(SIGINT, ft_sigint_parent);
-	signal(SIGQUIT, ft_sigquit_parent);
-}
+	int	saved_errno;
 
-void	ft_setsig_main_process()
-{
-	signal(SIGINT, ft_sigint_main_process);
-	signal(SIGQUIT, SIG_IGN);
-}
-
-void	ft_setsig_child()
-{
-	signal(SIGINT, SIG_DFL);
-	signal(SIGQUIT, SIG_DFL);
+	saved_errno = errno;
+	g_sig_flag = sig;
+	close(STDIN_FILENO);
+	errno = saved_errno;
 }

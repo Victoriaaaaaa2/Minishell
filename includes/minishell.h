@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/23 17:01:29 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/24 12:27:39 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -277,7 +277,10 @@ void							print_item(int item, int current_level,
 void							ft_setsig_main_process(void);
 void							ft_setsig_parent(void);
 void							ft_setsig_child(void);
+void							ft_setsig_hdoc_child(void);
 void							ft_sigint_parent(int sig);
 void							ft_sigint_main_process(int sig);
+void							ft_sigint_hdoc_child(int sig);
+void							ft_sigquit_parent(int sig);
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_heredoc.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 11:33:31 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/24 12:28:41 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,29 +16,40 @@ void	ft_write_tmp_hdoc(char *delim, t_data *data)
 {
 	char	*line;
 	int		temp_fd;
-	// pid_t	pid;
+	pid_t	pid;
+	int		status;
 
-	temp_fd = open(".heredoc.temp", O_CREAT | O_WRONLY | O_TRUNC, 0644);
-	if (temp_fd == -1)
-		error_exit("file open failed", data);
-	while (1)
+	pid = fork();
+	if (pid == -1)
+		error_exit("ft_write_tmp_hdoc: fork failed", data);
+	if (pid == 0)
 	{
-		// write(1, "> ", 2);
-		// line = get_next_line(STDIN_FILENO);
-		line = readline("> ");
-		if (!line)
-			break ;
-		if (!ft_strncmp(line, delim, ft_strlen(delim))
-			&& (line[ft_strlen(delim)] == '\n'
-				|| line[ft_strlen(delim)] == '\0'))
+		ft_setsig_hdoc_child();
+		temp_fd = open(".heredoc.temp", O_CREAT | O_WRONLY | O_TRUNC, 0644);
+		if (temp_fd == -1)
+			error_exit("file open failed", data);
+		while (1)
 		{
+			// write(1, "> ", 2);
+			// line = get_next_line(STDIN_FILENO);
+			line = readline("> ");
+			if (!line)
+				break ;
+			if (!ft_strncmp(line, delim, ft_strlen(delim))
+				&& (line[ft_strlen(delim)] == '\n'
+					|| line[ft_strlen(delim)] == '\0'))
+			{
+				free(line);
+				break ;
+			}
+			ft_putstr_fd(line, temp_fd);
 			free(line);
-			break ;
 		}
-		ft_putstr_fd(line, temp_fd);
-		free(line);
+		close(temp_fd);
+		exit(0);
 	}
-	close(temp_fd);
+	else
+		wait(&status);
 }
 
 // void	cmd_not_found(char *argv)
