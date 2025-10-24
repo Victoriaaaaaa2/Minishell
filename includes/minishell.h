@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
 /*   Updated: 2025/10/23 17:01:29 by bkaras-g         ###   ########.fr       */
@@ -169,10 +169,10 @@ t_token							*ft_new_metachar_token(t_data *data);
 t_token							*ft_new_word_token(t_data *data);
 
 /* ---------- Init ---------- */
-void							init_data(t_data *data, char *line);
-int								key_len(char *v);
-int								value_len(char *v);
-void							init_envp_list(char **envp, t_data *data);
+void						init_data(t_data *data);
+int							key_len(char *v);
+int							value_len(char *v);
+void						init_envp_list(char **envp, t_data *data);
 
 /* ---------- Lexer_utils ---------- */
 int								is_meta_char(char c);
@@ -252,13 +252,14 @@ int								ft_recursive_exec(t_ast *ast, t_data *data,
 									t_list *envp_list, int previous_pfd_write);
 
 /* ---------- Cleanup_exit ---------- */
-void							ft_lstclear_part(t_list **part_begin);
-void							ft_free_token(void *content);
-void							ft_free_env(void *content);
-void							error_exit(char *msg, t_data *data);
-void							ft_clean_up(t_data *data);
-void							free_split(char **cmd_args);
-void							ft_close_all_fds(t_data *data, t_ast *cmd);
+void						ft_lstclear_part(t_list **part_begin);
+void						ft_free_token(void *content);
+void						ft_free_env(void *content);
+void						error_exit(char *msg, t_data *data);
+void						ft_clean_up(t_data *data);
+void						ft_light_clean_up(t_data *data);
+void						free_split(char **cmd_args);
+void						ft_close_all_fds(t_data *data, t_ast *cmd);
 
 /* ---------- Debug ---------- */
 const char						*token_type_to_str(t_token_type type);

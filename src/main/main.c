@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
 /*   Updated: 2025/10/23 16:56:55 by bkaras-g         ###   ########.fr       */
@@ -44,28 +44,28 @@ void	clean_up_shell_state(void)
 int	main(int argc, char **argv, char **envp)
 {
 	t_data		data;
-	char		*line;
 
-	line = NULL;
+	init_data(&data);
+	init_envp_list(envp, &data);
 	(void)(argc);
 	(void)(argv);
 	ft_setsig_main_process();
 	while (1)
 	{
-		line = readline("minishell> ");
-		if (!line) //With Ctrl + D pressed, readline returns NULL
+		clean_up_shell_state();
+		data.line = readline("minishell>");
+		if (!data.line) //With Ctrl + D pressed, readline returns NULL
 			return (printf("exit\n"), 0);
-		if (line && line[0] != '\0')
-			add_history(line);
-		init_data(&data, line);
-		init_envp_list(envp, &data);
+		if (data.line && data.line[0] != '\0')
+			add_history(data.line);
 		if (parser(&data) == NULL)
 			continue;
 		// ft_print_token_list(data.token_begin);
 		// btree_apply_by_level(data.ast, print_item);
 		g_exit_status = ft_recursive_exec(data.ast, &data, data.envp_list, -1);
-		ft_clean_up(&data);
+		ft_light_clean_up(&data);
 	}
+	ft_clean_up(&data);
 	rl_clear_history();
-	return (g_exit_status);
+	return (0);
 }
