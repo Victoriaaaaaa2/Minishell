@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 14:06:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 11:31:57 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/24 15:23:23 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,24 +35,22 @@ char	*get_value(char *s, t_data *data)
 int	update_env(t_list *envp_list, char *key, char *value)
 {
 	t_list	*current;
-	int		updated;
 	
 	current = envp_list;
-	updated = 0;
 	while (current)
 	{
 		if (!ft_strncmp(key, ((t_env *)(current->content))->key, ft_strlen(key) + 1))
 		{
 			free(((t_env *)(current->content))->value);
 			((t_env *)(current->content))->value = value;
-			updated = 1;
+			return (1);
 		}
 		current = current->next;
 	}
-	return (updated);
+	return (0);
 }
 
-void	add_env(t_list *envp_list, char *key, char *value, t_data *data)
+void	add_env(t_list **envp_list, char *key, char *value, t_data *data)
 {
 	t_env	*env;
 	t_list	*new;
@@ -65,7 +63,7 @@ void	add_env(t_list *envp_list, char *key, char *value, t_data *data)
 	new = ft_lstnew(env);
 	if (!new)
 		error_exit("env new malloc error", data);
-	ft_lstadd_back(&envp_list, new);
+	ft_lstadd_front(envp_list, new);
 }
 
 int	ft_export(char **argv, t_list *envp_list, t_data *data)
@@ -74,22 +72,24 @@ int	ft_export(char **argv, t_list *envp_list, t_data *data)
 	char	*key;
 	char	*value;
 
-	ft_list_sort(&envp_list, &ft_cmp);
+	(void)envp_list;
+	// ft_list_sort(&data->envp_list, &ft_cmp);
 	if (!argv[1])
-		return (print_sorted_env(envp_list));
+		return (print_sorted_env(data->envp_list));
 	i = 1;
 	while (argv[i])
 	{
 		if (!is_valid_identifier(argv[i]))
 		{
-			ft_putstr_fd("minishell: export: ", 2);
+			ft_putstr_fd("minishell: export: `", 2);
 			ft_putstr_fd(argv[i], 2);
-			error_exit(": not a valid identifier", data);
+			ft_putendl_fd("': not a valid identifier", 2);
+			return (1);
 		}
 		key = get_key(argv[i], data);
 		value = get_value(argv[i], data);
-		if (!update_env(envp_list, key, value))
-			add_env(envp_list, key, value, data);
+		if (!update_env(data->envp_list, key, value))
+			add_env(&data->envp_list, key, value, data);
 		i++;
 	}
 	return (0);

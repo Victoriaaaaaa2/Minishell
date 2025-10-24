@@ -1,6 +1,7 @@
 {
 	"files.associations": {
 		"typeinfo": "c",
-		"minishell.h": "c"
+		"minishell.h": "c",
+		"wait.h": "c"
 	}
 }

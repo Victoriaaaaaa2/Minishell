@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_pipe.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/22 16:17:55 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/23 17:02:02 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,11 +114,14 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	if (!pfd)
 		error_exit("ft_exec_pipe: malloc fail", data);
 	ft_lstadd_back(&data->pfd_list, pfd);
+	if (previous_pfd_write == -1)
+		ft_setsig_parent();
 	if (ast->u_ast.s_op.left->type == NODE_COMMAND)
 	{
 		left_pid = ft_fork_and_check(ast->u_ast.s_op.left, data);
 		if (left_pid == 0)
 		{
+			ft_setsig_child();
 			ast->u_ast.s_op.left->u_ast.cmd.outfile = pipefd[1];
 			ft_dup(ast->u_ast.s_op.left, data);
 			if (ast->u_ast.s_op.left->u_ast.cmd.argv[0] && ft_is_builtin(ast->u_ast.s_op.left->u_ast.cmd.argv[0]))
@@ -134,6 +137,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 		right_pid = ft_fork_and_check(ast->u_ast.s_op.right, data);
 		if (right_pid == 0)
 		{
+			ft_setsig_child();
 			ast->u_ast.s_op.right->u_ast.cmd.infile = pipefd[0];
 			if (previous_pfd_write >= 0)
 				ast->u_ast.s_op.right->u_ast.cmd.outfile = previous_pfd_write;
@@ -147,6 +151,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	{
 		ft_close_all_fds(data, NULL);
 		status = multi_wait(right_pid);
+		ft_setsig_main_process();
 	}
 	// printf("status: %d\n", status);
 	return (status);
