@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   signals.c                                          :+:      :+:    :+:   */
+/*   signals_handling.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 10:45:16 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/24 15:54:40 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/24 18:41:01 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,19 @@ void	ft_sigint_parent(int sig)
 }
 
 /*
+* prints a ^C\n. Handler used for parent process when a heredoc is active.
+*/
+void	ft_sigint_hdoc_parent(int sig)
+{
+	int	saved_errno;
+
+	(void)sig;
+	saved_errno = errno;
+	write(1, "^C\n", 3);
+	errno = saved_errno;
+}
+
+/*
 * prints a core dumped message. Handler used for parent process when one or
 more childs are forked.
 */
@@ -56,23 +69,12 @@ void	ft_sigquit_parent(int sig)
 	errno = saved_errno;
 }
 
-/*
-* setting signals disposition when the main process becomes a happy parent
-*/
-void	ft_setsig_parent()
+void	ft_sigint_hdoc_child(int sig)
 {
-	signal(SIGINT, ft_sigint_parent);
-	signal(SIGQUIT, ft_sigquit_parent);
-}
+	int	saved_errno;
 
-void	ft_setsig_main_process()
-{
-	signal(SIGINT, ft_sigint_main_process);
-	signal(SIGQUIT, SIG_IGN);
-}
-
-void	ft_setsig_child()
-{
-	signal(SIGINT, SIG_DFL);
-	signal(SIGQUIT, SIG_DFL);
+	saved_errno = errno;
+	g_sig_flag = sig;
+	close(STDIN_FILENO);
+	errno = saved_errno;
 }

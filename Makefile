@@ -6,7 +6,7 @@
 #    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/10/23 16:23:14 by bkaras-g         ###   ########.fr        #
+#    Updated: 2025/10/24 12:18:22 by bkaras-g         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -57,7 +57,8 @@ SRC = src/main/main.c\
 	src/builtins/unset.c\
 	src/builtins/env.c\
 	src/builtins/exit.c\
-	src/signals/signals.c\
+	src/signals/signals_handling.c\
+	src/signals/signals_setting.c\
 	src/debug/print_ast.c\
 	src/debug/debug.c
 
