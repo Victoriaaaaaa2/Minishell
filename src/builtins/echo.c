@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 12:07:38 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/22 13:36:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/24 18:40:06 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	ft_echo(char **argv)
 	int	i;
 
 	if (!argv[1])
-		return (0);
+		return (ft_putchar('\n'), 0);
 	if (is_option_n(argv[1]) && argv[2])
 		i = 2;
 	else
