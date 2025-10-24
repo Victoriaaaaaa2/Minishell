@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/24 12:32:18 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/24 14:36:01 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ void	ft_write_tmp_hdoc(char *delim, t_data *data)
 	pid_t	pid;
 	int		status;
 
+	ft_setsig_parent();
 	pid = fork();
 	if (pid == -1)
 		error_exit("ft_write_tmp_hdoc: fork failed", data);
@@ -33,6 +34,13 @@ void	ft_write_tmp_hdoc(char *delim, t_data *data)
 			// write(1, "> ", 2);
 			// line = get_next_line(STDIN_FILENO);
 			line = readline("> ");
+			if (g_sig_flag == SIGINT)
+			{
+				close(temp_fd); //modify when hdoc is gonna be saved in pipe
+				free(line);
+				ft_clean_up(data);
+				exit(130);
+			}
 			if (!line)
 				break ;
 			if (!ft_strncmp(line, delim, ft_strlen(delim))
@@ -50,7 +58,10 @@ void	ft_write_tmp_hdoc(char *delim, t_data *data)
 		exit(0);
 	}
 	else
+	{
 		wait(&status);
+		ft_setsig_main_process();
+	}
 }
 
 // void	cmd_not_found(char *argv)
