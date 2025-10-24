@@ -67,10 +67,10 @@ void	free_split(char **cmd_args)
 
 void	free_cmd(t_cmd *cmd)
 {
-	int		i;
+	// int		i;
 	t_list	*next;
 
-	i = 0;
+	// i = 0;
 	if (!cmd)
 		return ;
 	if (cmd->argv)

@@ -5,12 +5,16 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/22 21:55:48 by zhwu             ###   ########.fr       */
+/*   Created: Invalid date        by                   #+#    #+#             */
+/*   Updated: 2025/10/23 16:56:55 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+
 #include "../../includes/minishell.h"
+
+volatile sig_atomic_t	g_sig_flag = 0;
+int						g_exit_status = 0;
 
 void	ft_print_envp_list(t_list *envp_list)
 {
@@ -21,15 +25,15 @@ void	ft_print_envp_list(t_list *envp_list)
 		printf("empty envp list\n");
 	else
 		printf("envp list exists\n");
-	// while (envp_list)
-	// {
-	// 	printf("node %d:\n", i);
-	// 	printf("key: %s\n", ((t_env *)(envp_list->content))->key);
-	// 	printf("value: %s\n", ((t_env *)(envp_list->content))->value);
-	// 	printf("\n");
-	// 	envp_list = envp_list->next;
-	// 	i++;
-	// }
+	while (envp_list)
+	{
+		printf("node %d:\n", i);
+		printf("key: %s\n", ((t_env *)(envp_list->content))->key);
+		printf("value: %s\n", ((t_env *)(envp_list->content))->value);
+		printf("\n");
+		envp_list = envp_list->next;
+		i++;
+	}
 }
 
 void	clean_up_shell_state(void)
@@ -45,15 +49,13 @@ int	main(int argc, char **argv, char **envp)
 	init_envp_list(envp, &data);
 	(void)(argc);
 	(void)(argv);
+	ft_setsig_main_process();
 	while (1)
 	{
 		clean_up_shell_state();
 		data.line = readline("minishell>");
-		if (!data.line)
-		{ 
-			ft_putstr_fd("exit\n", STDERR_FILENO);
-			break;
-		}
+		if (!data.line) //With Ctrl + D pressed, readline returns NULL
+			return (printf("exit\n"), 0);
 		if (data.line && data.line[0] != '\0')
 			add_history(data.line);
 		if (parser(&data) == NULL)

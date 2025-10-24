@@ -15,3 +15,42 @@
    fun:add_history
 ...
 }
+
+{
+   <textdomain_leak>
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   fun:malloc
+   fun:strdup
+   fun:textdomain
+   ...
+}
+{
+   <setlocale_leak>
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   fun:malloc
+   fun:strdup
+   fun:setlocale
+   ...
+}
+{
+   <bindtextdomain_leak>
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   fun:malloc
+   fun:strdup
+   fun:bindtextdomain
+   ...
+}
+{
+   <nl_load_locale_leak>
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   fun:malloc
+   fun:_nl_load_locale_from_archive
+   fun:_nl_find_locale
+   fun:setlocale
+   ...
+}
+

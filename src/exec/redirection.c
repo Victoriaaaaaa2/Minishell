@@ -19,7 +19,7 @@ void	ft_open_dup_infiles(t_ast *cmd, t_data *data)
 	cur = cmd->u_ast.cmd.redirs_in;
 	while (cur)
 	{
-		if (((t_redir *)(cur->content))->redir_type == HEREDOC)
+		if (((t_redir *)(cur->content))->redir_type == R_HEREDOC)
 			cmd->u_ast.cmd.infile = open(".heredoc.temp", O_RDONLY);
 		else
 		{
@@ -51,7 +51,7 @@ void	ft_open_dup_outfiles(t_ast *cmd, t_data *data)
 	cur = cmd->u_ast.cmd.redirs_out;
 	while (cur)
 	{
-		if (((t_redir *)(cur->content))->redir_type == REDIR_APPEND)
+		if (((t_redir *)(cur->content))->redir_type == R_APPEND)
 			cmd->u_ast.cmd.outfile = open(((t_redir *)(cur->content))->target,
 					O_CREAT | O_WRONLY | O_APPEND, 0644);
 		else
