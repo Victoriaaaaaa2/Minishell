@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 16:47:22 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/23 18:39:48 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/24 18:50:33 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,5 +82,6 @@ int	ft_check_syntax(t_data *data, t_list *token)
 		token = token->next;
 		first = 0;
 	}
+	ft_lstclear(&heredocs, free);
 	return (0);
 }
