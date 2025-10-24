@@ -53,10 +53,12 @@ static void	create_token_operator(t_data *data)
 
 int	lexer(t_data *data)
 {
+	// printf("line: %s\n", data->line);
     while(data->line[data->cur])
     {
         jump_spaces(data);
-        if (data->line[data->cur] && !is_meta_char(data->line[data->cur]))
+        if (data->line[data->cur] && (is_single_and(data->line, data->cur) ||
+			!is_meta_char(data->line[data->cur])))
 		{
 			if (create_word(data) == -1)
 				return (-1);
