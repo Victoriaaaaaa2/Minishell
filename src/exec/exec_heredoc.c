@@ -6,66 +6,110 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/25 17:25:22 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/25 19:54:30 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-void	ft_write_tmp_hdoc(char *delim, t_data *data)
+int	ft_write_tmp_hdoc(char *delim)
 {
 	char	*line;
 	int		temp_fd;
-	pid_t	pid;
-	int		status;
 
-	ft_setsig_parent();
-	pid = fork();
-	if (pid == -1)
-		error_exit("ft_write_tmp_hdoc: fork failed", data);
-	if (pid == 0)
+	temp_fd = open(".heredoc.temp", O_CREAT | O_WRONLY | O_TRUNC, 0644);
+	if (temp_fd == -1)
+		return (0);
+	while (1)
 	{
-		ft_setsig_main_process();
-		temp_fd = open(".heredoc.temp", O_CREAT | O_WRONLY | O_TRUNC, 0644);
-		if (temp_fd == -1)
-			error_exit("file open failed", data);
-		while (1)
+		line = readline("> ");
+		if (g_sig_flag == 128 + SIGINT)
+			return (close(temp_fd), free(line), 0);
+		if (!line)
 		{
-			// write(1, "> ", 2);
-			// line = get_next_line(STDIN_FILENO);
-			line = readline("> ");
-			if (g_sig_flag == 128 + SIGINT)
-			{
-				close(temp_fd); //modify when hdoc is gonna be saved in pipe
-				free(line);
-				ft_clean_up(data);
-				exit(128 + SIGINT);
-			}
-			if (!line)
-			{
-				write(2, "warning: heredoc delimited by end-of-file\n", 42);
-				break ;	
-			}
-			if (!ft_strncmp(line, delim, ft_strlen(delim))
-				&& (line[ft_strlen(delim)] == '\n'
-					|| line[ft_strlen(delim)] == '\0'))
-			{
-				free(line);
-				break ;
-			}
-			ft_putstr_fd(line, temp_fd);
-			free(line);
+			write(2, "warning: heredoc delimited by end-of-file\n", 42);
+			break;	
 		}
-		close(temp_fd);
-		ft_clean_up(data);
-		exit(0);
+		if (!ft_strncmp(line, delim, ft_strlen(delim))
+			&& (line[ft_strlen(delim)] == '\n'
+				|| line[ft_strlen(delim)] == '\0'))
+		{
+			free(line);
+			break ;
+		}
+		ft_putstr_fd(line, temp_fd);
+		ft_putstr_fd("\n", temp_fd);
+		free(line);
 	}
-	else
-	{
-		wait(&status);
-		ft_setsig_main_process();
-	}
+	close(temp_fd);
+	return (1);
 }
+
+// int	ft_write_tmp_hdoc(char *delim, t_data *data, t_ast *cmd_to_free)
+// {
+// 	char	*line;
+// 	int		temp_fd;
+// 	pid_t	pid;
+// 	int		status;
+
+// 	// ft_setsig_parent();
+// 	// pid = fork();
+// 	// if (pid == -1)
+// 	// 	error_exit("ft_write_tmp_hdoc: fork failed", data);
+// 	// if (pid == 0)
+// 	// {
+// 		// ft_setsig_main_process();
+// 		// ft_free_ast(cmd_to_free);
+// 		temp_fd = open(".heredoc.temp", O_CREAT | O_WRONLY | O_TRUNC, 0644);
+// 		if (temp_fd == -1)
+// 			error_exit("file open failed", data);
+// 		while (1)
+// 		{
+// 			// write(1, "> ", 2);
+// 			// line = get_next_line(STDIN_FILENO);
+// 			line = readline("> ");
+// 			// if !line && !g_sig_flag
+// 			// 		error message()
+// 			// if g_sig_flag
+// 			// 		free and exit
+// 			// if !line && !g_sig_flag
+// 			//		break
+// 			if (g_sig_flag == 128 + SIGINT)
+// 			{
+// 				close(temp_fd); //modify when hdoc is gonna be saved in pipe
+// 				free(line);
+// 				ft_clean_up(data);
+// 				exit(128 + SIGINT);
+// 			}
+// 			if (!line)
+// 			{
+// 				write(2, "warning: heredoc delimited by end-of-file\n", 42);
+// 				break ;	
+// 			}
+// 			if (!ft_strncmp(line, delim, ft_strlen(delim))
+// 				&& (line[ft_strlen(delim)] == '\n'
+// 					|| line[ft_strlen(delim)] == '\0'))
+// 			{
+// 				free(line);
+// 				break ;
+// 			}
+// 			ft_putstr_fd(line, temp_fd);
+// 			free(line);
+// 		}
+// 		close(temp_fd);
+// 		ft_clean_up(data);
+// 		exit(0);
+// 	// }
+// 	// else
+// 	// {
+// 	// 	wait(&status);
+// 	// 	data->status = convert_exit_status(status, data);
+// 	// 	ft_setsig_main_process();
+// 	// 	if (data->status == 128 + SIGINT)
+// 	// 		return (write(2, "\n", 1), 0);
+// 	// 	return (1);
+// 	// }
+// }
 
 // void	cmd_not_found(char *argv)
 // {

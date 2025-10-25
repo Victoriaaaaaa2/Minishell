@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 16:14:06 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/23 18:57:46 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/25 19:15:39 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,8 @@ t_ast	*parser(t_data *data)
 	// ft_print_envp_list(data->envp_list);
 	data->token = data->token_begin;
 	data->ast = ft_parse_and_or(data, data->token, len);
+	if (data->ast == NULL)
+		ft_light_clean_up(data);
 	// ft_print_envp_list(data->envp_list);
 	return (data->ast);
 }

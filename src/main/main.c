@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/25 17:26:39 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/25 18:29:18 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,5 +79,5 @@ int	main(int argc, char **argv, char **envp)
 			write(2, "Segmentation fault (core dumped)\n", 33);
 		ft_light_clean_up(&data);
 	}
-	return (printf("exit\n"), ft_clean_up(&data), 0);
+	return (printf("exit\n"), ft_clean_up(&data), data.status);
 }

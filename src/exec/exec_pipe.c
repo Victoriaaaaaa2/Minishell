@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/25 17:12:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/25 17:42:41 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,8 @@ pid_t	ft_fork_and_check(t_ast *ast, t_data *data)
 	return (pid);
 }
 
+int	convert_exit_status(int status, t_data *data);
+
 int	multi_wait(pid_t pid, t_data *data)
 {
 	int		status;
@@ -49,15 +51,10 @@ int	multi_wait(pid_t pid, t_data *data)
 	ret = waitpid(-1, &status, 0);
 	while (ret > 0)
 	{
-		if (WIFSIGNALED(status))
-			data->signal_received = 128 + WTERMSIG(status);
 		if (ret == pid)
-		{
-			if (WIFEXITED(status))
-				last_status = WEXITSTATUS(status);
-			else if (WIFSIGNALED(status))
-				last_status = 128 + WTERMSIG(status);
-		}
+			last_status = convert_exit_status(status, data);
+		else if (WIFSIGNALED(status))
+			data->signal_received = 128 + WTERMSIG(status);
 		ret = waitpid(-1, &status, 0);
 	}
 	return (last_status);

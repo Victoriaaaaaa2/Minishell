@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/24 12:10:43 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/25 16:57:20 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/25 19:59:29 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,18 +23,8 @@ int sig_event() {
 */
 void	ft_setsig_parent()
 {
-	struct sigaction	sa;
-	struct sigaction	sb;
-
-	rl_event_hook = sig_event;
-	ft_memset(&sa, 0, sizeof(sa));
-	sa.sa_handler = ft_sigint_parent;
-	sa.sa_flags = SA_RESTART;
-	sigaction(SIGINT, &sa, NULL);
-	ft_memset(&sb, 0, sizeof(sb));
-	sb.sa_handler = ft_sigint_parent;
-	sb.sa_flags = SA_RESTART;
-	sigaction(SIGQUIT, &sb, NULL);
+	signal(SIGINT, SIG_IGN);
+	signal(SIGQUIT, SIG_IGN);
 }
 
 void	ft_setsig_main_process()
@@ -56,14 +46,14 @@ void	ft_setsig_child()
 	signal(SIGQUIT, SIG_DFL);
 }
 
-void	ft_setsig_hdoc_parent()
-{
-	signal(SIGINT, ft_sigint_hdoc_parent);
-	signal(SIGQUIT, SIG_IGN);
-}
+// void	ft_setsig_hdoc_parent()
+// {
+// 	signal(SIGINT, ft_sigint_hdoc_parent);
+// 	signal(SIGQUIT, SIG_IGN);
+// }
 
-void	ft_setsig_hdoc_child()
-{
-	signal(SIGINT, ft_sigint_hdoc_child);
-	signal(SIGQUIT, SIG_IGN);
-}
+// void	ft_setsig_hdoc_child()
+// {
+// 	signal(SIGINT, ft_sigint_hdoc_child);
+// 	signal(SIGQUIT, SIG_IGN);
+// }

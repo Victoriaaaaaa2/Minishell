@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 13:53:16 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/25 19:53:25 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,22 +15,25 @@
 t_redir	*ft_save_redir(t_data *data)
 {
 	// t_list	*redir_list;
-	t_redir	*r;
+	t_redir_type	redir_type;
+	t_redir			*r;
 
+	if (((t_token *)(data->token->content))->type == REDIR_IN)
+		redir_type = R_IN;
+	if (((t_token *)(data->token->content))->type == REDIR_OUT)
+		redir_type = R_OUT;
+	if (((t_token *)(data->token->content))->type == REDIR_APPEND)
+		redir_type = R_APPEND;
+	if (((t_token *)(data->token->content))->type == HEREDOC)
+	{
+		redir_type = R_HEREDOC;
+		if (ft_write_tmp_hdoc(((t_token *)(data->token->next->content))->name) == 0) // need to do it even if syntax errors after
+			return (NULL);
+	}
 	r = malloc(sizeof(t_redir));
 	if (!r)
 		error_exit("ft_new_redirection: redir malloc failed", data);
-	if (((t_token *)(data->token->content))->type == REDIR_IN)
-		r->redir_type = R_IN;
-	if (((t_token *)(data->token->content))->type == REDIR_OUT)
-		r->redir_type = R_OUT;
-	if (((t_token *)(data->token->content))->type == REDIR_APPEND)
-		r->redir_type = R_APPEND;
-	if (((t_token *)(data->token->content))->type == HEREDOC)
-	{
-		r->redir_type = R_HEREDOC;
-		ft_write_tmp_hdoc(((t_token *)(data->token->next->content))->name, data); // need to do it even if syntax errors after
-	}
+	r->redir_type = redir_type;
 	data->token = data->token->next;
 	r->target = ft_strdup(((t_token *)(data->token->content))->name);
 	if (!r->target)
@@ -38,7 +41,7 @@ t_redir	*ft_save_redir(t_data *data)
 	return (r);
 }
 
-static void	ft_get_cmd_data(t_ast *cmd, t_data *data)
+static int	ft_get_cmd_data(t_ast *cmd, t_data *data)
 {
 	t_list	*redir_list;
 	t_redir	*r;
@@ -46,12 +49,15 @@ static void	ft_get_cmd_data(t_ast *cmd, t_data *data)
 	int	i;
 
 	i = 0;
+	ft_bzero(cmd->u_ast.cmd.argv, sizeof(char *) * cmd->u_ast.cmd.argc + 1);
 	while (data->token && !ft_is_token_control_operator(data->token))
 	{
 		if (ft_is_a_redir(data->token))
 		{
 			redir = data->token;
 			r = ft_save_redir(data);
+			if (r == NULL)
+				return (0);
 			redir_list = ft_lstnew(r);
 			if (ft_is_a_redir_in(redir))
 				ft_lstadd_back(&cmd->u_ast.cmd.redirs_in, redir_list);
@@ -65,6 +71,7 @@ static void	ft_get_cmd_data(t_ast *cmd, t_data *data)
 			error_exit("ft_get_cmd_data: malloc error", data);
 		data->token = (data->token)->next;
 	}
+	return (1);
 }
 
 t_ast	*cmd_node_ast(t_data *data)
@@ -78,6 +85,7 @@ t_ast	*cmd_node_ast(t_data *data)
 	if (!cmd->u_ast.cmd.argv)
 		return (NULL);
 	cmd->u_ast.cmd.argv[cmd->u_ast.cmd.argc] = NULL; // NULL terminating argv
-	ft_get_cmd_data(cmd, data);
+	if (ft_get_cmd_data(cmd, data) == 0)
+		return (ft_free_ast(cmd), NULL);
 	return (cmd);
 }
