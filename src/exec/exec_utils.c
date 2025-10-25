@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/10/24 20:46:10 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/25 16:10:55 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ char	**ft_get_env_paths(char *cmd, t_list *envp_list, t_data *data)
 	{
 		write(2, cmd, ft_strlen(cmd));
 		write(2, ": No such file or directory\n", 28);
-		ft_light_clean_up(data);
+		ft_clean_up(data);
 		exit(127);
 	}
 	paths = ft_split(path_env, ':');
