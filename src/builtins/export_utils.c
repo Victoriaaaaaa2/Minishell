@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 14:15:20 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/23 17:52:43 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/25 20:12:02 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,7 @@
 // 		last_printed = smallest;
 // 	}
 // }
+
 void	print_sorted_env_inner(t_list **begin_list, int (*cmp)())
 {
 	t_list	*save;

@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/25 18:29:18 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/25 20:22:54 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,8 +61,7 @@ int	main(int argc, char **argv, char **envp)
 			continue;
 		}
 		if (!data.line) //With Ctrl + D pressed, readline returns NULL
-			break;
-			// return (printf("exit\n"), ft_clean_up(&data), 0);
+			return (printf("exit\n"), ft_clean_up(&data), data.status);
 		if (data.line && data.line[0] != '\0')
 			add_history(data.line);
 		if (parser(&data) == NULL)
@@ -75,9 +74,9 @@ int	main(int argc, char **argv, char **envp)
 			write(2, "\n", 1);
 		else if (data.signal_received == 128 + SIGQUIT)
 			write(2, "Quit (core dumped)\n", 19);
-		else if (data.signal_received == 128 + SIGSEGV)
-			write(2, "Segmentation fault (core dumped)\n", 33);
+		// else if (data.signal_received == 128 + SIGSEGV)
+		// 	write(2, "Segmentation fault (core dumped)\n", 33);
 		ft_light_clean_up(&data);
 	}
-	return (printf("exit\n"), ft_clean_up(&data), data.status);
+	// return (printf("exit\n"), ft_clean_up(&data), data.status);
 }
