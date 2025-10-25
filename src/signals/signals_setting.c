@@ -3,28 +3,51 @@
 /*                                                        :::      ::::::::   */
 /*   signals_setting.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/24 12:10:43 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/24 18:42:03 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/25 16:57:20 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
+
+int sig_event() {
+	return (EXIT_SUCCESS);
+}
+
+
 
 /*
 * setting signals disposition when the main process becomes a happy parent
 */
 void	ft_setsig_parent()
 {
-	signal(SIGINT, ft_sigint_parent);
-	signal(SIGQUIT, ft_sigquit_parent);
+	struct sigaction	sa;
+	struct sigaction	sb;
+
+	rl_event_hook = sig_event;
+	ft_memset(&sa, 0, sizeof(sa));
+	sa.sa_handler = ft_sigint_parent;
+	sa.sa_flags = SA_RESTART;
+	sigaction(SIGINT, &sa, NULL);
+	ft_memset(&sb, 0, sizeof(sb));
+	sb.sa_handler = ft_sigint_parent;
+	sb.sa_flags = SA_RESTART;
+	sigaction(SIGQUIT, &sb, NULL);
 }
 
 void	ft_setsig_main_process()
 {
-	signal(SIGINT, ft_sigint_main_process);
+	struct sigaction	sa;
+
+	rl_event_hook = sig_event;
+	ft_memset(&sa, 0, sizeof(sa));
+	sa.sa_handler = ft_sigint_main_process;
+	sa.sa_flags = SA_RESTART;
+	sigaction(SIGINT, &sa, NULL);
 	signal(SIGQUIT, SIG_IGN);
+	signal(SIGTSTP, SIG_IGN);
 }
 
 void	ft_setsig_child()

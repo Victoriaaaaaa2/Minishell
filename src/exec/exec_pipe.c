@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/23 17:02:02 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/25 17:12:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ pid_t	ft_fork_and_check(t_ast *ast, t_data *data)
 	return (pid);
 }
 
-int	multi_wait(pid_t pid)
+int	multi_wait(pid_t pid, t_data *data)
 {
 	int		status;
 	int		last_status;
@@ -49,6 +49,8 @@ int	multi_wait(pid_t pid)
 	ret = waitpid(-1, &status, 0);
 	while (ret > 0)
 	{
+		if (WIFSIGNALED(status))
+			data->signal_received = 128 + WTERMSIG(status);
 		if (ret == pid)
 		{
 			if (WIFEXITED(status))
@@ -114,8 +116,8 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	if (!pfd)
 		error_exit("ft_exec_pipe: malloc fail", data);
 	ft_lstadd_back(&data->pfd_list, pfd);
-	if (previous_pfd_write == -1)
-		ft_setsig_parent();
+	// if (previous_pfd_write == -1)
+	// 	ft_setsig_parent();
 	if (ast->u_ast.s_op.left->type == NODE_COMMAND)
 	{
 		left_pid = ft_fork_and_check(ast->u_ast.s_op.left, data);
@@ -150,8 +152,8 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	if (previous_pfd_write == -1)
 	{
 		ft_close_all_fds(data, NULL);
-		status = multi_wait(right_pid);
-		ft_setsig_main_process();
+		status = multi_wait(right_pid, data);
+		// ft_setsig_main_process();
 	}
 	// printf("status: %d\n", status);
 	return (status);

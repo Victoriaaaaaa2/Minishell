@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/24 20:34:01 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/25 16:47:52 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@
 # include <unistd.h>
 
 extern volatile sig_atomic_t	g_sig_flag;
-extern int						g_exit_status;
+// extern int						g_exit_status;
 
 typedef enum e_token_type
 {
@@ -136,6 +136,7 @@ typedef struct s_data
 	int							cur;
 	int							building_word;
 	int							status;
+	int							signal_received;
 	t_list						*envp_list;
 	t_list						*part_begin;
 	t_ast						*ast;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   signals_handling.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 10:45:16 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/24 18:41:01 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/25 16:58:56 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,15 +17,8 @@
 */
 void	ft_sigint_main_process(int sig)
 {
-	int	saved_errno;
-
-	(void)sig;
-	saved_errno = errno;
-	write(1, "\n", 1);
-	rl_on_new_line();
-	rl_replace_line("", 0);
-	rl_redisplay();
-	errno = saved_errno;
+	rl_done = 1;
+	g_sig_flag = 128 + sig;
 }
 
 /*
@@ -34,12 +27,7 @@ forked.
 */
 void	ft_sigint_parent(int sig)
 {
-	int	saved_errno;
-
-	(void)sig;
-	saved_errno = errno;
-	write(1, "\n", 1);
-	errno = saved_errno;
+	g_sig_flag = 128 + sig;
 }
 
 /*
