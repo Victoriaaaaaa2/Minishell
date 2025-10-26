@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/26 15:15:21 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/26 18:17:31 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	ft_write_tmp_hdoc(char *delim, t_data *data)
 		if (g_sig_flag == 128 + SIGINT)
 		{
 			data->status = 128 + SIGINT;
-			return (close(temp_fd), free(line), 0);
+			return (close(temp_fd), free(line), -1);
 		}
 		if (!line)
 		{
