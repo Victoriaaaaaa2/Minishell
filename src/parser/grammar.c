@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/26 18:17:20 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/26 18:46:23 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,25 +15,25 @@
 t_redir	*ft_save_redir(t_data *data)
 {
 	// t_list	*redir_list;
-	t_redir_type	redir_type;
 	t_redir			*r;
 
-	if (((t_token *)(data->token->content))->type == REDIR_IN)
-		redir_type = R_IN;
-	if (((t_token *)(data->token->content))->type == REDIR_OUT)
-		redir_type = R_OUT;
-	if (((t_token *)(data->token->content))->type == REDIR_APPEND)
-		redir_type = R_APPEND;
-	if (((t_token *)(data->token->content))->type == HEREDOC)
-	{
-		redir_type = R_HEREDOC;
-		if (ft_write_tmp_hdoc(((t_token *)(data->token->next->content))->name, data) == -1) // need to do it even if syntax errors after
-			return (NULL);
-	}
 	r = malloc(sizeof(t_redir));
 	if (!r)
 		error_exit("ft_new_redirection: redir malloc failed", data);
-	r->redir_type = redir_type;
+	r->heredoc_fd = -1;
+	if (((t_token *)(data->token->content))->type == REDIR_IN)
+		r->redir_type = R_IN;
+	if (((t_token *)(data->token->content))->type == REDIR_OUT)
+		r->redir_type = R_OUT;
+	if (((t_token *)(data->token->content))->type == REDIR_APPEND)
+		r->redir_type = R_APPEND;
+	if (((t_token *)(data->token->content))->type == HEREDOC)
+	{
+		r->redir_type = R_HEREDOC;
+		r->heredoc_fd = ft_write_tmp_hdoc(((t_token *)(data->token->next->content))->name, data);
+		if (r->heredoc_fd == -1) // need to do it even if syntax errors after
+			return (free(r), NULL);
+	}
 	data->token = data->token->next;
 	r->target = ft_strdup(((t_token *)(data->token->content))->name);
 	if (!r->target)

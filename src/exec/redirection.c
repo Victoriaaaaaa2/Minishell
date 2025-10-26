@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:34:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/25 17:32:52 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/26 18:49:05 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	ft_open_dup_infiles(t_ast *cmd, t_data *data)
 	while (cur)
 	{
 		if (((t_redir *)(cur->content))->redir_type == R_HEREDOC)
-			cmd->u_ast.cmd.infile = open(".heredoc.temp", O_RDONLY);
+			cmd->u_ast.cmd.infile = ((t_redir *)(cur->content))->heredoc_fd;
 		else
 		{
 			cmd->u_ast.cmd.infile = open(((t_redir *)(cur->content))->target,
