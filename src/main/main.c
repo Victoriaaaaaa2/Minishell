@@ -51,12 +51,25 @@ int	main(int argc, char **argv, char **envp)
 	((void)(argc), (void)(argv));
 	while (1)
 	{
+		// printf("data.status=%d\n", data.status);
 		ft_setsig_main_process();
 		clean_up_shell_state(&data);
-		data.line = readline("minishell>");
+		if (isatty(STDIN_FILENO))
+			data.line = readline("minishell>");
+		else
+		{
+			char *gnl_line;
+			gnl_line = get_next_line(STDIN_FILENO);
+			if (gnl_line)
+			{
+				data.line = ft_strtrim(gnl_line, "\n");
+				free(gnl_line);
+			}
+		}
 		if (g_sig_flag == 128 + SIGINT)
 		{
 			data.status = 128 + SIGINT;
+			// printf("data.status=%d\n", data.status);
 			free(data.line);
 			continue;
 		}
