@@ -6,13 +6,13 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/25 19:54:30 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/26 15:15:21 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	ft_write_tmp_hdoc(char *delim)
+int	ft_write_tmp_hdoc(char *delim, t_data *data)
 {
 	char	*line;
 	int		temp_fd;
@@ -24,7 +24,10 @@ int	ft_write_tmp_hdoc(char *delim)
 	{
 		line = readline("> ");
 		if (g_sig_flag == 128 + SIGINT)
+		{
+			data->status = 128 + SIGINT;
 			return (close(temp_fd), free(line), 0);
+		}
 		if (!line)
 		{
 			write(2, "warning: heredoc delimited by end-of-file\n", 42);
