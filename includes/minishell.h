@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/25 19:52:56 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/26 16:03:18 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -228,7 +228,7 @@ t_ast							*ft_parse_cmd(t_data *data, t_list *cmd_begin,
 									size_t len);
 
 /* ---------- Exec_heredoc ---------- */
-int								ft_write_tmp_hdoc(char *delim);
+int								ft_write_tmp_hdoc(char *delim, t_data *data);
 
 /* ---------- Exec_pipe ---------- */
 void							ft_close_fds(int fd_in, int fd_out);
