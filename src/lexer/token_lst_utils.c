@@ -42,21 +42,6 @@ static int     ft_word_len(t_data *data)
     return (len);
 }
 
-// void	ft_lstadd_back_token(t_token **lst, t_token *new)
-// {
-// 	t_token	*current;
-
-// 	current = *lst;
-// 	if (!current)
-// 		*lst = new;
-// 	else
-// 	{
-// 		while (current->next)
-// 			current = current->next;
-// 		current->next = new;
-// 	}
-// }
-
 t_token	*ft_new_token(t_data *data)
 {
 	t_token	*p;
@@ -112,10 +97,10 @@ t_token	*ft_new_word_token(t_data *data)
 
 	token = (t_token *)malloc(sizeof(t_token));
 	if (!token)
-		error_exit("token malloc error", data);
+		error_exit("ft_new_word_token: token malloc error", data);
 	word_len = ft_word_len(data);
 	if (word_len == -1)
-		return (NULL);
+		return (free(token), NULL);
 	token->name = ft_substr(data->line, data->cur, word_len);
 	data->cur += word_len;
 	// token->part_begin = data->part_begin;
