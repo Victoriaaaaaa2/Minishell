@@ -43,9 +43,7 @@ t_redir	*ft_save_redir(t_data *data)
 
 static int	ft_get_cmd_data(t_ast *cmd, t_data *data)
 {
-	t_list	*redir_list;
 	t_redir	*r;
-	t_list	*redir; //change this c'est moche
 	int	i;
 
 	i = 0;
@@ -54,15 +52,10 @@ static int	ft_get_cmd_data(t_ast *cmd, t_data *data)
 	{
 		if (ft_is_a_redir(data->token))
 		{
-			redir = data->token;
 			r = ft_save_redir(data);
 			if (r == NULL)
 				return (0);
-			redir_list = ft_lstnew(r);
-			if (ft_is_a_redir_in(redir))
-				ft_lstadd_back(&cmd->u_ast.cmd.redirs_in, redir_list);
-			else
-				ft_lstadd_back(&cmd->u_ast.cmd.redirs_out, redir_list);
+			ft_lstadd_redir(r, cmd, data);
 			data->token = (data->token)->next;
 			continue ;
 		}

@@ -88,7 +88,7 @@ typedef struct s_redir
 	char						*target;
 	t_redir_type				redir_type;
 	// int						near_newline;
-	int 						heredoc_fd; // generalize to fd ?
+	int heredoc_fd; // generalize to fd ?
 	// to save the file descriptor for the infiles and outfiles too
 	int							to_expand;
 }								t_redir;
@@ -145,8 +145,8 @@ typedef struct s_data
 
 typedef int						(*t_builtin_func)(char **);
 
-void	ft_free_ast(t_ast *node);
-void	free_cmd(t_cmd *cmd);
+void							ft_free_ast(t_ast *node);
+void							free_cmd(t_cmd *cmd);
 
 /* ---------- Builtins ---------- */
 int								ft_echo(char **argv);
@@ -190,9 +190,8 @@ int								lexer(t_data *data);
 t_ast							*ft_init_cmd_node(t_data *data);
 t_ast							*new_op_node(t_node_type type, t_ast *left,
 									t_ast *right, t_data *data);
-// t_redir						*new_redir_node(const char *target,
-// 								t_redir_type type, t_data *data);
-// void						add_redir(t_redir **redir, t_redir *new);
+void							ft_lstadd_redir(t_redir *r, t_ast *cmd,
+									t_data *data);
 
 /* ---------- Grammar ---------- */
 t_ast							*cmd_node_ast(t_data *data);
