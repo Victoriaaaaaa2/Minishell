@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/26 16:03:18 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/26 18:31:53 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ typedef struct s_redir
 	char						*target;
 	t_redir_type				redir_type;
 	// int						near_newline;
-	// int heredoc_fd; // generalize to fd ?
+	int 						heredoc_fd; // generalize to fd ?
 	// to save the file descriptor for the infiles and outfiles too
 	int							to_expand;
 }								t_redir;
@@ -231,7 +231,6 @@ t_ast							*ft_parse_cmd(t_data *data, t_list *cmd_begin,
 int								ft_write_tmp_hdoc(char *delim, t_data *data);
 
 /* ---------- Exec_pipe ---------- */
-void							ft_close_fds(int fd_in, int fd_out);
 int								ft_exec_pipe(t_ast *ast, t_data *data,
 									t_list *envp_list, int previous_pfd_write);
 
@@ -264,6 +263,7 @@ void							error_exit(char *msg, t_data *data);
 void							ft_clean_up(t_data *data);
 void							ft_light_clean_up(t_data *data);
 void							free_split(char **cmd_args);
+void							ft_close_fds(int fd_in, int fd_out);
 void							ft_close_all_fds(t_data *data, t_ast *cmd);
 
 /* ---------- Debug ---------- */

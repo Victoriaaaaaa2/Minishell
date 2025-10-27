@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/24 20:58:03 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/26 18:48:01 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,8 @@ void	free_cmd(t_cmd *cmd)
 	while (cmd->redirs_in)
 	{
 		next = ((cmd->redirs_in))->next;
+		if (((t_redir *)(cmd->redirs_in->content))->heredoc_fd != -1)
+			close(((t_redir *)(cmd->redirs_in->content))->heredoc_fd);
 		if (((t_redir *)(cmd->redirs_in->content))->target)
 			free(((t_redir *)(cmd->redirs_in->content))->target);
 		free(((t_redir *)(cmd->redirs_in->content)));
@@ -155,6 +157,14 @@ void	ft_clean_up(t_data *data)
 		free(data->line);
 		data->line = NULL;
 	}
+}
+
+void	ft_close_fds(int fd_in, int fd_out)
+{
+	if (fd_in != -1)
+		close(fd_in);
+	if (fd_out != -1)
+		close(fd_out);
 }
 
 void	ft_close_all_fds(t_data *data, t_ast *cmd)
