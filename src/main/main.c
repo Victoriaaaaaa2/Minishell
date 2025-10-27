@@ -55,7 +55,7 @@ int	main(int argc, char **argv, char **envp)
 		ft_setsig_main_process();
 		clean_up_shell_state(&data);
 		if (isatty(STDIN_FILENO))
-			data.line = readline("minishell>");
+			data.line = readline("\001\033[38;5;99m\002shell-sur-Marne> \001\033[0m\002");
 		else
 		{
 			char *gnl_line;
