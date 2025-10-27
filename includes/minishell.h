@@ -264,7 +264,7 @@ void							ft_clean_up(t_data *data);
 void							ft_light_clean_up(t_data *data);
 void							free_split(char **cmd_args);
 void							ft_close_fds(int fd_in, int fd_out);
-void							ft_close_all_fds(t_data *data, t_ast *cmd);
+void							ft_close_all_pipes_fds(t_data *data, t_ast *cmd);
 
 /* ---------- Debug ---------- */
 const char						*token_type_to_str(t_token_type type);
