@@ -12,14 +12,6 @@
 
 #include "../../includes/minishell.h"
 
-void	ft_close_fds(int fd_in, int fd_out)
-{
-	if (fd_in != -1)
-		close(fd_in);
-	if (fd_out != -1)
-		close(fd_out);
-}
-
 void	ft_pipe(int *pipefd, t_data *data)
 {
 	if (pipe(pipefd) == -1)

@@ -159,6 +159,14 @@ void	ft_clean_up(t_data *data)
 	}
 }
 
+void	ft_close_fds(int fd_in, int fd_out)
+{
+	if (fd_in != -1)
+		close(fd_in);
+	if (fd_out != -1)
+		close(fd_out);
+}
+
 void	ft_close_all_fds(t_data *data, t_ast *cmd)
 {
 	t_list	*pfd_cur;

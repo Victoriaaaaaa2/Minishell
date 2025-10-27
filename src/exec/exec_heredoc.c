@@ -17,7 +17,6 @@ int	ft_write_tmp_hdoc(char *delim, t_data *data)
 	char	*line;
 	int		pipefd[2];
 
-	pipe(pipefd);
 	if (pipe(pipefd) == -1)
 		error_exit("pipe failed", data);
 	while (1)
@@ -34,7 +33,7 @@ int	ft_write_tmp_hdoc(char *delim, t_data *data)
 		if (!ft_strncmp(line, delim, ft_strlen(delim))
 			&& (line[ft_strlen(delim)] == '\n'
 				|| line[ft_strlen(delim)] == '\0'))
-			return (free(line), close(pipefd[1]), pipefd[0]);
+			return (printf("pipefd[1]=%d\n", pipefd[1]), free(line), close(pipefd[1]), pipefd[0]);
 		ft_putstr_fd(line, pipefd[1]);
 		ft_putstr_fd("\n", pipefd[1]);
 		free(line);
