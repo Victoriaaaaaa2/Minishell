@@ -75,5 +75,6 @@ void	ft_handle_syntax_error(t_data *data, t_list *heredocs, t_list *err_token)
 	if (err_token->next == NULL)
 		ft_putstr_fd("minishell: syntax error near unexpected token `newline'\n", 2);
 	ft_lstclear(&heredocs, free);
+	data->status = 2;
 	// ft_clean_up(data);
 }
