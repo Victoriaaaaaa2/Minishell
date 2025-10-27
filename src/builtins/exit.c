@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:40:57 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 17:45:57 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/25 16:48:21 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int	ft_exit(int argc, char **argv, t_data *data)
 		// printf("argc=1\n");
 		ft_clean_up(data);
 		rl_clear_history();
-		exit(g_exit_status);
+		exit(data->status);
 	}
 	else if (!ft_is_number(argv[1]))
 	{

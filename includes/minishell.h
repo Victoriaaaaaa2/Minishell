@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/24 20:34:01 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/26 16:03:18 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@
 # include <unistd.h>
 
 extern volatile sig_atomic_t	g_sig_flag;
-extern int						g_exit_status;
+// extern int						g_exit_status;
 
 typedef enum e_token_type
 {
@@ -136,6 +136,7 @@ typedef struct s_data
 	int							cur;
 	int							building_word;
 	int							status;
+	int							signal_received;
 	t_list						*envp_list;
 	t_list						*part_begin;
 	t_ast						*ast;
@@ -143,6 +144,9 @@ typedef struct s_data
 }								t_data;
 
 typedef int						(*t_builtin_func)(char **);
+
+void	ft_free_ast(t_ast *node);
+void	free_cmd(t_cmd *cmd);
 
 /* ---------- Builtins ---------- */
 int								ft_echo(char **argv);
@@ -224,7 +228,7 @@ t_ast							*ft_parse_cmd(t_data *data, t_list *cmd_begin,
 									size_t len);
 
 /* ---------- Exec_heredoc ---------- */
-void							ft_write_tmp_hdoc(char *delim, t_data *data);
+int								ft_write_tmp_hdoc(char *delim, t_data *data);
 
 /* ---------- Exec_pipe ---------- */
 void							ft_close_fds(int fd_in, int fd_out);
@@ -234,6 +238,7 @@ int								ft_exec_pipe(t_ast *ast, t_data *data,
 /* ---------- Exec_cmd ---------- */
 char							**ft_list_to_array(t_list *envp_list,
 									t_data *data);
+int								convert_exit_status(int status, t_data *data);
 void							execute(char **cmd_args, t_list *envp_list,
 									t_data *data);
 int								ft_exec_cmd(t_ast *ast, t_data *data,

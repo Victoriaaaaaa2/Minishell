@@ -105,14 +105,17 @@ void	execute(char **cmd_args, t_list *envp_list, t_data *data)
 		exit(0); //original Bash behavior
 	}
 	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list, data);
-	if (!cmd_path)
+	if (!cmd_path && errno == ENOENT)
 	{
-		// write(2, "minishell: ", 11);
-		// write(2, cmd_args[0], ft_strlen(cmd_args[0]));
-		// write(2, ": command not found\n", 20);
 		write(2, "Command not found!\n", 19);
 		ft_clean_up(data);
 		exit(127);
+	}
+	else if (!cmd_path && errno == EACCES)
+	{
+		write(2, "Permission denied\n", 18);
+		ft_clean_up(data);
+		exit(126);
 	}
 	execve(cmd_path, cmd_args, ft_list_to_array(envp_list, data));
 	free(cmd_path);

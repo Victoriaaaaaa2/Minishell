@@ -115,6 +115,20 @@ int	ft_exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list, int
 	return (status);
 }
 
+int	convert_exit_status(int status, t_data *data){
+	if (WIFEXITED(status))
+		return WEXITSTATUS(status);
+	else if (WIFSIGNALED(status))
+	{
+		data->signal_received = 128 + WTERMSIG(status);
+		return (128 + WTERMSIG(status));
+	}
+	else if (WIFSTOPPED(status))
+		return (WSTOPSIG(status));
+	else // normally, this will never be reached
+		return (WEXITSTATUS(status));
+}
+
 int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	pid_t	pid;
@@ -122,7 +136,7 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 	// printf("%s\n", ast->u_ast.cmd.argv[0]);
 	if (ast->u_ast.cmd.argv[0] && ft_is_builtin(ast->u_ast.cmd.argv[0]))
 		return (ft_exec_builtin_with_redirs(ast, data, envp_list, 0));
-	ft_setsig_parent();
+	// ft_setsig_parent();
 	pid = fork();
 	if (pid == -1)
 		error_exit("fork error in ft_exec_cmd", data);
@@ -135,9 +149,10 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 	}
 	else
 	{
-		waitpid(pid, &g_exit_status, 0);
-		ft_setsig_main_process();
+		waitpid(pid, &data->status, 0);
+		data->status = convert_exit_status(data->status, data);
+		// ft_setsig_main_process();
 	}
-	return (WEXITSTATUS(g_exit_status));
+	return (data->status);
 }
 

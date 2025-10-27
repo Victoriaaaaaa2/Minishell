@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/24 20:55:16 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/26 18:10:23 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include "../../includes/minishell.h"
 
 volatile sig_atomic_t	g_sig_flag = 0;
-int						g_exit_status = 0;
+// int						g_exit_status = 0;
 
 void	ft_print_envp_list(t_list *envp_list)
 {
@@ -36,9 +36,10 @@ void	ft_print_envp_list(t_list *envp_list)
 	}
 }
 
-void	clean_up_shell_state(void)
+void	clean_up_shell_state(t_data *data)
 {
-	g_exit_status = 0;
+	g_sig_flag = 0;
+	data->signal_received = 0;
 }
 
 int	main(int argc, char **argv, char **envp)
@@ -48,24 +49,47 @@ int	main(int argc, char **argv, char **envp)
 	init_data(&data);
 	init_envp_list(envp, &data);
 	((void)(argc), (void)(argv));
-	ft_setsig_main_process();
 	while (1)
 	{
-		clean_up_shell_state();
-		data.line = readline("minishell>");
+		printf("data.status=%d\n", data.status);
+		ft_setsig_main_process();
+		clean_up_shell_state(&data);
+		if (isatty(STDIN_FILENO))
+			data.line = readline("minishell>");
+		else
+		{
+			char *gnl_line;
+			gnl_line = get_next_line(STDIN_FILENO);
+			if (gnl_line)
+			{
+				data.line = ft_strtrim(gnl_line, "\n");
+				free(gnl_line);
+			}
+		}
+		if (g_sig_flag == 128 + SIGINT)
+		{
+			data.status = 128 + SIGINT;
+			printf("data.status=%d\n", data.status);
+			free(data.line);
+			continue;
+		}
 		if (!data.line) //With Ctrl + D pressed, readline returns NULL
-			break;
-			// return (printf("exit\n"), ft_clean_up(&data), 0);
+			return (printf("exit\n"), ft_clean_up(&data), data.status);
 		if (data.line && data.line[0] != '\0')
 			add_history(data.line);
 		if (parser(&data) == NULL)
 			continue;
 		// ft_print_token_list(data.token_begin);
 		// btree_apply_by_level(data.ast, print_item);
-		g_exit_status = ft_recursive_exec(data.ast, &data, data.envp_list, -1);
+		ft_setsig_parent();
+		data.status = ft_recursive_exec(data.ast, &data, data.envp_list, -1);
+		if (data.status == 128 + SIGQUIT)
+			write(2, "Quit (core dumped)\n", 19);
+		else if (data.signal_received == 128 + SIGINT)
+			write(2, "\n", 1);
+		// else if (data.signal_received == 128 + SIGSEGV)
+		// 	write(2, "Segmentation fault (core dumped)\n", 33);
 		ft_light_clean_up(&data);
 	}
-	// ft_clean_up(&data);
-	// rl_clear_history();
-	return (printf("exit\n"), ft_clean_up(&data), 0);
+	// return (printf("exit\n"), ft_clean_up(&data), data.status);
 }
