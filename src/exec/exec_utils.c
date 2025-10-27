@@ -89,7 +89,7 @@ char	*ft_get_cmd_path(char *cmd, t_list *envp_list, t_data *data)
             	return (cmd_dup);
 		}
         else
-            return (NULL);
+            return (NULL); //catch is a dir here ?
     }
 	else
 		return (ft_get_complete_path(cmd, envp_list, data));

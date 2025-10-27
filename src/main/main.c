@@ -51,7 +51,6 @@ int	main(int argc, char **argv, char **envp)
 	((void)(argc), (void)(argv));
 	while (1)
 	{
-		printf("data.status=%d\n", data.status);
 		ft_setsig_main_process();
 		clean_up_shell_state(&data);
 		if (isatty(STDIN_FILENO))
@@ -69,7 +68,6 @@ int	main(int argc, char **argv, char **envp)
 		if (g_sig_flag == 128 + SIGINT)
 		{
 			data.status = 128 + SIGINT;
-			printf("data.status=%d\n", data.status);
 			free(data.line);
 			continue;
 		}
