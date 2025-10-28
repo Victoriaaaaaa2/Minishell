@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/10/25 16:10:55 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/28 12:24:27 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,6 @@ char	**ft_get_env_paths(char *cmd, t_list *envp_list, t_data *data)
 			path_env = ((t_env *)(current->content))->value;
 			break ;
 		}
-	// printf("get_env\n");
-		
 		current = current->next;
 	}
 	if (!path_env)
@@ -78,21 +76,33 @@ char	*ft_get_cmd_path(char *cmd, t_list *envp_list, t_data *data)
 {
 	char	*cmd_dup;
 
-	if (ft_strchr(cmd, '/'))
+	cmd_dup = ft_get_complete_path(cmd, envp_list, data);
+	if (!cmd_dup || ft_strchr(cmd, '/'))
     {
-        if (access(cmd, X_OK) == 0)
-		{
-			cmd_dup = ft_strdup(cmd);
-			if (!cmd_dup)
-				return (error_exit("ft_get_cmd_path: malloc failed", data), NULL);
-			else
-            	return (cmd_dup);
-		}
-        else
-            return (NULL); //catch is a dir here ?
+		cmd_dup = ft_strdup(cmd);
+		if (!cmd_dup)
+			return (error_exit("ft_get_cmd_path: malloc failed", data), NULL);
+		else
+			return (cmd_dup);
     }
 	else
-		return (ft_get_complete_path(cmd, envp_list, data));
+		return (cmd_dup);
+}
+
+void	ft_handle_exec_error(t_data *data)
+{
+	if (errno == ENOENT)
+	{
+		write(2, "Command not found!\n", 19);
+		ft_clean_up(data);
+		exit(127);
+	}
+	else if (errno == EACCES)
+		write(2, "Permission denied\n", 18);
+	else if (errno == EISDIR)
+		write(2, "Is a directory\n", 16);
+	ft_clean_up(data);
+	exit(126);
 }
 
 void	execute(char **cmd_args, t_list *envp_list, t_data *data)
@@ -105,19 +115,10 @@ void	execute(char **cmd_args, t_list *envp_list, t_data *data)
 		exit(0); //original Bash behavior
 	}
 	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list, data);
-	if (!cmd_path && errno == ENOENT)
-	{
-		write(2, "Command not found!\n", 19);
-		ft_clean_up(data);
-		exit(127);
-	}
-	else if (!cmd_path && errno == EACCES)
-	{
-		write(2, "Permission denied\n", 18);
-		ft_clean_up(data);
-		exit(126);
-	}
+	// if (!cmd_path)
+	// 	ft_handle_exec_error(data);
 	execve(cmd_path, cmd_args, ft_list_to_array(envp_list, data));
+	ft_handle_exec_error(data);
 	free(cmd_path);
 	ft_clean_up(data);
 	printf("execve failed\n");
