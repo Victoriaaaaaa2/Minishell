@@ -109,7 +109,7 @@ int	ft_exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list, int
 		ft_restore_fds(saved, data);
 	if (is_child)
 	{
-		ft_light_clean_up(data);
+		ft_clean_up(data);
 		exit(status);
 	}
 	return (status);

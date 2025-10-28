@@ -25,7 +25,7 @@ pid_t	ft_fork_and_check(t_ast *ast, t_data *data)
 	pid = fork();
 	if (pid == -1)
 	{
-		ft_close_all_fds(data, ast);
+		ft_close_all_pipes_fds(data, ast);
 		error_exit("fork failed", data);
 	}
 	return (pid);
@@ -58,7 +58,7 @@ void	ft_dup(t_ast *cmd, t_data *data)
 	{
 		if (dup2(cmd->u_ast.cmd.infile, STDIN_FILENO) == -1)
 		{
-			ft_close_all_fds(data, cmd);
+			ft_close_all_pipes_fds(data, cmd);
 			error_exit("ft_dup: dup2 failed", data);
 		}
 	}
@@ -66,13 +66,14 @@ void	ft_dup(t_ast *cmd, t_data *data)
 	{
 		if (dup2(cmd->u_ast.cmd.outfile, STDOUT_FILENO) == -1)
 		{
-			ft_close_all_fds(data, cmd);
+			ft_close_all_pipes_fds(data, cmd);
 			error_exit("ft_dup: dup2 failed", data);
 		}
 	}
+	ft_close_fds(cmd->u_ast.cmd.infile, cmd->u_ast.cmd.outfile);
 	ft_open_dup_infiles(cmd, data);
 	ft_open_dup_outfiles(cmd, data);
-	ft_close_all_fds(data, cmd);
+	ft_close_all_pipes_fds(data, cmd);
 }
 
 void	ft_print_pfd(t_list *pfd)
@@ -140,7 +141,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	}
 	if (previous_pfd_write == -1)
 	{
-		ft_close_all_fds(data, NULL);
+		ft_close_all_pipes_fds(data, NULL);
 		status = multi_wait(right_pid, data);
 		// ft_setsig_main_process();
 	}
