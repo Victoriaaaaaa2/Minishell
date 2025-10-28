@@ -187,9 +187,8 @@ int								lexer(t_data *data);
 t_ast							*ft_init_cmd_node(t_data *data);
 t_ast							*new_op_node(t_node_type type, t_ast *left,
 									t_ast *right, t_data *data);
-// t_redir						*new_redir_node(const char *target,
-// 								t_redir_type type, t_data *data);
-// void						add_redir(t_redir **redir, t_redir *new);
+void							ft_lstadd_redir(t_redir *r, t_ast *cmd,
+									t_data *data);
 
 /* ---------- Grammar ---------- */
 t_ast							*cmd_node_ast(t_data *data);
