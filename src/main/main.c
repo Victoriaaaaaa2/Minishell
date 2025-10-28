@@ -40,6 +40,7 @@ void	clean_up_shell_state(t_data *data)
 {
 	g_sig_flag = 0;
 	data->signal_received = 0;
+	data->cur = 0;
 }
 
 int	main(int argc, char **argv, char **envp)

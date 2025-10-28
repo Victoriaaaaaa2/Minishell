@@ -86,6 +86,6 @@ t_ast	*cmd_node_ast(t_data *data)
 		return (NULL);
 	cmd->u_ast.cmd.argv[cmd->u_ast.cmd.argc] = NULL; // NULL terminating argv
 	if (ft_get_cmd_data(cmd, data) == 0)
-		return (ft_free_ast(cmd), NULL);
+		return (ft_free_ast(&cmd), NULL);
 	return (cmd);
 }

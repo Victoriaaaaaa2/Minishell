@@ -88,7 +88,7 @@ typedef struct s_redir
 	char						*target;
 	t_redir_type				redir_type;
 	// int						near_newline;
-	int 						heredoc_fd; // generalize to fd ?
+	int heredoc_fd; // generalize to fd ?
 	// to save the file descriptor for the infiles and outfiles too
 	int							to_expand;
 }								t_redir;
@@ -144,9 +144,6 @@ typedef struct s_data
 }								t_data;
 
 typedef int						(*t_builtin_func)(char **);
-
-void	ft_free_ast(t_ast *node);
-void	free_cmd(t_cmd *cmd);
 
 /* ---------- Builtins ---------- */
 int								ft_echo(char **argv);
@@ -263,6 +260,8 @@ void							error_exit(char *msg, t_data *data);
 void							ft_clean_up(t_data *data);
 void							ft_light_clean_up(t_data *data);
 void							free_split(char **cmd_args);
+void							ft_free_ast(t_ast **node);
+void							free_cmd(t_cmd *cmd);
 void							ft_close_fds(int fd_in, int fd_out);
 void							ft_close_all_pipes_fds(t_data *data, t_ast *cmd);
 
