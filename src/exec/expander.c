@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/28 12:41:47 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/28 16:01:35 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,7 +110,23 @@ bool	is_quotes(char c)
 {
 	return (c == '\'' || c == '\"');
 }
+/*
+* gets the var name to expand after the $ (stored in res) and compares it to the keys
+* of the envp_list. 
+* 
+* @return 
+- the exit code if "$?"
 
+- ft_strdup("$") if spaces after the '$' or nothing after the '$'
+
+- 1 if to_expand only contains one '$' followed by an env var to expand or not, 
+	and it was not found if expandable (e.g. `$inexistant')
+
+- ft_strdup("") if '$' expansion fail like last one, but there are chars before and/or after
+
+- if found, the expanded value corresponding of the environment variable
+* 
+*/
 char	*get_dollar(char *to_expand, int *i, t_data *data)
 {
 	int		start;
@@ -118,18 +134,25 @@ char	*get_dollar(char *to_expand, int *i, t_data *data)
 	t_list	*cur;
 
 	(*i)++;
-	if (to_expand[*i] == '?')
+	if (to_expand[*i] == '?') //exit code expansion
 		return ((*i)++, ft_itoa(data->status));
-	else if (!to_expand[*i] || to_expand[*i] == ' ')
+	else if (!to_expand[*i] || to_expand[*i] == ' ') //$ at the end or 
+	//followed by a space
 		return (ft_strdup("$"));
-	else if (is_char_to_expand(to_expand[*i], true) == false)
+	else if (!is_char_to_expand(to_expand[*i], true)) //char after $ not authorized
+	{
 		(*i)++;
+		if (!to_expand[*i])
+			return ((char *)1);
+		else
+			return (ft_strdup(""));
+	}
 	start = *i;
 	while (is_char_to_expand(to_expand[*i], *i == start))
 		(*i)++;
 	res = ft_substr(to_expand, start, *i - start);
 	if (!res)
-		return (NULL);
+		error_exit("get_dollar: malloc failed", data);
 	cur = data->envp_list;
 	while (cur)
 	{
@@ -137,6 +160,7 @@ char	*get_dollar(char *to_expand, int *i, t_data *data)
 			return (free(res), ft_strdup(((t_env *)cur->content)->value));
 		cur = cur->next;
 	}
+	// return ((char *)1);
 	if (to_expand[*i] == '\0' && start == 1)
 		return ((char *)1);
 	else
@@ -184,7 +208,7 @@ char	*get_basic(char *to_expand, int *i, t_data *data)
 	{
 		if (to_expand[*i] == '$')
 		{
-			if (start < *i)
+			if (start < *i) //saving chars before the '$'
 				res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start));
 			dollar = get_dollar(to_expand, i, data);
 			// if (dollar == 1 || dollar == NULL)
@@ -199,7 +223,7 @@ char	*get_basic(char *to_expand, int *i, t_data *data)
 		else
 			(*i)++;
 	}
-	res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start));
+	res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start)); //saving chars after the '$[valid or invalid name]'
 	// (*i)++;
 	return (res);	
 }
@@ -207,7 +231,8 @@ char	*get_basic(char *to_expand, int *i, t_data *data)
 
 // return values :
 //		NULL:			an allocation failed
-//		1:				to_expand was only containing a '$' variable, and it was not found (e.g. `$inexistant')
+//		1:				to_expand was only containing one '$' followed by an env var to expand, 
+//						and it was not found (e.g. `$inexistant')
 //		anything else:	the function successfully expanded to_expand
 char	*expand(char	*to_expand, t_data *data)
 {
@@ -247,27 +272,27 @@ char	*expansion_test(char *str, t_data *data) {
 		return (str);
 }
 
-int	ft_expansion(t_cmd *cmd, t_data *data)
-{
-	char	*expanded;
-	int	j;
-	int	i;
+// int	ft_expansion(t_cmd *cmd, t_data *data)
+// {
+// 	char	*expanded;
+// 	int	j;
+// 	int	i;
 
-	i = 0;
-	j = 0;
-	while (cmd->argv[i])
-	{
-		expanded = expand(cmd->argv[i], data);
-		free(cmd->argv[i]);
-		cmd->argv[i] = NULL;
-		if (expanded == NULL)
-			return (0); // error
-		else if (expanded != (char *)1)	// if expanded == 1 -> invalid argv[i] (e.g `$inexistant')
-			cmd->argv[j++] = expanded;
-		++i;
-	}
-	return (1);
-}
+// 	i = 0;
+// 	j = 0;
+// 	while (cmd->argv[i])
+// 	{
+// 		expanded = expand(cmd->argv[i], data);
+// 		free(cmd->argv[i]);
+// 		cmd->argv[i] = NULL;
+// 		if (expanded == NULL)
+// 			return (0); // error
+// 		else if (expanded != (char *)1)	// if expanded == 1 -> invalid argv[i] (e.g `$inexistant')
+// 			cmd->argv[j++] = expanded;
+// 		++i;
+// 	}
+// 	return (1);
+// }
 
 
 // void	ft_replace_env(t_data *data)
