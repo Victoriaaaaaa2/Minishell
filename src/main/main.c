@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/26 18:10:23 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/28 11:03:13 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,26 +36,45 @@ void	ft_print_envp_list(t_list *envp_list)
 	}
 }
 
+int	ft_print_title()
+{
+	int		fd;
+	char	*line;
+
+	fd = open("src/main/title.txt", O_RDONLY);
+	if (fd == -1)
+		return (-1);
+	while ((line = get_next_line(fd)))
+	{
+		printf("%s", line);
+		free(line);
+	}
+	close(fd);
+	return (0);
+}
+
 void	clean_up_shell_state(t_data *data)
 {
 	g_sig_flag = 0;
 	data->signal_received = 0;
+	data->cur = 0;
 }
 
 int	main(int argc, char **argv, char **envp)
 {
 	t_data		data;
 
+	((void)(argc), (void)(argv));
+	if (ft_print_title() == -1)
+		return (ft_putstr_fd("title print error", 2), 1);
 	init_data(&data);
 	init_envp_list(envp, &data);
-	((void)(argc), (void)(argv));
 	while (1)
 	{
-		printf("data.status=%d\n", data.status);
 		ft_setsig_main_process();
 		clean_up_shell_state(&data);
 		if (isatty(STDIN_FILENO))
-			data.line = readline("minishell>");
+			data.line = readline("\001\033[38;5;99m\002shell-sur-Marne> \001\033[0m\002");
 		else
 		{
 			char *gnl_line;
@@ -69,7 +88,6 @@ int	main(int argc, char **argv, char **envp)
 		if (g_sig_flag == 128 + SIGINT)
 		{
 			data.status = 128 + SIGINT;
-			printf("data.status=%d\n", data.status);
 			free(data.line);
 			continue;
 		}
