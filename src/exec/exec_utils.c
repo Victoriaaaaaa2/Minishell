@@ -76,8 +76,7 @@ char	*ft_get_cmd_path(char *cmd, t_list *envp_list, t_data *data)
 {
 	char	*cmd_dup;
 
-	cmd_dup = ft_get_complete_path(cmd, envp_list, data);
-	if (!cmd_dup || ft_strchr(cmd, '/'))
+	if (ft_strchr(cmd, '/'))
     {
 		cmd_dup = ft_strdup(cmd);
 		if (!cmd_dup)
@@ -86,14 +85,28 @@ char	*ft_get_cmd_path(char *cmd, t_list *envp_list, t_data *data)
 			return (cmd_dup);
     }
 	else
+	{
+		cmd_dup = ft_get_complete_path(cmd, envp_list, data);
+		if (!cmd_dup)
+		{
+			cmd_dup = ft_strdup(cmd);
+			if (!cmd_dup)
+				return (error_exit("ft_get_cmd_path: malloc failed", data), NULL);
+			else
+				return (cmd_dup);	
+		}
 		return (cmd_dup);
+	}
 }
 
-void	ft_handle_exec_error(t_data *data)
+void	ft_handle_exec_error(t_data *data, char *cmd_path, char **envp_array)
 {
+	printf("errno=%d\n", errno);
 	if (errno == ENOENT)
 	{
 		write(2, "Command not found!\n", 19);
+		free(cmd_path);
+		free_split(envp_array);
 		ft_clean_up(data);
 		exit(127);
 	}
@@ -101,6 +114,8 @@ void	ft_handle_exec_error(t_data *data)
 		write(2, "Permission denied\n", 18);
 	else if (errno == EISDIR)
 		write(2, "Is a directory\n", 16);
+	free(cmd_path);
+	free_split(envp_array);
 	ft_clean_up(data);
 	exit(126);
 }
@@ -108,6 +123,7 @@ void	ft_handle_exec_error(t_data *data)
 void	execute(char **cmd_args, t_list *envp_list, t_data *data)
 {
 	char	*cmd_path;
+	char	**envp_array;
 
 	if (!cmd_args || !cmd_args[0])
 	{
@@ -117,9 +133,13 @@ void	execute(char **cmd_args, t_list *envp_list, t_data *data)
 	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list, data);
 	// if (!cmd_path)
 	// 	ft_handle_exec_error(data);
-	execve(cmd_path, cmd_args, ft_list_to_array(envp_list, data));
-	ft_handle_exec_error(data);
+	envp_array = ft_list_to_array(envp_list, data);
+	if (!envp_array)
+		error_exit("execute: malloc failed", data);
+	execve(cmd_path, cmd_args, envp_array);
+	ft_handle_exec_error(data, cmd_path, envp_array);
 	free(cmd_path);
+	free_split(envp_array);
 	ft_clean_up(data);
 	printf("execve failed\n");
 	exit(1);

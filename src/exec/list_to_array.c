@@ -25,6 +25,7 @@ char	*envp_join(t_list *current, t_data *data)
 	if (!tmp)
 		error_exit("malloc error in envp_join", data);
 	res = ft_strjoin(tmp, value);
+	free(tmp);
 	if (!res)
 		error_exit("malloc error in envp_join", data);
 	return (res);
