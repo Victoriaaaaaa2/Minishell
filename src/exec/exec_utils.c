@@ -101,48 +101,55 @@ char	*ft_get_cmd_path(char *cmd, t_list *envp_list, t_data *data)
 
 void	ft_handle_exec_error(t_data *data, char *cmd_path, char **envp_array)
 {
-	printf("errno=%d\n", errno);
+	free(cmd_path);
+	if (envp_array)
+		free_split(envp_array);
+	ft_clean_up(data);
 	if (errno == ENOENT)
 	{
 		write(2, "Command not found!\n", 19);
-		free(cmd_path);
-		free_split(envp_array);
-		ft_clean_up(data);
 		exit(127);
 	}
 	else if (errno == EACCES)
+	{
 		write(2, "Permission denied\n", 18);
+		exit(126);
+	}
 	else if (errno == EISDIR)
+	{
 		write(2, "Is a directory\n", 16);
-	free(cmd_path);
-	free_split(envp_array);
-	ft_clean_up(data);
-	exit(126);
+		exit(126);
+	}
+	else
+	{
+		printf("execve failed\n");
+		exit(1);
+	}	
 }
 
 void	execute(char **cmd_args, t_list *envp_list, t_data *data)
 {
 	char	*cmd_path;
 	char	**envp_array;
+	struct stat	st;
 
 	if (!cmd_args || !cmd_args[0])
 	{
 		ft_clean_up(data);
 		exit(0); //original Bash behavior
 	}
+	envp_array = NULL;
 	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list, data);
-	// if (!cmd_path)
-	// 	ft_handle_exec_error(data);
+	if (stat(cmd_path, &st) == 0 && S_ISDIR(st.st_mode))
+    {
+        errno = EISDIR;
+        ft_handle_exec_error(data, cmd_path, envp_array);
+    }
 	envp_array = ft_list_to_array(envp_list, data);
 	if (!envp_array)
 		error_exit("execute: malloc failed", data);
 	execve(cmd_path, cmd_args, envp_array);
 	ft_handle_exec_error(data, cmd_path, envp_array);
-	free(cmd_path);
-	free_split(envp_array);
-	ft_clean_up(data);
-	printf("execve failed\n");
-	exit(1);
 }
 
 
