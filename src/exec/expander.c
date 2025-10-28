@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/28 12:02:22 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/28 12:41:47 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,8 +120,10 @@ char	*get_dollar(char *to_expand, int *i, t_data *data)
 	(*i)++;
 	if (to_expand[*i] == '?')
 		return ((*i)++, ft_itoa(data->status));
-	else if (is_char_to_expand(to_expand[*i], true) == false && !to_expand[*i + 1])
+	else if (!to_expand[*i] || to_expand[*i] == ' ')
 		return (ft_strdup("$"));
+	else if (is_char_to_expand(to_expand[*i], true) == false)
+		(*i)++;
 	start = *i;
 	while (is_char_to_expand(to_expand[*i], *i == start))
 		(*i)++;
