@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/28 16:01:35 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/29 18:22:37 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,7 @@ void	   ft_create_part(t_data *data)
     data->part_status = 0;
 }
 
+/*************************************** */
 char	*ft_strjoin_expand(char *s1, char *s2)
 {
 	char	*str;
@@ -92,7 +93,6 @@ char	*ft_strjoin_expand(char *s1, char *s2)
 	return (str[i] = '\0', str);
 }	
 
-/*************************************** */
 bool	is_char_to_expand(char c, bool first_char) 
 {
 	if (first_char) 
@@ -136,10 +136,7 @@ char	*get_dollar(char *to_expand, int *i, t_data *data)
 	(*i)++;
 	if (to_expand[*i] == '?') //exit code expansion
 		return ((*i)++, ft_itoa(data->status));
-	else if (!to_expand[*i] || to_expand[*i] == ' ') //$ at the end or 
-	//followed by a space
-		return (ft_strdup("$"));
-	else if (!is_char_to_expand(to_expand[*i], true)) //char after $ not authorized
+	else if (to_expand[*i] >= '0' && to_expand[*i] <= '9') //char after $ is a num
 	{
 		(*i)++;
 		if (!to_expand[*i])
@@ -147,6 +144,8 @@ char	*get_dollar(char *to_expand, int *i, t_data *data)
 		else
 			return (ft_strdup(""));
 	}
+	else if (!is_char_to_expand(to_expand[*i], true)) //$ at the end or followed by an invalid char
+		return (ft_strdup("$"));
 	start = *i;
 	while (is_char_to_expand(to_expand[*i], *i == start))
 		(*i)++;
