@@ -116,14 +116,13 @@ void	ft_free_ast(t_ast **node)
 	*node = NULL;
 }
 
-void	error_exit(char *msg, t_data *data)
+void	error_exit(int exit_code, char *msg, t_data *data)
 {
 	ft_clean_up(data);
-	// write(2, msg, ft_strlen(msg));
-	ft_putendl_fd(msg, 2);
+	write(2, msg, ft_strlen(msg));
+	write(2, "\n", 1);
 	rl_clear_history();
-	exit(EXIT_FAILURE); // get the correct exit code here
-						// for example for a multipipe --> exit code of the last cmd of the input line
+	exit(exit_code);
 }
 
 void	ft_light_clean_up(t_data *data)
@@ -175,12 +174,12 @@ void	ft_close_all_pipes_fds(t_data *data, t_ast *cmd)
 		if (!cmd || (cmd->u_ast.cmd.infile != ((t_pfd *)(pfd_cur->content))->pfd[0]))
 		{
 			if (close(((t_pfd *)(pfd_cur->content))->pfd[0]) == -1)
-				error_exit("ft_close_all_pipes_fds: pfd[0] close fail", data);
+				error_exit(EXIT_FAILURE, "ft_close_all_pipes_fds: pfd[0] close fail", data);
 		}
 		if (!cmd || cmd->u_ast.cmd.outfile != ((t_pfd *)(pfd_cur->content))->pfd[1])
 		{
 			if (close(((t_pfd *)(pfd_cur->content))->pfd[1]) == -1)
-				error_exit("ft_close_all_pipes_fds: pfd[1] close fail", data);
+				error_exit(EXIT_FAILURE, "ft_close_all_pipes_fds: pfd[1] close fail", data);
 		}
 		pfd_cur = pfd_cur->next;
 	}
