@@ -34,9 +34,7 @@ char	**ft_get_env_paths(char *cmd, t_list *envp_list, t_data *data)
 	if (!path_env)
 	{
 		write(2, cmd, ft_strlen(cmd));
-		write(2, ": No such file or directory\n", 28);
-		ft_clean_up(data);
-		exit(127);
+		error_exit(127, ": No such file or directory", data);
 	}
 	paths = ft_split(path_env, ':');
 	if (!paths)
