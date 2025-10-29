@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/27 22:37:22 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/29 21:10:59 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,15 +69,15 @@ int main(int argc, char **argv, char **envp)
 			return (printf("exit\n"), ft_clean_up(&data), data.status);
 		if (data.line && data.line[0] != '\0')
 			add_history(data.line);
-		dprintf(2, "expanded:\n|%s|\n", expansion_test(data.line, &data));
-		// if (parser(&data) == NULL)
-		// 	continue;
-		// ft_setsig_parent();
-		// data.status = ft_recursive_exec(data.ast, &data, data.envp_list, -1);
-		// if (data.status == 128 + SIGQUIT)
-		// 	write(2, "Quit (core dumped)\n", 19);
-		// else if (data.signal_received == 128 + SIGINT)
-		// 	write(2, "\n", 1);
+		// dprintf(2, "expanded:\n|%s|\n", expansion_test(data.line, &data));
+		if (parser(&data) == NULL)
+			continue;
+		ft_setsig_parent();
+		data.status = ft_recursive_exec(data.ast, &data, data.envp_list, -1);
+		if (data.status == 128 + SIGQUIT)
+			write(2, "Quit (core dumped)\n", 19);
+		else if (data.signal_received == 128 + SIGINT)
+			write(2, "\n", 1);
 		ft_light_clean_up(&data);
 	}
 

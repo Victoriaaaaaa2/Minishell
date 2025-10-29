@@ -6,67 +6,140 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/29 18:22:37 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/29 21:03:21 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 //functions from the lexer to adapt to save strings post-expansion
 //warning: do NOT remove single or double quotes that appeared with expansions
-int     ft_part_len(char *line, int cur, int status)
-{
-    int len;
+// int     ft_part_len(char *line, int cur, int status)
+// {
+//     int len;
 
-    len = 0;
-    if (status == 0)
-    {
-        while (line[cur + len] && line[cur + len] != '\'' && line[cur + len] != '"')
-            len++;
-    }
-    else if (status == 1)
-    {
-        while (line[cur + len] && line[cur + len] != '\'')
-            len++;
-    }
-    else if (status == 2)
-    {
-        while (line[cur + len] && line[cur + len] != '"')
-            len++;
-    }
-    if (status != 0 && !line[cur + len]) // other quote not found --> error
-        return (-1);
-    return (len);
-}
+//     len = 0;
+//     if (status == 0)
+//     {
+//         while (line[cur + len] && line[cur + len] != '\'' && line[cur + len] != '"')
+//             len++;
+//     }
+//     else if (status == 1)
+//     {
+//         while (line[cur + len] && line[cur + len] != '\'')
+//             len++;
+//     }
+//     else if (status == 2)
+//     {
+//         while (line[cur + len] && line[cur + len] != '"')
+//             len++;
+//     }
+//     if (status != 0 && !line[cur + len]) // other quote not found --> error
+//         return (-1);
+//     return (len);
+// }
 
-void	   ft_create_part(t_data *data)
-{
-	t_part	*part;
-	t_list	*new;
-    int     part_len;
+// void	   ft_create_part(t_data *data)
+// {
+// 	t_part	*part;
+// 	t_list	*new;
+//     int     part_len;
 
-	part = (t_part *)malloc(sizeof(t_part));
-	if (!part)
-		error_exit("ft_create_part: t_part malloc error", data);
-    if (data->part_status != 0) //skip the opening quote
-        data->cur++;
-    part_len = ft_part_len(data->line, data->cur, data->part_status);
-    if (part_len == -1 && data->part_status == 1)
-        error_exit("single quote not closed", data);
-    if (part_len == -1 && data->part_status == 2)
-        error_exit("double quote not closed", data);
-    part->str = ft_substr(data->line, data->cur, part_len);
-    if (!part->str)
-        error_exit("ft_create_part: part->str malloc error", data);
-    part->status = data->part_status;
-	new = ft_lstnew(part);
-	if (!new)
-		error_exit("ft_create_part: t_list for t_part malloc error", data);
-	ft_lstadd_back(&data->part_begin, new);
-    data->cur += part_len; //updating the current index to the end of the part
-    if (data->part_status != 0) //skip the closing quote
-        data->cur++;
-    data->part_status = 0;
-}
+// 	part = (t_part *)malloc(sizeof(t_part));
+// 	if (!part)
+// 		error_exit("ft_create_part: t_part malloc error", data);
+//     if (data->part_status != 0) //skip the opening quote
+//         data->cur++;
+//     part_len = ft_part_len(data->line, data->cur, data->part_status);
+//     if (part_len == -1 && data->part_status == 1)
+//         error_exit("single quote not closed", data);
+//     if (part_len == -1 && data->part_status == 2)
+//         error_exit("double quote not closed", data);
+//     part->str = ft_substr(data->line, data->cur, part_len);
+//     if (!part->str)
+//         error_exit("ft_create_part: part->str malloc error", data);
+//     part->status = data->part_status;
+// 	new = ft_lstnew(part);
+// 	if (!new)
+// 		error_exit("ft_create_part: t_list for t_part malloc error", data);
+// 	ft_lstadd_back(&data->part_begin, new);
+//     data->cur += part_len; //updating the current index to the end of the part
+//     if (data->part_status != 0) //skip the closing quote
+//         data->cur++;
+//     data->part_status = 0;
+// }
+
+// //to adapt to post-expansion. Need only to loop on the parts then
+// //to create the word, which is an argv[i] here or a redirection target/name
+// t_data	lexer(char *line)
+// {
+// 	t_data	data;
+
+// 	init_data(&data, line);
+
+//     while(data.line[data.cur])
+//     {
+//         jump_spaces(&data);
+
+//         while (data.line[data.cur] && !is_meta_char(data.line[data.cur]))
+//         {
+//             data.building_word = 1;
+//             if (data.line[data.cur] == '\'')
+//                 data.status = 1;
+//             else if (data.line[data.cur] == '"')
+//                 data.status = 2;
+//             ft_create_part(&data);
+//         }
+// 		if (data.building_word)
+// 			create_word(&data);
+// 		if (data.line[data.cur] && data.line[data.cur] != ' ')
+// 			create_token_operator(&data);
+//     }
+//     return (data);
+// }
+
+
+
+// void	ft_replace_env(t_data *data)
+// {
+// 	t_list	*cur;
+
+// 	cur = data->part_begin;
+// 	while (cur)
+// 	{
+// 		if (((t_part *)(cur->content))->status != 1)
+// 			ft_expansion(cur, data);
+// 		cur = cur->next;
+// 	}
+// }
+
+
+// char	*ft_partjoin(t_data *data)
+// {
+// 	char	*string;
+// 	char	*tmp;
+// 	t_list	*current;
+
+// 	tmp = NULL;
+// 	string = malloc(sizeof(char));
+// 	if (!string)
+// 		error_exit("ft_new_word_token: string malloc error", data);
+// 	string[0] = '\0';
+// 	current = data->part_begin;
+// 	while (current)
+// 	{
+// 		tmp = ft_strjoin(string, ((t_part *)(current->content))->str);
+// 		if (!tmp)
+// 		{
+// 			free(string);
+// 			error_exit("strjoin error", data);
+// 		}
+// 		free(string);
+// 		string = tmp;
+// 		current = current->next;
+// 	}
+// 	return (string);
+// }
+
 
 /*************************************** */
 char	*ft_strjoin_expand(char *s1, char *s2)
@@ -99,11 +172,6 @@ bool	is_char_to_expand(char c, bool first_char)
 		return (ft_isalpha(c) || c == '_');
 	else
 		return (ft_isalnum(c) || c == '_');
-}
-
-bool	is_whitespace(char c)
-{
-	return (c == ' ' || (c >= 9 && c <= 14));
 }
 
 bool	is_quotes(char c)
@@ -140,7 +208,7 @@ char	*get_dollar(char *to_expand, int *i, t_data *data)
 	{
 		(*i)++;
 		if (!to_expand[*i])
-			return ((char *)1);
+			return (NULL);
 		else
 			return (ft_strdup(""));
 	}
@@ -212,10 +280,10 @@ char	*get_basic(char *to_expand, int *i, t_data *data)
 			dollar = get_dollar(to_expand, i, data);
 			// if (dollar == 1 || dollar == NULL)
 			// 		return (dollar);
-			if (dollar == (char *)1)
-				return ((char *)1);	// env variable not found && it was the only thing in to_expand (e.g. `$inexistant')
-			else if (dollar == NULL)
-				return (NULL);	// malloc failed
+			// if (dollar == (char *)1)
+			// 	return ((char *)1);	// env variable not found && it was the only thing in to_expand (e.g. `$inexistant')
+			// else if (dollar == NULL)
+			// 	return (NULL);	// malloc failed
 			res = ft_strjoin_expand(res, dollar);
 			start = *i;
 		}
@@ -253,7 +321,7 @@ char	*expand(char	*to_expand, t_data *data)
 		else
 		{
 			tmp = get_basic(to_expand, &i, data);
-			if (tmp == (char *)1 || tmp == NULL)
+			if (tmp == NULL)
 				return (tmp);
 			str = ft_strjoin_expand(str, tmp);
 		}
@@ -261,103 +329,64 @@ char	*expand(char	*to_expand, t_data *data)
 	return (str);
 }
 
-char	*expansion_test(char *str, t_data *data) {
-	str = expand(str, data);
-	if (str == NULL)
-		return (0); // error
-	else if (str == (char *)1)	// if str == 1 -> invalid argv[i] (e.g `$inexistant')
-		return ft_strdup("[invalid]");
-	else
-		return (str);
+// char	*expansion_test(char *str, t_data *data) {
+// 	str = expand(str, data);
+// 	if (str == NULL)
+// 		return (0); // error
+// 	else if (str == (char *)1)	// if str == 1 -> invalid argv[i] (e.g `$inexistant')
+// 		return ft_strdup("[invalid]");
+// 	else
+// 		return (str);
+// }
+
+void	ft_expand_argv(t_cmd *cmd, t_data *data)
+{
+	char	*expanded;
+	int		j;
+	int		i;
+
+	i = 0;
+	j = 0;
+	while (cmd->argv[i])
+	{
+		expanded = expand(cmd->argv[i], data);
+		free(cmd->argv[i]);
+		cmd->argv[i] = NULL;
+		// if (expanded == NULL)
+		// 	return (0); // error
+		// else if (expanded != (char *)1)	// if expanded == 1 -> invalid argv[i] (e.g `$inexistant')
+		cmd->argv[i] = expanded;
+		i++;
+	}
+	// return (1);
 }
 
-// int	ft_expansion(t_cmd *cmd, t_data *data)
-// {
-// 	char	*expanded;
-// 	int	j;
-// 	int	i;
+void	ft_expand_ast(t_ast *ast, t_data *data)
+{
+	t_list	*cur;
+	char	*expanded;
 
-// 	i = 0;
-// 	j = 0;
-// 	while (cmd->argv[i])
-// 	{
-// 		expanded = expand(cmd->argv[i], data);
-// 		free(cmd->argv[i]);
-// 		cmd->argv[i] = NULL;
-// 		if (expanded == NULL)
-// 			return (0); // error
-// 		else if (expanded != (char *)1)	// if expanded == 1 -> invalid argv[i] (e.g `$inexistant')
-// 			cmd->argv[j++] = expanded;
-// 		++i;
-// 	}
-// 	return (1);
-// }
+	ft_expand_argv(&ast->u_ast.cmd, data);
+	cur = ast->u_ast.cmd.redirs_in;
+	while (cur)
+	{
+		if (((t_redir *)cur->content)->redir_type != R_HEREDOC)
+		{
+			expanded = expand(((t_redir *)cur->content)->target, data);
+			free(((t_redir *)cur->content)->target);
+			((t_redir *)cur->content)->target = NULL;
+			((t_redir *)cur->content)->target = expanded;
+		}
+		cur = cur->next;
+	}
+	cur = ast->u_ast.cmd.redirs_out;
+	while (cur)
+	{
+		expanded = expand(((t_redir *)cur->content)->target, data);
+		free(((t_redir *)cur->content)->target);
+		((t_redir *)cur->content)->target = NULL;
+		((t_redir *)cur->content)->target = expanded;
+		cur = cur->next;
+	}
+}
 
-
-// void	ft_replace_env(t_data *data)
-// {
-// 	t_list	*cur;
-
-// 	cur = data->part_begin;
-// 	while (cur)
-// 	{
-// 		if (((t_part *)(cur->content))->status != 1)
-// 			ft_expansion(cur, data);
-// 		cur = cur->next;
-// 	}
-// }
-// //to adapt to post-expansion. Need only to loop on the parts then
-// //to create the word, which is an argv[i] here or a redirection target/name
-// t_data	lexer(char *line)
-// {
-// 	t_data	data;
-
-// 	init_data(&data, line);
-
-//     while(data.line[data.cur])
-//     {
-//         jump_spaces(&data);
-
-//         while (data.line[data.cur] && !is_meta_char(data.line[data.cur]))
-//         {
-//             data.building_word = 1;
-//             if (data.line[data.cur] == '\'')
-//                 data.status = 1;
-//             else if (data.line[data.cur] == '"')
-//                 data.status = 2;
-//             ft_create_part(&data);
-//         }
-// 		if (data.building_word)
-// 			create_word(&data);
-// 		if (data.line[data.cur] && data.line[data.cur] != ' ')
-// 			create_token_operator(&data);
-//     }
-//     return (data);
-// }
-
-// char	*ft_partjoin(t_data *data)
-// {
-// 	char	*string;
-// 	char	*tmp;
-// 	t_list	*current;
-
-// 	tmp = NULL;
-// 	string = malloc(sizeof(char));
-// 	if (!string)
-// 		error_exit("ft_new_word_token: string malloc error", data);
-// 	string[0] = '\0';
-// 	current = data->part_begin;
-// 	while (current)
-// 	{
-// 		tmp = ft_strjoin(string, ((t_part *)(current->content))->str);
-// 		if (!tmp)
-// 		{
-// 			free(string);
-// 			error_exit("strjoin error", data);
-// 		}
-// 		free(string);
-// 		string = tmp;
-// 		current = current->next;
-// 	}
-// 	return (string);
-// }

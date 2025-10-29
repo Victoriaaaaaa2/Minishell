@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/27 20:30:41 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/29 21:03:48 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -256,6 +256,7 @@ void							ft_open_dup_infiles(t_ast *cmd, t_data *data);
 void							ft_open_dup_outfiles(t_ast *cmd, t_data *data);
 
 /* ---------- Exec ---------- */
+void	ft_expand_ast(t_ast *ast, t_data *data);
 int								ft_recursive_exec(t_ast *ast, t_data *data,
 									t_list *envp_list, int previous_pfd_write);
 
