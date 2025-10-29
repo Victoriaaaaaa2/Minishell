@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ast_builder_Ben.c                                  :+:      :+:    :+:   */
+/*   ast_builder.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 11:01:18 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/25 19:39:13 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/29 15:11:57 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ t_ast *ft_parse_and_or(t_data *data, t_list *t_begin, size_t len)
 {
 	size_t	root_idx;
 	t_list	*root_token;
-	// t_ast	*root_ast;
 
 	root_idx = 0;
 	root_token = ft_search_and_or_root(t_begin, len, &root_idx);
@@ -87,7 +86,7 @@ t_ast	*ft_parse_cmd(t_data *data, t_list *t_begin, size_t len)
 		return (cmd);
 	}
 	data->token = t_begin;
-	cmd = cmd_node_ast(data);
+	cmd = ft_create_cmd_node_ast(data);
 	data->token = data->token_begin; //reset data->token
 	return (cmd);
 }
@@ -127,7 +126,6 @@ t_list  *ft_search_and_or_root(t_list* t_begin, size_t len, size_t *root_idx)
 		while (cur && idx < len && ((t_token *)(cur->content))->type != AND
 			&& ((t_token *)(cur->content))->type != OR)
 		{
-			// printf("current token: %s\n", cur->name);
 			if (((t_token *)(cur->content))->type == PAREN_OPEN)
 				cur = ft_ignore_parenthesis(cur, &idx);
 			cur = cur->next;
@@ -139,7 +137,6 @@ t_list  *ft_search_and_or_root(t_list* t_begin, size_t len, size_t *root_idx)
 				*root_idx = idx;
 				cur = cur->next;
 				idx++;
-				// printf("root token is: %s\n", root->name);
 			}
 		}
 	if (!root)

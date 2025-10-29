@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/26 18:31:53 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/29 15:11:57 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -193,7 +193,7 @@ t_ast							*new_op_node(t_node_type type, t_ast *left,
 // void						add_redir(t_redir **redir, t_redir *new);
 
 /* ---------- Grammar ---------- */
-t_ast							*cmd_node_ast(t_data *data);
+t_ast							*ft_create_cmd_node_ast(t_data *data);
 
 /* ---------- Parser ---------- */
 int								ft_is_token_control_operator(t_list *token);
