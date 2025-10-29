@@ -119,8 +119,8 @@ void	ft_free_ast(t_ast **node)
 void	error_exit(char *msg, t_data *data)
 {
 	ft_clean_up(data);
-	// write(2, msg, ft_strlen(msg));
-	ft_putendl_fd(msg, 2);
+	write(2, msg, ft_strlen(msg));
+	write(2, "\n", 1);
 	rl_clear_history();
 	exit(EXIT_FAILURE); // get the correct exit code here
 						// for example for a multipipe --> exit code of the last cmd of the input line
