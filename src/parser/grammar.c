@@ -19,7 +19,7 @@ t_redir	*ft_save_redir(t_data *data)
 
 	r = malloc(sizeof(t_redir));
 	if (!r)
-		error_exit("ft_new_redirection: redir malloc failed", data);
+		error_exit(EXIT_FAILURE, "ft_new_redirection: redir malloc failed", data);
 	r->heredoc_fd = -1;
 	if (((t_token *)(data->token->content))->type == REDIR_IN)
 		r->redir_type = R_IN;
@@ -37,7 +37,7 @@ t_redir	*ft_save_redir(t_data *data)
 	data->token = data->token->next;
 	r->target = ft_strdup(((t_token *)(data->token->content))->name);
 	if (!r->target)
-		error_exit("ft_new_redirection: redir->target malloc failed", data);
+		error_exit(EXIT_FAILURE, "ft_new_redirection: redir->target malloc failed", data);
 	return (r);
 }
 
@@ -68,7 +68,7 @@ static int	ft_get_cmd_data(t_ast *cmd, t_data *data)
 		}
 		cmd->u_ast.cmd.argv[i++] = ft_strdup(((t_token *)(data->token->content))->name);
 		if (!cmd->u_ast.cmd.argv[i - 1])
-			error_exit("ft_get_cmd_data: malloc error", data);
+			error_exit(EXIT_FAILURE, "ft_get_cmd_data: malloc error", data);
 		data->token = (data->token)->next;
 	}
 	return (1);

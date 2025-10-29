@@ -18,7 +18,7 @@ t_ast *ft_init_cmd_node(t_data *data)
 
 	  node = malloc(sizeof(t_ast));
     if (!node)
-		error_exit("cmd node creation failed", data);
+		error_exit(EXIT_FAILURE, "cmd node creation failed", data);
     node->type = NODE_COMMAND;
     node->u_ast.cmd.argv = NULL;
     node->u_ast.cmd.redirs_in = NULL;
@@ -37,7 +37,7 @@ t_ast *new_op_node(t_node_type type, t_ast *left, t_ast *right, t_data *data)
 
 	  node = calloc(1, sizeof(t_ast));
     if (!node)
-		error_exit("op node creation failed", data);
+		error_exit(EXIT_FAILURE, "op node creation failed", data);
     node->type = type;
     node->u_ast.s_op.left = left;
     node->u_ast.s_op.right = right;
@@ -50,7 +50,7 @@ t_ast *new_op_node(t_node_type type, t_ast *left, t_ast *right, t_data *data)
 
 // 	r = malloc(sizeof(t_redir));
 //     if (!r)
-// 		error_exit("redir node creation failed", data);
+// 		error_exit(EXIT_FAILURE, "redir node creation failed", data);
 //     r->target = ft_strdup(target);
 //     r->redir_type = type;
 //     r->heredoc_fd = -1;

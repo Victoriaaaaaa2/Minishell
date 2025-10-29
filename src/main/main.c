@@ -71,6 +71,7 @@ int	main(int argc, char **argv, char **envp)
 	init_envp_list(envp, &data);
 	while (1)
 	{
+		printf("data.status=%d\n", data.status);
 		ft_setsig_main_process();
 		clean_up_shell_state(&data);
 		if (isatty(STDIN_FILENO))

@@ -40,7 +40,7 @@ char	**ft_get_env_paths(char *cmd, t_list *envp_list, t_data *data)
 	}
 	paths = ft_split(path_env, ':');
 	if (!paths)
-		error_exit("ft_get_env_paths: malloc failed", data);
+		error_exit(EXIT_FAILURE, "ft_get_env_paths: malloc failed", data);
 	return (paths);
 }
 
@@ -59,10 +59,10 @@ char	*ft_get_complete_path(char *cmd, t_list *envp_list, t_data *data)
 	{
 		temp = ft_strjoin(paths[i], "/");
 		if (!temp)
-			error_exit("ft_get_complete_path: malloc failed", data);
+			error_exit(EXIT_FAILURE, "ft_get_complete_path: malloc failed", data);
 		cmd_path = ft_strjoin(temp, cmd);
 		if (!cmd_path)
-			error_exit("ft_get_complete_path: malloc failed", data);
+			error_exit(EXIT_FAILURE, "ft_get_complete_path: malloc failed", data);
 		free(temp);
 		if (access(cmd_path, X_OK) == 0)
 			return (free_split(paths), cmd_path);
@@ -82,7 +82,7 @@ char	*ft_get_cmd_path(char *cmd, t_list *envp_list, t_data *data)
 		{
 			cmd_dup = ft_strdup(cmd);
 			if (!cmd_dup)
-				return (error_exit("ft_get_cmd_path: malloc failed", data), NULL);
+				return (error_exit(EXIT_FAILURE, "ft_get_cmd_path: malloc failed", data), NULL);
 			else
             	return (cmd_dup);
 		}
@@ -98,27 +98,14 @@ void	ft_handle_exec_error(t_data *data, char *cmd_path, char **envp_array)
 	free(cmd_path);
 	if (envp_array)
 		free_split(envp_array);
-	ft_clean_up(data);
 	if (errno == ENOENT)
-	{
-		write(2, "Command not found!\n", 19);
-		exit(127);
-	}
-	else if (errno == EACCES)
-	{
-		write(2, "Permission denied\n", 18);
-		exit(126);
-	}
+		error_exit(127, "Command not found!", data);
+	if (errno == EACCES)
+		error_exit(126, "Permission denied", data);
 	else if (errno == EISDIR)
-	{
-		write(2, "Is a directory\n", 16);
-		exit(126);
-	}
+		error_exit(126, "Is a directory", data);
 	else
-	{
-		write(2, "execve failed\n", 14);
-		exit(1);
-	}	
+		error_exit(1, "execve failed", data);
 }
 
 /**
@@ -164,7 +151,7 @@ void	execute(char **cmd_args, t_list *envp_list, t_data *data)
     }
 	envp_array = ft_list_to_array(envp_list, data);
 	if (!envp_array)
-		error_exit("execute: malloc failed", data);
+		error_exit(EXIT_FAILURE, "execute: malloc failed", data);
 	execve(cmd_path, cmd_args, envp_array);
 	ft_handle_exec_error(data, cmd_path, envp_array);
 }
