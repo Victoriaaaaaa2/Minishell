@@ -65,13 +65,12 @@ int	main(int argc, char **argv, char **envp)
 	t_data		data;
 
 	((void)(argc), (void)(argv));
-	if (ft_print_title() == -1)
-		return (ft_putstr_fd("title print error", 2), 1);
+	// if (ft_print_title() == -1)
+	// 	return (ft_putstr_fd("title print error", 2), 1);
 	init_data(&data);
 	init_envp_list(envp, &data);
 	while (1)
 	{
-		printf("data.status=%d\n", data.status);
 		ft_setsig_main_process();
 		clean_up_shell_state(&data);
 		if (isatty(STDIN_FILENO))
