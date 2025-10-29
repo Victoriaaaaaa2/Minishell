@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/10/25 16:10:55 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/28 12:24:27 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,6 @@ char	**ft_get_env_paths(char *cmd, t_list *envp_list, t_data *data)
 			path_env = ((t_env *)(current->content))->value;
 			break ;
 		}
-	// printf("get_env\n");
-		
 		current = current->next;
 	}
 	if (!path_env)
@@ -89,39 +87,86 @@ char	*ft_get_cmd_path(char *cmd, t_list *envp_list, t_data *data)
             	return (cmd_dup);
 		}
         else
-            return (NULL); //catch is a dir here ?
+            return (NULL);
     }
 	else
 		return (ft_get_complete_path(cmd, envp_list, data));
 }
 
+void	ft_handle_exec_error(t_data *data, char *cmd_path, char **envp_array)
+{
+	free(cmd_path);
+	if (envp_array)
+		free_split(envp_array);
+	ft_clean_up(data);
+	if (errno == ENOENT)
+	{
+		write(2, "Command not found!\n", 19);
+		exit(127);
+	}
+	else if (errno == EACCES)
+	{
+		write(2, "Permission denied\n", 18);
+		exit(126);
+	}
+	else if (errno == EISDIR)
+	{
+		write(2, "Is a directory\n", 16);
+		exit(126);
+	}
+	else
+	{
+		write(2, "execve failed\n", 14);
+		exit(1);
+	}	
+}
+
+/**
+ * execute - Execute a command in a child, described by an argv-style argument array.
+ *
+ * @cmd_args: NULL-terminated array of argument strings. cmd_args[0] is the command
+ *            name or path. The array and its strings are owned by the caller.
+ * @envp_list: Linked list of environment entries (t_list) representing the current
+ *            environment; used to construct the environment passed to execve.
+ * @data: Pointer to the shell runtime/state (t_data) containing information such as
+ *        redirections, pipes, file descriptors, builtin handlers, and storage for
+ *        the last exit status and other global shell state.
+ *
+ * Description:
+ *   Execute the command specified by cmd_args using the provided environment and
+ *   shell state.
+ *
+ * Error handling and assumptions:
+ *   - Errors (exec failures, permission errors, command not found, etc.) are
+ *     handled by ft_handle_exec_error and the exit code is stored in data->status.
+ *   - Caller must ensure cmd_args is a valid NULL-terminated array and envp_list
+ *     and data are non-NULL as required by the implementation.
+ */
 void	execute(char **cmd_args, t_list *envp_list, t_data *data)
 {
 	char	*cmd_path;
+	char	**envp_array;
+	struct stat	st;
 
 	if (!cmd_args || !cmd_args[0])
 	{
 		ft_clean_up(data);
 		exit(0); //original Bash behavior
 	}
+	envp_array = NULL;
 	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list, data);
-	if (!cmd_path && errno == ENOENT)
-	{
-		write(2, "Command not found!\n", 19);
-		ft_clean_up(data);
-		exit(127);
-	}
-	else if (!cmd_path && errno == EACCES)
-	{
-		write(2, "Permission denied\n", 18);
-		ft_clean_up(data);
-		exit(126);
-	}
-	execve(cmd_path, cmd_args, ft_list_to_array(envp_list, data));
-	free(cmd_path);
-	ft_clean_up(data);
-	printf("execve failed\n");
-	exit(1);
+	if (!cmd_path)
+		ft_handle_exec_error(data, cmd_path, envp_array);
+	else if (stat(cmd_path, &st) == 0 && S_ISDIR(st.st_mode))
+    {
+        errno = EISDIR;
+        ft_handle_exec_error(data, cmd_path, envp_array);
+    }
+	envp_array = ft_list_to_array(envp_list, data);
+	if (!envp_array)
+		error_exit("execute: malloc failed", data);
+	execve(cmd_path, cmd_args, envp_array);
+	ft_handle_exec_error(data, cmd_path, envp_array);
 }
 
 
