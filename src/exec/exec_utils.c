@@ -10,7 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "../../includes/minishell.h"
 
 char	**ft_get_env_paths(char *cmd, t_list *envp_list, t_data *data)
