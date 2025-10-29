@@ -12,9 +12,9 @@
 
 #include "../../includes/minishell.h"
 
-t_ast *ft_init_cmd_node(t_data *data)
+t_ast	*ft_init_cmd_node(t_data *data)
 {
-    t_ast	*node;
+	t_ast	*node;
 
 	  node = malloc(sizeof(t_ast));
     if (!node)
@@ -31,9 +31,9 @@ t_ast *ft_init_cmd_node(t_data *data)
     return node;
 }
 
-t_ast *new_op_node(t_node_type type, t_ast *left, t_ast *right, t_data *data)
+t_ast	*new_op_node(t_node_type type, t_ast *left, t_ast *right, t_data *data)
 {
-    t_ast	*node;
+	t_ast	*node;
 
 	  node = calloc(1, sizeof(t_ast));
     if (!node)
