@@ -78,25 +78,19 @@ char	*ft_get_cmd_path(char *cmd, t_list *envp_list, t_data *data)
 
 	if (ft_strchr(cmd, '/'))
     {
-		cmd_dup = ft_strdup(cmd);
-		if (!cmd_dup)
-			return (error_exit("ft_get_cmd_path: malloc failed", data), NULL);
-		else
-			return (cmd_dup);
-    }
-	else
-	{
-		cmd_dup = ft_get_complete_path(cmd, envp_list, data);
-		if (!cmd_dup)
+        if (access(cmd, X_OK) == 0)
 		{
 			cmd_dup = ft_strdup(cmd);
 			if (!cmd_dup)
 				return (error_exit("ft_get_cmd_path: malloc failed", data), NULL);
 			else
-				return (cmd_dup);	
+            	return (cmd_dup);
 		}
-		return (cmd_dup);
-	}
+        else
+            return (NULL);
+    }
+	else
+		return (ft_get_complete_path(cmd, envp_list, data));
 }
 
 void	ft_handle_exec_error(t_data *data, char *cmd_path, char **envp_array)
@@ -122,11 +116,32 @@ void	ft_handle_exec_error(t_data *data, char *cmd_path, char **envp_array)
 	}
 	else
 	{
-		printf("execve failed\n");
+		write(2, "execve failed\n", 14);
 		exit(1);
 	}	
 }
 
+/**
+ * execute - Execute a command in a child, described by an argv-style argument array.
+ *
+ * @cmd_args: NULL-terminated array of argument strings. cmd_args[0] is the command
+ *            name or path. The array and its strings are owned by the caller.
+ * @envp_list: Linked list of environment entries (t_list) representing the current
+ *            environment; used to construct the environment passed to execve.
+ * @data: Pointer to the shell runtime/state (t_data) containing information such as
+ *        redirections, pipes, file descriptors, builtin handlers, and storage for
+ *        the last exit status and other global shell state.
+ *
+ * Description:
+ *   Execute the command specified by cmd_args using the provided environment and
+ *   shell state.
+ *
+ * Error handling and assumptions:
+ *   - Errors (exec failures, permission errors, command not found, etc.) are
+ *     handled by ft_handle_exec_error and the exit code is stored in data->status.
+ *   - Caller must ensure cmd_args is a valid NULL-terminated array and envp_list
+ *     and data are non-NULL as required by the implementation.
+ */
 void	execute(char **cmd_args, t_list *envp_list, t_data *data)
 {
 	char	*cmd_path;
@@ -140,7 +155,9 @@ void	execute(char **cmd_args, t_list *envp_list, t_data *data)
 	}
 	envp_array = NULL;
 	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list, data);
-	if (stat(cmd_path, &st) == 0 && S_ISDIR(st.st_mode))
+	if (!cmd_path)
+		ft_handle_exec_error(data, cmd_path, envp_array);
+	else if (stat(cmd_path, &st) == 0 && S_ISDIR(st.st_mode))
     {
         errno = EISDIR;
         ft_handle_exec_error(data, cmd_path, envp_array);
