@@ -72,7 +72,7 @@ void	ft_update_pwd(t_list *envp_list, t_data *data)
 			value = getenv("PWD");
 			((t_env *)(current->content))->value = ft_strdup(value);
 			if (!((t_env *)(current->content))->value)
-				error_exit(EXIT_FAILURE, "malloc error", data);
+				error_exit("malloc error", data);
 		}
 		current = current->next;
 	}
