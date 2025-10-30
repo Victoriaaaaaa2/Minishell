@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   export.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 14:06:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 15:16:32 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,10 +39,10 @@ int	update_env(t_list *envp_list, char *key, char *value)
 	current = envp_list;
 	while (current)
 	{
-		if (!ft_strncmp(key, ((t_env *)(current->content))->key, ft_strlen(key) + 1))
+		if (!ft_strncmp(key, ((t_env *)(current->cont))->key, ft_strlen(key) + 1))
 		{
-			free(((t_env *)(current->content))->value);
-			((t_env *)(current->content))->value = value;
+			free(((t_env *)(current->cont))->value);
+			((t_env *)(current->cont))->value = value;
 			return (1);
 		}
 		current = current->next;

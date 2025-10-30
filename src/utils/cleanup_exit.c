@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup_exit.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/26 18:48:01 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,33 +21,33 @@ void	ft_lstclear_part(t_list **part_begin)
 	while (*part_begin)
 	{
 		next = (*part_begin)->next;
-		if (((t_part *)((*part_begin)->content))->str)
-			free(((t_part *)((*part_begin)->content))->str);
-		free((*part_begin)->content);
+		if (((t_part *)((*part_begin)->cont))->str)
+			free(((t_part *)((*part_begin)->cont))->str);
+		free((*part_begin)->cont);
 		free(*part_begin);
 		*part_begin = next;
 	}
 	*part_begin = NULL;
 }
 
-void	ft_free_token(void *content)
+void	ft_free_token(void *cont)
 {
-	if (!content)
+	if (!cont)
 		return ;
-	if (((t_token *)(content))->name)
-		free(((t_token *)(content))->name);
-	free(content);
+	if (((t_token *)(cont))->name)
+		free(((t_token *)(cont))->name);
+	free(cont);
 }
 
-void	ft_free_env(void *content)
+void	ft_free_env(void *cont)
 {
-	if (!content)
+	if (!cont)
 		return ;
-	if (((t_env *)content)->key)
-		free(((t_env *)content)->key);
-	if (((t_env *)content)->value)
-		free(((t_env *)content)->value);
-	free(content);
+	if (((t_env *)cont)->key)
+		free(((t_env *)cont)->key);
+	if (((t_env *)cont)->value)
+		free(((t_env *)cont)->value);
+	free(cont);
 }
 
 void	free_split(char **cmd_args)
@@ -78,19 +78,19 @@ void	free_cmd(t_cmd *cmd)
 	while (cmd->redirs_in)
 	{
 		next = ((cmd->redirs_in))->next;
-		if (((t_redir *)(cmd->redirs_in->content))->heredoc_fd != -1)
-			close(((t_redir *)(cmd->redirs_in->content))->heredoc_fd);
-		if (((t_redir *)(cmd->redirs_in->content))->target)
-			free(((t_redir *)(cmd->redirs_in->content))->target);
-		free(((t_redir *)(cmd->redirs_in->content)));
+		if (((t_redir *)(cmd->redirs_in->cont))->hdoc_fd != -1)
+			close(((t_redir *)(cmd->redirs_in->cont))->hdoc_fd);
+		if (((t_redir *)(cmd->redirs_in->cont))->target)
+			free(((t_redir *)(cmd->redirs_in->cont))->target);
+		free(((t_redir *)(cmd->redirs_in->cont)));
 		free(cmd->redirs_in);
 		cmd->redirs_in = next;
 	}
 	while (cmd->redirs_out)
 	{
 		next = cmd->redirs_out->next;
-		free(((t_redir *)(cmd->redirs_out->content))->target);
-		free(((t_redir *)(cmd->redirs_out->content)));
+		free(((t_redir *)(cmd->redirs_out->cont))->target);
+		free(((t_redir *)(cmd->redirs_out->cont)));
 		free(cmd->redirs_out);
 		cmd->redirs_out = next;
 	}
@@ -167,18 +167,18 @@ void	ft_close_all_pipes_fds(t_data *data, t_ast *cmd)
 	while (pfd_cur)
 	{
 		// fprintf(stderr, "pfd[0]: %d, ",
-		// ((t_pfd *)(pfd_cur->content))->pfd[0]);
+		// ((t_pfd *)(pfd_cur->cont))->pfd[0]);
 		// fprintf(stderr, "pfd[1]: %d\n",
-		// ((t_pfd *)(pfd_cur->content))->pfd[1]);
+		// ((t_pfd *)(pfd_cur->cont))->pfd[1]);
 		// fflush(stderr);
-		if (!cmd || (cmd->u_ast.cmd.infile != ((t_pfd *)(pfd_cur->content))->pfd[0]))
+		if (!cmd || (cmd->u_ast.cmd.infile != ((t_pfd *)(pfd_cur->cont))->pfd[0]))
 		{
-			if (close(((t_pfd *)(pfd_cur->content))->pfd[0]) == -1)
+			if (close(((t_pfd *)(pfd_cur->cont))->pfd[0]) == -1)
 				error_exit(EXIT_FAILURE, "ft_close_all_pipes_fds: pfd[0] close fail", data);
 		}
-		if (!cmd || cmd->u_ast.cmd.outfile != ((t_pfd *)(pfd_cur->content))->pfd[1])
+		if (!cmd || cmd->u_ast.cmd.outfile != ((t_pfd *)(pfd_cur->cont))->pfd[1])
 		{
-			if (close(((t_pfd *)(pfd_cur->content))->pfd[1]) == -1)
+			if (close(((t_pfd *)(pfd_cur->cont))->pfd[1]) == -1)
 				error_exit(EXIT_FAILURE, "ft_close_all_pipes_fds: pfd[1] close fail", data);
 		}
 		pfd_cur = pfd_cur->next;

@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   exec_heredoc.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/26 18:43:54 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/30 17:48:54 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	ft_write_tmp_hdoc(char *delim, t_data *data)
+int	ft_write_hdoc(char *delim, t_data *data)
 {
 	char	*line;
 	int		pipefd[2];
@@ -40,7 +40,7 @@ int	ft_write_tmp_hdoc(char *delim, t_data *data)
 	}
 }
 
-// int	ft_write_tmp_hdoc(char *delim, t_data *data, t_ast *cmd_to_free)
+// int	ft_write_hdoc(char *delim, t_data *data, t_ast *cmd_to_free)
 // {
 // 	char	*line;
 // 	int		temp_fd;
@@ -50,7 +50,7 @@ int	ft_write_tmp_hdoc(char *delim, t_data *data)
 // 	// ft_setsig_parent();
 // 	// pid = fork();
 // 	// if (pid == -1)
-// 	// 	error_exit(EXIT_FAILURE, "ft_write_tmp_hdoc: fork failed", data);
+// 	// 	error_exit(EXIT_FAILURE, "ft_write_hdoc: fork failed", data);
 // 	// if (pid == 0)
 // 	// {
 // 		// ft_setsig_main_process();

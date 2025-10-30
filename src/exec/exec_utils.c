@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/10/28 12:24:27 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,9 @@ char	**ft_get_env_paths(char *cmd, t_list *envp_list, t_data *data)
 	current = envp_list;
 	while (current)
 	{
-		if (!ft_strncmp("PATH", ((t_env *)(current->content))->key, 5))
+		if (!ft_strncmp("PATH", ((t_env *)(current->cont))->key, 5))
 		{
-			path_env = ((t_env *)(current->content))->value;
+			path_env = ((t_env *)(current->cont))->value;
 			break ;
 		}
 		current = current->next;

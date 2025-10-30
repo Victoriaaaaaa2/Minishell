@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ast_builder_Ben.c                                  :+:      :+:    :+:   */
+/*   ast_builder_wrong.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 11:01:18 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/25 19:39:13 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ t_ast *ft_parse_and_or(t_data *data, t_list *t_begin, size_t len)
 		data->ast = malloc(sizeof(t_ast)); //init function to free if not NULL ?
 		if (!data->ast)
 			error_exit("ft_parse_and_or: root_ast malloc fail", data);
-		if (((t_token *)(root_token->content))->type == AND)
+		if (((t_token *)(root_token->cont))->type == AND)
 			data->ast->type = NODE_AND;
 		else
 			data->ast->type = NODE_OR;
@@ -81,7 +81,7 @@ t_ast	*ft_parse_cmd(t_data *data, t_list *t_begin, size_t len)
 {
 	t_ast	*cmd;
 
-	if (((t_token *)(t_begin->content))->type == PAREN_OPEN)
+	if (((t_token *)(t_begin->cont))->type == PAREN_OPEN)
 	{
 		cmd = ft_parse_and_or(data, t_begin->next, len - 2);
 		return (cmd);
@@ -101,9 +101,9 @@ t_list	*ft_ignore_parenthesis(t_list *cur, size_t *idx)
 	{
 		cur = cur->next;
 		(*idx)++;
-		if (((t_token *)(cur->content))->type == PAREN_OPEN)
+		if (((t_token *)(cur->cont))->type == PAREN_OPEN)
 			paren_open++;
-		if (((t_token *)(cur->content))->type == PAREN_CLOSE)
+		if (((t_token *)(cur->cont))->type == PAREN_CLOSE)
 			paren_open--;
 	}
 	return (cur);
@@ -124,16 +124,16 @@ t_list  *ft_search_and_or_root(t_list* t_begin, size_t len, size_t *root_idx)
 	idx = 0;
 	cur = t_begin;
 	root = NULL;
-		while (cur && idx < len && ((t_token *)(cur->content))->type != AND
-			&& ((t_token *)(cur->content))->type != OR)
+		while (cur && idx < len && ((t_token *)(cur->cont))->type != AND
+			&& ((t_token *)(cur->cont))->type != OR)
 		{
 			// printf("current token: %s\n", cur->name);
-			if (((t_token *)(cur->content))->type == PAREN_OPEN)
+			if (((t_token *)(cur->cont))->type == PAREN_OPEN)
 				cur = ft_ignore_parenthesis(cur, &idx);
 			cur = cur->next;
 			idx++;
-			if (cur && idx < len && (((t_token *)(cur->content))->type == AND
-				|| ((t_token *)(cur->content))->type == OR))
+			if (cur && idx < len && (((t_token *)(cur->cont))->type == AND
+				|| ((t_token *)(cur->cont))->type == OR))
 			{
 				root = cur;
 				*root_idx = idx;
@@ -159,14 +159,14 @@ t_list	*ft_search_pipe(t_list *t_begin, size_t len,size_t *root_idx)
 	idx = 0;
 	cur = t_begin;
 	root = NULL;
-		while (cur && idx < len && ((t_token *)(cur->content))->type != PIPE)
+		while (cur && idx < len && ((t_token *)(cur->cont))->type != PIPE)
 		{
 			// printf("current token: %s\n", cur->name);
-			if (((t_token *)(cur->content))->type == PAREN_OPEN)
+			if (((t_token *)(cur->cont))->type == PAREN_OPEN)
 				cur = ft_ignore_parenthesis(cur, &idx);
 			cur = cur->next;
 			idx++;
-			if (cur && idx < len && ((t_token *)(cur->content))->type == PIPE)
+			if (cur && idx < len && ((t_token *)(cur->cont))->type == PIPE)
 			{
 				root = cur;
 				*root_idx = idx;

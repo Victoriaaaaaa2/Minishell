@@ -6,7 +6,7 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 15:46:52 by michel_32         #+#    #+#             */
-/*   Updated: 2025/10/30 16:01:01 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@ t_list	*ft_ignore_parenthesis(t_list *cur, size_t *idx)
 	{
 		cur = cur->next;
 		(*idx)++;
-		if (((t_token *)(cur->content))->type == PAREN_OPEN)
+		if (((t_token *)(cur->cont))->type == PAREN_OPEN)
 			paren_open++;
-		if (((t_token *)(cur->content))->type == PAREN_CLOSE)
+		if (((t_token *)(cur->cont))->type == PAREN_CLOSE)
 			paren_open--;
 	}
 	return (cur);
@@ -46,15 +46,15 @@ t_list	*ft_search_and_or_root(t_list *t_begin, size_t len, size_t *root_idx)
 	idx = 0;
 	cur = t_begin;
 	root = NULL;
-	while (cur && idx < len && ((t_token *)(cur->content))->type != AND
-		&& ((t_token *)(cur->content))->type != OR)
+	while (cur && idx < len && ((t_token *)(cur->cont))->type != AND
+		&& ((t_token *)(cur->cont))->type != OR)
 	{
-		if (((t_token *)(cur->content))->type == PAREN_OPEN)
+		if (((t_token *)(cur->cont))->type == PAREN_OPEN)
 			cur = ft_ignore_parenthesis(cur, &idx);
 		cur = cur->next;
 		idx++;
-		if (cur && idx < len && (((t_token *)(cur->content))->type == AND
-			|| ((t_token *)(cur->content))->type == OR))
+		if (cur && idx < len && (((t_token *)(cur->cont))->type == AND
+			|| ((t_token *)(cur->cont))->type == OR))
 		{
 			root = cur;
 			*root_idx = idx++;
@@ -78,13 +78,13 @@ t_list	*ft_search_pipe(t_list *t_begin, size_t len, size_t *root_idx)
 	idx = 0;
 	cur = t_begin;
 	root = NULL;
-	while (cur && idx < len && ((t_token *)(cur->content))->type != PIPE)
+	while (cur && idx < len && ((t_token *)(cur->cont))->type != PIPE)
 	{
-		if (((t_token *)(cur->content))->type == PAREN_OPEN)
+		if (((t_token *)(cur->cont))->type == PAREN_OPEN)
 			cur = ft_ignore_parenthesis(cur, &idx);
 		cur = cur->next;
 		idx++;
-		if (cur && idx < len && ((t_token *)(cur->content))->type == PIPE)
+		if (cur && idx < len && ((t_token *)(cur->cont))->type == PIPE)
 		{
 			root = cur;
 			*root_idx = idx;

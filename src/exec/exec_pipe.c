@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_pipe.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/29 21:10:28 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,8 +80,8 @@ void	ft_dup(t_ast *cmd, t_data *data)
 // {
 // 	while (pfd)
 // 	{
-// 		printf("pfd[0]: %d, ", ((t_pfd *)(pfd->content))->pfd[0]);
-// 		printf("pfd[1]: %d\n", ((t_pfd *)(pfd->content))->pfd[1]);
+// 		printf("pfd[0]: %d, ", ((t_pfd *)(pfd->cont))->pfd[0]);
+// 		printf("pfd[1]: %d\n", ((t_pfd *)(pfd->cont))->pfd[1]);
 // 		pfd = pfd->next;
 // 	}
 // }

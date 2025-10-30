@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/15 11:31:31 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,12 +66,12 @@ void	ft_update_pwd(t_list *envp_list, t_data *data)
 	current = envp_list;
 	while (current)
 	{
-		if (!ft_strncmp(((t_env *)(current->content))->key, "PWD", 4))
+		if (!ft_strncmp(((t_env *)(current->cont))->key, "PWD", 4))
 		{
-			free(((t_env *)(current->content))->value);
+			free(((t_env *)(current->cont))->value);
 			value = getenv("PWD");
-			((t_env *)(current->content))->value = ft_strdup(value);
-			if (!((t_env *)(current->content))->value)
+			((t_env *)(current->cont))->value = ft_strdup(value);
+			if (!((t_env *)(current->cont))->value)
 				error_exit(EXIT_FAILURE, "malloc error", data);
 		}
 		current = current->next;

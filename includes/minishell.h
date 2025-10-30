@@ -6,7 +6,7 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 16:42:26 by michel_32         #+#    #+#             */
-/*   Updated: 2025/10/30 16:42:30 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 17:48:54 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,7 @@ typedef struct s_redir
 	char						*target;
 	t_redir_type				redir_type;
 	// int						near_newline;
-	int heredoc_fd; // generalize to fd ?
+	int hdoc_fd; // generalize to fd ?
 	// to save the file descriptor for the infiles and outfiles too
 	int							to_expand;
 }								t_redir;
@@ -209,7 +209,7 @@ int								count_argc(t_data *data);
 int								ft_check_parenthesis(t_list *token);
 int								ft_check_syntax(t_data *data, t_list *token);
 void							ft_print_syntax_error(char *token_name);
-void							ft_save_heredoc(t_data *data, char *str,
+void							ft_save_hdoc_syntax_check(t_data *data, char *str,
 									t_list **heredocs);
 void							ft_get_heredoc(char *delim);
 void							ft_handle_syntax_error(t_data *data,
@@ -229,7 +229,7 @@ t_ast							*ft_parse_cmd(t_data *data, t_list *cmd_begin,
 									size_t len);
 
 /* ---------- Exec_heredoc ---------- */
-int								ft_write_tmp_hdoc(char *delim, t_data *data);
+int								ft_write_hdoc(char *delim, t_data *data);
 
 /* ---------- Exec_pipe ---------- */
 int								ft_exec_pipe(t_ast *ast, t_data *data,
@@ -259,8 +259,8 @@ int								ft_recursive_exec(t_ast *ast, t_data *data,
 
 /* ---------- Cleanup_exit ---------- */
 void							ft_lstclear_part(t_list **part_begin);
-void							ft_free_token(void *content);
-void							ft_free_env(void *content);
+void							ft_free_token(void *cont);
+void							ft_free_env(void *cont);
 void							error_exit(int exit_code, char *msg,
 									t_data *data);
 void							ft_clean_up(t_data *data);

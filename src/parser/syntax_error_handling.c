@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   syntax_error_handling.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 14:45:38 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/18 18:41:14 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,16 +20,16 @@ void	ft_print_syntax_error(char *token_name)
 	ft_putendl_fd("'", 2);
 }
 
-void	ft_save_heredoc(t_data *data, char *str, t_list **heredocs)
+void	ft_save_hdoc_syntax_check(t_data *data, char *str, t_list **heredocs)
 {
 	t_list	*new;
 
 	new = malloc(sizeof(t_list));
 	if (!new)
-		error_exit(EXIT_FAILURE, "ft_save_heredoc: malloc error", data);
-	new->content = ft_strdup(str);
-	if (!new->content)
-		error_exit(EXIT_FAILURE, "ft_save_heredoc: malloc error", data);
+		error_exit(EXIT_FAILURE, "ft_save_hdoc_syntax_check: malloc error", data);
+	new->cont = ft_strdup(str);
+	if (!new->cont)
+		error_exit(EXIT_FAILURE, "ft_save_hdoc_syntax_check: malloc error", data);
 	new->next = NULL;
 	ft_lstadd_back(heredocs, new);
 }
@@ -63,13 +63,13 @@ void	ft_handle_syntax_error(t_data *data, t_list *heredocs, t_list *err_token)
 
 	cur = heredocs;
 	(void)data;
-	if (err_token->next && ((t_token *)(err_token->next->content))->type == PAREN_OPEN)
-		ft_print_syntax_error(((t_token *)(err_token->next->content))->name);
+	if (err_token->next && ((t_token *)(err_token->next->cont))->type == PAREN_OPEN)
+		ft_print_syntax_error(((t_token *)(err_token->next->cont))->name);
 	else if (err_token->next)
-		ft_print_syntax_error(((t_token *)(err_token->content))->name);
+		ft_print_syntax_error(((t_token *)(err_token->cont))->name);
 	while (cur)
 	{
-		ft_get_heredoc((char *)(cur->content));
+		ft_get_heredoc((char *)(cur->cont));
 		cur = cur->next;
 	}
 	if (err_token->next == NULL)

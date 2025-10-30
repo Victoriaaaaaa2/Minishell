@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/30 15:44:29 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,7 @@
 // 	cur = data->part_begin;
 // 	while (cur)
 // 	{
-// 		if (((t_part *)(cur->content))->status != 1)
+// 		if (((t_part *)(cur->cont))->status != 1)
 // 			ft_expansion(cur, data);
 // 		cur = cur->next;
 // 	}
@@ -127,7 +127,7 @@
 // 	current = data->part_begin;
 // 	while (current)
 // 	{
-// 		tmp = ft_strjoin(string, ((t_part *)(current->content))->str);
+// 		tmp = ft_strjoin(string, ((t_part *)(current->cont))->str);
 // 		if (!tmp)
 // 		{
 // 			free(string);
@@ -227,8 +227,8 @@ char	*get_dollar(char *to_expand, int *i, t_data *data)
 	cur = data->envp_list;
 	while (cur)
 	{
-		if (!ft_strcmp(res, ((t_env *)cur->content)->key))	
-			return (free(res), ft_strdup(((t_env *)cur->content)->value));
+		if (!ft_strcmp(res, ((t_env *)cur->cont)->key))	
+			return (free(res), ft_strdup(((t_env *)cur->cont)->value));
 		cur = cur->next;
 	}
 	// return ((char *)1);
@@ -395,22 +395,22 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 	cur = ast->u_ast.cmd.redirs_in;
 	while (cur)
 	{
-		if (((t_redir *)cur->content)->redir_type != R_HEREDOC)
+		if (((t_redir *)cur->cont)->redir_type != R_HEREDOC)
 		{
-			expanded = expand(((t_redir *)cur->content)->target, data);
-			free(((t_redir *)cur->content)->target);
-			((t_redir *)cur->content)->target = NULL;
-			((t_redir *)cur->content)->target = expanded;
+			expanded = expand(((t_redir *)cur->cont)->target, data);
+			free(((t_redir *)cur->cont)->target);
+			((t_redir *)cur->cont)->target = NULL;
+			((t_redir *)cur->cont)->target = expanded;
 		}
 		cur = cur->next;
 	}
 	cur = ast->u_ast.cmd.redirs_out;
 	while (cur)
 	{
-		expanded = expand(((t_redir *)cur->content)->target, data);
-		free(((t_redir *)cur->content)->target);
-		((t_redir *)cur->content)->target = NULL;
-		((t_redir *)cur->content)->target = expanded;
+		expanded = expand(((t_redir *)cur->cont)->target, data);
+		free(((t_redir *)cur->cont)->target);
+		((t_redir *)cur->cont)->target = NULL;
+		((t_redir *)cur->cont)->target = expanded;
 		cur = cur->next;
 	}
 }
