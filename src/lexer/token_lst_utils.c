@@ -41,11 +41,11 @@ static int	ft_word_len(t_data *d)
 	return (len);
 }
 
-t_token	*ft_new_token(t_data *data)
+t_tkn	*ft_new_token(t_data *data)
 {
-	t_token	*p;
+	t_tkn	*p;
 
-	p = (t_token *)malloc(sizeof(t_token));
+	p = (t_tkn *)malloc(sizeof(t_tkn));
 	if (!p)
 		error_exit(EXIT_FAILURE, "ft_new_token: malloc error", data);
 	p->name = ft_substr(data->line, data->cur, 2);
@@ -62,11 +62,11 @@ t_token	*ft_new_token(t_data *data)
 	return (p);
 }
 
-t_token	*ft_new_metachar_token(t_data *data)
+t_tkn	*ft_new_metachar_token(t_data *data)
 {
-	t_token	*token;
+	t_tkn	*token;
 
-	token = (t_token *)malloc(sizeof(t_token));
+	token = (t_tkn *)malloc(sizeof(t_tkn));
 	if (!token)
 		error_exit(EXIT_FAILURE, "ft_new_metachar_token: token malloc error",
 			data);
@@ -87,12 +87,12 @@ t_token	*ft_new_metachar_token(t_data *data)
 	return (token);
 }
 
-t_token	*ft_new_word_token(t_data *data)
+t_tkn	*ft_new_word_token(t_data *data)
 {
-	t_token	*token;
+	t_tkn	*token;
 	int		word_len;
 
-	token = (t_token *)malloc(sizeof(t_token));
+	token = (t_tkn *)malloc(sizeof(t_tkn));
 	if (!token)
 		error_exit(EXIT_FAILURE, "ft_new_word_token: token malloc error", data);
 	word_len = ft_word_len(data);

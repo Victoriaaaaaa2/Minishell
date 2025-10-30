@@ -6,7 +6,7 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 17:57:08 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,8 @@ void	ft_free_token(void *cont)
 {
 	if (!cont)
 		return ;
-	if (((t_token *)(cont))->name)
-		free(((t_token *)(cont))->name);
+	if (((t_tkn *)(cont))->name)
+		free(((t_tkn *)(cont))->name);
 	free(cont);
 }
 

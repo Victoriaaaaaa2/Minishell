@@ -6,7 +6,7 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 14:45:38 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 17:57:08 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,10 +63,10 @@ void	ft_handle_syntax_error(t_data *data, t_list *heredocs, t_list *err_token)
 
 	cur = heredocs;
 	(void)data;
-	if (err_token->next && ((t_token *)(err_token->next->cont))->type == PAREN_OPEN)
-		ft_print_syntax_error(((t_token *)(err_token->next->cont))->name);
+	if (err_token->next && ((t_tkn *)(err_token->next->cont))->type == PAREN_OPEN)
+		ft_print_syntax_error(((t_tkn *)(err_token->next->cont))->name);
 	else if (err_token->next)
-		ft_print_syntax_error(((t_token *)(err_token->cont))->name);
+		ft_print_syntax_error(((t_tkn *)(err_token->cont))->name);
 	while (cur)
 	{
 		ft_get_heredoc((char *)(cur->cont));

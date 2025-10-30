@@ -6,7 +6,7 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 11:01:18 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 17:57:08 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@
  * Parameters:
  *  - data: parser/context object containing parser state, error reporting
  * and allocation utilities.
- *  - t_begin: pointer to the first t_list t_token node to parse.
+ *  - t_begin: pointer to the first t_list t_tkn node to parse.
  *  - len: number of tokens to consider from t_begin.
  *
  * Behavior:
@@ -57,7 +57,7 @@ t_ast	*ft_parse_and_or(t_data *data, t_list *t_begin, size_t len)
 		if (!root_ast)
 			error_exit(EXIT_FAILURE, "ft_parse_and_or: root_ast malloc fail",
 				data);
-		if (((t_token *)(root_token->cont))->type == AND)
+		if (((t_tkn *)(root_token->cont))->type == AND)
 			root_ast->type = NODE_AND;
 		else
 			root_ast->type = NODE_OR;
@@ -104,7 +104,7 @@ t_ast	*ft_parse_cmd(t_data *data, t_list *t_begin, size_t len)
 {
 	t_ast	*cmd;
 
-	if (((t_token *)(t_begin->cont))->type == PAREN_OPEN)
+	if (((t_tkn *)(t_begin->cont))->type == PAREN_OPEN)
 	{
 		cmd = ft_parse_and_or(data, t_begin->next, len - 2);
 		return (cmd);

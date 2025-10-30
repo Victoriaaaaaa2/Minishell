@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:32 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/29 11:03:13 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/30 17:57:08 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static void	jump_spaces(t_data *data)
 
 static int	create_word(t_data *data)
 {
-	t_token	*new;
+	t_tkn	*new;
 
 	new = ft_new_word_token(data);
 	if (!new)
@@ -36,7 +36,7 @@ static int	create_word(t_data *data)
 
 static void	create_token_operator(t_data *data)
 {
-	t_token	*new;
+	t_tkn	*new;
 
 	if ((data->line[data->cur] == '&' && data->line[data->cur + 1] == '&')
 		|| (data->line[data->cur] == '|' && data->line[data->cur + 1] == '|')

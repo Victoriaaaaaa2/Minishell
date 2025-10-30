@@ -6,7 +6,7 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 16:42:26 by michel_32         #+#    #+#             */
-/*   Updated: 2025/10/30 17:48:54 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 17:57:08 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ typedef struct s_token
 	t_token_type				type;
 	// t_list					*part_begin;
 	// struct s_token			*next;
-}								t_token;
+}								t_tkn;
 
 typedef enum e_redir_type
 {
@@ -168,10 +168,10 @@ int								is_valid_identifier(char *s);
 int								ft_strcmp(const char *s1, const char *s2);
 
 /* ---------- Lexer_lst_utils ---------- */
-// void						ft_lstadd_back_token(t_token **lst, t_token *new);
-t_token							*ft_new_token(t_data *data);
-t_token							*ft_new_metachar_token(t_data *data);
-t_token							*ft_new_word_token(t_data *data);
+// void						ft_lstadd_back_token(t_tkn **lst, t_tkn *new);
+t_tkn							*ft_new_token(t_data *data);
+t_tkn							*ft_new_metachar_token(t_data *data);
+t_tkn							*ft_new_word_token(t_data *data);
 
 /* ---------- Init ---------- */
 void							init_data(t_data *data);

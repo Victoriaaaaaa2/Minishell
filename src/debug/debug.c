@@ -6,7 +6,7 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 17:57:08 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,8 +54,8 @@ void	ft_print_token_list(t_list *token_list)
 		{
 			printf("\n");
 			printf("token list node num %d:\n", i);
-			printf("token type: %s\n", token_type_to_str(((t_token *)(token_list->cont))->type));
-			printf("token name: %s\n", ((t_token *)(token_list->cont))->name);
+			printf("token type: %s\n", token_type_to_str(((t_tkn *)(token_list->cont))->type));
+			printf("token name: %s\n", ((t_tkn *)(token_list->cont))->name);
 			// printf("parts:\n");
 			// ft_print_part_list(token_list->part_begin);
 			token_list = token_list->next;

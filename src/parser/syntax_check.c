@@ -6,7 +6,7 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 16:47:22 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 17:57:08 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@ int	ft_check_parenthesis(t_list *token)
 	close = 0;
 	while (token)
 	{
-		if (((t_token *)(token->cont))->type == PAREN_OPEN)
+		if (((t_tkn *)(token->cont))->type == PAREN_OPEN)
 			open++;
-		if (((t_token *)(token->cont))->type == PAREN_CLOSE)
+		if (((t_tkn *)(token->cont))->type == PAREN_CLOSE)
 		{
 			close++;
 			if (open - close < 0)
@@ -65,19 +65,19 @@ int	ft_check_syntax(t_data *data, t_list *token)
 		{
 			if (token->next == NULL)
 				return(ft_handle_syntax_error(data, heredocs, token), -1);
-			if (((t_token *)(token->cont))->type == HEREDOC
-				&& ((t_token *)(token->next->cont))->type == WORD)
+			if (((t_tkn *)(token->cont))->type == HEREDOC
+				&& ((t_tkn *)(token->next->cont))->type == WORD)
 			{
 				token = token->next;
-				ft_save_hdoc_syntax_check(data, ((t_token *)(token->cont))->name, &heredocs);
+				ft_save_hdoc_syntax_check(data, ((t_tkn *)(token->cont))->name, &heredocs);
 				continue ;
 			}
 			token = token->next;
-			if (((t_token *)(token->cont))->type != WORD)
+			if (((t_tkn *)(token->cont))->type != WORD)
 				return(ft_handle_syntax_error(data, heredocs, token), -1);
 		}
-		if (((t_token *)(token->cont))->type == WORD && token->next
-			&& ((t_token *)(token->next->cont))->type == PAREN_OPEN)
+		if (((t_tkn *)(token->cont))->type == WORD && token->next
+			&& ((t_tkn *)(token->next->cont))->type == PAREN_OPEN)
 			return(ft_handle_syntax_error(data, heredocs, token->next), -1);
 		token = token->next;
 		first = 0;
