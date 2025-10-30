@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/30 12:57:46 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 15:44:29 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -233,7 +233,7 @@ char	*get_dollar(char *to_expand, int *i, t_data *data)
 	}
 	// return ((char *)1);
 	if (to_expand[*i] == '\0' && start == 1)
-		return ((char *)1);
+		return (NULL);
 	else
 		return (ft_strdup(""));
 }
@@ -282,8 +282,8 @@ char	*get_basic(char *to_expand, int *i, t_data *data)
 			if (start < *i) //saving chars before the '$'
 				res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start), data);
 			dollar = get_dollar(to_expand, i, data);
-			// if (dollar == 1 || dollar == NULL)
-			// 		return (dollar);
+			if (!dollar)
+				return (dollar);
 			// if (dollar == (char *)1)
 			// 	return ((char *)1);	// env variable not found && it was the only thing in to_expand (e.g. `$inexistant')
 			// else if (dollar == NULL)
@@ -343,23 +343,44 @@ char	*expand(char	*to_expand, t_data *data)
 // 		return (str);
 // }
 
+// int	ft_expansion(t_cmd *cmd, t_data *data)
+// {
+// 	char	*expanded;
+// 	int	j;
+// 	int	i;
+
+// 	i = 0;
+// 	j = 0;
+// 	while (cmd->argv[i])
+// 	{
+// 		expanded = expand(cmd->argv[i], data);
+// 		free(cmd->argv[i]);
+// 		cmd->argv[i] = NULL;
+// 		if (expanded == NULL)
+// 			return (0); // error
+// 		else if (expanded != (char *)1)	// if expanded == 1 -> invalid argv[i] (e.g `$inexistant')
+// 			cmd->argv[j++] = expanded;
+// 		++i;
+// 	}
+// 	return (1);
+// }
+
+
 void	ft_expand_argv(t_cmd *cmd, t_data *data)
 {
 	char	*expanded;
-	// int		j;
+	int		j;
 	int		i;
 
 	i = 0;
-	// j = 0;
+	j = 0;
 	while (cmd->argv[i])
 	{
 		expanded = expand(cmd->argv[i], data);
 		free(cmd->argv[i]);
 		cmd->argv[i] = NULL;
-		// if (expanded == NULL)
-		// 	return (0); // error
-		// else if (expanded != (char *)1)	// if expanded == 1 -> invalid argv[i] (e.g `$inexistant')
-		cmd->argv[i] = expanded;
+		if (expanded)
+			cmd->argv[j++] = expanded;
 		i++;
 	}
 	// return (1);
