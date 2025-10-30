@@ -6,7 +6,7 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 11:01:18 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/30 14:26:04 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 15:29:36 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,8 +105,10 @@ t_list	*ft_ignore_parenthesis(t_list *cur, size_t *idx)
 }
 
 /*
- * searching for the AND / OR root if applicable, that is the AND / OR
- * at the most far right position that is not between parenthesis
+ * Searches for the AND / OR (sub)tree root, that is the AND / OR
+ * at the most far right position in the search range and 
+ * that is not between parenthesis. 
+ * 
  * The search is made from t_begin with at most len tokens. The root index
  * is saved in *root_idx.
  */
@@ -130,9 +132,8 @@ t_list	*ft_search_and_or_root(t_list *t_begin, size_t len, size_t *root_idx)
 				|| ((t_token *)(cur->content))->type == OR))
 		{
 			root = cur;
-			*root_idx = idx;
+			*root_idx = idx++;
 			cur = cur->next;
-			idx++;
 		}
 	}
 	if (!root)
@@ -154,7 +155,6 @@ t_list	*ft_search_pipe(t_list *t_begin, size_t len, size_t *root_idx)
 	root = NULL;
 	while (cur && idx < len && ((t_token *)(cur->content))->type != PIPE)
 	{
-		// printf("current token: %s\n", cur->name);
 		if (((t_token *)(cur->content))->type == PAREN_OPEN)
 			cur = ft_ignore_parenthesis(cur, &idx);
 		cur = cur->next;
@@ -165,7 +165,6 @@ t_list	*ft_search_pipe(t_list *t_begin, size_t len, size_t *root_idx)
 			*root_idx = idx;
 			cur = cur->next;
 			idx++;
-			// printf("root token is: %s\n", root->name);
 		}
 	}
 	if (!root)
