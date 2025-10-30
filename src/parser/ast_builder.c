@@ -6,12 +6,41 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 11:01:18 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/30 15:29:36 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 15:47:39 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
+/**
+ * ft_parse_and_or - Parse a sequence of pipelines joined by AND/OR operators
+ * into an AST
+ *
+ * Parses tokens in the sublist of length 'len' starting at 't_begin' and
+ * constructs an abstract syntax tree representing a left-associative chain
+ * of commands combined with the shell boolean operators '&&' and '||'.
+ *
+ * Parameters:
+ *  - data: parser/context object containing parser state, error reporting
+ * and allocation utilities.
+ *  - t_begin: pointer to the first t_list t_token node to parse.
+ *  - len: number of tokens to consider from t_begin.
+ *
+ * Behavior:
+ *  - Builds a binary AST where each root node represents an AND/OR operator and
+ *    each leaf node represents a pipeline or a command.
+ *  - Preserves operator semantics and left-to-right associativity
+ *    so that evaluation order matches typical shell semantics.
+ *  - Parenthesis are supported only for priorities and are not building a
+ *    subshell in this version.
+ *
+ * Return:
+ *  - Pointer to the root t_ast node on success (heap-allocated).
+ *  - NULL when catching a SIGINT in a heredoc inside a pipeline.
+ *  - no return on malloc error. In this case, error_exit()
+ * 	is called to cleanup and exit().
+ *
+ */
 t_ast	*ft_parse_and_or(t_data *data, t_list *t_begin, size_t len)
 {
 	size_t	root_idx;
@@ -20,7 +49,7 @@ t_ast	*ft_parse_and_or(t_data *data, t_list *t_begin, size_t len)
 
 	root_idx = 0;
 	root_token = ft_search_and_or_root(t_begin, len, &root_idx);
-	if (!root_token) // if no AND OR root
+	if (!root_token)
 		return (ft_parse_pipe(data, t_begin, len));
 	else
 	{
@@ -67,11 +96,10 @@ t_ast	*ft_parse_pipe(t_data *data, t_list *t_begin, size_t len)
 }
 
 /*
-
-	* creating a cmd node. When this function is called we expect that the only parenthesis
- * left are between a cmd,
-	since other parenthesis have been treated in parse_pipe
- */
+* Creates a cmd node. If an opening parenthesis is found, 
+* ft_parse_and_or is called again to parse the content between
+* the parenthesis. 
+*/
 t_ast	*ft_parse_cmd(t_data *data, t_list *t_begin, size_t len)
 {
 	t_ast	*cmd;
@@ -83,91 +111,6 @@ t_ast	*ft_parse_cmd(t_data *data, t_list *t_begin, size_t len)
 	}
 	data->token = t_begin;
 	cmd = ft_create_cmd_node_ast(data);
-	data->token = data->token_begin; // reset data->token
+	data->token = data->token_begin;
 	return (cmd);
-}
-
-t_list	*ft_ignore_parenthesis(t_list *cur, size_t *idx)
-{
-	size_t	paren_open;
-
-	paren_open = 1;
-	while (paren_open)
-	{
-		cur = cur->next;
-		(*idx)++;
-		if (((t_token *)(cur->content))->type == PAREN_OPEN)
-			paren_open++;
-		if (((t_token *)(cur->content))->type == PAREN_CLOSE)
-			paren_open--;
-	}
-	return (cur);
-}
-
-/*
- * Searches for the AND / OR (sub)tree root, that is the AND / OR
- * at the most far right position in the search range and 
- * that is not between parenthesis. 
- * 
- * The search is made from t_begin with at most len tokens. The root index
- * is saved in *root_idx.
- */
-t_list	*ft_search_and_or_root(t_list *t_begin, size_t len, size_t *root_idx)
-{
-	t_list	*cur;
-	t_list	*root;
-	size_t	idx;
-
-	idx = 0;
-	cur = t_begin;
-	root = NULL;
-	while (cur && idx < len && ((t_token *)(cur->content))->type != AND
-		&& ((t_token *)(cur->content))->type != OR)
-	{
-		if (((t_token *)(cur->content))->type == PAREN_OPEN)
-			cur = ft_ignore_parenthesis(cur, &idx);
-		cur = cur->next;
-		idx++;
-		if (cur && idx < len && (((t_token *)(cur->content))->type == AND
-				|| ((t_token *)(cur->content))->type == OR))
-		{
-			root = cur;
-			*root_idx = idx++;
-			cur = cur->next;
-		}
-	}
-	if (!root)
-		(*root_idx) = 0;
-	return (root);
-}
-
-/*
- * reinitialize root_idx to 0 if no pipe root token is found
- */
-t_list	*ft_search_pipe(t_list *t_begin, size_t len, size_t *root_idx)
-{
-	t_list	*cur;
-	t_list	*root;
-	size_t	idx;
-
-	idx = 0;
-	cur = t_begin;
-	root = NULL;
-	while (cur && idx < len && ((t_token *)(cur->content))->type != PIPE)
-	{
-		if (((t_token *)(cur->content))->type == PAREN_OPEN)
-			cur = ft_ignore_parenthesis(cur, &idx);
-		cur = cur->next;
-		idx++;
-		if (cur && idx < len && ((t_token *)(cur->content))->type == PIPE)
-		{
-			root = cur;
-			*root_idx = idx;
-			cur = cur->next;
-			idx++;
-		}
-	}
-	if (!root)
-		(*root_idx) = 0;
-	return (root);
 }

@@ -6,7 +6,7 @@
 #    By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: Invalid date        by                   #+#    #+#              #
-#    Updated: 2025/10/30 14:07:09 by michel_32        ###   ########.fr        #
+#    Updated: 2025/10/30 15:59:44 by michel_32        ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,6 +39,7 @@ SRC = src/main/main.c\
 	src/parser/syntax_check.c\
 	src/parser/syntax_error_handling.c\
 	src/parser/ast_builder.c\
+	src/parser/ast_builder_utils.c\
 	src/parser/parser.c\
 	src/parser/parser_utils.c\
 	src/parser/grammar.c\
