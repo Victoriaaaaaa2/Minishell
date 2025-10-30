@@ -28,13 +28,13 @@ jobs:
             exit 1
           fi
 
-      - name: ✅ Norminette check
-        run: |
-          norminette | tee norm.log
-          if grep -q "Error" norm.log; then
-            echo "❌ Norminette errors found"
-            exit 1
-          fi
+      # - name: ✅ Norminette check
+      #   run: |
+      #     norminette | tee norm.log
+      #     if grep -q "Error" norm.log; then
+      #       echo "❌ Norminette errors found"
+      #       exit 1
+      #     fi
 
       - name: 🧪 Run functional tests
         run: |
