@@ -17,7 +17,8 @@ jobs:
       - name: 🧰 Install dependencies
         run: |
           sudo apt update
-          sudo apt install -y build-essential valgrind libreadline-dev norminette
+          sudo apt install -y build-essential valgrind libreadline-dev python3-pip
+          pip3 install norminette
 
       - name: 🏗️ Build Minishell
         run: |
