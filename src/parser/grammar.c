@@ -6,7 +6,7 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 13:32:01 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 13:38:47 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ t_redir	*ft_save_redir(t_data *data)
 		r->redir_type = R_HEREDOC;
 		r->heredoc_fd = ft_write_tmp_hdoc(((t_token *)(data->token->next->content))->name,
 				data);
-		if (r->heredoc_fd == -1) // need to do it even if syntax errors after
+		if (r->heredoc_fd == -1)
 			return (free(r), NULL);
 	}
 	data->token = data->token->next;
@@ -49,7 +49,6 @@ static int	ft_get_cmd_data(t_ast *cmd, t_data *data)
 	t_redir	*r;
 	int		i;
 
-	t_list *redir; // change this c'est moche
 	i = 0;
 	ft_bzero(cmd->u_ast.cmd.argv, sizeof(char *) * cmd->u_ast.cmd.argc + 1);
 	while (data->token && !ft_is_token_control_operator(data->token))
