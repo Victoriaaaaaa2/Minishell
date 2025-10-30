@@ -6,7 +6,7 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 13:31:14 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 14:15:43 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,7 +98,7 @@ int	main(int argc, char **argv, char **envp)
 		if (parser(&data) == NULL)
 			continue;
 		// ft_print_token_list(data.token_begin);
-		// btree_apply_by_level(data.ast, print_item);
+		btree_apply_by_level(data.ast, print_item);
 		ft_setsig_parent();
 		data.status = ft_recursive_exec(data.ast, &data, data.envp_list, -1);
 		if (data.status == 128 + SIGQUIT)
