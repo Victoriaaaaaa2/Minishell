@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/30 11:29:09 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/30 12:08:57 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -346,11 +346,11 @@ char	*expand(char	*to_expand, t_data *data)
 void	ft_expand_argv(t_cmd *cmd, t_data *data)
 {
 	char	*expanded;
-	int		j;
+	// int		j;
 	int		i;
 
 	i = 0;
-	j = 0;
+	// j = 0;
 	while (cmd->argv[i])
 	{
 		expanded = expand(cmd->argv[i], data);
