@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/26 18:08:28 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/29 21:10:28 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,15 +76,15 @@ void	ft_dup(t_ast *cmd, t_data *data)
 	ft_close_all_pipes_fds(data, cmd);
 }
 
-void	ft_print_pfd(t_list *pfd)
-{
-	while (pfd)
-	{
-		printf("pfd[0]: %d, ", ((t_pfd *)(pfd->content))->pfd[0]);
-		printf("pfd[1]: %d\n", ((t_pfd *)(pfd->content))->pfd[1]);
-		pfd = pfd->next;
-	}
-}
+// void	ft_print_pfd(t_list *pfd)
+// {
+// 	while (pfd)
+// 	{
+// 		printf("pfd[0]: %d, ", ((t_pfd *)(pfd->content))->pfd[0]);
+// 		printf("pfd[1]: %d\n", ((t_pfd *)(pfd->content))->pfd[1]);
+// 		pfd = pfd->next;
+// 	}
+// }
 
 int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 		int previous_pfd_write)
@@ -110,6 +110,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	// 	ft_setsig_parent();
 	if (ast->u_ast.s_op.left->type == NODE_COMMAND)
 	{
+		ft_expand_ast(ast->u_ast.s_op.left, data);
 		left_pid = ft_fork_and_check(ast->u_ast.s_op.left, data);
 		if (left_pid == 0)
 		{
@@ -126,6 +127,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 				pipefd[1]);
 	if (ast->u_ast.s_op.right->type == NODE_COMMAND)
 	{
+		ft_expand_ast(ast->u_ast.s_op.right, data);
 		right_pid = ft_fork_and_check(ast->u_ast.s_op.right, data);
 		if (right_pid == 0)
 		{

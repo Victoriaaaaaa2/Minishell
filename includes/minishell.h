@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/26 18:31:53 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/30 10:34:55 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@
 # include <readline/readline.h>
 # include <signal.h>
 # include <stdio.h>
+# include <stdbool.h>
 # include <stdlib.h>
 # include <string.h>
 # include <sys/stat.h>
@@ -136,6 +137,7 @@ typedef struct s_data
 	t_list						*token;
 	int							cur;
 	int							building_word;
+	int							part_status;
 	int							status;
 	int							signal_received;
 	t_list						*envp_list;
@@ -158,10 +160,11 @@ int								ft_env(t_list *envp);
 int								ft_exit(int argc, char **argv, t_data *data);
 
 /* ---------- Export_utils ---------- */
-void							ft_list_sort(t_list **begin_list, int (*cmp)());
+// void							ft_list_sort(t_list **begin_list, int (*cmp)());
 int								ft_cmp(void *a, void *b);
 int								print_sorted_env(t_list *envp_list);
 int								is_valid_identifier(char *s);
+int								ft_strcmp(const char *s1, const char *s2);
 
 /* ---------- Lexer_lst_utils ---------- */
 // void						ft_lstadd_back_token(t_token **lst, t_token *new);
@@ -249,6 +252,7 @@ void							ft_open_dup_infiles(t_ast *cmd, t_data *data);
 void							ft_open_dup_outfiles(t_ast *cmd, t_data *data);
 
 /* ---------- Exec ---------- */
+void	ft_expand_ast(t_ast *ast, t_data *data);
 int								ft_recursive_exec(t_ast *ast, t_data *data,
 									t_list *envp_list, int previous_pfd_write);
 

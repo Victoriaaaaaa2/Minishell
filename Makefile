@@ -6,7 +6,7 @@
 #    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/10/25 19:12:02 by zhwu             ###   ########.fr        #
+#    Updated: 2025/10/27 22:29:26 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -46,6 +46,7 @@ SRC = src/main/main.c\
 	src/utils/cleanup_exit.c\
 	src/exec/exec_heredoc.c\
 	src/exec/exec.c\
+	src/exec/expander.c\
 	src/exec/list_to_array.c\
 	src/exec/exec_cmd.c\
 	src/exec/exec_pipe.c\
