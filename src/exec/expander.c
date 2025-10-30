@@ -6,7 +6,7 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/30 10:41:05 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 12:57:46 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -142,7 +142,7 @@
 
 
 /*************************************** */
-char	*ft_strjoin_expand(char *s1, char *s2)
+char	*ft_strjoin_expand(char *s1, char *s2, t_data *data)
 {
 	char	*str;
 	size_t	i;
@@ -154,7 +154,11 @@ char	*ft_strjoin_expand(char *s1, char *s2)
 		return ((char *)s2);
 	str = (char *)malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
 	if (!str)
-		return (free(s1), free(s2), NULL);
+	{
+		free(s1);
+		free(s2);
+		error_exit(EXIT_FAILURE, "get_dollar: malloc failed", data);
+	}
 	while (s1[j])
 		str[i++] = s1[j++];
 	j = 0;
@@ -247,8 +251,8 @@ char	*get_quote(char c, char *to_expand, int *i, t_data *data)
 		if (c == '"' && to_expand[*i] == '$')
 		{
 			if (start < *i)
-				res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start));
-			res = ft_strjoin_expand(res, get_dollar(to_expand, i, data));			
+				res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start), data);
+			res = ft_strjoin_expand(res, get_dollar(to_expand, i, data), data);			
 			start = *i;
 		}
 		else
@@ -257,7 +261,7 @@ char	*get_quote(char c, char *to_expand, int *i, t_data *data)
 	if (start == *i)
 		res = ft_strdup("");
 	else
-		res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start));
+		res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start), data);
 	(*i)++;
 	return (res);
 }
@@ -276,7 +280,7 @@ char	*get_basic(char *to_expand, int *i, t_data *data)
 		if (to_expand[*i] == '$')
 		{
 			if (start < *i) //saving chars before the '$'
-				res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start));
+				res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start), data);
 			dollar = get_dollar(to_expand, i, data);
 			// if (dollar == 1 || dollar == NULL)
 			// 		return (dollar);
@@ -284,13 +288,13 @@ char	*get_basic(char *to_expand, int *i, t_data *data)
 			// 	return ((char *)1);	// env variable not found && it was the only thing in to_expand (e.g. `$inexistant')
 			// else if (dollar == NULL)
 			// 	return (NULL);	// malloc failed
-			res = ft_strjoin_expand(res, dollar);
+			res = ft_strjoin_expand(res, dollar, data);
 			start = *i;
 		}
 		else
 			(*i)++;
 	}
-	res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start)); //saving chars after the '$[valid or invalid name]'
+	res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start), data); //saving chars after the '$[valid or invalid name]'
 	// (*i)++;
 	return (res);	
 }
@@ -312,18 +316,18 @@ char	*expand(char	*to_expand, t_data *data)
 	{
 		if (to_expand[i] == '\'')
 		{
-			str = ft_strjoin_expand(str, get_quote('\'', to_expand, &i, data));
+			str = ft_strjoin_expand(str, get_quote('\'', to_expand, &i, data), data);
 		}
 		else if (to_expand[i] == '\"')
 		{
-			str = ft_strjoin_expand(str, get_quote('\"', to_expand, &i, data));
+			str = ft_strjoin_expand(str, get_quote('\"', to_expand, &i, data), data);
 		}
 		else
 		{
 			tmp = get_basic(to_expand, &i, data);
 			if (tmp == NULL)
 				return (tmp);
-			str = ft_strjoin_expand(str, tmp);
+			str = ft_strjoin_expand(str, tmp, data);
 		}
 	}
 	return (str);
