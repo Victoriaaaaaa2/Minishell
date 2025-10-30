@@ -6,7 +6,7 @@
 #    By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: Invalid date        by                   #+#    #+#              #
-#    Updated: 2025/10/30 15:59:44 by michel_32        ###   ########.fr        #
+#    Updated: 2025/10/30 16:40:18 by michel_32        ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -48,6 +48,7 @@ SRC = src/main/main.c\
 	src/utils/cleanup_exit.c\
 	src/exec/exec_heredoc.c\
 	src/exec/exec.c\
+	src/exec/expander.c\
 	src/exec/list_to_array.c\
 	src/exec/exec_cmd.c\
 	src/exec/exec_pipe.c\
