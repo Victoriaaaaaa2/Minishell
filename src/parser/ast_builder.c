@@ -6,7 +6,7 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 11:01:18 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/30 09:16:10 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 13:55:20 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,8 @@ t_ast *ft_parse_and_or(t_data *data, t_list *t_begin, size_t len)
 			root_ast->type = NODE_OR;
 		root_ast->u_ast.s_op.left = ft_parse_and_or(data, t_begin, root_idx);
 		root_ast->u_ast.s_op.right = ft_parse_and_or(data, root_token->next, len - root_idx - 1);
+		if (!root_ast->u_ast.s_op.left || !root_ast->u_ast.s_op.right)
+			return (NULL);
 		return (root_ast);
 	}
 
@@ -66,6 +68,8 @@ t_ast	*ft_parse_pipe(t_data *data, t_list *t_begin, size_t len)
 		root_ast->type = NODE_PIPE;
 		root_ast->u_ast.s_op.left = ft_parse_pipe(data, t_begin, root_idx);
 		root_ast->u_ast.s_op.right = ft_parse_cmd(data, root_token->next, len - root_idx - 1);
+		if (!root_ast->u_ast.s_op.left || !root_ast->u_ast.s_op.right)
+			return (ft_free_ast(&root_ast), NULL);
 		return (root_ast);
 	}
 }

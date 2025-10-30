@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
+#    By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/10/27 22:29:26 by zhwu             ###   ########.fr        #
+#    Updated: 2025/10/30 13:57:33 by michel_32        ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -37,7 +37,7 @@ SRC = src/main/main.c\
 	src/lexer/token_lst_utils.c\
 	src/parser/syntax_check.c\
 	src/parser/syntax_error_handling.c\
-	src/parser/ast_builder_Ben.c\
+	src/parser/ast_builder.c\
 	src/parser/parser.c\
 	src/parser/parser_utils.c\
 	src/parser/grammar.c\
