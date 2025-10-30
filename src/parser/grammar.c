@@ -6,20 +6,11 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 17:48:54 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 17:53:29 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-
-// static int	ft_save_hdoc(t_data *d, t_redir *r)
-// {
-// 	r->redir_type = R_HEREDOC;
-// 	r->hdoc_fd = ft_write_hdoc(((t_token *)(d->token->next->cont))->name,
-// 			d);
-// 	if (r->hdoc_fd == -1)
-// 		return (-1);
-// }
 
 t_redir	*ft_save_redir(t_data *d)
 {
