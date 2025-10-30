@@ -6,7 +6,7 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 11:01:18 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/30 09:11:44 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 09:16:10 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ t_ast *ft_parse_and_or(t_data *data, t_list *t_begin, size_t len)
 	{
 		root_ast = malloc(sizeof(t_ast)); //init function to free if not NULL ?
 		if (!root_ast)
-			error_exit("ft_parse_and_or: root_ast malloc fail", data);
+			error_exit(EXIT_FAILURE, "ft_parse_and_or: root_ast malloc fail", data);
 		if (((t_token *)(root_token->content))->type == AND)
 			root_ast->type = NODE_AND;
 		else
