@@ -1,9 +1,12 @@
 #!/bin/bash
+#!/bin/bash
 set -e
 
 echo "Test: basic echo"
-output=$(echo 'echo hello' | ./minishell)
-[ "$output" = "hello" ] || { echo "❌ echo failed"; exit 1; }
+output=$(echo 'echo hello' | ./minishell | tail -n 1)
+[ "$output" = "hello" ] || { echo "❌ echo failed (got '$output')"; exit 1; }
+
+echo "✅ echo passed"
 
 echo "Test: pwd"
 pwd_output=$(echo 'pwd' | ./minishell)

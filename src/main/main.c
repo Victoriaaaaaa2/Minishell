@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 12:19:43 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/30 13:29:19 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ int main(int argc, char **argv, char **envp)
 		clean_up_shell_state(&data);
 		if (isatty(STDIN_FILENO))
 			// data.line = readline("\001\033[38;5;99m\002shell-sur-Marne> \001\033[0m\002");
-			data.line = readline("");
+			data.line = readline("\001\033[38;5;99m\002shell-sur-Marne> \001\033[0m\002");
 		else
 		{
 			char *gnl_line;
