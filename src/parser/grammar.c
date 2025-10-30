@@ -6,7 +6,7 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/29 15:18:20 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 13:32:01 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,6 @@ t_redir	*ft_save_redir(t_data *data)
 
 static int	ft_get_cmd_data(t_ast *cmd, t_data *data)
 {
-	t_list	*redir_list;
 	t_redir	*r;
 	int		i;
 
@@ -57,15 +56,10 @@ static int	ft_get_cmd_data(t_ast *cmd, t_data *data)
 	{
 		if (ft_is_a_redir(data->token))
 		{
-			redir = data->token;
 			r = ft_save_redir(data);
 			if (r == NULL)
 				return (0);
-			redir_list = ft_lstnew(r);
-			if (ft_is_a_redir_in(redir))
-				ft_lstadd_back(&cmd->u_ast.cmd.redirs_in, redir_list);
-			else
-				ft_lstadd_back(&cmd->u_ast.cmd.redirs_out, redir_list);
+			ft_lstadd_redir(r, cmd, data);
 			data->token = (data->token)->next;
 			continue ;
 		}
