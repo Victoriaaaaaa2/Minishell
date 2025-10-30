@@ -18,7 +18,7 @@ int	ft_write_tmp_hdoc(char *delim, t_data *data)
 	int		pipefd[2];
 
 	if (pipe(pipefd) == -1)
-		error_exit("pipe failed", data);
+		error_exit(EXIT_FAILURE, "pipe failed", data);
 	while (1)
 	{
 		line = readline("> ");
@@ -50,14 +50,14 @@ int	ft_write_tmp_hdoc(char *delim, t_data *data)
 // 	// ft_setsig_parent();
 // 	// pid = fork();
 // 	// if (pid == -1)
-// 	// 	error_exit("ft_write_tmp_hdoc: fork failed", data);
+// 	// 	error_exit(EXIT_FAILURE, "ft_write_tmp_hdoc: fork failed", data);
 // 	// if (pid == 0)
 // 	// {
 // 		// ft_setsig_main_process();
 // 		// ft_free_ast(cmd_to_free);
 // 		temp_fd = open(".heredoc.temp", O_CREAT | O_WRONLY | O_TRUNC, 0644);
 // 		if (temp_fd == -1)
-// 			error_exit("file open failed", data);
+// 			error_exit(EXIT_FAILURE, "file open failed", data);
 // 		while (1)
 // 		{
 // 			// write(1, "> ", 2);

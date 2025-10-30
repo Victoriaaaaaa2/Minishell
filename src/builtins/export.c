@@ -18,7 +18,7 @@ char	*get_key(char *s, t_data *data)
 	
 	key = ft_substr(s, 0, key_len(s));
 	if (!key)
-		error_exit("malloc error key", data);
+		error_exit(EXIT_FAILURE, "malloc error key", data);
 	return (key);
 }
 
@@ -28,7 +28,7 @@ char	*get_value(char *s, t_data *data)
 	
 	value = ft_substr(s, key_len(s) + 1, value_len(s));
 	if (!value)
-		error_exit("malloc error value", data);
+		error_exit(EXIT_FAILURE, "malloc error value", data);
 	return (value);
 }
 
@@ -57,12 +57,12 @@ void	add_env(t_list **envp_list, char *key, char *value, t_data *data)
 	
 	env = (t_env *)malloc(sizeof(t_env));
 	if (!env)
-		error_exit("malloc error in export", data);
+		error_exit(EXIT_FAILURE, "malloc error in export", data);
 	env->key = key;
 	env->value = value;
 	new = ft_lstnew(env);
 	if (!new)
-		error_exit("env new malloc error", data);
+		error_exit(EXIT_FAILURE, "env new malloc error", data);
 	ft_lstadd_front(envp_list, new);
 }
 

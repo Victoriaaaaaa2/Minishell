@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ast_builder_Ben.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 11:01:18 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/16 16:20:15 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/30 09:11:44 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ t_ast	*ft_parse_pipe(t_data *data, t_list *t_begin, size_t len)
 	{
 		root_ast = malloc(sizeof(t_ast)); //init function to free if not NULL ?
 		if (!root_ast)
-			error_exit("ft_parse_pipe: root_ast malloc fail", data);
+			error_exit(EXIT_FAILURE, "ft_parse_pipe: root_ast malloc fail", data);
 		root_ast->type = NODE_PIPE;
 		root_ast->u_ast.s_op.left = ft_parse_pipe(data, t_begin, root_idx);
 		root_ast->u_ast.s_op.right = ft_parse_cmd(data, root_token->next, len - root_idx - 1);

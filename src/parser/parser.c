@@ -27,7 +27,7 @@ int	count_argc(t_data *data)
             if (token)
 				token = token->next; //jump the filename/endsign of heredoc
             // else
-			// 	error_exit("syntax error near redir", data);
+			// 	error_exit(EXIT_FAILURE, "syntax error near redir", data);
 			continue;
         }
         argc++;
