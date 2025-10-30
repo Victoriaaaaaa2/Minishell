@@ -133,7 +133,12 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	pid_t	pid;
 
-	// printf("%s\n", ast->u_ast.cmd.argv[0]);
+	ft_expand_ast(ast, data);
+	// if(!ast->u_ast.cmd.argv[0])
+	// {
+	// 	data->status = 0;
+	// 	return (data->status);
+	// }
 	if (ast->u_ast.cmd.argv[0] && ft_is_builtin(ast->u_ast.cmd.argv[0]))
 		return (ft_exec_builtin_with_redirs(ast, data, envp_list, 0));
 	// ft_setsig_parent();

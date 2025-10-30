@@ -46,6 +46,7 @@ SRC = src/main/main.c\
 	src/utils/cleanup_exit.c\
 	src/exec/exec_heredoc.c\
 	src/exec/exec.c\
+	src/exec/expander.c\
 	src/exec/list_to_array.c\
 	src/exec/exec_cmd.c\
 	src/exec/exec_pipe.c\

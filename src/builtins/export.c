@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 14:06:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/24 15:23:23 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/30 15:16:32 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ char	*get_key(char *s, t_data *data)
 char	*get_value(char *s, t_data *data)
 {
 	char	*value;
-	
+
 	value = ft_substr(s, key_len(s) + 1, value_len(s));
 	if (!value)
 		error_exit(EXIT_FAILURE, "malloc error value", data);
