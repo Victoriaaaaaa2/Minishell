@@ -41,7 +41,7 @@ int	ft_save_fds(int saved[2], t_data *data)
 			close(saved[0]);
 		if (saved[1] != -1)
 			close(saved[1]);
-		error_exit("dup error in save_fds", data);
+		error_exit(EXIT_FAILURE, "dup error in save_fds", data);
 	}
 	return (0);
 }
@@ -53,7 +53,7 @@ void	ft_restore_fds(int saved[2], t_data *data)
 		if (dup2(saved[0], STDIN_FILENO) == -1)
 		{
 			ft_close_fds(saved[0], saved[1]);
-			error_exit("dup2 error in restore_fds", data);
+			error_exit(EXIT_FAILURE, "dup2 error in restore_fds", data);
 		}
 		close(saved[0]);
 	}
@@ -62,7 +62,7 @@ void	ft_restore_fds(int saved[2], t_data *data)
 		if (dup2(saved[1], STDOUT_FILENO) == -1)
 		{
 			ft_close_fds(saved[0], saved[1]);
-			error_exit("dup2 error in restore_fds", data);
+			error_exit(EXIT_FAILURE, "dup2 error in restore_fds", data);
 		}
 		close(saved[1]);
 	}
@@ -109,7 +109,7 @@ int	ft_exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list, int
 		ft_restore_fds(saved, data);
 	if (is_child)
 	{
-		ft_light_clean_up(data);
+		ft_clean_up(data);
 		exit(status);
 	}
 	return (status);
@@ -140,7 +140,7 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 	// ft_setsig_parent();
 	pid = fork();
 	if (pid == -1)
-		error_exit("fork error in ft_exec_cmd", data);
+		error_exit(EXIT_FAILURE, "fork error in ft_exec_cmd", data);
 	if (pid == 0)
 	{
 		ft_setsig_child();

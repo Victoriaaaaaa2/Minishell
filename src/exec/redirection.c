@@ -1,4 +1,4 @@
-/* ************************************************************************** */
+ /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   redirection.c                                      :+:      :+:    :+:   */
@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:34:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/25 17:32:52 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/26 18:49:05 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,26 +20,23 @@ void	ft_open_dup_infiles(t_ast *cmd, t_data *data)
 	while (cur)
 	{
 		if (((t_redir *)(cur->content))->redir_type == R_HEREDOC)
-			cmd->u_ast.cmd.infile = open(".heredoc.temp", O_RDONLY);
+			cmd->u_ast.cmd.infile = ((t_redir *)(cur->content))->heredoc_fd;
 		else
 		{
 			cmd->u_ast.cmd.infile = open(((t_redir *)(cur->content))->target,
 					O_RDONLY);
 			if (cmd->u_ast.cmd.infile == -1)
 			{
-				perror(((t_redir *)(cur->content))->target);
-				ft_close_all_fds(data, cmd);
-				ft_clean_up(data);
-				exit(EXIT_FAILURE);
+				ft_close_all_pipes_fds(data, cmd);
+				error_exit(EXIT_FAILURE, "infile open() error", data);
 			}
 		}
 		if (dup2(cmd->u_ast.cmd.infile, STDIN_FILENO) == -1)
 		{
-			ft_close_all_fds(data, cmd);
-			error_exit("dup2 infile error", data);
+			ft_close_all_pipes_fds(data, cmd);
+			error_exit(EXIT_FAILURE, "infile dup2() error", data);
 		}
-		if (cur->next)
-			close(cmd->u_ast.cmd.infile);
+		close(cmd->u_ast.cmd.infile);
 		cur = cur->next;
 	}
 }
@@ -61,18 +58,15 @@ void	ft_open_dup_outfiles(t_ast *cmd, t_data *data)
 		// printf("outfile:%s", ((t_redir *)(cur->content))->target);
 		if (cmd->u_ast.cmd.outfile == -1)
 		{
-			perror(((t_redir *)(cur->content))->target);
-			ft_close_all_fds(data, cmd);
-			ft_clean_up(data);
-			exit(EXIT_FAILURE);
+			ft_close_all_pipes_fds(data, cmd);
+			error_exit(EXIT_FAILURE, "outfile open() error", data);
 		}
 		if (dup2(cmd->u_ast.cmd.outfile, STDOUT_FILENO) == -1)
 		{
-			ft_close_all_fds(data, cmd);
-			error_exit("dup2 outfile error", data);
+			ft_close_all_pipes_fds(data, cmd);
+			error_exit(EXIT_FAILURE, "dup2 outfile error", data);
 		}
-		if (cur->next)
-			close(cmd->u_ast.cmd.outfile);
+		close(cmd->u_ast.cmd.outfile);
 		cur = cur->next;
 	}
 }

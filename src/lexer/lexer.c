@@ -13,12 +13,10 @@ static int	create_word(t_data *data)
 
 	new = ft_new_word_token(data);
 	if (!new)
-		error_exit("new malloc error in create_word", data);
+		return (-1);
 	data->token = ft_lstnew(new);
-	// if (!data->token)
-	// 	return (-1);
 	if (!data->token)
-		error_exit("data->token malloc error in create_word", data);
+		error_exit(EXIT_FAILURE, "data->token malloc error in create_word", data);
 	ft_lstadd_back(&data->token_begin, data->token);
 	data->building_word = 0;
 	return (0);
@@ -36,7 +34,7 @@ static void	create_token_operator(t_data *data)
 		new = ft_new_token(data);
 		data->token = ft_lstnew(new);
 		if (!data->token)
-			error_exit("malloc error in create_token_operator", data);
+			error_exit(EXIT_FAILURE, "malloc error in create_token_operator", data);
 		ft_lstadd_back(&data->token_begin, data->token);
 		data->cur++;
 	}
@@ -45,7 +43,7 @@ static void	create_token_operator(t_data *data)
 		new = ft_new_metachar_token(data);
 		data->token = ft_lstnew(new);
 		if (!data->token)
-			error_exit("malloc error in create_token_operator", data);
+			error_exit(EXIT_FAILURE, "malloc error in create_token_operator", data);
 		ft_lstadd_back(&data->token_begin, data->token);
 	}
 	data->cur++;

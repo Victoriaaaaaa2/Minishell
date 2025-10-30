@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/29 21:03:48 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/30 10:34:55 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@
 # include <stdbool.h>
 # include <stdlib.h>
 # include <string.h>
+# include <sys/stat.h>
 # include <sys/types.h>
 # include <sys/wait.h>
 # include <unistd.h>
@@ -89,7 +90,7 @@ typedef struct s_redir
 	char						*target;
 	t_redir_type				redir_type;
 	// int						near_newline;
-	// int heredoc_fd; // generalize to fd ?
+	int heredoc_fd; // generalize to fd ?
 	// to save the file descriptor for the infiles and outfiles too
 	int							to_expand;
 }								t_redir;
@@ -147,9 +148,6 @@ typedef struct s_data
 
 typedef int						(*t_builtin_func)(char **);
 
-void	ft_free_ast(t_ast *node);
-void	free_cmd(t_cmd *cmd);
-
 /* ---------- Builtins ---------- */
 int								ft_echo(char **argv);
 int								ft_cd(int argc, char **argv, t_list *envp_list,
@@ -193,9 +191,8 @@ int								lexer(t_data *data);
 t_ast							*ft_init_cmd_node(t_data *data);
 t_ast							*new_op_node(t_node_type type, t_ast *left,
 									t_ast *right, t_data *data);
-// t_redir						*new_redir_node(const char *target,
-// 								t_redir_type type, t_data *data);
-// void						add_redir(t_redir **redir, t_redir *new);
+void							ft_lstadd_redir(t_redir *r, t_ast *cmd,
+									t_data *data);
 
 /* ---------- Grammar ---------- */
 t_ast							*cmd_node_ast(t_data *data);
@@ -234,7 +231,6 @@ t_ast							*ft_parse_cmd(t_data *data, t_list *cmd_begin,
 int								ft_write_tmp_hdoc(char *delim, t_data *data);
 
 /* ---------- Exec_pipe ---------- */
-void							ft_close_fds(int fd_in, int fd_out);
 int								ft_exec_pipe(t_ast *ast, t_data *data,
 									t_list *envp_list, int previous_pfd_write);
 
@@ -264,11 +260,16 @@ int								ft_recursive_exec(t_ast *ast, t_data *data,
 void							ft_lstclear_part(t_list **part_begin);
 void							ft_free_token(void *content);
 void							ft_free_env(void *content);
-void							error_exit(char *msg, t_data *data);
+void							error_exit(int exit_code, char *msg,
+									t_data *data);
 void							ft_clean_up(t_data *data);
 void							ft_light_clean_up(t_data *data);
 void							free_split(char **cmd_args);
-void							ft_close_all_fds(t_data *data, t_ast *cmd);
+void							ft_free_ast(t_ast **node);
+void							free_cmd(t_cmd *cmd);
+void							ft_close_fds(int fd_in, int fd_out);
+void							ft_close_all_pipes_fds(t_data *data,
+									t_ast *cmd);
 
 /* ---------- Debug ---------- */
 const char						*token_type_to_str(t_token_type type);

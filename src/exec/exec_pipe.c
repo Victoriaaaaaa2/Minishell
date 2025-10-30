@@ -12,18 +12,10 @@
 
 #include "../../includes/minishell.h"
 
-void	ft_close_fds(int fd_in, int fd_out)
-{
-	if (fd_in != -1)
-		close(fd_in);
-	if (fd_out != -1)
-		close(fd_out);
-}
-
 void	ft_pipe(int *pipefd, t_data *data)
 {
 	if (pipe(pipefd) == -1)
-		error_exit("pipe failed", data);
+		error_exit(EXIT_FAILURE, "pipe failed", data);
 }
 
 pid_t	ft_fork_and_check(t_ast *ast, t_data *data)
@@ -33,8 +25,8 @@ pid_t	ft_fork_and_check(t_ast *ast, t_data *data)
 	pid = fork();
 	if (pid == -1)
 	{
-		ft_close_all_fds(data, ast);
-		error_exit("fork failed", data);
+		ft_close_all_pipes_fds(data, ast);
+		error_exit(EXIT_FAILURE, "fork failed", data);
 	}
 	return (pid);
 }
@@ -66,21 +58,22 @@ void	ft_dup(t_ast *cmd, t_data *data)
 	{
 		if (dup2(cmd->u_ast.cmd.infile, STDIN_FILENO) == -1)
 		{
-			ft_close_all_fds(data, cmd);
-			error_exit("ft_dup: dup2 failed", data);
+			ft_close_all_pipes_fds(data, cmd);
+			error_exit(EXIT_FAILURE, "ft_dup: dup2 failed", data);
 		}
 	}
 	if (cmd->u_ast.cmd.outfile >= 0)
 	{
 		if (dup2(cmd->u_ast.cmd.outfile, STDOUT_FILENO) == -1)
 		{
-			ft_close_all_fds(data, cmd);
-			error_exit("ft_dup: dup2 failed", data);
+			ft_close_all_pipes_fds(data, cmd);
+			error_exit(EXIT_FAILURE, "ft_dup: dup2 failed", data);
 		}
 	}
+	ft_close_fds(cmd->u_ast.cmd.infile, cmd->u_ast.cmd.outfile);
 	ft_open_dup_infiles(cmd, data);
 	ft_open_dup_outfiles(cmd, data);
-	ft_close_all_fds(data, cmd);
+	ft_close_all_pipes_fds(data, cmd);
 }
 
 // void	ft_print_pfd(t_list *pfd)
@@ -106,12 +99,12 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	right_pid = -1;
 	pipefd = malloc(sizeof(int) * 2);
 	if (!pipefd)
-		error_exit("ft_exec_pipe: malloc fail", data);
+		error_exit(EXIT_FAILURE, "ft_exec_pipe: malloc fail", data);
 	if (pipe(pipefd) == -1)
-		error_exit("ft_exec_pipe: pipe error", data);
+		error_exit(EXIT_FAILURE, "ft_exec_pipe: pipe error", data);
 	pfd = ft_lstnew(pipefd);
 	if (!pfd)
-		error_exit("ft_exec_pipe: malloc fail", data);
+		error_exit(EXIT_FAILURE, "ft_exec_pipe: malloc fail", data);
 	ft_lstadd_back(&data->pfd_list, pfd);
 	// if (previous_pfd_write == -1)
 	// 	ft_setsig_parent();
@@ -150,7 +143,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	}
 	if (previous_pfd_write == -1)
 	{
-		ft_close_all_fds(data, NULL);
+		ft_close_all_pipes_fds(data, NULL);
 		status = multi_wait(right_pid, data);
 		// ft_setsig_main_process();
 	}
