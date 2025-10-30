@@ -6,41 +6,38 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 13:38:47 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/30 17:12:07 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-t_redir	*ft_save_redir(t_data *data)
+t_redir	*ft_save_redir(t_data *d)
 {
 	t_redir	*r;
 
-	// t_list	*redir_list;
 	r = malloc(sizeof(t_redir));
 	if (!r)
-		error_exit(EXIT_FAILURE, "ft_new_redirection: redir malloc failed",
-			data);
+		error_exit(EXIT_FAILURE, "ft_new_redirection: malloc error", d);
 	r->heredoc_fd = -1;
-	if (((t_token *)(data->token->content))->type == REDIR_IN)
+	if (((t_token *)(d->token->content))->type == REDIR_IN)
 		r->redir_type = R_IN;
-	if (((t_token *)(data->token->content))->type == REDIR_OUT)
+	if (((t_token *)(d->token->content))->type == REDIR_OUT)
 		r->redir_type = R_OUT;
-	if (((t_token *)(data->token->content))->type == REDIR_APPEND)
+	if (((t_token *)(d->token->content))->type == REDIR_APPEND)
 		r->redir_type = R_APPEND;
-	if (((t_token *)(data->token->content))->type == HEREDOC)
+	if (((t_token *)(d->token->content))->type == HEREDOC)
 	{
 		r->redir_type = R_HEREDOC;
-		r->heredoc_fd = ft_write_tmp_hdoc(((t_token *)(data->token->next->content))->name,
-				data);
+		r->heredoc_fd = ft_write_tmp_hdoc(((t_token *)(d->token->next->content))->name,
+				d);
 		if (r->heredoc_fd == -1)
 			return (free(r), NULL);
 	}
-	data->token = data->token->next;
-	r->target = ft_strdup(((t_token *)(data->token->content))->name);
+	d->token = d->token->next;
+	r->target = ft_strdup(((t_token *)(d->token->content))->name);
 	if (!r->target)
-		error_exit(EXIT_FAILURE,
-			"ft_new_redirection: redir->target malloc failed", data);
+		error_exit(EXIT_FAILURE, "ft_new_redirection: malloc error", d);
 	return (r);
 }
 
@@ -69,10 +66,11 @@ static int	ft_get_cmd_data(t_ast *cmd, t_data *data)
 	}
 	return (1);
 }
+
 /*
-* Creates a new ast cmd node. If (ft_get_cmd_data(cmd, data) == 0) a SIGINT 
-* has been catched during a heredoc (see ft_write_tmp_hdoc())
-*/
+ * Creates a new ast cmd node. If (ft_get_cmd_data(cmd, data) == 0) a SIGINT
+ * has been catched during a heredoc (see ft_write_tmp_hdoc())
+ */
 t_ast	*ft_create_cmd_node_ast(t_data *data)
 {
 	t_ast	*cmd;
