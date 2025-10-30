@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/29 21:03:21 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/30 10:41:05 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -219,7 +219,7 @@ char	*get_dollar(char *to_expand, int *i, t_data *data)
 		(*i)++;
 	res = ft_substr(to_expand, start, *i - start);
 	if (!res)
-		error_exit("get_dollar: malloc failed", data);
+		error_exit(EXIT_FAILURE, "get_dollar: malloc failed", data);
 	cur = data->envp_list;
 	while (cur)
 	{
@@ -342,11 +342,11 @@ char	*expand(char	*to_expand, t_data *data)
 void	ft_expand_argv(t_cmd *cmd, t_data *data)
 {
 	char	*expanded;
-	int		j;
+	// int		j;
 	int		i;
 
 	i = 0;
-	j = 0;
+	// j = 0;
 	while (cmd->argv[i])
 	{
 		expanded = expand(cmd->argv[i], data);
