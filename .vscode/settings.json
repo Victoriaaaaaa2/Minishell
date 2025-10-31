@@ -3,6 +3,7 @@
 		"typeinfo": "c",
 		"minishell.h": "c",
 		"wait.h": "c",
-		"unistd.h": "c"
+		"unistd.h": "c",
+		"type_traits": "c"
 	}
 }

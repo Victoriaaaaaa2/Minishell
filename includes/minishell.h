@@ -6,7 +6,7 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 16:42:26 by michel_32         #+#    #+#             */
-/*   Updated: 2025/10/30 17:57:08 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/31 10:24:23 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -209,7 +209,7 @@ int								count_argc(t_data *data);
 int								ft_check_parenthesis(t_list *token);
 int								ft_check_syntax(t_data *data, t_list *token);
 void							ft_print_syntax_error(char *token_name);
-void							ft_save_hdoc_syntax_check(t_data *data, char *str,
+void							ft_save_hdoc(t_data *data, char *str,
 									t_list **heredocs);
 void							ft_get_heredoc(char *delim);
 void							ft_handle_syntax_error(t_data *data,

@@ -6,7 +6,7 @@
 /*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 14:45:38 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/30 17:57:08 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/10/31 10:24:23 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,16 +20,16 @@ void	ft_print_syntax_error(char *token_name)
 	ft_putendl_fd("'", 2);
 }
 
-void	ft_save_hdoc_syntax_check(t_data *data, char *str, t_list **heredocs)
+void	ft_save_hdoc(t_data *data, char *str, t_list **heredocs)
 {
 	t_list	*new;
 
 	new = malloc(sizeof(t_list));
 	if (!new)
-		error_exit(EXIT_FAILURE, "ft_save_hdoc_syntax_check: malloc error", data);
+		error_exit(EXIT_FAILURE, "ft_save_hdoc: malloc error", data);
 	new->cont = ft_strdup(str);
 	if (!new->cont)
-		error_exit(EXIT_FAILURE, "ft_save_hdoc_syntax_check: malloc error", data);
+		error_exit(EXIT_FAILURE, "ft_save_hdoc: malloc error", data);
 	new->next = NULL;
 	ft_lstadd_back(heredocs, new);
 }
