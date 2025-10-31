@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:40:57 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/31 17:44:01 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/31 18:44:52 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ int	ft_exit(int argc, char **argv, t_data *data)
 {
 	int	i;
 
+	printf("exit\n");
 	if (argc > 2)
 	{
 		ft_putendl_fd("minishell: exit: too many arguments", 2);
@@ -40,9 +41,12 @@ int	ft_exit(int argc, char **argv, t_data *data)
 	}
 	else if (!ft_is_number(argv[1]))
 	{
+		ft_putstr_fd("minishell: exit:", 2);
+		ft_putstr_fd(argv[1], 2);
+		ft_putendl_fd(": numeric argument required", 2);
+		ft_clean_up(data);
 		rl_clear_history();
-		ft_putendl_fd("minishell: exit: numeric argument required", 2);
-		return (255);
+		exit(2);
 	}
 	else
 	{
