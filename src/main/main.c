@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 15:00:12 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/31 13:51:43 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,8 @@ int main(int argc, char **argv, char **envp)
 			continue;
 		}
 		if (!data.line)
-			return (printf("exit\n"), ft_clean_up(&data), data.status);
+			// return (printf("exit\n"), ft_clean_up(&data), data.status);
+			return (ft_clean_up(&data), data.status);
 		if (data.line && data.line[0] != '\0')
 			add_history(data.line);
 		// dprintf(2, "expanded:\n|%s|\n", expansion_test(data.line, &data));
