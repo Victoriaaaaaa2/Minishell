@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/01 16:54:49 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/01 19:57:21 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,6 @@ pid_t	ft_fork_and_check(t_ast *ast, t_data *data)
 	}
 	return (pid);
 }
-
-int	convert_exit_status(int status, t_data *data);
 
 int	multi_wait(pid_t pid, t_data *data)
 {

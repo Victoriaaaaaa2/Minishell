@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/01 19:12:55 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/01 19:53:40 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,8 +132,8 @@ void	error_exit(int exit_code, char *msg, t_data *data)
 
 void	ft_light_clean_up(t_data *data)
 {
-	if (data->part_begin)
-		ft_lstclear_part(&data->part_begin);
+	// if (data->part_begin)
+	// 	ft_lstclear_part(&data->part_begin);
 	if (data->token_begin)
 		ft_lstclear(&data->token_begin, ft_free_token);
 	if (data->ast)
@@ -172,18 +172,18 @@ void	ft_close_all_pipes_fds(t_data *data, t_ast *cmd)
 	while (pfd_cur)
 	{
 		// fprintf(stderr, "pfd[0]: %d, ",
-		// ((t_pfd *)(pfd_cur->content))->pfd[0]);
+		// ((int *)(pfd_cur->content))[0]);
 		// fprintf(stderr, "pfd[1]: %d\n",
-		// ((t_pfd *)(pfd_cur->content))->pfd[1]);
+		// ((int *)(pfd_cur->content))[1]);
 		// fflush(stderr);
-		if (!cmd || (cmd->u_ast.cmd.infile != ((t_pfd *)(pfd_cur->content))->pfd[0]))
+		if (!cmd || (cmd->u_ast.cmd.infile != ((int *)(pfd_cur->content))[0]))
 		{
-			if (close(((t_pfd *)(pfd_cur->content))->pfd[0]) == -1)
+			if (close(((int *)(pfd_cur->content))[0]) == -1)
 				error_exit(EXIT_FAILURE, "ft_close_all_pipes_fds: pfd[0] close fail", data);
 		}
-		if (!cmd || cmd->u_ast.cmd.outfile != ((t_pfd *)(pfd_cur->content))->pfd[1])
+		if (!cmd || cmd->u_ast.cmd.outfile != ((int *)(pfd_cur->content))[1])
 		{
-			if (close(((t_pfd *)(pfd_cur->content))->pfd[1]) == -1)
+			if (close(((int *)(pfd_cur->content))[1]) == -1)
 				error_exit(EXIT_FAILURE, "ft_close_all_pipes_fds: pfd[1] close fail", data);
 		}
 		pfd_cur = pfd_cur->next;

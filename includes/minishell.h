@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/01 19:13:46 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/01 19:56:43 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,10 +95,10 @@ typedef struct s_redir
 	int							to_expand;
 }								t_redir;
 
-typedef struct s_pfd
-{
-	int							pfd[2];
-}								t_pfd;
+// typedef struct s_pfd
+// {
+// 	int							pfd[2];
+// }								t_pfd;
 
 typedef struct s_cmd
 {
@@ -136,14 +136,15 @@ typedef struct s_data
 	t_list						*token_begin;
 	t_list						*token;
 	int							cur;
-	int							building_word;
-	int							part_status;
+	// int							building_word;
+	// int							part_status;
 	int							status;
 	int							signal_received;
 	t_list						*envp_list;
-	t_list						*part_begin;
+	// t_list						*part_begin;
 	t_ast						*ast;
 	t_list						*pfd_list;
+	t_list						*heredocs;
 }								t_data;
 
 typedef int						(*t_builtin_func)(char **);
