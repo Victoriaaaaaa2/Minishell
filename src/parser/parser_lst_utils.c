@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser_lst_utils.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 20:26:47 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 09:20:36 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/11/01 19:18:01 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,43 +16,46 @@ t_ast	*ft_init_cmd_node(t_data *data)
 {
 	t_ast	*node;
 
-	  node = malloc(sizeof(t_ast));
-    if (!node)
+	node = malloc(sizeof(t_ast));
+	if (!node)
 		error_exit(EXIT_FAILURE, "cmd node creation failed", data);
-    node->type = NODE_COMMAND;
-    node->u_ast.cmd.argv = NULL;
-    node->u_ast.cmd.redirs_in = NULL;
-    node->u_ast.cmd.redirs_out = NULL;
-    node->u_ast.cmd.path = NULL;
-    node->u_ast.cmd.pid = -1;
-    node->u_ast.cmd.infile = -1;
-    node->u_ast.cmd.outfile = -1;
-    node->u_ast.cmd.is_builtin = 0;
-    return node;
+	node->type = NODE_COMMAND;
+	node->u_ast.cmd.argv = NULL;
+	node->u_ast.cmd.redirs_in = NULL;
+	node->u_ast.cmd.redirs_out = NULL;
+	node->u_ast.cmd.path = NULL;
+	node->u_ast.cmd.pid = -1;
+	node->u_ast.cmd.infile = -1;
+	node->u_ast.cmd.outfile = -1;
+	node->u_ast.cmd.is_builtin = 0;
+	return (node);
 }
 
-t_ast	*new_op_node(t_node_type type, t_ast *left, t_ast *right, t_data *data)
-{
-	t_ast	*node;
+// t_ast	*new_op_node(t_node_type type, t_ast *left, t_ast *right, t_data *data)
+// {
+// 	t_ast	*node;
 
-	  node = calloc(1, sizeof(t_ast));
-    if (!node)
-		error_exit(EXIT_FAILURE, "op node creation failed", data);
-    node->type = type;
-    node->u_ast.s_op.left = left;
-    node->u_ast.s_op.right = right;
-    return node;
-}
+// 	node = calloc(1, sizeof(t_ast));
+// 	if (!node)
+// 		error_exit(EXIT_FAILURE, "op node creation failed", data);
+// 	node->type = type;
+// 	node->u_ast.s_op.left = left;
+// 	node->u_ast.s_op.right = right;
+// 	return (node);
+// }
 
 void	ft_lstadd_redir(t_redir *r, t_ast *cmd, t_data *data)
 {
 	t_list	*redir_list;
 
-  redir_list = ft_lstnew(r);
-  if (!redir_list)
-    error_exit(EXIT_FAILURE, "ft_lstadd_redir: malloc failed", data);
-  if (r->redir_type == R_IN || r->redir_type == R_HEREDOC)
-    ft_lstadd_back(&cmd->u_ast.cmd.redirs_in, redir_list);
-  else
-    ft_lstadd_back(&cmd->u_ast.cmd.redirs_out, redir_list);
+	redir_list = ft_lstnew(r);
+	if (!redir_list)
+	{
+		ft_free_redir(r);
+		error_exit(EXIT_FAILURE, "ft_lstadd_redir: malloc failed", data);
+	}
+	if (r->redir_type == R_IN || r->redir_type == R_HEREDOC)
+		ft_lstadd_back(&cmd->u_ast.cmd.redirs_in, redir_list);
+	else
+		ft_lstadd_back(&cmd->u_ast.cmd.redirs_out, redir_list);
 }

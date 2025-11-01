@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/26 18:46:23 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/01 18:55:20 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,13 +31,16 @@ t_redir	*ft_save_redir(t_data *data)
 	{
 		r->redir_type = R_HEREDOC;
 		r->heredoc_fd = ft_write_tmp_hdoc(((t_token *)(data->token->next->content))->name, data);
-		if (r->heredoc_fd == -1) // need to do it even if syntax errors after
+		if (r->heredoc_fd == -1) // sigint
 			return (free(r), NULL);
 	}
 	data->token = data->token->next;
 	r->target = ft_strdup(((t_token *)(data->token->content))->name);
 	if (!r->target)
+	{
+		free(r);
 		error_exit(EXIT_FAILURE, "ft_new_redirection: redir->target malloc failed", data);
+	}
 	return (r);
 }
 
@@ -53,7 +56,7 @@ static int	ft_get_cmd_data(t_ast *cmd, t_data *data)
 		if (ft_is_a_redir(data->token))
 		{
 			r = ft_save_redir(data);
-			if (r == NULL)
+			if (r == NULL) //sigint
 				return (0);
 			ft_lstadd_redir(r, cmd, data);
 			data->token = (data->token)->next;
@@ -78,7 +81,7 @@ t_ast	*cmd_node_ast(t_data *data)
 	if (!cmd->u_ast.cmd.argv)
 		return (NULL);
 	cmd->u_ast.cmd.argv[cmd->u_ast.cmd.argc] = NULL; // NULL terminating argv
-	if (ft_get_cmd_data(cmd, data) == 0)
+	if (ft_get_cmd_data(cmd, data) == 0) //sigint
 		return (ft_free_ast(&cmd), NULL);
 	return (cmd);
 }

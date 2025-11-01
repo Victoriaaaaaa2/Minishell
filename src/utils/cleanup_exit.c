@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/31 19:59:12 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/01 19:12:55 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,12 +65,19 @@ void	free_split(char **cmd_args)
 	free(cmd_args);
 }
 
+void	ft_free_redir(t_redir *r)
+{
+	if (r->heredoc_fd != -1)
+		close(r->heredoc_fd);
+	if (r->target)
+		free(r->target);
+	free(r);
+}
+
 void	free_cmd(t_cmd *cmd)
 {
-	// int		i;
 	t_list	*next;
 
-	// i = 0;
 	if (!cmd)
 		return ;
 	if (cmd->argv)
@@ -78,19 +85,14 @@ void	free_cmd(t_cmd *cmd)
 	while (cmd->redirs_in)
 	{
 		next = ((cmd->redirs_in))->next;
-		if (((t_redir *)(cmd->redirs_in->content))->heredoc_fd != -1)
-			close(((t_redir *)(cmd->redirs_in->content))->heredoc_fd);
-		if (((t_redir *)(cmd->redirs_in->content))->target)
-			free(((t_redir *)(cmd->redirs_in->content))->target);
-		free(((t_redir *)(cmd->redirs_in->content)));
+		ft_free_redir((t_redir *)(cmd->redirs_in->content));
 		free(cmd->redirs_in);
 		cmd->redirs_in = next;
 	}
 	while (cmd->redirs_out)
 	{
 		next = cmd->redirs_out->next;
-		free(((t_redir *)(cmd->redirs_out->content))->target);
-		free(((t_redir *)(cmd->redirs_out->content)));
+		ft_free_redir((t_redir *)(cmd->redirs_out->content));
 		free(cmd->redirs_out);
 		cmd->redirs_out = next;
 	}

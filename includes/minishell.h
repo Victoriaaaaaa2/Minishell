@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 10:34:55 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/11/01 19:13:46 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -260,6 +260,7 @@ int								ft_recursive_exec(t_ast *ast, t_data *data,
 void							ft_lstclear_part(t_list **part_begin);
 void							ft_free_token(void *content);
 void							ft_free_env(void *content);
+void							ft_free_redir(t_redir *r);
 void							error_exit(int exit_code, char *msg,
 									t_data *data);
 void							ft_clean_up(t_data *data);
