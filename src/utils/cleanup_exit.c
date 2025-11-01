@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/01 19:53:40 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/01 21:14:24 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -169,6 +169,7 @@ void	ft_close_all_pipes_fds(t_data *data, t_ast *cmd)
 	// fprintf(stderr, "ast ptr: %p\n", cmd);
 	// if (cmd)
 	// 	printf("t_ast type: %s\n", ast_type_to_str(cmd->type));
+	
 	while (pfd_cur)
 	{
 		// fprintf(stderr, "pfd[0]: %d, ",

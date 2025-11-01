@@ -6,13 +6,16 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/01 19:37:34 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/01 21:24:15 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-
+// int	*ft_collect_heredocs(t_ast *ast)
+// {
+	
+// }
 
 // int	ft_write_tmp_hdoc(char *delim, t_data *data, t_ast *cmd_to_free)
 // {
