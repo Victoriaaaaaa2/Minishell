@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/01 21:40:32 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/02 20:20:35 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,12 +122,12 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 		if (left_pid == 0)
 		{
 			t_ast *left = ast->u_ast.s_op.left;
+			left->u_ast.cmd.outfile = pipefd[1];
 			ft_dup(left, data);
 			ast->u_ast.s_op.left = NULL;
 			ft_free_ast(&data->ast);
 			data->ast = left;
 			ft_setsig_child();
-			left->u_ast.cmd.outfile = pipefd[1];
 			if (left->u_ast.cmd.argv[0] && ft_is_builtin(left->u_ast.cmd.argv[0]))
 				ft_exec_builtin_with_redirs(left, data, envp_list, 1);
 			
@@ -144,14 +144,14 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 		if (right_pid == 0)
 		{
 			t_ast *right = ast->u_ast.s_op.right;
+			right->u_ast.cmd.infile = pipefd[0];
+			if (previous_pfd_write >= 0)
+				right->u_ast.cmd.outfile = previous_pfd_write;
 			ft_dup(right, data);
 			ast->u_ast.s_op.right = NULL;
 			ft_free_ast(&data->ast);
 			data->ast = right;
 			ft_setsig_child();
-			right->u_ast.cmd.infile = pipefd[0];
-			if (previous_pfd_write >= 0)
-				right->u_ast.cmd.outfile = previous_pfd_write;
 			if (right->u_ast.cmd.argv[0] && ft_is_builtin(right->u_ast.cmd.argv[0]))
 				ft_exec_builtin_with_redirs(right, data, envp_list, 1);
 			execute(right->u_ast.cmd.argv, envp_list, data);
