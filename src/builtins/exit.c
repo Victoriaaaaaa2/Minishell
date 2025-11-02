@@ -3,17 +3,23 @@
 /*                                                        :::      ::::::::   */
 /*   exit.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:40:57 by zhwu              #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2025/11/02 20:35:34 by zhwu             ###   ########.fr       */
+=======
+/*   Updated: 2025/11/02 19:12:46 by michel_32        ###   ########.fr       */
+>>>>>>> e05d506d691a786c1007319fdfd6752c3eec64d7
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	ft_is_number(char *s)
+static int	ft_is_number(char *s)
 {
+	if (*s == '-' || '+')
+		s++;
 	while (*s)
 	{
 		if (!ft_isdigit(*s))
