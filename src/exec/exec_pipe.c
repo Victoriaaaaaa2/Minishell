@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/01 16:54:49 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/02 18:29:51 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,6 +103,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	pfd = ft_lstnew(pipefd);
 	if (!pfd)
 	{
+		ft_close_fds(pipefd[0], pipefd[1]);
 		ft_close_all_pipes_fds(data, ast);
 		free(pipefd);
 		error_exit(EXIT_FAILURE, "ft_exec_pipe: malloc fail", data);
