@@ -6,14 +6,16 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:40:57 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/31 20:13:00 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/02 20:47:58 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	ft_is_number(char *s)
+static int	ft_is_number(char *s)
 {
+	if (*s == '-' || *s == '+')
+		s++;
 	while (*s)
 	{
 		if (!ft_isdigit(*s))
@@ -23,9 +25,10 @@ int	ft_is_number(char *s)
 	return (1);
 }
 
-int	ft_exit(int argc, char **argv, t_data *data)
+int	ft_exit(int argc, char **argv, t_data *data, int is_child)
 {
-	printf("exit\n");
+	if (!is_child)
+		printf("exit\n");
 	if (argc == 1)
 		error_exit(data->status, NULL, data);
 	else if (!ft_is_number(argv[1]))
