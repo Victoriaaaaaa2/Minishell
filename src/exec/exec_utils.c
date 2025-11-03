@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/11/02 18:35:55 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/03 15:13:48 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,8 +60,6 @@ char	*ft_get_complete_path(char *cmd, t_list *envp_list, t_data *data)
 		if (!temp)
 		{
 			free_split(paths);
-			if (cmd_path)
-				free(cmd_path);
 			error_exit(EXIT_FAILURE, "ft_get_complete_path: malloc failed", data);
 		}
 		cmd_path = ft_strjoin(temp, cmd);
