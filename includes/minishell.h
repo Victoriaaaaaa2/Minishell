@@ -95,10 +95,10 @@ typedef struct s_redir
 	int							to_expand;
 }								t_redir;
 
-typedef struct s_pfd
-{
-	int							pfd[2];
-}								t_pfd;
+// typedef struct s_pfd
+// {
+// 	int							pfd[2];
+// }								t_pfd;
 
 typedef struct s_cmd
 {
@@ -136,14 +136,15 @@ typedef struct s_data
 	t_list						*token_begin;
 	t_list						*token;
 	int							cur;
-	int							building_word;
-	int							part_status;
+	// int							building_word;
+	// int							part_status;
 	int							status;
 	int							signal_received;
 	t_list						*envp_list;
-	t_list						*part_begin;
+	// t_list						*part_begin;
 	t_ast						*ast;
 	t_list						*pfd_list;
+	t_list						*heredocs;
 }								t_data;
 
 typedef int						(*t_builtin_func)(char **);
@@ -260,6 +261,7 @@ int								ft_recursive_exec(t_ast *ast, t_data *data,
 void							ft_lstclear_part(t_list **part_begin);
 void							ft_free_token(void *content);
 void							ft_free_env(void *content);
+void							ft_free_redir(t_redir *r);
 void							error_exit(int exit_code, char *msg,
 									t_data *data);
 void							ft_clean_up(t_data *data);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/10/28 12:24:27 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/01 17:26:30 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,10 @@ char	**ft_get_env_paths(char *cmd, t_list *envp_list, t_data *data)
 	}
 	paths = ft_split(path_env, ':');
 	if (!paths)
+	{
+		free(path_env);
 		error_exit(EXIT_FAILURE, "ft_get_env_paths: malloc failed", data);
+	}
 	return (paths);
 }
 
@@ -49,6 +52,7 @@ char	*ft_get_complete_path(char *cmd, t_list *envp_list, t_data *data)
 	char	*temp;
 	int		i;
 
+	cmd_path = NULL;
 	paths = ft_get_env_paths(cmd, envp_list, data);
 	if (!paths)
 		return (NULL);
@@ -57,10 +61,19 @@ char	*ft_get_complete_path(char *cmd, t_list *envp_list, t_data *data)
 	{
 		temp = ft_strjoin(paths[i], "/");
 		if (!temp)
+		{
+			free_split(paths);
+			if (cmd_path)
+				free(cmd_path);
 			error_exit(EXIT_FAILURE, "ft_get_complete_path: malloc failed", data);
+		}
 		cmd_path = ft_strjoin(temp, cmd);
 		if (!cmd_path)
+		{
+			free_split(paths);
+			free(temp);
 			error_exit(EXIT_FAILURE, "ft_get_complete_path: malloc failed", data);
+		}
 		free(temp);
 		if (access(cmd_path, X_OK) == 0)
 			return (free_split(paths), cmd_path);
@@ -97,11 +110,11 @@ void	ft_handle_exec_error(t_data *data, char *cmd_path, char **envp_array)
 	if (envp_array)
 		free_split(envp_array);
 	if (errno == ENOENT)
-		error_exit(127, "Command not found!", data);
+		error_exit(127, "command not found", data);
 	if (errno == EACCES)
-		error_exit(126, "Permission denied", data);
+		error_exit(126, "permission denied", data);
 	else if (errno == EISDIR)
-		error_exit(126, "Is a directory", data);
+		error_exit(126, "is a directory", data);
 	else
 		error_exit(1, "execve failed", data);
 }
@@ -133,12 +146,17 @@ void	execute(char **cmd_args, t_list *envp_list, t_data *data)
 	char	**envp_array;
 	struct stat	st;
 
+	envp_array = NULL;
 	if (!cmd_args || !cmd_args[0])
 	{
 		ft_clean_up(data);
 		exit(0); //original Bash behavior
 	}
-	envp_array = NULL;
+	if (!cmd_args[0][0])
+	{
+		errno = ENOENT;
+		ft_handle_exec_error(data, NULL, envp_array);
+	}
 	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list, data);
 	if (!cmd_path)
 		ft_handle_exec_error(data, cmd_path, envp_array);
@@ -149,7 +167,10 @@ void	execute(char **cmd_args, t_list *envp_list, t_data *data)
     }
 	envp_array = ft_list_to_array(envp_list, data);
 	if (!envp_array)
+	{
+		free(cmd_path);
 		error_exit(EXIT_FAILURE, "execute: malloc failed", data);
+	}
 	execve(cmd_path, cmd_args, envp_array);
 	ft_handle_exec_error(data, cmd_path, envp_array);
 }

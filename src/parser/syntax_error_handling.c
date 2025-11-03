@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 14:45:38 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/18 18:41:14 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/01 19:21:31 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,10 @@ void	ft_save_heredoc(t_data *data, char *str, t_list **heredocs)
 		error_exit(EXIT_FAILURE, "ft_save_heredoc: malloc error", data);
 	new->content = ft_strdup(str);
 	if (!new->content)
+	{
+		free(new);
 		error_exit(EXIT_FAILURE, "ft_save_heredoc: malloc error", data);
+	}
 	new->next = NULL;
 	ft_lstadd_back(heredocs, new);
 }
