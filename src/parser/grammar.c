@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/03 15:26:24 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/03 15:40:18 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ t_redir	*ft_save_redir(t_data *d)
 	if (!r->target)
 	{
 		free(r);
-		error_exit(EXIT_FAILURE, "ft_new_redirection: redir->target malloc failed", data);
+		error_exit(EXIT_FAILURE, "ft_new_redirection: redir->target malloc failed", d);
 	}
 	return (r);
 }
