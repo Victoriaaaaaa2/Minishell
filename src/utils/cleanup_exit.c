@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/26 18:48:01 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/31 19:59:12 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,8 +119,11 @@ void	ft_free_ast(t_ast **node)
 void	error_exit(int exit_code, char *msg, t_data *data)
 {
 	ft_clean_up(data);
-	write(2, msg, ft_strlen(msg));
-	write(2, "\n", 1);
+	if (msg && msg[0])
+	{
+		write(2, msg, ft_strlen(msg));
+		write(2, "\n", 1);
+	}
 	rl_clear_history();
 	exit(exit_code);
 }
