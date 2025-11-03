@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/01 21:36:39 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/03 15:21:06 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,12 +66,12 @@ void	ft_update_pwd(t_list *envp_list, t_data *data)
 	current = envp_list;
 	while (current)
 	{
-		if (!ft_strncmp(((t_env *)(current->content))->key, "PWD", 4))
+		if (!ft_strncmp(((t_env *)(current->cont))->key, "PWD", 4))
 		{
-			free(((t_env *)(current->content))->value);
+			free(((t_env *)(current->cont))->value);
 			value = getenv("PWD");
-			((t_env *)(current->content))->value = ft_strdup(value);
-			if (!((t_env *)(current->content))->value)
+			((t_env *)(current->cont))->value = ft_strdup(value);
+			if (!((t_env *)(current->cont))->value)
 				error_exit(EXIT_FAILURE, "malloc error", data);
 		}
 		current = current->next;

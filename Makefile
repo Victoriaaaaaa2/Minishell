@@ -6,9 +6,10 @@
 #    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/11/01 19:45:14 by zhwu             ###   ########.fr        #
+#    Updated: 2025/11/03 15:20:25 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
+
 
 .SILENT:
 
@@ -38,6 +39,7 @@ SRC = src/main/main.c\
 	src/parser/syntax_check.c\
 	src/parser/syntax_error_handling.c\
 	src/parser/ast_builder.c\
+	src/parser/ast_builder_utils.c\
 	src/parser/parser.c\
 	src/parser/parser_utils.c\
 	src/parser/grammar.c\
