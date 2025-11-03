@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   syntax_error_handling.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 14:45:38 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/03 15:27:04 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/31 17:40:53 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ void	ft_handle_syntax_error(t_data *data, t_list *heredocs, t_list *err_token)
 	if (err_token->next && ((t_tkn *)(err_token->next->cont))->type == PAREN_OPEN)
 		ft_print_syntax_error(((t_tkn *)(err_token->next->cont))->name);
 	else if (err_token->next)
-		ft_print_syntax_error(((t_tkn *)(err_token->cont))->name);
+		ft_print_syntax_error(((t_tkn *)(err_token->next->cont))->name);
 	while (cur)
 	{
 		ft_get_heredoc((char *)(cur->cont));
