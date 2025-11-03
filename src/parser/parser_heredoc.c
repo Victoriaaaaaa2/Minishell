@@ -1,7 +1,7 @@
 
 #include "../../includes/minishell.h"
 
-int	ft_write_tmp_hdoc(char *delim, t_data *data)
+int	ft_write_hdoc(char *delim, t_data *data)
 {
 	char	*line;
 	int		pipefd[2];

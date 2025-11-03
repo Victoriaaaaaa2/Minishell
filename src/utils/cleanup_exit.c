@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/03 15:29:01 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/03 15:38:45 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,8 +67,8 @@ void	free_split(char **cmd_args)
 
 void	ft_free_redir(t_redir *r)
 {
-	if (r->heredoc_fd != -1)
-		close(r->heredoc_fd);
+	if (r->hdoc_fd != -1)
+		close(r->hdoc_fd);
 	if (r->target)
 		free(r->target);
 	free(r);
