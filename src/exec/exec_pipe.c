@@ -31,8 +31,6 @@ pid_t	ft_fork_and_check(t_ast *ast, t_data *data)
 	return (pid);
 }
 
-int	convert_exit_status(int status, t_data *data);
-
 int	multi_wait(pid_t pid, t_data *data)
 {
 	int		status;
@@ -123,12 +121,17 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 		left_pid = ft_fork_and_check(ast->u_ast.s_op.left, data);
 		if (left_pid == 0)
 		{
+			t_ast *left = ast->u_ast.s_op.left;
+			left->u_ast.cmd.outfile = pipefd[1];
+			ft_dup(left, data);
+			ast->u_ast.s_op.left = NULL;
+			ft_free_ast(&data->ast);
+			data->ast = left;
 			ft_setsig_child();
-			ast->u_ast.s_op.left->u_ast.cmd.outfile = pipefd[1];
-			ft_dup(ast->u_ast.s_op.left, data);
-			if (ast->u_ast.s_op.left->u_ast.cmd.argv[0] && ft_is_builtin(ast->u_ast.s_op.left->u_ast.cmd.argv[0]))
-				ft_exec_builtin_with_redirs(ast->u_ast.s_op.left, data, envp_list, 1);
-			execute(ast->u_ast.s_op.left->u_ast.cmd.argv, envp_list, data);
+			if (left->u_ast.cmd.argv[0] && ft_is_builtin(left->u_ast.cmd.argv[0]))
+				ft_exec_builtin_with_redirs(left, data, envp_list, 1);
+			
+			execute(left->u_ast.cmd.argv, envp_list, data);
 		}
 	}
 	else
@@ -140,14 +143,18 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 		right_pid = ft_fork_and_check(ast->u_ast.s_op.right, data);
 		if (right_pid == 0)
 		{
-			ft_setsig_child();
-			ast->u_ast.s_op.right->u_ast.cmd.infile = pipefd[0];
+			t_ast *right = ast->u_ast.s_op.right;
+			right->u_ast.cmd.infile = pipefd[0];
 			if (previous_pfd_write >= 0)
-				ast->u_ast.s_op.right->u_ast.cmd.outfile = previous_pfd_write;
-			ft_dup(ast->u_ast.s_op.right, data);
-			if (ast->u_ast.s_op.right->u_ast.cmd.argv[0] && ft_is_builtin(ast->u_ast.s_op.right->u_ast.cmd.argv[0]))
-				ft_exec_builtin_with_redirs(ast->u_ast.s_op.right, data, envp_list, 1);
-			execute(ast->u_ast.s_op.right->u_ast.cmd.argv, envp_list, data);
+				right->u_ast.cmd.outfile = previous_pfd_write;
+			ft_dup(right, data);
+			ast->u_ast.s_op.right = NULL;
+			ft_free_ast(&data->ast);
+			data->ast = right;
+			ft_setsig_child();
+			if (right->u_ast.cmd.argv[0] && ft_is_builtin(right->u_ast.cmd.argv[0]))
+				ft_exec_builtin_with_redirs(right, data, envp_list, 1);
+			execute(right->u_ast.cmd.argv, envp_list, data);
 		}
 	}
 	if (previous_pfd_write == -1)
