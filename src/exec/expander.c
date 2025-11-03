@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/03 20:46:34 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/03 20:58:20 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -144,7 +144,12 @@ char	*get_dollar(char *to_expand, int *i, t_data *data)
 	if (to_expand[*i] == '\0' && start == 1)
 		return (NULL);
 	else
-		return (ft_strdup(""));
+	{
+		res = ft_strdup("");
+		if (!res)
+			error_exit(EXIT_FAILURE, "get_dollar: malloc failed", data);
+		return (res);
+	}
 }
 
 char	*get_quote(char c, char *to_expand, int *i, t_data *data)
