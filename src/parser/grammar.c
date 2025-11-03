@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   grammar.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 17:57:08 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/11/03 15:26:24 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,10 @@ t_redir	*ft_save_redir(t_data *d)
 	d->token = d->token->next;
 	r->target = ft_strdup(((t_tkn *)(d->token->cont))->name);
 	if (!r->target)
-		error_exit(EXIT_FAILURE, "ft_new_redirection: malloc error", d);
+	{
+		free(r);
+		error_exit(EXIT_FAILURE, "ft_new_redirection: redir->target malloc failed", data);
+	}
 	return (r);
 }
 

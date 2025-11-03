@@ -50,7 +50,10 @@ t_tkn	*ft_new_token(t_data *data)
 		error_exit(EXIT_FAILURE, "ft_new_token: malloc error", data);
 	p->name = ft_substr(data->line, data->cur, 2);
 	if (!p->name)
+	{
+		free(p);
 		error_exit(EXIT_FAILURE, "malloc error in ft_new_token", data);
+	}
 	if (data->line[data->cur] == '&')
 		p->type = AND;
 	if (data->line[data->cur] == '|')
@@ -72,8 +75,10 @@ t_tkn	*ft_new_metachar_token(t_data *data)
 			data);
 	token->name = ft_substr(data->line, data->cur, 1);
 	if (!token->name)
-		error_exit(EXIT_FAILURE,
-			"ft_new_metachar_token: token->name malloc error", data);
+	{
+		free(token);
+		error_exit(EXIT_FAILURE, "ft_new_metachar_token: token->name malloc error", data);
+	}
 	if (data->line[data->cur] == '|')
 		token->type = PIPE;
 	else if (data->line[data->cur] == '<')
@@ -99,6 +104,11 @@ t_tkn	*ft_new_word_token(t_data *data)
 	if (word_len == -1)
 		return (free(token), NULL);
 	token->name = ft_substr(data->line, data->cur, word_len);
+	if (!token->name)
+	{
+		free(token);
+		error_exit(EXIT_FAILURE, "ft_new_word_token: token->name malloc error", data);
+	}
 	data->cur += word_len;
 	token->type = WORD;
 	return (token);

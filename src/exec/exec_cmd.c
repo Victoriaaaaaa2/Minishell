@@ -68,7 +68,7 @@ void	ft_restore_fds(int saved[2], t_data *data)
 	}
 }
 
-int	run_builtin(t_ast *ast, t_data *data, t_list *envp_list)
+int	run_builtin(t_ast *ast, t_data *data, t_list *envp_list, int is_child)
 {
 	int		 argc;
 	char	**argv;
@@ -88,7 +88,7 @@ int	run_builtin(t_ast *ast, t_data *data, t_list *envp_list)
 	if (!ft_strncmp(argv[0], "env", 4))
 		return (ft_env(envp_list));
 	if (!ft_strncmp(argv[0], "exit", 5))
-		return (ft_exit(argc, argv, data));
+		return (ft_exit(argc, argv, data, is_child));
 	return (0);
 }
 
@@ -104,8 +104,8 @@ int	ft_exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list, int
 		ft_open_dup_infiles(ast, data);
 		ft_open_dup_outfiles(ast, data);
 	}
-	status = run_builtin(ast, data, envp_list);
-	if (!is_child)
+	status = run_builtin(ast, data, envp_list, is_child);
+	if (!is_child && ft_strncmp(ast->u_ast.cmd.argv[0], "exit", 5))
 		ft_restore_fds(saved, data);
 	if (is_child)
 	{
@@ -134,11 +134,6 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 	pid_t	pid;
 
 	ft_expand_ast(ast, data);
-	// if(!ast->u_ast.cmd.argv[0])
-	// {
-	// 	data->status = 0;
-	// 	return (data->status);
-	// }
 	if (ast->u_ast.cmd.argv[0] && ft_is_builtin(ast->u_ast.cmd.argv[0]))
 		return (ft_exec_builtin_with_redirs(ast, data, envp_list, 0));
 	// ft_setsig_parent();

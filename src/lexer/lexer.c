@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:32 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 17:57:08 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/11/03 15:23:57 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,10 +27,12 @@ static int	create_word(t_data *data)
 		return (-1);
 	data->token = ft_lstnew(new);
 	if (!data->token)
-		error_exit(EXIT_FAILURE, "data->token malloc error in create_word",
-			data);
+	{
+		ft_free_token(new);
+		error_exit(EXIT_FAILURE, "data->token malloc error in create_word", data);
+	}
 	ft_lstadd_back(&data->token_begin, data->token);
-	data->building_word = 0;
+	// data->building_word = 0;
 	return (0);
 }
 
@@ -46,8 +48,10 @@ static void	create_token_operator(t_data *data)
 		new = ft_new_token(data);
 		data->token = ft_lstnew(new);
 		if (!data->token)
-			error_exit(EXIT_FAILURE, "malloc error in create_token_operator",
-				data);
+		{
+			ft_free_token(new);
+			error_exit(EXIT_FAILURE, "malloc error in create_token_operator", data);
+		}
 		ft_lstadd_back(&data->token_begin, data->token);
 		data->cur++;
 	}
@@ -56,8 +60,10 @@ static void	create_token_operator(t_data *data)
 		new = ft_new_metachar_token(data);
 		data->token = ft_lstnew(new);
 		if (!data->token)
-			error_exit(EXIT_FAILURE, "malloc error in create_token_operator",
-				data);
+		{
+			ft_free_token(new);
+			error_exit(EXIT_FAILURE, "malloc error in create_token_operator", data);
+		}
 		ft_lstadd_back(&data->token_begin, data->token);
 	}
 	data->cur++;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/11/03 15:21:06 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,8 +91,8 @@ int	ft_cd(int argc, char **argv, t_list *envp_list, t_data *data)
 		// ft_update_path(argv[1]);
 		if (chdir(argv[1]))
 		{
-			ft_putstr_fd(argv[1], 2);
-			perror("No such file or directory");
+			// ft_putstr_fd(argv[1], 2);
+			perror(argv[1]);
 			return (1);
 		}
 		else
