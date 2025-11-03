@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup_exit.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/01 21:14:24 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/03 14:37:30 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -166,17 +166,17 @@ void	ft_close_all_pipes_fds(t_data *data, t_ast *cmd)
 	t_list	*pfd_cur;
 
 	pfd_cur = data->pfd_list;
-	// fprintf(stderr, "ast ptr: %p\n", cmd);
-	// if (cmd)
-	// 	printf("t_ast type: %s\n", ast_type_to_str(cmd->type));
-	
+	fprintf(stderr, "ast ptr: %p\n", cmd);
+	if (cmd)
+		printf("t_ast type: %s\n", ast_type_to_str(cmd->type));
+
 	while (pfd_cur)
 	{
-		// fprintf(stderr, "pfd[0]: %d, ",
-		// ((int *)(pfd_cur->content))[0]);
-		// fprintf(stderr, "pfd[1]: %d\n",
-		// ((int *)(pfd_cur->content))[1]);
-		// fflush(stderr);
+		fprintf(stderr, "pfd[0]: %d, ",
+		((int *)(pfd_cur->content))[0]);
+		fprintf(stderr, "pfd[1]: %d\n",
+		((int *)(pfd_cur->content))[1]);
+		fflush(stderr);
 		if (!cmd || (cmd->u_ast.cmd.infile != ((int *)(pfd_cur->content))[0]))
 		{
 			if (close(((int *)(pfd_cur->content))[0]) == -1)
@@ -189,5 +189,5 @@ void	ft_close_all_pipes_fds(t_data *data, t_ast *cmd)
 		}
 		pfd_cur = pfd_cur->next;
 	}
-	// printf("\n");
+	printf("\n");
 }
