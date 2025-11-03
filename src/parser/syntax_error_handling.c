@@ -26,10 +26,13 @@ void	ft_save_hdoc(t_data *data, char *str, t_list **heredocs)
 
 	new = malloc(sizeof(t_list));
 	if (!new)
-		error_exit(EXIT_FAILURE, "ft_save_hdoc: malloc error", data);
+		error_exit(EXIT_FAILURE, "ft_save_heredoc: malloc error", data);
 	new->cont = ft_strdup(str);
 	if (!new->cont)
-		error_exit(EXIT_FAILURE, "ft_save_hdoc: malloc error", data);
+	{
+		free(new);
+		error_exit(EXIT_FAILURE, "ft_save_heredoc: malloc error", data);
+	}
 	new->next = NULL;
 	ft_lstadd_back(heredocs, new);
 }

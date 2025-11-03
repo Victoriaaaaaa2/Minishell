@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup_exit.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 17:57:08 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/11/03 15:29:01 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,12 +65,19 @@ void	free_split(char **cmd_args)
 	free(cmd_args);
 }
 
+void	ft_free_redir(t_redir *r)
+{
+	if (r->heredoc_fd != -1)
+		close(r->heredoc_fd);
+	if (r->target)
+		free(r->target);
+	free(r);
+}
+
 void	free_cmd(t_cmd *cmd)
 {
-	// int		i;
 	t_list	*next;
 
-	// i = 0;
 	if (!cmd)
 		return ;
 	if (cmd->argv)
@@ -78,19 +85,14 @@ void	free_cmd(t_cmd *cmd)
 	while (cmd->redirs_in)
 	{
 		next = ((cmd->redirs_in))->next;
-		if (((t_redir *)(cmd->redirs_in->cont))->hdoc_fd != -1)
-			close(((t_redir *)(cmd->redirs_in->cont))->hdoc_fd);
-		if (((t_redir *)(cmd->redirs_in->cont))->target)
-			free(((t_redir *)(cmd->redirs_in->cont))->target);
-		free(((t_redir *)(cmd->redirs_in->cont)));
+		ft_free_redir((t_redir *)(cmd->redirs_in->cont));
 		free(cmd->redirs_in);
 		cmd->redirs_in = next;
 	}
 	while (cmd->redirs_out)
 	{
 		next = cmd->redirs_out->next;
-		free(((t_redir *)(cmd->redirs_out->cont))->target);
-		free(((t_redir *)(cmd->redirs_out->cont)));
+		ft_free_redir((t_redir *)(cmd->redirs_out->cont));
 		free(cmd->redirs_out);
 		cmd->redirs_out = next;
 	}
@@ -119,16 +121,19 @@ void	ft_free_ast(t_ast **node)
 void	error_exit(int exit_code, char *msg, t_data *data)
 {
 	ft_clean_up(data);
-	write(2, msg, ft_strlen(msg));
-	write(2, "\n", 1);
+	if (msg && msg[0])
+	{
+		write(2, msg, ft_strlen(msg));
+		write(2, "\n", 1);
+	}
 	rl_clear_history();
 	exit(exit_code);
 }
 
 void	ft_light_clean_up(t_data *data)
 {
-	if (data->part_begin)
-		ft_lstclear_part(&data->part_begin);
+	// if (data->part_begin)
+	// 	ft_lstclear_part(&data->part_begin);
 	if (data->token_begin)
 		ft_lstclear(&data->token_begin, ft_free_token);
 	if (data->ast)
@@ -164,21 +169,22 @@ void	ft_close_all_pipes_fds(t_data *data, t_ast *cmd)
 	// fprintf(stderr, "ast ptr: %p\n", cmd);
 	// if (cmd)
 	// 	printf("t_ast type: %s\n", ast_type_to_str(cmd->type));
+	
 	while (pfd_cur)
 	{
 		// fprintf(stderr, "pfd[0]: %d, ",
-		// ((t_pfd *)(pfd_cur->cont))->pfd[0]);
+		// ((int *)(pfd_cur->cont))[0]);
 		// fprintf(stderr, "pfd[1]: %d\n",
-		// ((t_pfd *)(pfd_cur->cont))->pfd[1]);
+		// ((int *)(pfd_cur->cont))[1]);
 		// fflush(stderr);
-		if (!cmd || (cmd->u_ast.cmd.infile != ((t_pfd *)(pfd_cur->cont))->pfd[0]))
+		if (!cmd || (cmd->u_ast.cmd.infile != ((int *)(pfd_cur->cont))[0]))
 		{
-			if (close(((t_pfd *)(pfd_cur->cont))->pfd[0]) == -1)
+			if (close(((int *)(pfd_cur->cont))[0]) == -1)
 				error_exit(EXIT_FAILURE, "ft_close_all_pipes_fds: pfd[0] close fail", data);
 		}
-		if (!cmd || cmd->u_ast.cmd.outfile != ((t_pfd *)(pfd_cur->cont))->pfd[1])
+		if (!cmd || cmd->u_ast.cmd.outfile != ((int *)(pfd_cur->cont))[1])
 		{
-			if (close(((t_pfd *)(pfd_cur->cont))->pfd[1]) == -1)
+			if (close(((int *)(pfd_cur->cont))[1]) == -1)
 				error_exit(EXIT_FAILURE, "ft_close_all_pipes_fds: pfd[1] close fail", data);
 		}
 		pfd_cur = pfd_cur->next;
