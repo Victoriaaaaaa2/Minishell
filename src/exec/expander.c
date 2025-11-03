@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/03 20:58:20 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/03 21:02:29 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -173,7 +173,11 @@ char	*get_quote(char c, char *to_expand, int *i, t_data *data)
 			(*i)++;
 	}
 	if (start == *i)
+	{
 		res = ft_strdup("");
+		if (!res)
+			error_exit(EXIT_FAILURE, "get_quote: malloc failed", data);
+	}
 	else
 		res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start), data);
 	(*i)++;
