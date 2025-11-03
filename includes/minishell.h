@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/03 15:20:47 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/03 18:19:18 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,7 @@ typedef struct s_redir
 	char						*target;
 	t_redir_type				redir_type;
 	// int						near_newline;
-	int hdoc_fd; // generalize to fd ?
+	int 						hdoc_fd; // generalize to fd ?
 	// to save the file descriptor for the infiles and outfiles too
 	int							to_expand;
 }								t_redir;
@@ -233,6 +233,7 @@ t_ast							*ft_parse_cmd(t_data *data, t_list *cmd_begin,
 int								ft_write_hdoc(char *delim, t_data *data);
 
 /* ---------- Exec_pipe ---------- */
+void							ft_pipe(int *pipefd, t_data *data);
 int								ft_exec_pipe(t_ast *ast, t_data *data,
 									t_list *envp_list, int previous_pfd_write);
 
@@ -254,7 +255,11 @@ void							ft_open_dup_infiles(t_ast *cmd, t_data *data);
 void							ft_open_dup_outfiles(t_ast *cmd, t_data *data);
 
 /* ---------- Exec ---------- */
-void	ft_expand_ast(t_ast *ast, t_data *data);
+bool							is_quotes(char c);
+char							*ft_strjoin_expand(char *s1, char *s2, t_data *data);
+void							ft_expand_heredocs(t_ast *ast, t_data *data);
+char							*expand(char	*to_expand, t_data *data);
+void							ft_expand_ast(t_ast *ast, t_data *data);
 int								ft_recursive_exec(t_ast *ast, t_data *data,
 									t_list *envp_list, int previous_pfd_write);
 

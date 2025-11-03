@@ -6,16 +6,32 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/03 15:21:49 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/03 18:38:30 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-// int	*ft_collect_heredocs(t_ast *ast)
-// {
-	
-// }
+void	ft_expand_heredocs(t_ast *ast, t_data *data)
+{
+	char	*str;
+	char	*tmp;
+	int		pipefd[2];
+
+	ft_pipe(pipefd, data);
+	str = get_next_line(((t_redir *)ast->u_ast.cmd.redirs_in->cont)->hdoc_fd);
+	while (str)
+	{
+		tmp = expand(str, data);
+		ft_putstr_fd(tmp, pipefd[1]);
+		free(tmp);
+		free(str);
+		str = get_next_line(((t_redir *)ast->u_ast.cmd.redirs_in->cont)->hdoc_fd);
+	}
+	close(((t_redir *)ast->u_ast.cmd.redirs_in->cont)->hdoc_fd);
+	close(pipefd[1]);
+	((t_redir *)ast->u_ast.cmd.redirs_in->cont)->hdoc_fd = pipefd[0];
+}
 
 // int	ft_write_hdoc(char *delim, t_data *data, t_ast *cmd_to_free)
 // {
