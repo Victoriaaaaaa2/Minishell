@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_pipe.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/03 15:22:00 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/03 17:18:10 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,10 +68,10 @@ void	ft_dup(t_ast *cmd, t_data *data)
 			error_exit(EXIT_FAILURE, "ft_dup: dup2 failed", data);
 		}
 	}
-	ft_close_fds(cmd->u_ast.cmd.infile, cmd->u_ast.cmd.outfile);
+	// ft_close_fds(cmd->u_ast.cmd.infile, cmd->u_ast.cmd.outfile);
+	ft_close_all_pipes_fds(data, cmd);
 	ft_open_dup_infiles(cmd, data);
 	ft_open_dup_outfiles(cmd, data);
-	ft_close_all_pipes_fds(data, cmd);
 }
 
 // void	ft_print_pfd(t_list *pfd)
@@ -130,7 +130,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 			ft_setsig_child();
 			if (left->u_ast.cmd.argv[0] && ft_is_builtin(left->u_ast.cmd.argv[0]))
 				ft_exec_builtin_with_redirs(left, data, envp_list, 1);
-			
+
 			execute(left->u_ast.cmd.argv, envp_list, data);
 		}
 	}
