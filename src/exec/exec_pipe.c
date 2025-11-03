@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/02 20:20:35 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/03 15:22:00 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,8 +78,8 @@ void	ft_dup(t_ast *cmd, t_data *data)
 // {
 // 	while (pfd)
 // 	{
-// 		printf("pfd[0]: %d, ", ((t_pfd *)(pfd->content))->pfd[0]);
-// 		printf("pfd[1]: %d\n", ((t_pfd *)(pfd->content))->pfd[1]);
+// 		printf("pfd[0]: %d, ", ((t_pfd *)(pfd->cont))->pfd[0]);
+// 		printf("pfd[1]: %d\n", ((t_pfd *)(pfd->cont))->pfd[1]);
 // 		pfd = pfd->next;
 // 	}
 // }

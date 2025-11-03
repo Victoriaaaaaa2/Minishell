@@ -6,10 +6,9 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/11/01 17:26:30 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/03 15:23:07 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "../../includes/minishell.h"
 
@@ -24,9 +23,9 @@ char	**ft_get_env_paths(char *cmd, t_list *envp_list, t_data *data)
 	current = envp_list;
 	while (current)
 	{
-		if (!ft_strncmp("PATH", ((t_env *)(current->content))->key, 5))
+		if (!ft_strncmp("PATH", ((t_env *)(current->cont))->key, 5))
 		{
-			path_env = ((t_env *)(current->content))->value;
+			path_env = ((t_env *)(current->cont))->value;
 			break ;
 		}
 		current = current->next;
@@ -38,10 +37,7 @@ char	**ft_get_env_paths(char *cmd, t_list *envp_list, t_data *data)
 	}
 	paths = ft_split(path_env, ':');
 	if (!paths)
-	{
-		free(path_env);
 		error_exit(EXIT_FAILURE, "ft_get_env_paths: malloc failed", data);
-	}
 	return (paths);
 }
 
@@ -63,8 +59,6 @@ char	*ft_get_complete_path(char *cmd, t_list *envp_list, t_data *data)
 		if (!temp)
 		{
 			free_split(paths);
-			if (cmd_path)
-				free(cmd_path);
 			error_exit(EXIT_FAILURE, "ft_get_complete_path: malloc failed", data);
 		}
 		cmd_path = ft_strjoin(temp, cmd);

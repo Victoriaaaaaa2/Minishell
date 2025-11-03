@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/01 21:24:15 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/03 15:21:49 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 	
 // }
 
-// int	ft_write_tmp_hdoc(char *delim, t_data *data, t_ast *cmd_to_free)
+// int	ft_write_hdoc(char *delim, t_data *data, t_ast *cmd_to_free)
 // {
 // 	char	*line;
 // 	int		temp_fd;
@@ -27,7 +27,7 @@
 // 	// ft_setsig_parent();
 // 	// pid = fork();
 // 	// if (pid == -1)
-// 	// 	error_exit(EXIT_FAILURE, "ft_write_tmp_hdoc: fork failed", data);
+// 	// 	error_exit(EXIT_FAILURE, "ft_write_hdoc: fork failed", data);
 // 	// if (pid == 0)
 // 	// {
 // 		// ft_setsig_main_process();

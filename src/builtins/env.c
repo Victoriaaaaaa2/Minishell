@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   env.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 15:23:12 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/10 13:30:10 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,9 @@ int	ft_env(t_list *envp)
 	current = envp;
 	while (current)
 	{
-		ft_putstr_fd(((t_env *)(current->content))->key, 1);
+		ft_putstr_fd(((t_env *)(current->cont))->key, 1);
 		ft_putchar('=');
-		ft_putendl_fd(((t_env *)(current->content))->value, 1);
+		ft_putendl_fd(((t_env *)(current->cont))->value, 1);
 		current = current->next;
 	}
 	return (0);

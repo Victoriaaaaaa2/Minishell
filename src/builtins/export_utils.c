@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   export_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 14:15:20 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/25 20:12:02 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,8 @@
 // 		list_other_ptr = list_ptr->next;
 // 		while (list_other_ptr)
 // 		{
-// 			if ((*cmp)(list_ptr->content, list_other_ptr->content) > 0)
-// 				ft_swap(list_ptr->content, list_other_ptr->content);
+// 			if ((*cmp)(list_ptr->cont, list_other_ptr->cont) > 0)
+// 				ft_swap(list_ptr->cont, list_other_ptr->cont);
 // 			list_other_ptr = list_other_ptr->next;
 // 		}
 // 		list_ptr = list_ptr->next;
@@ -57,7 +57,7 @@
 // 		{
 // 			// skip the nodes smaller than the last_printed
 // 			// if last_printed == NULL -> nothing was printed yet (so we will always try to update smallest)
-// 			if (last_printed != NULL && (*cmp)(current->content, last_printed->content) <= 0)
+// 			if (last_printed != NULL && (*cmp)(current->cont, last_printed->cont) <= 0)
 // 			{
 // 				current = current->next;
 // 				continue;
@@ -69,13 +69,13 @@
 // 			if (smallest == last_printed)
 // 				smallest = current;
 // 			// if current is smaller than current smallest
-// 			else if ((*cmp)(current->content, smallest->content) < 0)
+// 			else if ((*cmp)(current->cont, smallest->cont) < 0)
 // 				smallest = current;
 				
 // 			current = current->next;
 // 		}
-// 		printf("export %s", ((t_env *)smallest->content)->key);
-// 		printf("=%s\n", ((t_env *)smallest->content)->value);
+// 		printf("export %s", ((t_env *)smallest->cont)->key);
+// 		printf("=%s\n", ((t_env *)smallest->cont)->value);
 // 		last_printed = smallest;
 // 	}
 // }
@@ -97,7 +97,7 @@ void	print_sorted_env_inner(t_list **begin_list, int (*cmp)())
 		{
 			// skip the nodes that we will never pass to save : those smaller than the last_printed
 			// if last_printed == NULL -> nothing was printed yet (so we will always try to update save)
-			if (last_printed != NULL && (*cmp)(current->content, last_printed->content) <= 0)
+			if (last_printed != NULL && (*cmp)(current->cont, last_printed->cont) <= 0)
 			{
 				current = current->next;
 				continue;
@@ -105,13 +105,13 @@ void	print_sorted_env_inner(t_list **begin_list, int (*cmp)())
 
 			// check if current is smaller than save
 			// last_printed == save -> save is not updated yet, we can update it for the first time
-			if (save == last_printed || (*cmp)(current->content, save->content) < 0)
+			if (save == last_printed || (*cmp)(current->cont, save->cont) < 0)
 				save = current;
 				
 			current = current->next;
 		}
-		printf("export %s", ((t_env *)save->content)->key);
-		printf("=%s\n", ((t_env *)save->content)->value);
+		printf("export %s", ((t_env *)save->cont)->key);
+		printf("=%s\n", ((t_env *)save->cont)->value);
 		last_printed = save;
 	}
 }
@@ -130,14 +130,14 @@ void	print_sorted_env_inner(t_list **begin_list, int (*cmp)())
 // 		current = *begin_list;
 // 		while (current)
 // 		{
-// 			if ((!print || (*cmp)(current->content, print->content) > 0)
-// 				&& (save == print || ((*cmp)(current->content, save->content)) < 0))
+// 			if ((!print || (*cmp)(current->cont, print->cont) > 0)
+// 				&& (save == print || ((*cmp)(current->cont, save->cont)) < 0))
 // 					save = current;
 // 			current = current->next;
 // 		}
 // 		print = save;
-// 		printf("export %s", ((t_env *)print->content)->key);
-// 		printf("=%s\n", ((t_env *)print->content)->value);
+// 		printf("export %s", ((t_env *)print->cont)->key);
+// 		printf("=%s\n", ((t_env *)print->cont)->value);
 // 	}
 // }
 

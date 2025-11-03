@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   unset.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 17:21:21 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/24 20:57:37 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	ft_unset(char **argv, t_list **envp_list)
 		current = *envp_list;
 		while (current)
 		{
-			key = ((t_env *)(current->content))->key;
+			key = ((t_env *)(current->cont))->key;
 			if (!ft_strncmp(*argv, key, ft_strlen(*argv) + 1))
 			{
 				if (previous)

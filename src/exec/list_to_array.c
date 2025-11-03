@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 17:12:47 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/01 17:32:06 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/03 15:23:15 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@ char	*envp_join(t_list *current, t_data *data, char **envp)
 	char	*res;
 	char	*tmp;
 
-	key = ((t_env *)(current->content))->key;
-	value = ((t_env *)(current->content))->value;
+	key = ((t_env *)(current->cont))->key;
+	value = ((t_env *)(current->cont))->value;
 	tmp = ft_strjoin(key, "=");
 	if (!tmp)
 		error_exit(EXIT_FAILURE, "malloc error in envp_join", data);

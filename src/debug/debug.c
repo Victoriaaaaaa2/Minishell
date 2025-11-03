@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   debug.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/23 19:51:30 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/10/30 17:57:08 by michel_32        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,8 +54,8 @@ void	ft_print_token_list(t_list *token_list)
 		{
 			printf("\n");
 			printf("token list node num %d:\n", i);
-			printf("token type: %s\n", token_type_to_str(((t_token *)(token_list->content))->type));
-			printf("token name: %s\n", ((t_token *)(token_list->content))->name);
+			printf("token type: %s\n", token_type_to_str(((t_tkn *)(token_list->cont))->type));
+			printf("token name: %s\n", ((t_tkn *)(token_list->cont))->name);
 			// printf("parts:\n");
 			// ft_print_part_list(token_list->part_begin);
 			token_list = token_list->next;
@@ -78,9 +78,9 @@ void	ft_print_part_list(t_list *list_begin)
 			printf("\n");
 			printf("     part list node num %d:\n", i);
 			printf("     part list node str: %s\n",
-				((t_part *)(list_begin->content))->str);
+				((t_part *)(list_begin->cont))->str);
 			printf("     part list node status: %d\n",
-				((t_part *)(list_begin->content))->status);
+				((t_part *)(list_begin->cont))->status);
 			list_begin = list_begin->next;
 			i++;
 		}
@@ -99,11 +99,11 @@ void print_ast(t_ast *n,int d){
             printf("\n");
             for(t_list *r=n->u_ast.cmd.redirs_in; r ; r=r->next){
                 for(int i=0;i<d+1;i++) printf("  ");
-                printf("REDIRS IN %d -> %s\n", ((t_redir *)(r->content))->redir_type, ((t_redir *)(r->content))->target);
+                printf("REDIRS IN %d -> %s\n", ((t_redir *)(r->cont))->redir_type, ((t_redir *)(r->cont))->target);
             }
 			for(t_list *r=n->u_ast.cmd.redirs_out; r ; r=r->next){
                 for(int i=0;i<d+1;i++) printf("  ");
-                printf("REDIRS OUT %d -> %s\n", ((t_redir *)(r->content))->redir_type, ((t_redir *)(r->content))->target);
+                printf("REDIRS OUT %d -> %s\n", ((t_redir *)(r->cont))->redir_type, ((t_redir *)(r->cont))->target);
             }
             break;
 
