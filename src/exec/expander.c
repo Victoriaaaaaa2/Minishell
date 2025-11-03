@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/03 20:24:07 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/03 20:46:34 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,39 @@ bool	is_quotes(char c)
 	return (c == '\'' || c == '\"');
 }
 
+char	*direct_return(char *to_expand, int *i, t_data *data)
+{
+	char	*res;
+
+	if (to_expand[*i] == '?') //exit code expansion
+	{
+		res = ft_itoa(data->status);
+		if (!res)
+			error_exit(EXIT_FAILURE, "direct_return: malloc failed", data);
+		return ((*i)++, res);
+	}
+	else if (to_expand[*i] >= '0' && to_expand[*i] <= '9') //char after $ is a num
+	{
+		(*i)++;
+		if (*i == 2 && !to_expand[*i])
+			return (NULL);
+		else
+		{
+			res = ft_strdup("");
+			if (!res)
+				error_exit(EXIT_FAILURE, "direct_return: malloc failed", data);
+			return (res);
+		}
+	}
+	else //$ at the end or followed by an invalid char
+	{
+		res = ft_strdup("$");
+		if (!res)
+			error_exit(EXIT_FAILURE, "direct_return: malloc failed", data);
+		return (res);
+	}
+}
+
 char	*replace_dollar(char *res, t_data *data)
 {
 	t_list	*cur;
@@ -95,18 +128,10 @@ char	*get_dollar(char *to_expand, int *i, t_data *data)
 	char	*res;
 
 	(*i)++;
-	if (to_expand[*i] == '?') //exit code expansion
-		return ((*i)++, ft_itoa(data->status));
-	else if (to_expand[*i] >= '0' && to_expand[*i] <= '9') //char after $ is a num
-	{
-		(*i)++;
-		if (*i == 2 && !to_expand[*i])
-			return (NULL);
-		else
-			return (ft_strdup(""));
-	}
-	else if (!is_char_to_expand(to_expand[*i], true)) //$ at the end or followed by an invalid char
-		return (ft_strdup("$"));
+	if (to_expand[*i] == '?'
+		|| (to_expand[*i] >= '0' && to_expand[*i] <= '9')
+		|| !is_char_to_expand(to_expand[*i], true))
+		return (direct_return(to_expand, i, data));
 	start = *i;
 	while (is_char_to_expand(to_expand[*i], *i == start))
 		(*i)++;
