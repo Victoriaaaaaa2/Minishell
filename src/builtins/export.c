@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 14:06:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 15:16:32 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/03 15:21:25 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,10 +39,10 @@ int	update_env(t_list *envp_list, char *key, char *value)
 	current = envp_list;
 	while (current)
 	{
-		if (!ft_strncmp(key, ((t_env *)(current->content))->key, ft_strlen(key) + 1))
+		if (!ft_strncmp(key, ((t_env *)(current->cont))->key, ft_strlen(key) + 1))
 		{
-			free(((t_env *)(current->content))->value);
-			((t_env *)(current->content))->value = value;
+			free(((t_env *)(current->cont))->value);
+			((t_env *)(current->cont))->value = value;
 			return (1);
 		}
 		current = current->next;
@@ -57,12 +57,21 @@ void	add_env(t_list **envp_list, char *key, char *value, t_data *data)
 	
 	env = (t_env *)malloc(sizeof(t_env));
 	if (!env)
+	{
+		free(key);
+		free(value);
 		error_exit(EXIT_FAILURE, "malloc error in export", data);
+	}
 	env->key = key;
 	env->value = value;
 	new = ft_lstnew(env);
 	if (!new)
+	{
+		free(env);
+		free(key);
+		free(value);
 		error_exit(EXIT_FAILURE, "env new malloc error", data);
+	}
 	ft_lstadd_front(envp_list, new);
 }
 

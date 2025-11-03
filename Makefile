@@ -3,12 +3,13 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+         #
+#    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/10/30 13:57:33 by michel_32        ###   ########.fr        #
+#    Updated: 2025/11/03 15:20:25 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
+
 
 .SILENT:
 
@@ -38,10 +39,12 @@ SRC = src/main/main.c\
 	src/parser/syntax_check.c\
 	src/parser/syntax_error_handling.c\
 	src/parser/ast_builder.c\
+	src/parser/ast_builder_utils.c\
 	src/parser/parser.c\
 	src/parser/parser_utils.c\
 	src/parser/grammar.c\
 	src/parser/parser_lst_utils.c\
+	src/parser/parser_heredoc.c\
 	src/utils/init.c\
 	src/utils/cleanup_exit.c\
 	src/exec/exec_heredoc.c\

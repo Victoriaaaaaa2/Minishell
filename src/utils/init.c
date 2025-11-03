@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 21:11:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/22 21:33:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/01 19:25:07 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,14 +50,23 @@ void	init_envp_list(char **envp, t_data *data)
 			error_exit(EXIT_FAILURE, "env malloc error", data);
 		env->key = ft_substr(envp[i], 0, key_len(envp[i]));
 		if (!env->key)
+		{
+			ft_free_env(env);
 			error_exit(EXIT_FAILURE, "env->key malloc error", data);
+		}
 		value = getenv(env->key);
 		env->value = ft_strdup(value);
 		if (!env->value)
+		{
+			ft_free_env(env);
 			error_exit(EXIT_FAILURE, "env->value malloc error", data);
+		}
 		new = ft_lstnew(env);
 		if (!new)
+		{
+			ft_free_env(env);
 			error_exit(EXIT_FAILURE, "new malloc error", data);
+		}
 		ft_lstadd_back(&data->envp_list, new);
 		i++;
 	}

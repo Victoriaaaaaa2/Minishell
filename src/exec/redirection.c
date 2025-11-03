@@ -19,11 +19,11 @@ void	ft_open_dup_infiles(t_ast *cmd, t_data *data)
 	cur = cmd->u_ast.cmd.redirs_in;
 	while (cur)
 	{
-		if (((t_redir *)(cur->content))->redir_type == R_HEREDOC)
-			cmd->u_ast.cmd.infile = ((t_redir *)(cur->content))->heredoc_fd;
+		if (((t_redir *)(cur->cont))->redir_type == R_HEREDOC)
+			cmd->u_ast.cmd.infile = ((t_redir *)(cur->cont))->hdoc_fd;
 		else
 		{
-			cmd->u_ast.cmd.infile = open(((t_redir *)(cur->content))->target,
+			cmd->u_ast.cmd.infile = open(((t_redir *)(cur->cont))->target,
 					O_RDONLY);
 			if (cmd->u_ast.cmd.infile == -1)
 			{
@@ -48,14 +48,14 @@ void	ft_open_dup_outfiles(t_ast *cmd, t_data *data)
 	cur = cmd->u_ast.cmd.redirs_out;
 	while (cur)
 	{
-		if (((t_redir *)(cur->content))->redir_type == R_APPEND)
-			cmd->u_ast.cmd.outfile = open(((t_redir *)(cur->content))->target,
+		if (((t_redir *)(cur->cont))->redir_type == R_APPEND)
+			cmd->u_ast.cmd.outfile = open(((t_redir *)(cur->cont))->target,
 					O_CREAT | O_WRONLY | O_APPEND, 0644);
 		else
-			cmd->u_ast.cmd.outfile = open(((t_redir *)(cur->content))->target,
+			cmd->u_ast.cmd.outfile = open(((t_redir *)(cur->cont))->target,
 					O_CREAT | O_WRONLY | O_TRUNC, 0644);
 		// write(1, &"c", 1);
-		// printf("outfile:%s", ((t_redir *)(cur->content))->target);
+		// printf("outfile:%s", ((t_redir *)(cur->cont))->target);
 		if (cmd->u_ast.cmd.outfile == -1)
 		{
 			ft_close_all_pipes_fds(data, cmd);

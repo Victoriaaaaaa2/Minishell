@@ -12,46 +12,48 @@
 
 #include "../../includes/minishell.h"
 
-static int     ft_word_len(t_data *data)
+static int	ft_word_len(t_data *d)
 {
-    int len;
+	int	len;
 
-    len = 0;
-	while (data->line[data->cur + len] && (is_single_and(data->line, data->cur + len) ||
-		!is_meta_char(data->line[data->cur + len])))
+	len = 0;
+	while (d->line[d->cur + len] && (is_single_and(d->line, d->cur + len)
+			|| !is_meta_char(d->line[d->cur + len])))
 	{
-		if (data->line[data->cur + len] == '\'')
+		if (d->line[d->cur + len] == '\'')
 		{
 			len++;
-			while(data->line[data->cur + len] && data->line[data->cur + len] != '\'')
+			while (d->line[d->cur + len] && d->line[d->cur + len] != '\'')
 				len++;
-			if (!data->line[data->cur + len])
+			if (!d->line[d->cur + len])
 				return (ft_putendl_fd("single quote not closed", 2), -1);
 		}
-		if (data->line[data->cur + len] == '"')
+		if (d->line[d->cur + len] == '"')
 		{
 			len++;
-			while(data->line[data->cur + len] && data->line[data->cur + len] != '"')
+			while (d->line[d->cur + len] && d->line[d->cur + len] != '"')
 				len++;
-			// printf("%s\n", data->line + len);
-			if (!data->line[data->cur + len])
+			if (!d->line[d->cur + len])
 				return (ft_putendl_fd("double quote not closed", 2), -1);
 		}
 		len++;
 	}
-    return (len);
+	return (len);
 }
 
-t_token	*ft_new_token(t_data *data)
+t_tkn	*ft_new_token(t_data *data)
 {
-	t_token	*p;
+	t_tkn	*p;
 
-	p = (t_token *)malloc(sizeof(t_token));
+	p = (t_tkn *)malloc(sizeof(t_tkn));
 	if (!p)
 		error_exit(EXIT_FAILURE, "ft_new_token: malloc error", data);
 	p->name = ft_substr(data->line, data->cur, 2);
 	if (!p->name)
+	{
+		free(p);
 		error_exit(EXIT_FAILURE, "malloc error in ft_new_token", data);
+	}
 	if (data->line[data->cur] == '&')
 		p->type = AND;
 	if (data->line[data->cur] == '|')
@@ -60,21 +62,23 @@ t_token	*ft_new_token(t_data *data)
 		p->type = HEREDOC;
 	if (data->line[data->cur] == '>')
 		p->type = REDIR_APPEND;
-	// p->part_begin = NULL;
-	// p->next = NULL;
 	return (p);
 }
 
-t_token	*ft_new_metachar_token(t_data *data)
+t_tkn	*ft_new_metachar_token(t_data *data)
 {
-	t_token	*token;
+	t_tkn	*token;
 
-	token = (t_token *)malloc(sizeof(t_token));
+	token = (t_tkn *)malloc(sizeof(t_tkn));
 	if (!token)
-		error_exit(EXIT_FAILURE, "ft_new_metachar_token: token malloc error", data);
+		error_exit(EXIT_FAILURE, "ft_new_metachar_token: token malloc error",
+			data);
 	token->name = ft_substr(data->line, data->cur, 1);
 	if (!token->name)
+	{
+		free(token);
 		error_exit(EXIT_FAILURE, "ft_new_metachar_token: token->name malloc error", data);
+	}
 	if (data->line[data->cur] == '|')
 		token->type = PIPE;
 	else if (data->line[data->cur] == '<')
@@ -85,27 +89,27 @@ t_token	*ft_new_metachar_token(t_data *data)
 		token->type = PAREN_OPEN;
 	else if (data->line[data->cur] == ')')
 		token->type = PAREN_CLOSE;
-	// token->part_begin = NULL;
-	// token->next = NULL;
 	return (token);
 }
 
-t_token	*ft_new_word_token(t_data *data)
+t_tkn	*ft_new_word_token(t_data *data)
 {
-	t_token	*token;
+	t_tkn	*token;
 	int		word_len;
 
-	token = (t_token *)malloc(sizeof(t_token));
+	token = (t_tkn *)malloc(sizeof(t_tkn));
 	if (!token)
 		error_exit(EXIT_FAILURE, "ft_new_word_token: token malloc error", data);
 	word_len = ft_word_len(data);
 	if (word_len == -1)
 		return (free(token), NULL);
 	token->name = ft_substr(data->line, data->cur, word_len);
+	if (!token->name)
+	{
+		free(token);
+		error_exit(EXIT_FAILURE, "ft_new_word_token: token->name malloc error", data);
+	}
 	data->cur += word_len;
-	// token->part_begin = data->part_begin;
-	// data->part_begin = NULL;
 	token->type = WORD;
-	// token->next = NULL;
 	return (token);
 }

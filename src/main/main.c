@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/31 13:51:43 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/03 15:54:07 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,8 @@ void	ft_print_envp_list(t_list *envp_list)
 	while (envp_list)
 	{
 		printf("node %d:\n", i);
-		printf("key: %s\n", ((t_env *)(envp_list->content))->key);
-		printf("value: %s\n", ((t_env *)(envp_list->content))->value);
+		printf("key: %s\n", ((t_env *)(envp_list->cont))->key);
+		printf("value: %s\n", ((t_env *)(envp_list->cont))->value);
 		printf("\n");
 		envp_list = envp_list->next;
 		i++;
