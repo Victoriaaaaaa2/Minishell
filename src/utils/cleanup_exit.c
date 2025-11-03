@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/03 15:45:11 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/03 15:48:09 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -167,6 +167,7 @@ void	ft_close_all_pipes_fds(t_data *data, t_ast *cmd)
 
 	pfd_cur = data->pfd_list;
 	fprintf(stderr, "ast ptr: %p\n", cmd);
+	
 	if (cmd)
 		printf("t_ast type: %s\n", ast_type_to_str(cmd->type));
 
@@ -180,7 +181,10 @@ void	ft_close_all_pipes_fds(t_data *data, t_ast *cmd)
 		if (!cmd || (cmd->u_ast.cmd.infile != ((int *)(pfd_cur->cont))[0]))
 		{
 			if (close(((int *)(pfd_cur->cont))[0]) == -1)
+			{
+				fprintf(stderr, "pid=%d", getpid());
 				error_exit(EXIT_FAILURE, "ft_close_all_pipes_fds: pfd[0] close fail", data);
+			}		
 		}
 		if (!cmd || cmd->u_ast.cmd.outfile != ((int *)(pfd_cur->cont))[1])
 		{
