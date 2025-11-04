@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/04 18:09:42 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/04 19:55:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -243,6 +243,8 @@ char	*expand(char	*to_expand, t_data *data)
 		else
 		{
 			tmp = get_basic(to_expand, data);
+			if (!tmp)
+				return (tmp);
 			str = ft_strjoin_expand(str, tmp, data);
 		}
 	}

@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/03 15:21:06 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/04 20:03:41 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,40 +39,45 @@
 // 	return (1);//wrong exit code
 // }
 
-// void	ft_update_path(char *path, t_list *envp_list)
-// {
-// 	int		i;
-// 	char	*tmp;
-// 	char	*res;
-
-// 	i = 0;
-// 	while (path[i])
-// 	{
-// 		if (path[i] == '.' && path[i + 1] != '.')
-// 		{
-// 			tmp = 
-// 		}
-// 	}
-// }
-
-
-void	ft_update_pwd(t_list *envp_list, t_data *data)
+char	*ft_getenv(char *env, t_list *envp_list, t_data *data)
 {
-	// int		i;
-	char	*value;
 	t_list	*current;
+	char	*res;
 
-	// i = 0;
 	current = envp_list;
 	while (current)
 	{
+		if (!ft_strncmp(((t_env *)(current->cont))->key, env, ft_strlen(env) + 1))
+		{
+			res = ft_strdup(((t_env *)(current->cont))->value);
+			if (!res)
+				error_exit(EXIT_FAILURE, "ft_getenv: malloc failed", data);
+			return (res);
+		}
+		current = current->next;
+	}
+	return (NULL);
+}
+
+void	ft_update_pwd(t_list *envp_list, t_data *data)
+{
+	t_list	*current;
+
+	current = envp_list;
+	while (current)
+	{
+		if (!ft_strncmp(((t_env *)(current->cont))->key, "OLDPWD", 7))
+		{
+			free(((t_env *)(current->cont))->value);
+			((t_env *)(current->cont))->value = ft_getenv("PWD", envp_list, data);
+		}
 		if (!ft_strncmp(((t_env *)(current->cont))->key, "PWD", 4))
 		{
 			free(((t_env *)(current->cont))->value);
-			value = getenv("PWD");
-			((t_env *)(current->cont))->value = ft_strdup(value);
+			((t_env *)(current->cont))->value = NULL;
+			((t_env *)(current->cont))->value = getcwd(NULL, 0);
 			if (!((t_env *)(current->cont))->value)
-				error_exit(EXIT_FAILURE, "malloc error", data);
+				error_exit(EXIT_FAILURE, "ft_update_pwd: malloc failed", data);
 		}
 		current = current->next;
 	}
@@ -88,10 +93,8 @@ int	ft_cd(int argc, char **argv, t_list *envp_list, t_data *data)
 	}
 	else
 	{
-		// ft_update_path(argv[1]);
 		if (chdir(argv[1]))
 		{
-			// ft_putstr_fd(argv[1], 2);
 			perror(argv[1]);
 			return (1);
 		}
