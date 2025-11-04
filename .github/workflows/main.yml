@@ -1,10 +1,10 @@
 name: File Descriptor Management Tests
 
 on:
-  push:
-    branches: [ main, develop ]
+  # push:
+  #   branches: [ main, develop ]
   pull_request:
-    branches: [ main ]
+    # branches: [ main ]
 
 jobs:
   fd-tests:
