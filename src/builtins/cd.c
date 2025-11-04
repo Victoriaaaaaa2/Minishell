@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/03 15:21:06 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/04 13:30:46 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@
 // 	{
 // 		if (path[i] == '.' && path[i + 1] != '.')
 // 		{
-// 			tmp = 
+// 			tmp =
 // 		}
 // 	}
 // }
@@ -72,13 +72,13 @@ void	ft_update_pwd(t_list *envp_list, t_data *data)
 			value = getenv("PWD");
 			((t_env *)(current->cont))->value = ft_strdup(value);
 			if (!((t_env *)(current->cont))->value)
-				error_exit(EXIT_FAILURE, "malloc error", data);
+				ft_exit_msh(EXIT_FAILURE, "malloc error", data);
 		}
 		current = current->next;
 	}
 }
 
-int	ft_cd(int argc, char **argv, t_list *envp_list, t_data *data)
+int	ft_cd_builtin(int argc, char **argv, t_list *envp_list, t_data *data)
 {
 	if (argc != 1 && argc != 2)
 	{

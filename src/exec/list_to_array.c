@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   list_to_array.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 17:12:47 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/03 15:23:15 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/04 13:28:26 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,13 +23,13 @@ char	*envp_join(t_list *current, t_data *data, char **envp)
 	value = ((t_env *)(current->cont))->value;
 	tmp = ft_strjoin(key, "=");
 	if (!tmp)
-		error_exit(EXIT_FAILURE, "malloc error in envp_join", data);
+		ft_exit_msh(EXIT_FAILURE, "malloc error in envp_join", data);
 	res = ft_strjoin(tmp, value);
 	if (!res)
 	{
 		free(tmp);
 		free_split(envp);
-		error_exit(EXIT_FAILURE, "malloc error in envp_join", data);
+		ft_exit_msh(EXIT_FAILURE, "malloc error in envp_join", data);
 	}
 	free(tmp);
 	return (res);
@@ -47,7 +47,7 @@ char	**ft_list_to_array(t_list *envp_list, t_data *data)
 	current = envp_list;
 	envp = (char **)malloc(sizeof(char *) * (size + 1));
 	if (!envp)
-		error_exit(EXIT_FAILURE, "list_to_array malloc error", data);
+		ft_exit_msh(EXIT_FAILURE, "list_to_array malloc error", data);
 	while (current)
 	{
 		envp[i] = envp_join(current, data, envp);
