@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/04 17:55:10 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/04 18:09:42 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -311,7 +311,14 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 	cur = ast->u_ast.cmd.redirs_in;
 	while (cur)
 	{
-		if (((t_redir *)cur->cont)->redir_type != R_HEREDOC)
+		if (((t_redir *)cur->cont)->redir_type == R_HEREDOC)
+		{
+			if (!ft_strchr(((t_redir *)(cur->cont))->target,  '\'')
+				&& !ft_strchr(((t_redir *)(cur->cont))->target,  '"'))
+				ft_expand_heredocs(ast, data);
+			ast->u_ast.cmd.infile = ((t_redir *)(cur->cont))->hdoc_fd;
+		}
+		else
 		{
 			expanded = expand(((t_redir *)cur->cont)->target, data);
 			free(((t_redir *)cur->cont)->target);

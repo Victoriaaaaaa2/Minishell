@@ -19,14 +19,7 @@ void	ft_open_dup_infiles(t_ast *cmd, t_data *data)
 	cur = cmd->u_ast.cmd.redirs_in;
 	while (cur)
 	{
-		if (((t_redir *)(cur->cont))->redir_type == R_HEREDOC)
-		{
-			if (!ft_strchr(((t_redir *)(cur->cont))->target,  '\'')
-				&& !ft_strchr(((t_redir *)(cur->cont))->target,  '"'))
-				ft_expand_heredocs(cmd, data);
-			cmd->u_ast.cmd.infile = ((t_redir *)(cur->cont))->hdoc_fd;
-		}
-		else
+		if (((t_redir *)(cur->cont))->redir_type != R_HEREDOC)
 		{
 			cmd->u_ast.cmd.infile = open(((t_redir *)(cur->cont))->target,
 					O_RDONLY);
