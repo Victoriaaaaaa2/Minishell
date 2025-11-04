@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/04 17:20:14 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/04 17:55:10 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,12 @@ char	*ft_strjoin_expand(char *s1, char *s2, t_data *data)
 
 	i = 0;
 	j = 0;
-	if (!s1 || !s2)
+	if (!s2)
+	{
+		free(s1);
+		error_exit(EXIT_FAILURE, "expander: malloc failed", data);
+	}
+	if (!s1)
 		return (s2);
 	str = (char *)malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
 	if (!str)
@@ -164,8 +169,6 @@ char	*get_quote(char c, char *to_expand, t_data *data)
 	{
 		if (c == '"' && to_expand[data->cur] == '$')
 		{
-			// if (start < data->cur)
-			// 	res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data);
 			res = ft_strjoin_expand(res, get_dollar(to_expand, data), data);			
 			start = data->cur;
 		}
@@ -178,14 +181,6 @@ char	*get_quote(char c, char *to_expand, t_data *data)
 	}
 	if (to_expand[data->cur])
 		(data->cur)++;
-	// if (start == data->cur)
-	// {
-	// 	res = ft_strdup("");
-	// 	if (!res)
-	// 		error_exit(EXIT_FAILURE, "get_quote: malloc failed", data);
-	// }
-	// else
-	// 	res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data);
 	return (res);
 }
 
