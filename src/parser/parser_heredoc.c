@@ -1,58 +1,58 @@
 
 #include "../../includes/minishell.h"
 
-char	*hdoc_get_quote(char c, char *delim, int *i, t_data *data)
+char	*hdoc_get_quote(char c, char *delim, t_data *data)
 {
 	int		start;
 	char	*res;
 
-	(*i)++;
-	start = *i;
+	(data->cur)++;
+	start = data->cur;
 	res = NULL;
-	while (delim[*i] && delim[*i] != c)
-			(*i)++;
-	if (start == *i)
+	while (delim[data->cur] && delim[data->cur] != c)
+			(data->cur)++;
+	if (start == data->cur)
 		res = ft_strdup("");
 	else
-		res = ft_strjoin_expand(res, ft_substr(delim, start, *i - start), data);
-	(*i)++;
+		res = ft_strjoin_expand(res, ft_substr(delim, start, data->cur - start), data);
+	(data->cur)++;
 	return (res);
 }
 
-char	*hdoc_get_basic(char *delim, int *i, t_data *data)
+char	*hdoc_get_basic(char *delim, t_data *data)
 {
 	int		start;
 	char	*res;
 
-	start = *i;
+	start = data->cur;
 	res = NULL;
-	while (delim[*i] && is_quotes(delim[*i]) == false)
-			(*i)++;
-	res = ft_strjoin_expand(res, ft_substr(delim, start, *i - start), data); //saving chars after the '$[valid or invalid name]'
+	while (delim[data->cur] && is_quotes(delim[data->cur]) == false)
+			(data->cur)++;
+	res = ft_strjoin_expand(res, ft_substr(delim, start, data->cur - start), data); //saving chars after the '$[valid or invalid name]'
 	return (res);	
 }
 
 
 char	*find_delim(char *delim, t_data *data)
 {
-	int					i = 0;
 	char				*res;
 	char				*tmp;
 
+	data->cur = 0;
 	res = NULL;
-	while (delim[i])
+	while (delim[data->cur])
 	{
-		if (delim[i] == '\'')
+		if (delim[data->cur] == '\'')
 		{
-			res = ft_strjoin_expand(res, hdoc_get_quote('\'', delim, &i, data), data);
+			res = ft_strjoin_expand(res, hdoc_get_quote('\'', delim, data), data);
 		}
-		else if (delim[i] == '\"')
+		else if (delim[data->cur] == '\"')
 		{
-			res = ft_strjoin_expand(res, hdoc_get_quote('\"', delim, &i, data), data);
+			res = ft_strjoin_expand(res, hdoc_get_quote('\"', delim, data), data);
 		}
 		else
 		{
-			tmp = hdoc_get_basic(delim, &i, data);
+			tmp = hdoc_get_basic(delim, data);
 			if (tmp == NULL)
 				return (tmp);
 			res = ft_strjoin_expand(res, tmp, data);

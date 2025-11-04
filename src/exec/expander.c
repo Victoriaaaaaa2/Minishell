@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/03 21:02:29 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/04 17:20:14 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,21 +53,21 @@ bool	is_quotes(char c)
 	return (c == '\'' || c == '\"');
 }
 
-char	*direct_return(char *to_expand, int *i, t_data *data)
+char	*direct_return(char *to_expand, t_data *data)
 {
 	char	*res;
 
-	if (to_expand[*i] == '?') //exit code expansion
+	if (to_expand[data->cur] == '?') //exit code expansion
 	{
 		res = ft_itoa(data->status);
 		if (!res)
 			error_exit(EXIT_FAILURE, "direct_return: malloc failed", data);
-		return ((*i)++, res);
+		return ((data->cur)++, res);
 	}
-	else if (to_expand[*i] >= '0' && to_expand[*i] <= '9') //char after $ is a num
+	else if (to_expand[data->cur] >= '0' && to_expand[data->cur] <= '9') //char after $ is a num
 	{
-		(*i)++;
-		if (*i == 2 && !to_expand[*i])
+		(data->cur)++;
+		if (data->cur == 2 && !to_expand[data->cur])
 			return (NULL);
 		else
 		{
@@ -122,26 +122,26 @@ char	*replace_dollar(char *res, t_data *data)
 - if found, the expanded value corresponding of the environment variable
 * 
 */
-char	*get_dollar(char *to_expand, int *i, t_data *data)
+char	*get_dollar(char *to_expand, t_data *data)
 {
 	int		start;
 	char	*res;
 
-	(*i)++;
-	if (to_expand[*i] == '?'
-		|| (to_expand[*i] >= '0' && to_expand[*i] <= '9')
-		|| !is_char_to_expand(to_expand[*i], true))
-		return (direct_return(to_expand, i, data));
-	start = *i;
-	while (is_char_to_expand(to_expand[*i], *i == start))
-		(*i)++;
-	res = ft_substr(to_expand, start, *i - start);
+	(data->cur)++;
+	if (to_expand[data->cur] == '?'
+		|| (to_expand[data->cur] >= '0' && to_expand[data->cur] <= '9')
+		|| !is_char_to_expand(to_expand[data->cur], true))
+		return (direct_return(to_expand, data));
+	start = data->cur;
+	while (is_char_to_expand(to_expand[data->cur], data->cur == start))
+		(data->cur)++;
+	res = ft_substr(to_expand, start, data->cur - start);
 	if (!res)
 		error_exit(EXIT_FAILURE, "get_dollar: malloc failed", data);
 	res = replace_dollar(res, data);
 	if (res)
 		return (res);
-	if (to_expand[*i] == '\0' && start == 1)
+	if (to_expand[data->cur] == '\0' && start == 1)
 		return (NULL);
 	else
 	{
@@ -152,54 +152,59 @@ char	*get_dollar(char *to_expand, int *i, t_data *data)
 	}
 }
 
-char	*get_quote(char c, char *to_expand, int *i, t_data *data)
+char	*get_quote(char c, char *to_expand, t_data *data)
 {
 	int		start;
 	char	*res;
 
-	(*i)++;
-	start = *i;
+	(data->cur)++;
+	start = data->cur;
 	res = NULL;
-	while (to_expand[*i] && to_expand[*i] != c)
+	while (to_expand[data->cur] && to_expand[data->cur] != c)
 	{
-		if (c == '"' && to_expand[*i] == '$')
+		if (c == '"' && to_expand[data->cur] == '$')
 		{
-			if (start < *i)
-				res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start), data);
-			res = ft_strjoin_expand(res, get_dollar(to_expand, i, data), data);			
-			start = *i;
+			// if (start < data->cur)
+			// 	res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data);
+			res = ft_strjoin_expand(res, get_dollar(to_expand, data), data);			
+			start = data->cur;
 		}
 		else
-			(*i)++;
+		{
+			while (to_expand[data->cur] != c && to_expand[data->cur] != '$')
+				(data->cur)++;
+			res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data);
+		}
 	}
-	if (start == *i)
-	{
-		res = ft_strdup("");
-		if (!res)
-			error_exit(EXIT_FAILURE, "get_quote: malloc failed", data);
-	}
-	else
-		res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start), data);
-	(*i)++;
+	if (to_expand[data->cur])
+		(data->cur)++;
+	// if (start == data->cur)
+	// {
+	// 	res = ft_strdup("");
+	// 	if (!res)
+	// 		error_exit(EXIT_FAILURE, "get_quote: malloc failed", data);
+	// }
+	// else
+	// 	res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data);
 	return (res);
 }
 
-char	*get_basic(char *to_expand, int *i, t_data *data)
+char	*get_basic(char *to_expand, t_data *data)
 {
 	int		start;
 	char	*res;
 	char	*dollar;
 
-	// (*i)++;
-	start = *i;
+	// (data->cur)++;
+	start = data->cur;
 	res = NULL;
-	while (to_expand[*i] && is_quotes(to_expand[*i]) == false)
+	while (to_expand[data->cur] && is_quotes(to_expand[data->cur]) == false)
 	{
-		if (to_expand[*i] == '$')
+		if (to_expand[data->cur] == '$')
 		{
-			if (start < *i) //saving chars before the '$'
-				res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start), data);
-			dollar = get_dollar(to_expand, i, data);
+			if (start < data->cur) //saving chars before the '$'
+				res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data);
+			dollar = get_dollar(to_expand, data);
 			if (!dollar)
 				return (dollar);
 			// if (dollar == (char *)1)
@@ -207,13 +212,13 @@ char	*get_basic(char *to_expand, int *i, t_data *data)
 			// else if (dollar == NULL)
 			// 	return (NULL);	// malloc failed
 			res = ft_strjoin_expand(res, dollar, data);
-			start = *i;
+			start = data->cur;
 		}
 		else
-			(*i)++;
+			(data->cur)++;
 	}
-	res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start), data); //saving chars after the '$[valid or invalid name]'
-	// (*i)++;
+	res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data); //saving chars after the '$[valid or invalid name]'
+	// (data->cur)++;
 	return (res);	
 }
 
@@ -227,22 +232,22 @@ char	*expand(char	*to_expand, t_data *data)
 {
 	char	*str;
 	char	*tmp;
-	int		i = 0;
 
+	data->cur = 0;
 	str = NULL;
-	while (to_expand[i])
+	while (to_expand[data->cur])
 	{
-		if (to_expand[i] == '\'')
+		if (to_expand[data->cur] == '\'')
 		{
-			str = ft_strjoin_expand(str, get_quote('\'', to_expand, &i, data), data);
+			str = ft_strjoin_expand(str, get_quote('\'', to_expand, data), data);
 		}
-		else if (to_expand[i] == '\"')
+		else if (to_expand[data->cur] == '\"')
 		{
-			str = ft_strjoin_expand(str, get_quote('\"', to_expand, &i, data), data);
+			str = ft_strjoin_expand(str, get_quote('\"', to_expand, data), data);
 		}
 		else
 		{
-			tmp = get_basic(to_expand, &i, data);
+			tmp = get_basic(to_expand, data);
 			str = ft_strjoin_expand(str, tmp, data);
 		}
 	}
