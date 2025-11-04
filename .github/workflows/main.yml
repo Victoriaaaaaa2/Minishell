@@ -1,0 +1,70 @@
+name: File Descriptor Management Tests
+
+on:
+  # push:
+  #   branches: [ main, develop ]
+  pull_request:
+    # branches: [ main ]
+
+jobs:
+  fd-tests:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+    
+    - name: Install system dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential libreadline-dev valgrind
+    
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install pytest psutil
+    
+    - name: Build minishell
+      run: |
+        make clean
+        make
+        
+    - name: Make minishell executable
+      run: chmod +x ./minishell
+    
+    - name: Run FD management tests
+      run: |
+        python -m pytest tests/104_tests_script.py -v --tb=short
+    
+    - name: Run tests with valgrind (memory leak detection)
+      run: |
+        # Create a simple test script for valgrind
+        echo '#!/bin/bash' > valgrind_test.sh
+        echo 'echo "echo hello | cat" | timeout 5 valgrind --suppressions=./_dev_tools/.ignore_rl_leaks.supp --leak-check=full --show-leak-kinds=all --track-fds=yes ./minishell' >> valgrind_test.sh
+        chmod +x valgrind_test.sh
+        ./valgrind_test.sh > valgrind_output.txt 2>&1 || true
+        
+        # Check for FD leaks in valgrind output
+        if grep -q "FILE DESCRIPTORS" valgrind_output.txt; then
+          echo "Valgrind FD report:"
+          cat valgrind_output.txt
+        fi
+        
+        # Fail if definite leaks found
+        if grep -q "definitely lost.*bytes" valgrind_output.txt; then
+          echo "Memory leaks detected!"
+          exit 1
+        fi
+    
+    - name: Upload test artifacts
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-results
+        path: |
+          valgrind_output.txt
+          *.log

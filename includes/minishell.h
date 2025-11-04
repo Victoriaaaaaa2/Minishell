@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/03 15:20:47 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/04 11:11:55 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -260,8 +260,8 @@ int								ft_recursive_exec(t_ast *ast, t_data *data,
 
 /* ---------- Cleanup_exit ---------- */
 void							ft_lstclear_part(t_list **part_begin);
-void							ft_free_token(void *content);
-void							ft_free_env(void *content);
+void							ft_free_token(void *cont);
+void							ft_free_env(void *cont);
 void							ft_free_redir(t_redir *r);
 void							error_exit(int exit_code, char *msg,
 									t_data *data);
@@ -271,8 +271,7 @@ void							free_split(char **cmd_args);
 void							ft_free_ast(t_ast **node);
 void							free_cmd(t_cmd *cmd);
 void							ft_close_fds(int fd_in, int fd_out);
-void							ft_close_all_pipes_fds(t_data *data,
-									t_ast *cmd);
+void							ft_close_all_pipes_fds(t_data *data);
 
 /* ---------- Debug ---------- */
 const char						*token_type_to_str(t_token_type type);
