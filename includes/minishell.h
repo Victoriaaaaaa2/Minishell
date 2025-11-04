@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/04 11:11:55 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/04 13:31:52 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -151,15 +151,15 @@ typedef struct s_data
 typedef int						(*t_builtin_func)(char **);
 
 /* ---------- Builtins ---------- */
-int								ft_echo(char **argv);
-int								ft_cd(int argc, char **argv, t_list *envp_list,
+int								ft_echo_builtin(char **argv);
+int								ft_cd_builtin(int argc, char **argv, t_list *envp_list,
 									t_data *data);
-int								ft_pwd(char **argv);
-int								ft_export(char **argv, t_list *envp_list,
+int								ft_pwd_builtin(char **argv);
+int								ft_export_builtin(char **argv, t_list *envp_list,
 									t_data *data);
-int								ft_unset(char **argv, t_list **envp_list);
-int								ft_env(t_list *envp);
-int								ft_exit(int argc, char **argv, t_data *data, int is_child);
+int								ft_unset_builtin(char **argv, t_list **envp_list);
+int								ft_env_builtin(t_list *envp);
+int								ft_exit_builtin(int argc, char **argv, t_data *data, int is_child);
 
 /* ---------- Export_utils ---------- */
 // void							ft_list_sort(t_list **begin_list, int (*cmp)());
@@ -263,7 +263,7 @@ void							ft_lstclear_part(t_list **part_begin);
 void							ft_free_token(void *cont);
 void							ft_free_env(void *cont);
 void							ft_free_redir(t_redir *r);
-void							error_exit(int exit_code, char *msg,
+void							ft_exit_msh(int exit_code, char *msg,
 									t_data *data);
 void							ft_clean_up(t_data *data);
 void							ft_light_clean_up(t_data *data);

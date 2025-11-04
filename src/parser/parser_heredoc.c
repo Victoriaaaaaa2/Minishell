@@ -7,7 +7,7 @@ int	ft_write_hdoc(char *delim, t_data *data)
 	int		pipefd[2];
 
 	if (pipe(pipefd) == -1)
-		error_exit(EXIT_FAILURE, "pipe failed", data);
+		ft_exit_msh(EXIT_FAILURE, "pipe failed", data);
 	while (1)
 	{
 		line = readline("> ");

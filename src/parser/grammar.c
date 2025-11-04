@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   grammar.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/03 15:40:18 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/04 13:28:26 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ t_redir	*ft_save_redir(t_data *d)
 
 	r = malloc(sizeof(t_redir));
 	if (!r)
-		error_exit(EXIT_FAILURE, "ft_new_redirection: malloc error", d);
+		ft_exit_msh(EXIT_FAILURE, "ft_new_redirection: malloc error", d);
 	r->hdoc_fd = -1;
 	if (((t_tkn *)(d->token->cont))->type == REDIR_IN)
 		r->redir_type = R_IN;
@@ -39,7 +39,7 @@ t_redir	*ft_save_redir(t_data *d)
 	if (!r->target)
 	{
 		free(r);
-		error_exit(EXIT_FAILURE, "ft_new_redirection: redir->target malloc failed", d);
+		ft_exit_msh(EXIT_FAILURE, "ft_new_redirection: redir->target malloc failed", d);
 	}
 	return (r);
 }
@@ -64,7 +64,7 @@ static int	ft_get_cmd_data(t_ast *cmd, t_data *d)
 		}
 		cmd->u_ast.cmd.argv[i++] = ft_strdup(((t_tkn *)(d->token->cont))->name);
 		if (!cmd->u_ast.cmd.argv[i - 1])
-			error_exit(EXIT_FAILURE, "ft_get_cmd_data: malloc error", d);
+			ft_exit_msh(EXIT_FAILURE, "ft_get_cmd_data: malloc error", d);
 		d->token = (d->token)->next;
 	}
 	return (1);
@@ -82,7 +82,7 @@ t_ast	*ft_create_cmd_node_ast(t_data *data)
 	cmd->u_ast.cmd.argc = count_argc(data);
 	cmd->u_ast.cmd.argv = malloc(sizeof(char *) * (cmd->u_ast.cmd.argc + 1));
 	if (!cmd->u_ast.cmd.argv)
-		error_exit(EXIT_FAILURE, "ft_create_cmd_node_ast: malloc error", data);
+		ft_exit_msh(EXIT_FAILURE, "ft_create_cmd_node_ast: malloc error", data);
 	cmd->u_ast.cmd.argv[cmd->u_ast.cmd.argc] = NULL;
 	if (ft_get_cmd_data(cmd, data) == 0)
 		return (ft_free_ast(&cmd), NULL);

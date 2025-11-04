@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/11/04 13:28:26 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,21 +46,21 @@
 
 // 	part = (t_part *)malloc(sizeof(t_part));
 // 	if (!part)
-// 		error_exit("ft_create_part: t_part malloc error", data);
+// 		ft_exit_msh("ft_create_part: t_part malloc error", data);
 //     if (data->part_status != 0) //skip the opening quote
 //         data->cur++;
 //     part_len = ft_part_len(data->line, data->cur, data->part_status);
 //     if (part_len == -1 && data->part_status == 1)
-//         error_exit("single quote not closed", data);
+//         ft_exit_msh("single quote not closed", data);
 //     if (part_len == -1 && data->part_status == 2)
-//         error_exit("double quote not closed", data);
+//         ft_exit_msh("double quote not closed", data);
 //     part->str = ft_substr(data->line, data->cur, part_len);
 //     if (!part->str)
-//         error_exit("ft_create_part: part->str malloc error", data);
+//         ft_exit_msh("ft_create_part: part->str malloc error", data);
 //     part->status = data->part_status;
 // 	new = ft_lstnew(part);
 // 	if (!new)
-// 		error_exit("ft_create_part: t_list for t_part malloc error", data);
+// 		ft_exit_msh("ft_create_part: t_list for t_part malloc error", data);
 // 	ft_lstadd_back(&data->part_begin, new);
 //     data->cur += part_len; //updating the current index to the end of the part
 //     if (data->part_status != 0) //skip the closing quote
@@ -122,7 +122,7 @@
 // 	tmp = NULL;
 // 	string = malloc(sizeof(char));
 // 	if (!string)
-// 		error_exit("ft_new_word_token: string malloc error", data);
+// 		ft_exit_msh("ft_new_word_token: string malloc error", data);
 // 	string[0] = '\0';
 // 	current = data->part_begin;
 // 	while (current)
@@ -131,7 +131,7 @@
 // 		if (!tmp)
 // 		{
 // 			free(string);
-// 			error_exit("strjoin error", data);
+// 			ft_exit_msh("strjoin error", data);
 // 		}
 // 		free(string);
 // 		string = tmp;
@@ -157,7 +157,7 @@ char	*ft_strjoin_expand(char *s1, char *s2, t_data *data)
 	{
 		free(s1);
 		free(s2);
-		error_exit(EXIT_FAILURE, "get_dollar: malloc failed", data);
+		ft_exit_msh(EXIT_FAILURE, "get_dollar: malloc failed", data);
 	}
 	while (s1[j])
 		str[i++] = s1[j++];
@@ -168,11 +168,11 @@ char	*ft_strjoin_expand(char *s1, char *s2, t_data *data)
 	}
 	(free(s1), free(s2));
 	return (str[i] = '\0', str);
-}	
+}
 
-bool	is_char_to_expand(char c, bool first_char) 
+bool	is_char_to_expand(char c, bool first_char)
 {
-	if (first_char) 
+	if (first_char)
 		return (ft_isalpha(c) || c == '_');
 	else
 		return (ft_isalnum(c) || c == '_');
@@ -184,20 +184,20 @@ bool	is_quotes(char c)
 }
 /*
 * gets the var name to expand after the $ (stored in res) and compares it to the keys
-* of the envp_list. 
-* 
-* @return 
+* of the envp_list.
+*
+* @return
 - the exit code if "$?"
 
 - ft_strdup("$") if spaces after the '$' or nothing after the '$'
 
-- 1 if to_expand only contains one '$' followed by an env var to expand or not, 
+- 1 if to_expand only contains one '$' followed by an env var to expand or not,
 	and it was not found if expandable (e.g. `$inexistant')
 
 - ft_strdup("") if '$' expansion fail like last one, but there are chars before and/or after
 
 - if found, the expanded value corresponding of the environment variable
-* 
+*
 */
 char	*get_dollar(char *to_expand, int *i, t_data *data)
 {
@@ -223,11 +223,11 @@ char	*get_dollar(char *to_expand, int *i, t_data *data)
 		(*i)++;
 	res = ft_substr(to_expand, start, *i - start);
 	if (!res)
-		error_exit(EXIT_FAILURE, "get_dollar: malloc failed", data);
+		ft_exit_msh(EXIT_FAILURE, "get_dollar: malloc failed", data);
 	cur = data->envp_list;
 	while (cur)
 	{
-		if (!ft_strcmp(res, ((t_env *)cur->cont)->key))	
+		if (!ft_strcmp(res, ((t_env *)cur->cont)->key))
 			return (free(res), ft_strdup(((t_env *)cur->cont)->value));
 		cur = cur->next;
 	}
@@ -252,7 +252,7 @@ char	*get_quote(char c, char *to_expand, int *i, t_data *data)
 		{
 			if (start < *i)
 				res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start), data);
-			res = ft_strjoin_expand(res, get_dollar(to_expand, i, data), data);			
+			res = ft_strjoin_expand(res, get_dollar(to_expand, i, data), data);
 			start = *i;
 		}
 		else
@@ -296,13 +296,13 @@ char	*get_basic(char *to_expand, int *i, t_data *data)
 	}
 	res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start), data); //saving chars after the '$[valid or invalid name]'
 	// (*i)++;
-	return (res);	
+	return (res);
 }
 
 
 // return values :
 //		NULL:			an allocation failed
-//		1:				to_expand was only containing one '$' followed by an env var to expand, 
+//		1:				to_expand was only containing one '$' followed by an env var to expand,
 //						and it was not found (e.g. `$inexistant')
 //		anything else:	the function successfully expanded to_expand
 char	*expand(char	*to_expand, t_data *data)
