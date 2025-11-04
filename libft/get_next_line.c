@@ -6,137 +6,72 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 16:47:00 by zhwu              #+#    #+#             */
-/*   Updated: 2025/08/18 15:44:43 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/04 21:07:14 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-char	*ft_gnl_strjoin(char *s1, char *s2)
+int str_append_mem(char **s1, char *s2, size_t size2)
 {
-	int		i;
-	int		j;
-	char	*str;
-
-	i = 0;
-	j = 0;
-	str = (char *)malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
-	if (!str)
-		return (free(s1), NULL);
-	while (s1[i])
-	{
-		str[i] = s1[i];
-		i++;
-	}
-	while (s2[j])
-	{
-		str[i] = s2[j];
-		j++;
-		i++;
-	}
-	str[i] = '\0';
-	free(s1);
-	return (str);
+	// Si s1 n'est pas defini on passe en force
+	size_t size1;								// MODIF
+	if (*s1)									// MODIF
+		size1 = ft_strlen(*s1);					// MODIF
+	else										// MODIF
+		size1 = 0;								// MODIF
+	char *tmp = malloc(size2 + size1 + 1);
+	if (!tmp)
+		return 0;
+	ft_memcpy(tmp, *s1, size1);
+	ft_memcpy(tmp + size1, s2, size2);
+	tmp[size1 + size2] = 0;
+	free(*s1);
+	*s1 = tmp;
+	return 1;
 }
 
-char	*put_stash(int fd, char *stash)
+int str_append_str(char **s1, char *s2)
 {
-	char	*buffer;
-	int		bytes_read;
-
-	if (!stash)
-	{
-		stash = (char *)malloc(sizeof(char) * 1);
-		if (!stash)
-			return (NULL);
-		stash[0] = '\0';
-	}
-	bytes_read = 1;
-	buffer = (char *)malloc(sizeof(char) * (BUFFER_SIZE + 1));
-	if (!buffer)
-		return (NULL);
-	while (stash && !ft_strchr(stash, '\n') && bytes_read)
-	{
-		bytes_read = read(fd, buffer, BUFFER_SIZE);
-		if (bytes_read == -1)
-			return (free(buffer), free(stash), NULL);
-		buffer[bytes_read] = '\0';
-		stash = ft_gnl_strjoin(stash, buffer);
-	}
-	free(buffer);
-	return (stash);
+	return str_append_mem(s1, s2, ft_strlen(s2));
 }
 
-char	*build_line(char *stash)
+// PAS BESOIN DE ft_memmove on utilise ft_memcpy
+
+char *get_next_line(int fd)
 {
-	char	*str;
-	int		i;
+	static char b[BUFFER_SIZE + 1] = "";
+	char *ret = NULL;
+	char *tmp = ft_strchr(b, '\n');
 
-	if (!stash[0])
-		return (NULL);
-	i = 0;
-	while (stash[i] && stash[i] != '\n')
-		i++;
-	str = (char *)malloc(sizeof(char) * (i + 2));
-	if (!str)
-		return (NULL);
-	i = 0;
-	while (stash[i] && stash[i] != '\n')
+	while (!tmp)
 	{
-		str[i] = stash[i];
-		i++;
+		if (!str_append_str(&ret, b))
+			return NULL;
+		int read_ret = read(fd, b, BUFFER_SIZE);
+		if (read_ret == -1)
+		{
+			if (ret)							// +
+				free (ret);						// +
+			return NULL;
+		}
+		b[read_ret] = 0;
+		// Plus rien a lire
+		if (read_ret == 0)						// +
+		{										// +
+			if (ret && *ret)					// +
+				return ret;						// +
+			free(ret);							// +
+			return NULL;						// +
+		}										// +
+		tmp = ft_strchr(b, '\n');				// +
 	}
-	if (stash[i] == '\n')
+	if (!str_append_mem(&ret, b, tmp - b  + 1))
 	{
-		str[i] = stash[i];
-		i++;
-	}
-	str[i] = '\0';
-	return (str);
-}
-
-char	*trim_stash(char *stash)
-{
-	char	*str;
-	int		i;
-	int		j;
-
-	i = 0;
-	j = 0;
-	while (stash[i] && stash[i] != '\n')
-		i++;
-	if (!stash[i])
-		return (free(stash), NULL);
-	i++;
-	str = (char *)malloc(sizeof(char) * (ft_strlen(stash) - i + 1));
-	if (!str)
-		return (free(stash), NULL);
-	while (stash[i])
-	{
-		str[j] = stash[i];
-		i++;
-		j++;
-	}
-	str[j] = '\0';
-	free(stash);
-	return (str);
-}
-
-char	*get_next_line(int fd)
-{
-	char		*str;
-	static char	*stash;
-
-	if (fd < 0 || BUFFER_SIZE <= 0)
-	{
-		if (fd == -42)
-			free(stash);
+		free(ret);
 		return (NULL);
 	}
-	stash = put_stash(fd, stash);
-	if (!stash)
-		return (NULL);
-	str = build_line(stash);
-	stash = trim_stash(stash);
-	return (str);
+	// decaler de 1 avec le reste 
+	ft_memcpy(b, tmp + 1, ft_strlen(tmp + 1) + 1); // +
+	return ret;
 }
