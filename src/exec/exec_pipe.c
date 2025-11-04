@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/04 11:08:52 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/04 11:14:07 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,14 +18,14 @@ void	ft_pipe(int *pipefd, t_data *data)
 		error_exit(EXIT_FAILURE, "pipe failed", data);
 }
 
-pid_t	ft_fork_and_check(t_ast *ast, t_data *data)
+static pid_t	ft_fork_and_check(t_data *data)
 {
 	pid_t	pid;
 
 	pid = fork();
 	if (pid == -1)
 	{
-		ft_close_all_pipes_fds(data, ast);
+		ft_close_all_pipes_fds(data);
 		error_exit(EXIT_FAILURE, "fork failed", data);
 	}
 	return (pid);
@@ -56,7 +56,7 @@ void	ft_dup(t_ast *cmd, t_data *data)
 	{
 		if (dup2(cmd->u_ast.cmd.infile, STDIN_FILENO) == -1)
 		{
-			ft_close_all_pipes_fds(data, cmd);
+			ft_close_all_pipes_fds(data);
 			error_exit(EXIT_FAILURE, "ft_dup: dup2 failed", data);
 		}
 	}
@@ -64,11 +64,11 @@ void	ft_dup(t_ast *cmd, t_data *data)
 	{
 		if (dup2(cmd->u_ast.cmd.outfile, STDOUT_FILENO) == -1)
 		{
-			ft_close_all_pipes_fds(data, cmd);
+			ft_close_all_pipes_fds(data);
 			error_exit(EXIT_FAILURE, "ft_dup: dup2 failed", data);
 		}
 	}
-	ft_close_all_pipes_fds(data, cmd);
+	ft_close_all_pipes_fds(data);
 	ft_open_dup_infiles(cmd, data);
 	ft_open_dup_outfiles(cmd, data);
 }
@@ -100,13 +100,13 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	pfd = ft_lstnew(pipefd);
 	if (!pfd)
 	{
-		ft_close_all_pipes_fds(data, ast);
+		ft_close_all_pipes_fds(data);
 		free(pipefd);
 		error_exit(EXIT_FAILURE, "ft_exec_pipe: malloc fail", data);
 	}
 	if (pipe(pipefd) == -1)
 	{
-		ft_close_all_pipes_fds(data, ast);
+		ft_close_all_pipes_fds(data);
 		free(pipefd);
 		free(pfd);
 		error_exit(EXIT_FAILURE, "ft_exec_pipe: pipe error", data);
@@ -117,7 +117,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	if (ast->u_ast.s_op.left->type == NODE_COMMAND)
 	{
 		ft_expand_ast(ast->u_ast.s_op.left, data);
-		left_pid = ft_fork_and_check(ast->u_ast.s_op.left, data);
+		left_pid = ft_fork_and_check(data);
 		if (left_pid == 0)
 		{
 			t_ast *left = ast->u_ast.s_op.left;
@@ -139,7 +139,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	if (ast->u_ast.s_op.right->type == NODE_COMMAND)
 	{
 		ft_expand_ast(ast->u_ast.s_op.right, data);
-		right_pid = ft_fork_and_check(ast->u_ast.s_op.right, data);
+		right_pid = ft_fork_and_check(data);
 		if (right_pid == 0)
 		{
 			t_ast *right = ast->u_ast.s_op.right;
@@ -158,7 +158,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	}
 	if (previous_pfd_write == -1)
 	{
-		ft_close_all_pipes_fds(data, NULL);
+		ft_close_all_pipes_fds(data);
 		status = multi_wait(right_pid, data);
 		// ft_setsig_main_process();
 	}

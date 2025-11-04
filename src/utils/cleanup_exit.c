@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/04 11:08:45 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/04 11:10:44 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -161,7 +161,7 @@ void	ft_close_fds(int fd_in, int fd_out)
 		close(fd_out);
 }
 
-void	ft_close_all_pipes_fds(t_data *data, t_ast *cmd)
+void	ft_close_all_pipes_fds(t_data *data)
 {
 	t_list	*pfd_cur;
 
@@ -169,7 +169,6 @@ void	ft_close_all_pipes_fds(t_data *data, t_ast *cmd)
 	// fprintf(stderr, "ast ptr: %p\n", cmd);
 	// if (cmd)
 	// 	printf("t_ast type: %s\n", ast_type_to_str(cmd->type));
-	(void)cmd;
 	while (pfd_cur)
 	{
 		// fprintf(stderr, "pfd[0]: %d, ",
