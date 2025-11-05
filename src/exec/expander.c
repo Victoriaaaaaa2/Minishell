@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/05 12:51:11 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/05 14:59:15 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@ char	*ft_strjoin_expand(char *s1, char *s2, t_data *data)
 
 	i = 0;
 	j = 0;
+	if (s2 == (char *)1)
+		return (s1);
 	if (!s2)
 	{
 		free(s1);
@@ -73,7 +75,7 @@ char	*direct_return(char *to_expand, t_data *data)
 	{
 		(data->cur)++;
 		if (data->cur == 2 && !to_expand[data->cur])
-			return (NULL);
+			return ((char *)1);
 		else
 		{
 			res = ft_strdup("");
@@ -108,7 +110,7 @@ char	*replace_dollar(char *res, t_data *data)
 		}
 		cur = cur->next;
 	}
-	return (free(res), NULL);
+	return (free(res), (char *)1);
 }
 /*
 * gets the var name to expand after the $ (stored in res) and compares it to the keys
@@ -157,7 +159,7 @@ char	*get_dollar(char *to_expand, t_data *data)
 	}
 }
 
-char	*get_quote(char c, char *to_expand, t_data *data)
+char	*get_double_quote(char *to_expand, t_data *data)
 {
 	int		start;
 	char	*res;
@@ -165,20 +167,37 @@ char	*get_quote(char c, char *to_expand, t_data *data)
 	(data->cur)++;
 	start = data->cur;
 	res = NULL;
-	while (to_expand[data->cur] && to_expand[data->cur] != c)
+	while (to_expand[data->cur] && to_expand[data->cur] != '"')
 	{
-		if (c == '"' && to_expand[data->cur] == '$')
+		if (to_expand[data->cur] == '$')
 		{
 			res = ft_strjoin_expand(res, get_dollar(to_expand, data), data);
 			start = data->cur;
 		}
 		else
 		{
-			while (to_expand[data->cur] != c && to_expand[data->cur] != '$')
+			while (to_expand[data->cur] != '"' && to_expand[data->cur] != '$')
 				(data->cur)++;
 			res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data);
 		}
 	}
+	if (to_expand[data->cur])
+		(data->cur)++;
+	return (res);
+}
+
+char	*get_single_quote(char *to_expand, t_data *data)
+{
+	int		start;
+	char	*res;
+
+	(data->cur)++;
+	start = data->cur;
+	while (to_expand[data->cur] != '\'')
+		(data->cur)++;
+	res = ft_substr(to_expand, start, data->cur - start);
+	if (!res)
+		error_exit(EXIT_FAILURE, "get_single_quote: malloc failed", data);
 	if (to_expand[data->cur])
 		(data->cur)++;
 	return (res);
@@ -200,8 +219,6 @@ char	*get_basic(char *to_expand, t_data *data)
 			if (start < data->cur) //saving chars before the '$'
 				res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data);
 			dollar = get_dollar(to_expand, data);
-			if (!dollar)
-				return (dollar);
 			// if (dollar == (char *)1)
 			// 	return ((char *)1);	// env variable not found && it was the only thing in to_expand (e.g. `$inexistant')
 			// else if (dollar == NULL)
@@ -234,11 +251,11 @@ char	*expand(char	*to_expand, t_data *data)
 	{
 		if (to_expand[data->cur] == '\'')
 		{
-			str = ft_strjoin_expand(str, get_quote('\'', to_expand, data), data);
+			str = ft_strjoin_expand(str, get_single_quote(to_expand, data), data);
 		}
 		else if (to_expand[data->cur] == '\"')
 		{
-			str = ft_strjoin_expand(str, get_quote('\"', to_expand, data), data);
+			str = ft_strjoin_expand(str, get_double_quote(to_expand, data), data);
 		}
 		else
 		{
