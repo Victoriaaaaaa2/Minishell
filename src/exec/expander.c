@@ -3,145 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/04 13:28:26 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/05 15:01:24 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-//functions from the lexer to adapt to save strings post-expansion
-//warning: do NOT remove single or double quotes that appeared with expansions
-// int     ft_part_len(char *line, int cur, int status)
-// {
-//     int len;
 
-//     len = 0;
-//     if (status == 0)
-//     {
-//         while (line[cur + len] && line[cur + len] != '\'' && line[cur + len] != '"')
-//             len++;
-//     }
-//     else if (status == 1)
-//     {
-//         while (line[cur + len] && line[cur + len] != '\'')
-//             len++;
-//     }
-//     else if (status == 2)
-//     {
-//         while (line[cur + len] && line[cur + len] != '"')
-//             len++;
-//     }
-//     if (status != 0 && !line[cur + len]) // other quote not found --> error
-//         return (-1);
-//     return (len);
-// }
-
-// void	   ft_create_part(t_data *data)
-// {
-// 	t_part	*part;
-// 	t_list	*new;
-//     int     part_len;
-
-// 	part = (t_part *)malloc(sizeof(t_part));
-// 	if (!part)
-// 		ft_exit_msh("ft_create_part: t_part malloc error", data);
-//     if (data->part_status != 0) //skip the opening quote
-//         data->cur++;
-//     part_len = ft_part_len(data->line, data->cur, data->part_status);
-//     if (part_len == -1 && data->part_status == 1)
-//         ft_exit_msh("single quote not closed", data);
-//     if (part_len == -1 && data->part_status == 2)
-//         ft_exit_msh("double quote not closed", data);
-//     part->str = ft_substr(data->line, data->cur, part_len);
-//     if (!part->str)
-//         ft_exit_msh("ft_create_part: part->str malloc error", data);
-//     part->status = data->part_status;
-// 	new = ft_lstnew(part);
-// 	if (!new)
-// 		ft_exit_msh("ft_create_part: t_list for t_part malloc error", data);
-// 	ft_lstadd_back(&data->part_begin, new);
-//     data->cur += part_len; //updating the current index to the end of the part
-//     if (data->part_status != 0) //skip the closing quote
-//         data->cur++;
-//     data->part_status = 0;
-// }
-
-// //to adapt to post-expansion. Need only to loop on the parts then
-// //to create the word, which is an argv[i] here or a redirection target/name
-// t_data	lexer(char *line)
-// {
-// 	t_data	data;
-
-// 	init_data(&data, line);
-
-//     while(data.line[data.cur])
-//     {
-//         jump_spaces(&data);
-
-//         while (data.line[data.cur] && !is_meta_char(data.line[data.cur]))
-//         {
-//             data.building_word = 1;
-//             if (data.line[data.cur] == '\'')
-//                 data.status = 1;
-//             else if (data.line[data.cur] == '"')
-//                 data.status = 2;
-//             ft_create_part(&data);
-//         }
-// 		if (data.building_word)
-// 			create_word(&data);
-// 		if (data.line[data.cur] && data.line[data.cur] != ' ')
-// 			create_token_operator(&data);
-//     }
-//     return (data);
-// }
-
-
-
-// void	ft_replace_env(t_data *data)
-// {
-// 	t_list	*cur;
-
-// 	cur = data->part_begin;
-// 	while (cur)
-// 	{
-// 		if (((t_part *)(cur->cont))->status != 1)
-// 			ft_expansion(cur, data);
-// 		cur = cur->next;
-// 	}
-// }
-
-
-// char	*ft_partjoin(t_data *data)
-// {
-// 	char	*string;
-// 	char	*tmp;
-// 	t_list	*current;
-
-// 	tmp = NULL;
-// 	string = malloc(sizeof(char));
-// 	if (!string)
-// 		ft_exit_msh("ft_new_word_token: string malloc error", data);
-// 	string[0] = '\0';
-// 	current = data->part_begin;
-// 	while (current)
-// 	{
-// 		tmp = ft_strjoin(string, ((t_part *)(current->cont))->str);
-// 		if (!tmp)
-// 		{
-// 			free(string);
-// 			ft_exit_msh("strjoin error", data);
-// 		}
-// 		free(string);
-// 		string = tmp;
-// 		current = current->next;
-// 	}
-// 	return (string);
-// }
-
-
-/*************************************** */
 char	*ft_strjoin_expand(char *s1, char *s2, t_data *data)
 {
 	char	*str;
@@ -150,8 +20,15 @@ char	*ft_strjoin_expand(char *s1, char *s2, t_data *data)
 
 	i = 0;
 	j = 0;
+	if (s2 == (char *)1)
+		return (s1);
+	if (!s2)
+	{
+		free(s1);
+		ft_exit_msh(EXIT_FAILURE, "expander: malloc failed", data);
+	}
 	if (!s1)
-		return ((char *)s2);
+		return (s2);
 	str = (char *)malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
 	if (!str)
 	{
@@ -182,6 +59,59 @@ bool	is_quotes(char c)
 {
 	return (c == '\'' || c == '\"');
 }
+
+char	*direct_return(char *to_expand, t_data *data)
+{
+	char	*res;
+
+	if (to_expand[data->cur] == '?') //exit code expansion
+	{
+		res = ft_itoa(data->status);
+		if (!res)
+			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
+		return ((data->cur)++, res);
+	}
+	else if (to_expand[data->cur] >= '0' && to_expand[data->cur] <= '9') //char after $ is a num
+	{
+		(data->cur)++;
+		if (data->cur == 2 && !to_expand[data->cur])
+			return ((char *)1);
+		else
+		{
+			res = ft_strdup("");
+			if (!res)
+				ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
+			return (res);
+		}
+	}
+	else //$ at the end or followed by an invalid char
+	{
+		res = ft_strdup("$");
+		if (!res)
+			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
+		return (res);
+	}
+}
+
+char	*replace_dollar(char *res, t_data *data)
+{
+	t_list	*cur;
+	char	*found;
+
+	cur = data->envp_list;
+	while (cur)
+	{
+		if (!ft_strcmp(res, ((t_env *)cur->cont)->key))
+		{
+			found = ft_strdup(((t_env *)cur->cont)->value);
+			if (!found)
+				ft_exit_msh(EXIT_FAILURE, "search_dollar: malloc failed", data);
+			return (free(res), found);
+		}
+		cur = cur->next;
+	}
+	return (free(res), (char *)1);
+}
 /*
 * gets the var name to expand after the $ (stored in res) and compares it to the keys
 * of the envp_list.
@@ -199,103 +129,108 @@ bool	is_quotes(char c)
 - if found, the expanded value corresponding of the environment variable
 *
 */
-char	*get_dollar(char *to_expand, int *i, t_data *data)
+char	*get_dollar(char *to_expand, t_data *data)
 {
 	int		start;
 	char	*res;
-	t_list	*cur;
 
-	(*i)++;
-	if (to_expand[*i] == '?') //exit code expansion
-		return ((*i)++, ft_itoa(data->status));
-	else if (to_expand[*i] >= '0' && to_expand[*i] <= '9') //char after $ is a num
-	{
-		(*i)++;
-		if (!to_expand[*i])
-			return (NULL);
-		else
-			return (ft_strdup(""));
-	}
-	else if (!is_char_to_expand(to_expand[*i], true)) //$ at the end or followed by an invalid char
-		return (ft_strdup("$"));
-	start = *i;
-	while (is_char_to_expand(to_expand[*i], *i == start))
-		(*i)++;
-	res = ft_substr(to_expand, start, *i - start);
+	(data->cur)++;
+	if (to_expand[data->cur] == '?'
+		|| (to_expand[data->cur] >= '0' && to_expand[data->cur] <= '9')
+		|| !is_char_to_expand(to_expand[data->cur], true))
+		return (direct_return(to_expand, data));
+	start = data->cur;
+	while (is_char_to_expand(to_expand[data->cur], data->cur == start))
+		(data->cur)++;
+	res = ft_substr(to_expand, start, data->cur - start);
 	if (!res)
 		ft_exit_msh(EXIT_FAILURE, "get_dollar: malloc failed", data);
-	cur = data->envp_list;
-	while (cur)
-	{
-		if (!ft_strcmp(res, ((t_env *)cur->cont)->key))
-			return (free(res), ft_strdup(((t_env *)cur->cont)->value));
-		cur = cur->next;
-	}
-	// return ((char *)1);
-	if (to_expand[*i] == '\0' && start == 1)
+	res = replace_dollar(res, data);
+	if (res)
+		return (res);
+	if (to_expand[data->cur] == '\0' && start == 1)
 		return (NULL);
 	else
-		return (ft_strdup(""));
+	{
+		res = ft_strdup("");
+		if (!res)
+			ft_exit_msh(EXIT_FAILURE, "get_dollar: malloc failed", data);
+		return (res);
+	}
 }
 
-char	*get_quote(char c, char *to_expand, int *i, t_data *data)
+char	*get_double_quote(char *to_expand, t_data *data)
 {
 	int		start;
 	char	*res;
 
-	(*i)++;
-	start = *i;
+	(data->cur)++;
+	start = data->cur;
 	res = NULL;
-	while (to_expand[*i] && to_expand[*i] != c)
+	while (to_expand[data->cur] && to_expand[data->cur] != '"')
 	{
-		if (c == '"' && to_expand[*i] == '$')
+		if (to_expand[data->cur] == '$')
 		{
-			if (start < *i)
-				res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start), data);
-			res = ft_strjoin_expand(res, get_dollar(to_expand, i, data), data);
-			start = *i;
+			res = ft_strjoin_expand(res, get_dollar(to_expand, data), data);
+			start = data->cur;
 		}
 		else
-			(*i)++;
+		{
+			while (to_expand[data->cur] != '"' && to_expand[data->cur] != '$')
+				(data->cur)++;
+			res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data);
+		}
 	}
-	if (start == *i)
-		res = ft_strdup("");
-	else
-		res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start), data);
-	(*i)++;
+	if (to_expand[data->cur])
+		(data->cur)++;
 	return (res);
 }
 
-char	*get_basic(char *to_expand, int *i, t_data *data)
+char	*get_single_quote(char *to_expand, t_data *data)
+{
+	int		start;
+	char	*res;
+
+	(data->cur)++;
+	start = data->cur;
+	while (to_expand[data->cur] != '\'')
+		(data->cur)++;
+	res = ft_substr(to_expand, start, data->cur - start);
+	if (!res)
+		ft_exit_msh(EXIT_FAILURE, "get_single_quote: malloc failed", data);
+	if (to_expand[data->cur])
+		(data->cur)++;
+	return (res);
+}
+
+char	*get_basic(char *to_expand, t_data *data)
 {
 	int		start;
 	char	*res;
 	char	*dollar;
 
-	// (*i)++;
-	start = *i;
+	// (data->cur)++;
+	start = data->cur;
 	res = NULL;
-	while (to_expand[*i] && is_quotes(to_expand[*i]) == false)
+	while (to_expand[data->cur] && is_quotes(to_expand[data->cur]) == false)
 	{
-		if (to_expand[*i] == '$')
+		if (to_expand[data->cur] == '$')
 		{
-			if (start < *i) //saving chars before the '$'
-				res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start), data);
-			dollar = get_dollar(to_expand, i, data);
-			if (!dollar)
-				return (dollar);
+			if (start < data->cur) //saving chars before the '$'
+				res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data);
+			dollar = get_dollar(to_expand, data);
 			// if (dollar == (char *)1)
 			// 	return ((char *)1);	// env variable not found && it was the only thing in to_expand (e.g. `$inexistant')
 			// else if (dollar == NULL)
 			// 	return (NULL);	// malloc failed
 			res = ft_strjoin_expand(res, dollar, data);
-			start = *i;
+			start = data->cur;
 		}
 		else
-			(*i)++;
+			(data->cur)++;
 	}
-	res = ft_strjoin_expand(res, ft_substr(to_expand, start, *i - start), data); //saving chars after the '$[valid or invalid name]'
-	// (*i)++;
+	res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data); //saving chars after the '$[valid or invalid name]'
+	// (data->cur)++;
 	return (res);
 }
 
@@ -309,24 +244,22 @@ char	*expand(char	*to_expand, t_data *data)
 {
 	char	*str;
 	char	*tmp;
-	int		i = 0;
 
+	data->cur = 0;
 	str = NULL;
-	while (to_expand[i])
+	while (to_expand[data->cur])
 	{
-		if (to_expand[i] == '\'')
+		if (to_expand[data->cur] == '\'')
 		{
-			str = ft_strjoin_expand(str, get_quote('\'', to_expand, &i, data), data);
+			str = ft_strjoin_expand(str, get_single_quote(to_expand, data), data);
 		}
-		else if (to_expand[i] == '\"')
+		else if (to_expand[data->cur] == '\"')
 		{
-			str = ft_strjoin_expand(str, get_quote('\"', to_expand, &i, data), data);
+			str = ft_strjoin_expand(str, get_double_quote(to_expand, data), data);
 		}
 		else
 		{
-			tmp = get_basic(to_expand, &i, data);
-			if (tmp == NULL)
-				return (tmp);
+			tmp = get_basic(to_expand, data);
 			str = ft_strjoin_expand(str, tmp, data);
 		}
 	}
@@ -395,7 +328,14 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 	cur = ast->u_ast.cmd.redirs_in;
 	while (cur)
 	{
-		if (((t_redir *)cur->cont)->redir_type != R_HEREDOC)
+		if (((t_redir *)cur->cont)->redir_type == R_HEREDOC)
+		{
+			if (!ft_strchr(((t_redir *)(cur->cont))->target,  '\'')
+				&& !ft_strchr(((t_redir *)(cur->cont))->target,  '"'))
+				ft_expand_heredocs(ast, data);
+			ast->u_ast.cmd.infile = ((t_redir *)(cur->cont))->hdoc_fd;
+		}
+		else
 		{
 			expanded = expand(((t_redir *)cur->cont)->target, data);
 			free(((t_redir *)cur->cont)->target);

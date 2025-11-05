@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/04 13:28:26 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/05 12:38:04 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,10 +116,10 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	// 	ft_setsig_parent();
 	if (ast->u_ast.s_op.left->type == NODE_COMMAND)
 	{
-		ft_expand_ast(ast->u_ast.s_op.left, data);
 		left_pid = ft_fork_and_check(data);
 		if (left_pid == 0)
 		{
+			ft_expand_ast(ast->u_ast.s_op.left, data);
 			t_ast *left = ast->u_ast.s_op.left;
 			left->u_ast.cmd.outfile = pipefd[1];
 			ft_dup(left, data);
@@ -142,6 +142,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 		right_pid = ft_fork_and_check(data);
 		if (right_pid == 0)
 		{
+			ft_expand_ast(ast->u_ast.s_op.right, data);
 			t_ast *right = ast->u_ast.s_op.right;
 			right->u_ast.cmd.infile = pipefd[0];
 			if (previous_pfd_write >= 0)
