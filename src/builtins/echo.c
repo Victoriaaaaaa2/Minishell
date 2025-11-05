@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   echo.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 12:07:38 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/24 18:40:06 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/04 13:30:25 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	is_option_n(char *arg)
 	return (0);
 }
 
-int	ft_echo(char **argv)
+int	ft_echo_builtin(char **argv)
 {
 	int	i;
 

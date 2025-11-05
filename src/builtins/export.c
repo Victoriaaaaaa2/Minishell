@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   export.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 14:06:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/03 15:21:25 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/04 13:31:26 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,10 @@
 char	*get_key(char *s, t_data *data)
 {
 	char	*key;
-	
+
 	key = ft_substr(s, 0, key_len(s));
 	if (!key)
-		error_exit(EXIT_FAILURE, "malloc error key", data);
+		ft_exit_msh(EXIT_FAILURE, "malloc error key", data);
 	return (key);
 }
 
@@ -28,14 +28,14 @@ char	*get_value(char *s, t_data *data)
 
 	value = ft_substr(s, key_len(s) + 1, value_len(s));
 	if (!value)
-		error_exit(EXIT_FAILURE, "malloc error value", data);
+		ft_exit_msh(EXIT_FAILURE, "malloc error value", data);
 	return (value);
 }
 
 int	update_env(t_list *envp_list, char *key, char *value)
 {
 	t_list	*current;
-	
+
 	current = envp_list;
 	while (current)
 	{
@@ -54,13 +54,13 @@ void	add_env(t_list **envp_list, char *key, char *value, t_data *data)
 {
 	t_env	*env;
 	t_list	*new;
-	
+
 	env = (t_env *)malloc(sizeof(t_env));
 	if (!env)
 	{
 		free(key);
 		free(value);
-		error_exit(EXIT_FAILURE, "malloc error in export", data);
+		ft_exit_msh(EXIT_FAILURE, "malloc error in export", data);
 	}
 	env->key = key;
 	env->value = value;
@@ -70,12 +70,12 @@ void	add_env(t_list **envp_list, char *key, char *value, t_data *data)
 		free(env);
 		free(key);
 		free(value);
-		error_exit(EXIT_FAILURE, "env new malloc error", data);
+		ft_exit_msh(EXIT_FAILURE, "env new malloc error", data);
 	}
 	ft_lstadd_front(envp_list, new);
 }
 
-int	ft_export(char **argv, t_list *envp_list, t_data *data)
+int	ft_export_builtin(char **argv, t_list *envp_list, t_data *data)
 {
 	int		i;
 	char	*key;

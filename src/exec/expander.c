@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/04 18:09:42 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/05 12:40:45 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ char	*ft_strjoin_expand(char *s1, char *s2, t_data *data)
 	{
 		free(s1);
 		free(s2);
-		error_exit(EXIT_FAILURE, "get_dollar: malloc failed", data);
+		ft_exit_msh(EXIT_FAILURE, "get_dollar: malloc failed", data);
 	}
 	while (s1[j])
 		str[i++] = s1[j++];
@@ -43,11 +43,11 @@ char	*ft_strjoin_expand(char *s1, char *s2, t_data *data)
 	}
 	(free(s1), free(s2));
 	return (str[i] = '\0', str);
-}	
+}
 
-bool	is_char_to_expand(char c, bool first_char) 
+bool	is_char_to_expand(char c, bool first_char)
 {
-	if (first_char) 
+	if (first_char)
 		return (ft_isalpha(c) || c == '_');
 	else
 		return (ft_isalnum(c) || c == '_');
@@ -99,7 +99,7 @@ char	*replace_dollar(char *res, t_data *data)
 	cur = data->envp_list;
 	while (cur)
 	{
-		if (!ft_strcmp(res, ((t_env *)cur->cont)->key))	
+		if (!ft_strcmp(res, ((t_env *)cur->cont)->key))
 		{
 			found = ft_strdup(((t_env *)cur->cont)->value);
 			if (!found)
@@ -112,20 +112,20 @@ char	*replace_dollar(char *res, t_data *data)
 }
 /*
 * gets the var name to expand after the $ (stored in res) and compares it to the keys
-* of the envp_list. 
-* 
-* @return 
+* of the envp_list.
+*
+* @return
 - the exit code if "$?"
 
 - ft_strdup("$") if spaces after the '$' or nothing after the '$'
 
-- 1 if to_expand only contains one '$' followed by an env var to expand or not, 
+- 1 if to_expand only contains one '$' followed by an env var to expand or not,
 	and it was not found if expandable (e.g. `$inexistant')
 
 - ft_strdup("") if '$' expansion fail like last one, but there are chars before and/or after
 
 - if found, the expanded value corresponding of the environment variable
-* 
+*
 */
 char	*get_dollar(char *to_expand, t_data *data)
 {
@@ -169,7 +169,7 @@ char	*get_quote(char c, char *to_expand, t_data *data)
 	{
 		if (c == '"' && to_expand[data->cur] == '$')
 		{
-			res = ft_strjoin_expand(res, get_dollar(to_expand, data), data);			
+			res = ft_strjoin_expand(res, get_dollar(to_expand, data), data);
 			start = data->cur;
 		}
 		else
@@ -214,13 +214,13 @@ char	*get_basic(char *to_expand, t_data *data)
 	}
 	res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data); //saving chars after the '$[valid or invalid name]'
 	// (data->cur)++;
-	return (res);	
+	return (res);
 }
 
 
 // return values :
 //		NULL:			an allocation failed
-//		1:				to_expand was only containing one '$' followed by an env var to expand, 
+//		1:				to_expand was only containing one '$' followed by an env var to expand,
 //						and it was not found (e.g. `$inexistant')
 //		anything else:	the function successfully expanded to_expand
 char	*expand(char	*to_expand, t_data *data)
