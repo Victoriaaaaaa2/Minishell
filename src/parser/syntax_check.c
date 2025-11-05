@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 16:47:22 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/05 17:38:14 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/05 17:42:07 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,7 +104,7 @@ int	ft_check_syntax(t_data *data, t_list *token)
 
 	heredocs = NULL;
 	first = 1;
-	if (!token)
+	if (!token || ft_check_paren_balance(data->token) == -1)
 		return (-1);
 	while (token)
 	{
