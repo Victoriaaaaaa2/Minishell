@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/05 14:59:15 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/05 15:01:24 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -197,7 +197,7 @@ char	*get_single_quote(char *to_expand, t_data *data)
 		(data->cur)++;
 	res = ft_substr(to_expand, start, data->cur - start);
 	if (!res)
-		error_exit(EXIT_FAILURE, "get_single_quote: malloc failed", data);
+		ft_exit_msh(EXIT_FAILURE, "get_single_quote: malloc failed", data);
 	if (to_expand[data->cur])
 		(data->cur)++;
 	return (res);
