@@ -3,19 +3,35 @@
 /*                                                        :::      ::::::::   */
 /*   exec_heredoc.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/03 15:21:49 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/05 12:39:50 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-// int	*ft_collect_heredocs(t_ast *ast)
-// {
-	
-// }
+void	ft_expand_heredocs(t_ast *ast, t_data *data)
+{
+	char	*str;
+	char	*tmp;
+	int		pipefd[2];
+
+	ft_pipe(pipefd, data);
+	str = get_next_line(((t_redir *)ast->u_ast.cmd.redirs_in->cont)->hdoc_fd);
+	while (str)
+	{
+		tmp = expand(str, data);
+		ft_putstr_fd(tmp, pipefd[1]);
+		free(tmp);
+		free(str);
+		str = get_next_line(((t_redir *)ast->u_ast.cmd.redirs_in->cont)->hdoc_fd);
+	}
+	close(((t_redir *)ast->u_ast.cmd.redirs_in->cont)->hdoc_fd);
+	close(pipefd[1]);
+	((t_redir *)ast->u_ast.cmd.redirs_in->cont)->hdoc_fd = pipefd[0];
+}
 
 // int	ft_write_hdoc(char *delim, t_data *data, t_ast *cmd_to_free)
 // {
@@ -27,14 +43,14 @@
 // 	// ft_setsig_parent();
 // 	// pid = fork();
 // 	// if (pid == -1)
-// 	// 	error_exit(EXIT_FAILURE, "ft_write_hdoc: fork failed", data);
+// 	// 	ft_exit_msh(EXIT_FAILURE, "ft_write_hdoc: fork failed", data);
 // 	// if (pid == 0)
 // 	// {
 // 		// ft_setsig_main_process();
 // 		// ft_free_ast(cmd_to_free);
 // 		temp_fd = open(".heredoc.temp", O_CREAT | O_WRONLY | O_TRUNC, 0644);
 // 		if (temp_fd == -1)
-// 			error_exit(EXIT_FAILURE, "file open failed", data);
+// 			ft_exit_msh(EXIT_FAILURE, "file open failed", data);
 // 		while (1)
 // 		{
 // 			// write(1, "> ", 2);
@@ -56,7 +72,7 @@
 // 			if (!line)
 // 			{
 // 				write(2, "warning: heredoc delimited by end-of-file\n", 42);
-// 				break ;	
+// 				break ;
 // 			}
 // 			if (!ft_strncmp(line, delim, ft_strlen(delim))
 // 				&& (line[ft_strlen(delim)] == '\n'
