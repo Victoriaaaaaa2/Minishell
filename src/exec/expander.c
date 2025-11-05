@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/05 17:24:49 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/05 18:16:13 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,12 +84,19 @@ char	*direct_return(char *to_expand, t_data *data)
 			return (res);
 		}
 	}
-	else //$ at the end or followed by an invalid char
+	else if (is_quotes(to_expand[data->cur]))
+	{
+		res = ft_strdup("");
+		if (!res)
+			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
+		return (res);
+	}
+	else//$ at the end or followed by an invalid char
 	{
 		res = ft_strdup("$");
 		if (!res)
 			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
-		return (res);
+		return (res);		
 	}
 }
 
@@ -137,7 +144,8 @@ char	*get_dollar(char *to_expand, t_data *data)
 	(data->cur)++;
 	if (to_expand[data->cur] == '?'
 		|| (to_expand[data->cur] >= '0' && to_expand[data->cur] <= '9')
-		|| !is_char_to_expand(to_expand[data->cur], true))
+		|| !is_char_to_expand(to_expand[data->cur], true)
+		|| to_expand[data->cur] == '"' || to_expand[data->cur] == '\'')
 		return (direct_return(to_expand, data));
 	start = data->cur;
 	while (is_char_to_expand(to_expand[data->cur], data->cur == start))
