@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 16:14:06 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/05 16:38:37 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/05 16:49:04 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ t_ast	*parser(t_data *data)
 	if (lexer(data) == -1) //single or double quote not closed
 		return (ft_light_clean_up(data), NULL);
 	data->token = data->token_begin;
-	if (ft_check_parenthesis(data->token) == -1)
+	if (ft_check_paren_balance(data->token) == -1)
 		return (ft_light_clean_up(data), NULL);
 	if (ft_check_syntax(data, data->token) == -1) //syntax error or no tokens
 		return (ft_light_clean_up(data), NULL);
