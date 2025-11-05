@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 16:47:22 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/05 17:36:37 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/05 17:38:14 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,17 +76,17 @@ static int	ft_check_redir(t_data *data, t_list **heredocs, t_list *token)
 - `(ls) (cat)`
 - `()`
 */
-static int	ft_check_parenthesis(t_data *data, t_list **heredocs, t_list *token)
+static int	ft_check_parenthesis(t_data *data, t_list *heredocs, t_list *token)
 {
 	if (((t_tkn *)(token->cont))->type == WORD && token->next
 			&& ((t_tkn *)(token->next->cont))->type == PAREN_OPEN)
-			return (ft_handle_syntax_error(data, *heredocs, token), -1);
+			return (ft_handle_syntax_error(data, heredocs, token), -1);
 	if (((t_tkn *)(token->cont))->type == PAREN_OPEN && token->next
 			&& ((t_tkn *)(token->next->cont))->type == PAREN_CLOSE)
-			return (ft_handle_syntax_error(data, *heredocs, token), -1);
+			return (ft_handle_syntax_error(data, heredocs, token), -1);
 	if (((t_tkn *)(token->cont))->type == PAREN_CLOSE && token->next
 			&& ((t_tkn *)(token->next->cont))->type == PAREN_OPEN)
-			return (ft_handle_syntax_error(data, *heredocs, token), -1);
+			return (ft_handle_syntax_error(data, heredocs, token), -1);
 	return (0);
 }
 
@@ -112,7 +112,7 @@ int	ft_check_syntax(t_data *data, t_list *token)
 			return (-1);
 		if (ft_check_redir(data, &heredocs, token) == -1)
 			return (-1);
-		if (ft_check_parenthesis(data, &heredocs, token) == -1)
+		if (ft_check_parenthesis(data, heredocs, token) == -1)
 			return (-1);
 		token = token->next;
 		first = 0;
