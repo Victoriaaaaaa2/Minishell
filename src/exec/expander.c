@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/05 12:40:45 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/05 12:51:11 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ char	*ft_strjoin_expand(char *s1, char *s2, t_data *data)
 	if (!s2)
 	{
 		free(s1);
-		error_exit(EXIT_FAILURE, "expander: malloc failed", data);
+		ft_exit_msh(EXIT_FAILURE, "expander: malloc failed", data);
 	}
 	if (!s1)
 		return (s2);
@@ -66,7 +66,7 @@ char	*direct_return(char *to_expand, t_data *data)
 	{
 		res = ft_itoa(data->status);
 		if (!res)
-			error_exit(EXIT_FAILURE, "direct_return: malloc failed", data);
+			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
 		return ((data->cur)++, res);
 	}
 	else if (to_expand[data->cur] >= '0' && to_expand[data->cur] <= '9') //char after $ is a num
@@ -78,7 +78,7 @@ char	*direct_return(char *to_expand, t_data *data)
 		{
 			res = ft_strdup("");
 			if (!res)
-				error_exit(EXIT_FAILURE, "direct_return: malloc failed", data);
+				ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
 			return (res);
 		}
 	}
@@ -86,7 +86,7 @@ char	*direct_return(char *to_expand, t_data *data)
 	{
 		res = ft_strdup("$");
 		if (!res)
-			error_exit(EXIT_FAILURE, "direct_return: malloc failed", data);
+			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
 		return (res);
 	}
 }
@@ -103,7 +103,7 @@ char	*replace_dollar(char *res, t_data *data)
 		{
 			found = ft_strdup(((t_env *)cur->cont)->value);
 			if (!found)
-				error_exit(EXIT_FAILURE, "search_dollar: malloc failed", data);
+				ft_exit_msh(EXIT_FAILURE, "search_dollar: malloc failed", data);
 			return (free(res), found);
 		}
 		cur = cur->next;
@@ -142,7 +142,7 @@ char	*get_dollar(char *to_expand, t_data *data)
 		(data->cur)++;
 	res = ft_substr(to_expand, start, data->cur - start);
 	if (!res)
-		error_exit(EXIT_FAILURE, "get_dollar: malloc failed", data);
+		ft_exit_msh(EXIT_FAILURE, "get_dollar: malloc failed", data);
 	res = replace_dollar(res, data);
 	if (res)
 		return (res);
@@ -152,7 +152,7 @@ char	*get_dollar(char *to_expand, t_data *data)
 	{
 		res = ft_strdup("");
 		if (!res)
-			error_exit(EXIT_FAILURE, "get_dollar: malloc failed", data);
+			ft_exit_msh(EXIT_FAILURE, "get_dollar: malloc failed", data);
 		return (res);
 	}
 }
