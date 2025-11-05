@@ -1,5 +1,0 @@
---- ./outfiles/bash_178.all	2025-11-05 19:43:56.045311271 +0100
-+++ ./outfiles/minishell_178.all	2025-11-05 19:43:56.044311258 +0100
-@@ -1 +1,2 @@
- totally logical
-+exit

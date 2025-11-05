@@ -1,5 +1,0 @@
---- ./outfiles/bash_30.all	2025-11-05 19:43:55.333302440 +0100
-+++ ./outfiles/minishell_30.all	2025-11-05 19:43:55.332302428 +0100
-@@ -1 +1,2 @@
- exit_code ->0 user ->zhwu home -> /home/zhwu
-+exit

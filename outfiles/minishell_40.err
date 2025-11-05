@@ -1,1 +1,0 @@
-ft_close_all_pipes_fds: pfd[0] close fail

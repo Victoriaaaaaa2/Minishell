@@ -1,5 +1,0 @@
---- ./outfiles/bash_1.all	2025-11-05 19:43:55.166300369 +0100
-+++ ./outfiles/minishell_1.all	2025-11-05 19:43:55.165300356 +0100
-@@ -0,0 +1,2 @@
-+exit
-+command not found

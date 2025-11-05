@@ -1,5 +1,0 @@
---- ./outfiles/bash_70.all	2025-11-05 19:43:55.520304759 +0100
-+++ ./outfiles/minishell_70.all	2025-11-05 19:43:55.520304759 +0100
-@@ -1 +1,2 @@
- $USER zhwu text  ' text
-+exit

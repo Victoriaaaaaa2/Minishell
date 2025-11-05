@@ -1,6 +1,0 @@
---- ./outfiles/bash_144.all	2025-11-05 19:43:55.869309088 +0100
-+++ ./outfiles/minishell_144.all	2025-11-05 19:43:55.869309088 +0100
-@@ -1 +1 @@
--test1 test2 test3
-\ No newline at end of file
-+test1 test2 test3exit

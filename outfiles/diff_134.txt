@@ -1,6 +1,0 @@
---- ./outfiles/bash_134.all	2025-11-05 19:43:55.822308505 +0100
-+++ ./outfiles/minishell_134.all	2025-11-05 19:43:55.821308493 +0100
-@@ -1 +1,2 @@
--test1 test2
-+test1 	 	 test2
-+exit
