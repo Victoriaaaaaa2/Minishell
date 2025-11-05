@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 16:14:06 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/04 13:28:26 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/05 17:42:58 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,33 +35,17 @@ int	count_argc(t_data *data)
     }
 	return (argc);
 }
-/*
-* returns -1 if
-*/
+
 t_ast	*parser(t_data *data)
 {
-	size_t	len;
-
-	len = 0;
-	// ft_print_envp_list(data->envp_list);
 	if (lexer(data) == -1) //single or double quote not closed
 		return (ft_light_clean_up(data), NULL);
 	data->token = data->token_begin;
-	if (ft_check_parenthesis(data->token) == -1)
-		return (ft_light_clean_up(data), NULL);
 	if (ft_check_syntax(data, data->token) == -1) //syntax error or no tokens
 		return (ft_light_clean_up(data), NULL);
-	while (data->token)
-	{
-		data->token = data->token->next;
-		len++;
-	}
-	// ft_print_envp_list(data->envp_list);
-	data->token = data->token_begin;
-	data->ast = ft_parse_and_or(data, data->token, len);
+	data->ast = ft_parse_and_or(data, data->token, ft_lstsize(data->token));
 	if (data->ast == NULL)
 		ft_light_clean_up(data);
-	// ft_print_envp_list(data->envp_list);
 	return (data->ast);
 }
 

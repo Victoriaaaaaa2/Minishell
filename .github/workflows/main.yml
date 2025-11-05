@@ -42,24 +42,32 @@ jobs:
     
     - name: Run tests with valgrind (memory leak detection)
       run: |
-        # Create a simple test script for valgrind
-        echo '#!/bin/bash' > valgrind_test.sh
-        echo 'echo "echo hello | cat" | timeout 5 valgrind --suppressions=./_dev_tools/.ignore_rl_leaks.supp --leak-check=full --show-leak-kinds=all --track-fds=yes ./minishell' >> valgrind_test.sh
-        chmod +x valgrind_test.sh
-        ./valgrind_test.sh > valgrind_output.txt 2>&1 || true
-        
-        # Check for FD leaks in valgrind output
-        if grep -q "FILE DESCRIPTORS" valgrind_output.txt; then
-          echo "Valgrind FD report:"
-          cat valgrind_output.txt
-        fi
-        
-        # Fail if definite leaks found
-        if grep -q "definitely lost.*bytes" valgrind_output.txt; then
-          echo "Memory leaks detected!"
+        if [ ! -x ./minishell ]; then
+          echo "Error: ./minishell not found or not executable. Build it before this step."
           exit 1
         fi
-    
+        SUPP=./_dev_tools/.ignore_rl_leaks.supp SUPP_ARG=""
+        if [ -f "$SUPP" ]; then
+          SUPP_ARG="--suppressions=$SUPP"
+        else
+          echo "Warning: suppression file $SUPP not found — running valgrind without it." 
+          SUPP_ARG="" 
+        fi
+        cat > valgrind_test.sh <<'EOF' #!/usr/bin/env bash
+        printf 'echo hello | cat\n' | timeout 5s valgrind $SUPP_ARG --leak-check=full --show-leak-kinds=all --track-fds=yes ./minishell EOF
+        chmod +x valgrind_test.sh
+        ./valgrind_test.sh > valgrind_output.txt 2>&1 || true
+        if grep -q "FILE DESCRIPTORS" valgrind_output.txt; then
+          echo "Valgrind FD report:"
+          sed -n '/FILE DESCRIPTORS/,$p' valgrind_output.txt
+        fi
+        leak_bytes=$(grep -Eo "definitely lost: [0-9,]+ bytes" valgrind_output.txt | head -n1 | grep -Eo "[0-9,]+" | tr -d ',' || echo 0) leak_bytes=${leak_bytes:-0}
+        if [ "$leak_bytes" -gt 0 ]; then
+          echo "Memory leaks detected: definitely lost ${leak_bytes} bytes"
+          echo "Full valgrind output:"
+          cat valgrind_output.txt
+          exit 1
+        fi
     - name: Upload test artifacts
       if: always()
       uses: actions/upload-artifact@v4
