@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exit.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:40:57 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/04 13:28:53 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/05 20:07:04 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,8 @@ static int	ft_is_number(char *s)
 
 int	ft_exit_builtin(int argc, char **argv, t_data *data, int is_child)
 {
-	if (!is_child)
-		printf("exit\n");
+	if (!is_child && isatty(STDIN_FILENO) && isatty(STDERR_FILENO))
+		write(2, "exit\n", 5);
 	if (argc == 1)
 		ft_exit_msh(data->status, NULL, data);
 	else if (!ft_is_number(argv[1]))

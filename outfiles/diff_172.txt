@@ -1,0 +1,6 @@
+--- ./outfiles/bash_172.all	2025-11-05 19:43:56.016310911 +0100
++++ ./outfiles/minishell_172.all	2025-11-05 19:43:56.015310899 +0100
+@@ -1 +1 @@
+-feel my pain
+\ No newline at end of file
++feel my painexit

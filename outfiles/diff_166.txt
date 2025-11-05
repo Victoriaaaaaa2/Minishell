@@ -1,0 +1,6 @@
+--- ./outfiles/bash_166.all	2025-11-05 19:43:55.988310564 +0100
++++ ./outfiles/minishell_166.all	2025-11-05 19:43:55.988310564 +0100
+@@ -1 +1 @@
+--nasd
+\ No newline at end of file
++-nasdexit

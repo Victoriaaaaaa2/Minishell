@@ -1,0 +1,5 @@
+--- ./outfiles/bash_68.all	2025-11-05 19:43:55.511304648 +0100
++++ ./outfiles/minishell_68.all	2025-11-05 19:43:55.511304648 +0100
+@@ -1 +1,2 @@
+ cat lol.c '|' cat > lol.c
++exit

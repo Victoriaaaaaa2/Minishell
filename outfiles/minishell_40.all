@@ -1,0 +1,3 @@
+42
+exit
+ft_close_all_pipes_fds: pfd[0] close fail

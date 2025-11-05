@@ -1,0 +1,5 @@
+--- ./outfiles/bash_176.all	2025-11-05 19:43:56.035311147 +0100
++++ ./outfiles/minishell_176.all	2025-11-05 19:43:56.035311147 +0100
+@@ -1 +1,2 @@
+ 'totally logical'
++exit

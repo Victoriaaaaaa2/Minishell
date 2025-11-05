@@ -1,0 +1,6 @@
+--- ./outfiles/bash_64.all	2025-11-05 19:43:55.494304437 +0100
++++ ./outfiles/minishell_64.all	2025-11-05 19:43:55.493304424 +0100
+@@ -1 +1,2 @@
+-\\\\\\\\\\\\\\\\$USER $PATH \/home/zhwu/Documents/Minishell
++\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\zhwu \/home/zhwu/.local/funcheck/host:/home/zhwu/bin:/home/zhwu/.local/funcheck/host:/home/zhwu/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/zhwu/.config/Code/User/globalStorage/github.copilot-chat/debugCommand \\/home/zhwu/Documents/Minishell
++exit

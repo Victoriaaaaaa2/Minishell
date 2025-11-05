@@ -1,0 +1,5 @@
+--- ./outfiles/bash_84.all	2025-11-05 19:43:55.583305541 +0100
++++ ./outfiles/minishell_84.all	2025-11-05 19:43:55.583305541 +0100
+@@ -1 +1,2 @@
+ text zhwu zhwu
++exit
