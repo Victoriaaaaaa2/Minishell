@@ -2,3 +2,4 @@
 *.d
 *.log
 minishell
+libft/libft.a
