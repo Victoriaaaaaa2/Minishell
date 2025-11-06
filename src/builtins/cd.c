@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/06 20:59:15 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/06 21:21:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ char	*ft_getenv(char *env, t_list *envp_list, t_data *data)
 	return (NULL);
 }
 
-void	ft_update_pwd(t_list *envp_list, t_data *data)
+void	ft_update_pwd(t_list *envp_list)
 {
 	t_list	*current;
 
@@ -72,7 +72,7 @@ void	ft_update_pwd(t_list *envp_list, t_data *data)
 			((t_env *)(current->cont))->value = NULL;
 			((t_env *)(current->cont))->value = getcwd(NULL, 0);
 			if (!((t_env *)(current->cont))->value)
-				error_exit(EXIT_FAILURE, "ft_update_pwd: malloc failed", data);
+				perror(((t_env *)(current->cont))->value);
 		}
 		current = current->next;
 	}
@@ -117,13 +117,13 @@ int	ft_cd(int argc, char **argv, t_list *envp_list, t_data *data)
 	{
 		if (chdir(argv[1]))
 		{
-			perror(argv[1]);
+			perror("Minishell: cd");
 			return (1);
 		}
 		else
 		{
 			ft_update_oldpwd(envp_list, data);
-			ft_update_pwd(envp_list, data);
+			ft_update_pwd(envp_list);
 			return (0);
 		}
 	}
