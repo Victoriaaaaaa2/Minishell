@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/04 20:03:41 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/06 20:08:14 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,11 +66,6 @@ void	ft_update_pwd(t_list *envp_list, t_data *data)
 	current = envp_list;
 	while (current)
 	{
-		if (!ft_strncmp(((t_env *)(current->cont))->key, "OLDPWD", 7))
-		{
-			free(((t_env *)(current->cont))->value);
-			((t_env *)(current->cont))->value = ft_getenv("PWD", envp_list, data);
-		}
 		if (!ft_strncmp(((t_env *)(current->cont))->key, "PWD", 4))
 		{
 			free(((t_env *)(current->cont))->value);
@@ -78,6 +73,23 @@ void	ft_update_pwd(t_list *envp_list, t_data *data)
 			((t_env *)(current->cont))->value = getcwd(NULL, 0);
 			if (!((t_env *)(current->cont))->value)
 				error_exit(EXIT_FAILURE, "ft_update_pwd: malloc failed", data);
+		}
+		current = current->next;
+	}
+}
+
+void	ft_update_oldpwd(t_list *envp_list, t_data *data)
+{
+	t_list	*current;
+
+	current = envp_list;
+	while (current)
+	{
+		if (!ft_strncmp(((t_env *)(current->cont))->key, "OLDPWD", 7))
+		{
+			free(((t_env *)(current->cont))->value);
+			((t_env *)(current->cont))->value = NULL;
+			((t_env *)(current->cont))->value = ft_getenv("PWD", envp_list, data);
 		}
 		current = current->next;
 	}
@@ -91,6 +103,11 @@ int	ft_cd(int argc, char **argv, t_list *envp_list, t_data *data)
 		ft_putendl_fd(": too many arguments", 2);
 		return (1);
 	}
+	else if (argc == 1)
+	{
+		ft_putendl_fd(": lack of arguments", 2);
+		return (1);
+	}
 	else
 	{
 		if (chdir(argv[1]))
@@ -100,6 +117,7 @@ int	ft_cd(int argc, char **argv, t_list *envp_list, t_data *data)
 		}
 		else
 		{
+			ft_update_oldpwd(envp_list, data);
 			ft_update_pwd(envp_list, data);
 			return (0);
 		}
