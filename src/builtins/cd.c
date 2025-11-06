@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/06 20:08:14 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/06 20:59:15 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,6 +106,11 @@ int	ft_cd(int argc, char **argv, t_list *envp_list, t_data *data)
 	else if (argc == 1)
 	{
 		ft_putendl_fd(": lack of arguments", 2);
+		return (1);
+	}
+	else if (!argv[1])
+	{
+		ft_putendl_fd("Minishell: cd : HOME not set", 2);
 		return (1);
 	}
 	else
