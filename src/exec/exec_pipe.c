@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/05 12:38:04 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/06 13:41:32 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -160,6 +160,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	if (previous_pfd_write == -1)
 	{
 		ft_close_all_pipes_fds(data);
+		ft_lstclear(&data->pfd_list, free);
 		status = multi_wait(right_pid, data);
 		// ft_setsig_main_process();
 	}
