@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/06 21:21:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/07 09:38:57 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,6 +105,7 @@ int	ft_cd(int argc, char **argv, t_list *envp_list, t_data *data)
 	}
 	else if (argc == 1)
 	{
+		ft_putstr_fd(argv[0], 2);
 		ft_putendl_fd(": lack of arguments", 2);
 		return (1);
 	}
