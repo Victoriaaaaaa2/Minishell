@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 16:14:06 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/25 19:15:39 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/07 14:19:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	count_argc(t_data *data)
             if (token)
 				token = token->next; //jump the filename/endsign of heredoc
             // else
-			// 	error_exit(EXIT_FAILURE, "syntax error near redir", data);
+			// 	ft_exit_msh(EXIT_FAILURE, "syntax error near redir", data);
 			continue;
         }
         argc++;

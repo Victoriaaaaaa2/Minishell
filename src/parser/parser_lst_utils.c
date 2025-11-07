@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 20:26:47 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/01 19:18:01 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/07 14:19:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ t_ast	*ft_init_cmd_node(t_data *data)
 
 	node = malloc(sizeof(t_ast));
 	if (!node)
-		error_exit(EXIT_FAILURE, "cmd node creation failed", data);
+		ft_exit_msh(EXIT_FAILURE, "cmd node creation failed", data);
 	node->type = NODE_COMMAND;
 	node->u_ast.cmd.argv = NULL;
 	node->u_ast.cmd.redirs_in = NULL;
@@ -37,7 +37,7 @@ t_ast	*ft_init_cmd_node(t_data *data)
 
 // 	node = calloc(1, sizeof(t_ast));
 // 	if (!node)
-// 		error_exit(EXIT_FAILURE, "op node creation failed", data);
+// 		ft_exit_msh(EXIT_FAILURE, "op node creation failed", data);
 // 	node->type = type;
 // 	node->u_ast.s_op.left = left;
 // 	node->u_ast.s_op.right = right;
@@ -52,7 +52,7 @@ void	ft_lstadd_redir(t_redir *r, t_ast *cmd, t_data *data)
 	if (!redir_list)
 	{
 		ft_free_redir(r);
-		error_exit(EXIT_FAILURE, "ft_lstadd_redir: malloc failed", data);
+		ft_exit_msh(EXIT_FAILURE, "ft_lstadd_redir: malloc failed", data);
 	}
 	if (r->redir_type == R_IN || r->redir_type == R_HEREDOC)
 		ft_lstadd_back(&cmd->u_ast.cmd.redirs_in, redir_list);

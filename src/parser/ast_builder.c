@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ast_builder.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 11:01:18 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/30 17:57:08 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/11/07 14:19:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@
  * Return:
  *  - Pointer to the root t_ast node on success (heap-allocated).
  *  - NULL when catching a SIGINT in a heredoc inside a pipeline.
- *  - no return on malloc error. In this case, error_exit()
+ *  - no return on malloc error. In this case, ft_exit_msh()
  * 	is called to cleanup and exit().
  *
  */
@@ -55,7 +55,7 @@ t_ast	*ft_parse_and_or(t_data *data, t_list *t_begin, size_t len)
 	{
 		root_ast = malloc(sizeof(t_ast));
 		if (!root_ast)
-			error_exit(EXIT_FAILURE, "ft_parse_and_or: root_ast malloc fail",
+			ft_exit_msh(EXIT_FAILURE, "ft_parse_and_or: root_ast malloc fail",
 				data);
 		if (((t_tkn *)(root_token->cont))->type == AND)
 			root_ast->type = NODE_AND;
@@ -84,7 +84,7 @@ t_ast	*ft_parse_pipe(t_data *data, t_list *t_begin, size_t len)
 	{
 		root_ast = malloc(sizeof(t_ast));
 		if (!root_ast)
-			error_exit(EXIT_FAILURE, "ft_parse_pipe: malloc fail", data);
+			ft_exit_msh(EXIT_FAILURE, "ft_parse_pipe: malloc fail", data);
 		root_ast->type = NODE_PIPE;
 		root_ast->u_ast.s_op.left = ft_parse_pipe(data, t_begin, root_idx);
 		root_ast->u_ast.s_op.right = ft_parse_cmd(data, root_token->next, len

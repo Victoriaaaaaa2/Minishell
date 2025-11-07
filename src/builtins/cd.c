@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 14:15:13 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/07 14:19:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ char	*ft_getenv(char *env, t_list *envp_list, t_data *data)
 		{
 			res = ft_strdup(((t_env *)(current->cont))->value);
 			if (!res)
-				error_exit(EXIT_FAILURE, "ft_getenv: malloc failed", data);
+				ft_exit_msh(EXIT_FAILURE, "ft_getenv: malloc failed", data);
 			return (res);
 		}
 		current = current->next;

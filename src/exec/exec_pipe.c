@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/04 18:11:16 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/07 14:19:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	ft_pipe(int *pipefd, t_data *data)
 {
 	if (pipe(pipefd) == -1)
-		error_exit(EXIT_FAILURE, "pipe failed", data);
+		ft_exit_msh(EXIT_FAILURE, "pipe failed", data);
 }
 
 pid_t	ft_fork_and_check(t_ast *ast, t_data *data)
@@ -26,7 +26,7 @@ pid_t	ft_fork_and_check(t_ast *ast, t_data *data)
 	if (pid == -1)
 	{
 		ft_close_all_pipes_fds(data, ast);
-		error_exit(EXIT_FAILURE, "fork failed", data);
+		ft_exit_msh(EXIT_FAILURE, "fork failed", data);
 	}
 	return (pid);
 }
@@ -57,7 +57,7 @@ void	ft_dup(t_ast *cmd, t_data *data)
 		if (dup2(cmd->u_ast.cmd.infile, STDIN_FILENO) == -1)
 		{
 			ft_close_all_pipes_fds(data, cmd);
-			error_exit(EXIT_FAILURE, "ft_dup: dup2 failed", data);
+			ft_exit_msh(EXIT_FAILURE, "ft_dup: dup2 failed", data);
 		}
 	}
 	if (cmd->u_ast.cmd.outfile >= 0)
@@ -65,7 +65,7 @@ void	ft_dup(t_ast *cmd, t_data *data)
 		if (dup2(cmd->u_ast.cmd.outfile, STDOUT_FILENO) == -1)
 		{
 			ft_close_all_pipes_fds(data, cmd);
-			error_exit(EXIT_FAILURE, "ft_dup: dup2 failed", data);
+			ft_exit_msh(EXIT_FAILURE, "ft_dup: dup2 failed", data);
 		}
 	}
 	ft_close_fds(cmd->u_ast.cmd.infile, cmd->u_ast.cmd.outfile);
@@ -97,20 +97,20 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	right_pid = -1;
 	pipefd = malloc(sizeof(int) * 2);
 	if (!pipefd)
-		error_exit(EXIT_FAILURE, "ft_exec_pipe: malloc fail", data);
+		ft_exit_msh(EXIT_FAILURE, "ft_exec_pipe: malloc fail", data);
 	pfd = ft_lstnew(pipefd);
 	if (!pfd)
 	{
 		ft_close_all_pipes_fds(data, ast);
 		free(pipefd);
-		error_exit(EXIT_FAILURE, "ft_exec_pipe: malloc fail", data);
+		ft_exit_msh(EXIT_FAILURE, "ft_exec_pipe: malloc fail", data);
 	}
 	if (pipe(pipefd) == -1)
 	{
 		ft_close_all_pipes_fds(data, ast);
 		free(pipefd);
 		free(pfd);
-		error_exit(EXIT_FAILURE, "ft_exec_pipe: pipe error", data);
+		ft_exit_msh(EXIT_FAILURE, "ft_exec_pipe: pipe error", data);
 	}
 	ft_lstadd_back(&data->pfd_list, pfd);
 	// if (previous_pfd_write == -1)

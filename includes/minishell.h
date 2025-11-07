@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 14:08:25 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/07 14:19:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -269,7 +269,7 @@ void							ft_lstclear_part(t_list **part_begin);
 void							ft_free_token(void *content);
 void							ft_free_env(void *content);
 void							ft_free_redir(t_redir *r);
-void							error_exit(int exit_code, char *msg,
+void							ft_exit_msh(int exit_code, char *msg,
 									t_data *data);
 void							ft_clean_up(t_data *data);
 void							ft_light_clean_up(t_data *data);

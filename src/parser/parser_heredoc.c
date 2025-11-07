@@ -59,7 +59,7 @@ char	*find_delim(char *delim, t_data *data)
 		}
 	}
 	if (!res)
-		error_exit(EXIT_FAILURE, "find_delim: res malloc error", data);
+		ft_exit_msh(EXIT_FAILURE, "find_delim: res malloc error", data);
 	return (res);
 }
 
@@ -73,7 +73,7 @@ int	ft_write_hdoc(char *delim, t_data *data)
 	if (pipe(pipefd) == -1)
 	{
 		free(real_delim);
-		error_exit(EXIT_FAILURE, "pipe failed", data);
+		ft_exit_msh(EXIT_FAILURE, "pipe failed", data);
 	}
 	while (1)
 	{

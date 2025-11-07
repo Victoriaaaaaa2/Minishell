@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   syntax_error_handling.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 14:45:38 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/31 17:40:53 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/07 14:19:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,12 @@ void	ft_save_hdoc(t_data *data, char *str, t_list **heredocs)
 
 	new = malloc(sizeof(t_list));
 	if (!new)
-		error_exit(EXIT_FAILURE, "ft_save_heredoc: malloc error", data);
+		ft_exit_msh(EXIT_FAILURE, "ft_save_heredoc: malloc error", data);
 	new->cont = ft_strdup(str);
 	if (!new->cont)
 	{
 		free(new);
-		error_exit(EXIT_FAILURE, "ft_save_heredoc: malloc error", data);
+		ft_exit_msh(EXIT_FAILURE, "ft_save_heredoc: malloc error", data);
 	}
 	new->next = NULL;
 	ft_lstadd_back(heredocs, new);

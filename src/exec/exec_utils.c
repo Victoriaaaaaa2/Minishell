@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/11/03 15:23:07 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/07 14:19:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,11 +33,11 @@ char	**ft_get_env_paths(char *cmd, t_list *envp_list, t_data *data)
 	if (!path_env)
 	{
 		write(2, cmd, ft_strlen(cmd));
-		error_exit(127, ": No such file or directory", data);
+		ft_exit_msh(127, ": No such file or directory", data);
 	}
 	paths = ft_split(path_env, ':');
 	if (!paths)
-		error_exit(EXIT_FAILURE, "ft_get_env_paths: malloc failed", data);
+		ft_exit_msh(EXIT_FAILURE, "ft_get_env_paths: malloc failed", data);
 	return (paths);
 }
 
@@ -59,14 +59,14 @@ char	*ft_get_complete_path(char *cmd, t_list *envp_list, t_data *data)
 		if (!temp)
 		{
 			free_split(paths);
-			error_exit(EXIT_FAILURE, "ft_get_complete_path: malloc failed", data);
+			ft_exit_msh(EXIT_FAILURE, "ft_get_complete_path: malloc failed", data);
 		}
 		cmd_path = ft_strjoin(temp, cmd);
 		if (!cmd_path)
 		{
 			free_split(paths);
 			free(temp);
-			error_exit(EXIT_FAILURE, "ft_get_complete_path: malloc failed", data);
+			ft_exit_msh(EXIT_FAILURE, "ft_get_complete_path: malloc failed", data);
 		}
 		free(temp);
 		if (access(cmd_path, X_OK) == 0)
@@ -87,7 +87,7 @@ char	*ft_get_cmd_path(char *cmd, t_list *envp_list, t_data *data)
 		{
 			cmd_dup = ft_strdup(cmd);
 			if (!cmd_dup)
-				return (error_exit(EXIT_FAILURE, "ft_get_cmd_path: malloc failed", data), NULL);
+				return (ft_exit_msh(EXIT_FAILURE, "ft_get_cmd_path: malloc failed", data), NULL);
 			else
             	return (cmd_dup);
 		}
@@ -104,13 +104,13 @@ void	ft_handle_exec_error(t_data *data, char *cmd_path, char **envp_array)
 	if (envp_array)
 		free_split(envp_array);
 	if (errno == ENOENT)
-		error_exit(127, "command not found", data);
+		ft_exit_msh(127, "command not found", data);
 	if (errno == EACCES)
-		error_exit(126, "permission denied", data);
+		ft_exit_msh(126, "permission denied", data);
 	else if (errno == EISDIR)
-		error_exit(126, "is a directory", data);
+		ft_exit_msh(126, "is a directory", data);
 	else
-		error_exit(1, "execve failed", data);
+		ft_exit_msh(1, "execve failed", data);
 }
 
 /**
@@ -163,7 +163,7 @@ void	execute(char **cmd_args, t_list *envp_list, t_data *data)
 	if (!envp_array)
 	{
 		free(cmd_path);
-		error_exit(EXIT_FAILURE, "execute: malloc failed", data);
+		ft_exit_msh(EXIT_FAILURE, "execute: malloc failed", data);
 	}
 	execve(cmd_path, cmd_args, envp_array);
 	ft_handle_exec_error(data, cmd_path, envp_array);

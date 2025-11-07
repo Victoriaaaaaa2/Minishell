@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/03 15:38:45 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/07 14:19:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,7 +118,7 @@ void	ft_free_ast(t_ast **node)
 	*node = NULL;
 }
 
-void	error_exit(int exit_code, char *msg, t_data *data)
+void	ft_exit_msh(int exit_code, char *msg, t_data *data)
 {
 	ft_clean_up(data);
 	if (msg && msg[0])
@@ -180,12 +180,12 @@ void	ft_close_all_pipes_fds(t_data *data, t_ast *cmd)
 		if (!cmd || (cmd->u_ast.cmd.infile != ((int *)(pfd_cur->cont))[0]))
 		{
 			if (close(((int *)(pfd_cur->cont))[0]) == -1)
-				error_exit(EXIT_FAILURE, "ft_close_all_pipes_fds: pfd[0] close fail", data);
+				ft_exit_msh(EXIT_FAILURE, "ft_close_all_pipes_fds: pfd[0] close fail", data);
 		}
 		if (!cmd || cmd->u_ast.cmd.outfile != ((int *)(pfd_cur->cont))[1])
 		{
 			if (close(((int *)(pfd_cur->cont))[1]) == -1)
-				error_exit(EXIT_FAILURE, "ft_close_all_pipes_fds: pfd[1] close fail", data);
+				ft_exit_msh(EXIT_FAILURE, "ft_close_all_pipes_fds: pfd[1] close fail", data);
 		}
 		pfd_cur = pfd_cur->next;
 	}
