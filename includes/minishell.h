@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 19:04:27 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/07 19:44:43 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -296,12 +296,16 @@ void							print_item(int item, int current_level,
 void							ft_setsig_main_process(void);
 void							ft_setsig_parent(void);
 void							ft_setsig_child(void);
-void							ft_setsig_hdoc_child(void);
-void							ft_setsig_hdoc_parent(void);
-void							ft_sigint_hdoc_parent(int sig);
+// void							ft_setsig_hdoc_child(void);
+// void							ft_setsig_hdoc_parent(void);
+// void							ft_sigint_hdoc_parent(int sig);
 void							ft_sigint_parent(int sig);
 void							ft_sigint_main_process(int sig);
-void							ft_sigint_hdoc_child(int sig);
+// void							ft_sigint_hdoc_child(int sig);
 void							ft_sigquit_parent(int sig);
+
+/* ---------- Utils ---------- */
+int								ft_strcmp(const char *s1, const char *s2);
+
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   export_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 14:15:20 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/11/07 20:43:07 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,8 +110,11 @@ void	print_sorted_env_inner(t_list **begin_list, int (*cmp)())
 				
 			current = current->next;
 		}
-		printf("export %s", ((t_env *)save->cont)->key);
-		printf("=%s\n", ((t_env *)save->cont)->value);
+		if (ft_strcmp(((t_env *)save->cont)->key, "_"))
+		{
+			printf("export %s", ((t_env *)save->cont)->key);
+			printf("=%s\n", ((t_env *)save->cont)->value);
+		}
 		last_printed = save;
 	}
 }
@@ -141,17 +144,7 @@ void	print_sorted_env_inner(t_list **begin_list, int (*cmp)())
 // 	}
 // }
 
-int	ft_strcmp(const char *s1, const char *s2)
-{
-	while (*s1 && *s2)
-	{
-		if (*s1 != *s2)
-			return (*(unsigned char *)s1 - *(unsigned char *)s2);
-		s1++;
-		s2++;
-	}
-	return (*(unsigned char *)s1 - *(unsigned char *)s2);
-}
+
 
 int	ft_cmp(void *a, void *b)
 {
