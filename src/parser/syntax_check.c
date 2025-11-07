@@ -6,13 +6,13 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 16:47:22 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/10/31 17:50:18 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/05 17:42:07 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	ft_check_parenthesis(t_list *token)
+int	ft_check_paren_balance(t_list *token)
 {
 	int	open;
 	int	close;
@@ -71,6 +71,26 @@ static int	ft_check_redir(t_data *data, t_list **heredocs, t_list *token)
 }
 
 /*
+* Checks for those forbidden cases:
+- `ls (cat)`
+- `(ls) (cat)`
+- `()`
+*/
+static int	ft_check_parenthesis(t_data *data, t_list *heredocs, t_list *token)
+{
+	if (((t_tkn *)(token->cont))->type == WORD && token->next
+			&& ((t_tkn *)(token->next->cont))->type == PAREN_OPEN)
+			return (ft_handle_syntax_error(data, heredocs, token), -1);
+	if (((t_tkn *)(token->cont))->type == PAREN_OPEN && token->next
+			&& ((t_tkn *)(token->next->cont))->type == PAREN_CLOSE)
+			return (ft_handle_syntax_error(data, heredocs, token), -1);
+	if (((t_tkn *)(token->cont))->type == PAREN_CLOSE && token->next
+			&& ((t_tkn *)(token->next->cont))->type == PAREN_OPEN)
+			return (ft_handle_syntax_error(data, heredocs, token), -1);
+	return (0);
+}
+
+/*
  * Checks if the input cmd line respects Bash syntax.
  * @param *token the list of input tokens
  * @param *data the structure linking to all minishell's data
@@ -84,7 +104,7 @@ int	ft_check_syntax(t_data *data, t_list *token)
 
 	heredocs = NULL;
 	first = 1;
-	if (!token)
+	if (!token || ft_check_paren_balance(data->token) == -1)
 		return (-1);
 	while (token)
 	{
@@ -92,9 +112,8 @@ int	ft_check_syntax(t_data *data, t_list *token)
 			return (-1);
 		if (ft_check_redir(data, &heredocs, token) == -1)
 			return (-1);
-		if (((t_tkn *)(token->cont))->type == WORD && token->next
-			&& ((t_tkn *)(token->next->cont))->type == PAREN_OPEN)
-			return (ft_handle_syntax_error(data, heredocs, token), -1);
+		if (ft_check_parenthesis(data, heredocs, token) == -1)
+			return (-1);
 		token = token->next;
 		first = 0;
 	}

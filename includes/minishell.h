@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/05 12:40:03 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/05 16:49:04 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -207,7 +207,7 @@ int								ft_is_a_redir_in(t_list *token);
 int								ft_is_a_redir_out(t_list *token);
 int								count_argc(t_data *data);
 
-int								ft_check_parenthesis(t_list *token);
+int								ft_check_paren_balance(t_list *token);
 int								ft_check_syntax(t_data *data, t_list *token);
 void							ft_print_syntax_error(char *token_name);
 void							ft_save_hdoc(t_data *data, char *str,
