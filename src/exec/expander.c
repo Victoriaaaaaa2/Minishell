@@ -6,9 +6,10 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/05 19:22:33 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/07 14:33:18 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #include "../../includes/minishell.h"
 
@@ -90,6 +91,8 @@ char	*direct_return(bool in_quotes, char *to_expand, t_data *data)
 		if (!res)
 			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
 		return (res);
+			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
+		return (res);		
 	}
 	else//$ at the end or followed by an invalid char
 	{
@@ -273,6 +276,8 @@ char	*expand(char	*to_expand, t_data *data)
 		else
 		{
 			tmp = get_basic(to_expand, data);
+			if (!tmp)
+				return (tmp);
 			str = ft_strjoin_expand(str, tmp, data);
 		}
 	}

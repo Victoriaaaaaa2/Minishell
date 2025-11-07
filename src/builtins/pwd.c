@@ -6,19 +6,20 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 14:51:39 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/04 13:31:08 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/07 14:24:20 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	ft_pwd_builtin(char **argv)
+int	ft_pwd_builtin(void)
 {
 	char	*cwd;
 
 	cwd = getcwd(NULL, 0);
 	if (!cwd)
-		perror(argv[0]);
+		perror("pwd: error retrieving current directory:\
+getcwd: cannot access parent directories");
 	else
 	{
 		ft_putendl_fd(cwd, 1);
