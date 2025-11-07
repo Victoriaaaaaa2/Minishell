@@ -82,7 +82,7 @@ int	run_builtin(t_ast *ast, t_data *data, t_list *envp_list, int is_child)
 	if (!ft_strncmp(argv[0], "pwd", 4))
 		return (ft_pwd_builtin());
 	if (!ft_strncmp(argv[0], "export", 7))
-		return (ft_export_builtin(argv, envp_list, data));
+		return (ft_export_builtin(argv, data));
 	if (!ft_strncmp(argv[0], "unset", 6))
 		return (ft_unset_builtin(argv, &data->envp_list));
 	if (!ft_strncmp(argv[0], "env", 4))
