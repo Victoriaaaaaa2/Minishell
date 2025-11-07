@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 12:07:38 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 18:13:30 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/07 18:19:29 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,13 @@ int	is_option_n(char *arg)
 	if (*arg == '-')
 	{
 		arg++;
-		while (*arg && *arg == 'n')
+		if (*arg && *arg == 'n')
+		{
+			while (*arg && *arg == 'n')
 			arg++;
-		if (!*arg)
-			return (1);
+			if (!*arg)
+				return (1);
+		}
 	}
 	return (0);
 }
