@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   export.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 14:06:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 14:25:46 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/07 17:48:51 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,7 @@ int	update_env(t_list *envp_list, char *key, char *value)
 		{
 			free(((t_env *)(current->cont))->value);
 			((t_env *)(current->cont))->value = value;
+			free(key);
 			return (1);
 		}
 		current = current->next;
