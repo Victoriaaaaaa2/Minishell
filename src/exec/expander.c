@@ -6,9 +6,10 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/07 14:23:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/07 14:33:18 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #include "../../includes/minishell.h"
 
@@ -20,6 +21,8 @@ char	*ft_strjoin_expand(char *s1, char *s2, t_data *data)
 
 	i = 0;
 	j = 0;
+	if (s2 == (char *)1)
+		return (s1);
 	if (!s2)
 	{
 		free(s1);
@@ -43,11 +46,11 @@ char	*ft_strjoin_expand(char *s1, char *s2, t_data *data)
 	}
 	(free(s1), free(s2));
 	return (str[i] = '\0', str);
-}	
+}
 
-bool	is_char_to_expand(char c, bool first_char) 
+bool	is_char_to_expand(char c, bool first_char)
 {
-	if (first_char) 
+	if (first_char)
 		return (ft_isalpha(c) || c == '_');
 	else
 		return (ft_isalnum(c) || c == '_');
@@ -58,7 +61,7 @@ bool	is_quotes(char c)
 	return (c == '\'' || c == '\"');
 }
 
-char	*direct_return(char *to_expand, t_data *data)
+char	*direct_return(bool in_quotes, char *to_expand, t_data *data)
 {
 	char	*res;
 
@@ -73,7 +76,7 @@ char	*direct_return(char *to_expand, t_data *data)
 	{
 		(data->cur)++;
 		if (data->cur == 2 && !to_expand[data->cur])
-			return (NULL);
+			return ((char *)1);
 		else
 		{
 			res = ft_strdup("");
@@ -82,12 +85,21 @@ char	*direct_return(char *to_expand, t_data *data)
 			return (res);
 		}
 	}
-	else //$ at the end or followed by an invalid char
+	else if (!in_quotes && is_quotes(to_expand[data->cur]))
+	{
+		res = ft_strdup("");
+		if (!res)
+			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
+		return (res);
+	}
+	else//$ at the end or followed by an invalid char
 	{
 		res = ft_strdup("$");
 		if (!res)
 			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
 		return (res);
+			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
+		return (res);		
 	}
 }
 
@@ -99,7 +111,7 @@ char	*replace_dollar(char *res, t_data *data)
 	cur = data->envp_list;
 	while (cur)
 	{
-		if (!ft_strcmp(res, ((t_env *)cur->cont)->key))	
+		if (!ft_strcmp(res, ((t_env *)cur->cont)->key))
 		{
 			found = ft_strdup(((t_env *)cur->cont)->value);
 			if (!found)
@@ -108,26 +120,26 @@ char	*replace_dollar(char *res, t_data *data)
 		}
 		cur = cur->next;
 	}
-	return (free(res), NULL);
+	return (free(res), (char *)1);
 }
 /*
 * gets the var name to expand after the $ (stored in res) and compares it to the keys
-* of the envp_list. 
-* 
-* @return 
+* of the envp_list.
+*
+* @return
 - the exit code if "$?"
 
 - ft_strdup("$") if spaces after the '$' or nothing after the '$'
 
-- 1 if to_expand only contains one '$' followed by an env var to expand or not, 
+- 1 if to_expand only contains one '$' followed by an env var to expand or not,
 	and it was not found if expandable (e.g. `$inexistant')
 
 - ft_strdup("") if '$' expansion fail like last one, but there are chars before and/or after
 
 - if found, the expanded value corresponding of the environment variable
-* 
+*
 */
-char	*get_dollar(char *to_expand, t_data *data)
+char	*get_dollar(bool in_quotes, char *to_expand, t_data *data)
 {
 	int		start;
 	char	*res;
@@ -135,8 +147,9 @@ char	*get_dollar(char *to_expand, t_data *data)
 	(data->cur)++;
 	if (to_expand[data->cur] == '?'
 		|| (to_expand[data->cur] >= '0' && to_expand[data->cur] <= '9')
-		|| !is_char_to_expand(to_expand[data->cur], true))
-		return (direct_return(to_expand, data));
+		|| !is_char_to_expand(to_expand[data->cur], true)
+		|| to_expand[data->cur] == '"' || to_expand[data->cur] == '\'')
+		return (direct_return(in_quotes, to_expand, data));
 	start = data->cur;
 	while (is_char_to_expand(to_expand[data->cur], data->cur == start))
 		(data->cur)++;
@@ -157,7 +170,7 @@ char	*get_dollar(char *to_expand, t_data *data)
 	}
 }
 
-char	*get_quote(char c, char *to_expand, t_data *data)
+char	*get_double_quote(char *to_expand, t_data *data)
 {
 	int		start;
 	char	*res;
@@ -165,20 +178,42 @@ char	*get_quote(char c, char *to_expand, t_data *data)
 	(data->cur)++;
 	start = data->cur;
 	res = NULL;
-	while (to_expand[data->cur] && to_expand[data->cur] != c)
+	while (to_expand[data->cur] && to_expand[data->cur] != '"')
 	{
-		if (c == '"' && to_expand[data->cur] == '$')
+		if (to_expand[data->cur] == '$')
 		{
-			res = ft_strjoin_expand(res, get_dollar(to_expand, data), data);			
+			res = ft_strjoin_expand(res, get_dollar(true, to_expand, data), data);
 			start = data->cur;
 		}
 		else
 		{
-			while (to_expand[data->cur] != c && to_expand[data->cur] != '$')
+			while (to_expand[data->cur] != '"' && to_expand[data->cur] != '$')
 				(data->cur)++;
-			res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data);
+			if (data->cur != start)
+				res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data);
 		}
 	}
+	if (to_expand[data->cur])
+		(data->cur)++;
+	if (!res)
+		res = ft_strdup("");
+	if (!res)
+		ft_exit_msh(EXIT_FAILURE, "get_double_quote: malloc failed", data);
+	return (res);
+}
+
+char	*get_single_quote(char *to_expand, t_data *data)
+{
+	int		start;
+	char	*res;
+
+	(data->cur)++;
+	start = data->cur;
+	while (to_expand[data->cur] != '\'')
+		(data->cur)++;
+	res = ft_substr(to_expand, start, data->cur - start);
+	if (!res)
+		ft_exit_msh(EXIT_FAILURE, "get_single_quote: malloc failed", data);
 	if (to_expand[data->cur])
 		(data->cur)++;
 	return (res);
@@ -199,9 +234,7 @@ char	*get_basic(char *to_expand, t_data *data)
 		{
 			if (start < data->cur) //saving chars before the '$'
 				res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data);
-			dollar = get_dollar(to_expand, data);
-			if (!dollar)
-				return (dollar);
+			dollar = get_dollar(false, to_expand, data);
 			// if (dollar == (char *)1)
 			// 	return ((char *)1);	// env variable not found && it was the only thing in to_expand (e.g. `$inexistant')
 			// else if (dollar == NULL)
@@ -214,13 +247,13 @@ char	*get_basic(char *to_expand, t_data *data)
 	}
 	res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data); //saving chars after the '$[valid or invalid name]'
 	// (data->cur)++;
-	return (res);	
+	return (res);
 }
 
 
 // return values :
 //		NULL:			an allocation failed
-//		1:				to_expand was only containing one '$' followed by an env var to expand, 
+//		1:				to_expand was only containing one '$' followed by an env var to expand,
 //						and it was not found (e.g. `$inexistant')
 //		anything else:	the function successfully expanded to_expand
 char	*expand(char	*to_expand, t_data *data)
@@ -234,11 +267,11 @@ char	*expand(char	*to_expand, t_data *data)
 	{
 		if (to_expand[data->cur] == '\'')
 		{
-			str = ft_strjoin_expand(str, get_quote('\'', to_expand, data), data);
+			str = ft_strjoin_expand(str, get_single_quote(to_expand, data), data);
 		}
 		else if (to_expand[data->cur] == '\"')
 		{
-			str = ft_strjoin_expand(str, get_quote('\"', to_expand, data), data);
+			str = ft_strjoin_expand(str, get_double_quote(to_expand, data), data);
 		}
 		else
 		{
