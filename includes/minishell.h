@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/06 21:13:55 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/07 14:08:25 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -160,6 +160,7 @@ int								ft_export(char **argv, t_list *envp_list,
 int								ft_unset(char **argv, t_list **envp_list);
 int								ft_env(t_list *envp);
 int								ft_exit(int argc, char **argv, t_data *data, int is_child);
+char							*ft_getenv(char *env, t_list *envp_list, t_data *data);
 
 /* ---------- Export_utils ---------- */
 // void							ft_list_sort(t_list **begin_list, int (*cmp)());
