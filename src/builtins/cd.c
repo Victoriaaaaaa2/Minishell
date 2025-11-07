@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 14:12:01 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/07 14:15:13 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ void	ft_update_pwd(t_list *envp_list)
 			((t_env *)(current->cont))->value = NULL;
 			((t_env *)(current->cont))->value = getcwd(NULL, 0);
 			if (!((t_env *)(current->cont))->value)
-				perror(((t_env *)(current->cont))->value);
+				perror("cd");
 		}
 		current = current->next;
 	}
@@ -105,6 +105,7 @@ int	ft_cd(int argc, char **argv, t_list *envp_list, t_data *data)
 	}
 	else if (argc == 1)
 	{
+		ft_putstr_fd(argv[0], 2);
 		ft_putendl_fd(": lack of arguments", 2);
 		return (1);
 	}
