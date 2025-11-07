@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 14:24:34 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/07 14:25:46 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -155,7 +155,7 @@ int								ft_echo_builtin(char **argv);
 int								ft_cd_builtin(int argc, char **argv, t_list *envp_list,
 									t_data *data);
 int								ft_pwd_builtin();
-int								ft_export(char **argv, t_list *envp_list,
+int								ft_export_builtin(char **argv, t_list *envp_list,
 									t_data *data);
 int								ft_unset_builtin(char **argv, t_list **envp_list);
 int								ft_env_builtin(t_list *envp);
