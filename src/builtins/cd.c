@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 09:38:57 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/07 10:10:22 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ void	ft_update_pwd(t_list *envp_list)
 			((t_env *)(current->cont))->value = NULL;
 			((t_env *)(current->cont))->value = getcwd(NULL, 0);
 			if (!((t_env *)(current->cont))->value)
-				perror(((t_env *)(current->cont))->value);
+				perror("cd");
 		}
 		current = current->next;
 	}
