@@ -2,38 +2,38 @@
 ==872866== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
 ==872866== Using Valgrind-3.18.1 and LibVEX; rerun with -h for copyright info
 ==872866== Command: ./minishell
-==872866== 
+==872866==
 hello
-==872867== 
+==872867==
 ==872867== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==872867== 
+==872867==
 ==872867== HEAP SUMMARY:
 ==872867==     in use at exit: 4,069 bytes in 4 blocks
 ==872867==   total heap usage: 247 allocs, 243 frees, 9,756 bytes allocated
-==872867== 
+==872867==
 ==872867== LEAK SUMMARY:
 ==872867==    definitely lost: 0 bytes in 0 blocks
 ==872867==    indirectly lost: 0 bytes in 0 blocks
 ==872867==      possibly lost: 0 bytes in 0 blocks
 ==872867==    still reachable: 0 bytes in 0 blocks
 ==872867==         suppressed: 4,069 bytes in 4 blocks
-==872867== 
+==872867==
 ==872867== For lists of detected and suppressed errors, rerun with: -s
 ==872867== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 exit
-==872866== 
+==872866==
 ==872866== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==872866== 
+==872866==
 ==872866== HEAP SUMMARY:
 ==872866==     in use at exit: 4,069 bytes in 4 blocks
 ==872866==   total heap usage: 248 allocs, 244 frees, 13,846 bytes allocated
-==872866== 
+==872866==
 ==872866== LEAK SUMMARY:
 ==872866==    definitely lost: 0 bytes in 0 blocks
 ==872866==    indirectly lost: 0 bytes in 0 blocks
 ==872866==      possibly lost: 0 bytes in 0 blocks
 ==872866==    still reachable: 0 bytes in 0 blocks
 ==872866==         suppressed: 4,069 bytes in 4 blocks
-==872866== 
+==872866==
 ==872866== For lists of detected and suppressed errors, rerun with: -s
 ==872866== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

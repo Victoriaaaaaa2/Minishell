@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/05 16:49:04 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/07 14:25:46 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -154,12 +154,13 @@ typedef int						(*t_builtin_func)(char **);
 int								ft_echo_builtin(char **argv);
 int								ft_cd_builtin(int argc, char **argv, t_list *envp_list,
 									t_data *data);
-int								ft_pwd_builtin(char **argv);
+int								ft_pwd_builtin();
 int								ft_export_builtin(char **argv, t_list *envp_list,
 									t_data *data);
 int								ft_unset_builtin(char **argv, t_list **envp_list);
 int								ft_env_builtin(t_list *envp);
 int								ft_exit_builtin(int argc, char **argv, t_data *data, int is_child);
+char							*ft_getenv(char *env, t_list *envp_list, t_data *data);
 
 /* ---------- Export_utils ---------- */
 // void							ft_list_sort(t_list **begin_list, int (*cmp)());

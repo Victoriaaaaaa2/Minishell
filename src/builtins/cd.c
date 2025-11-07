@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/04 13:30:46 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/07 14:23:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,40 +39,57 @@
 // 	return (1);//wrong exit code
 // }
 
-// void	ft_update_path(char *path, t_list *envp_list)
-// {
-// 	int		i;
-// 	char	*tmp;
-// 	char	*res;
-
-// 	i = 0;
-// 	while (path[i])
-// 	{
-// 		if (path[i] == '.' && path[i + 1] != '.')
-// 		{
-// 			tmp =
-// 		}
-// 	}
-// }
-
-
-void	ft_update_pwd(t_list *envp_list, t_data *data)
+char	*ft_getenv(char *env, t_list *envp_list, t_data *data)
 {
-	// int		i;
-	char	*value;
+	t_list	*current;
+	char	*res;
+
+	current = envp_list;
+	while (current)
+	{
+		if (!ft_strncmp(((t_env *)(current->cont))->key, env, ft_strlen(env) + 1))
+		{
+			res = ft_strdup(((t_env *)(current->cont))->value);
+			if (!res)
+				ft_exit_msh(EXIT_FAILURE, "ft_getenv: malloc failed", data);
+			return (res);
+		}
+		current = current->next;
+	}
+	return (NULL);
+}
+
+void	ft_update_pwd(t_list *envp_list)
+{
 	t_list	*current;
 
-	// i = 0;
 	current = envp_list;
 	while (current)
 	{
 		if (!ft_strncmp(((t_env *)(current->cont))->key, "PWD", 4))
 		{
 			free(((t_env *)(current->cont))->value);
-			value = getenv("PWD");
-			((t_env *)(current->cont))->value = ft_strdup(value);
+			((t_env *)(current->cont))->value = NULL;
+			((t_env *)(current->cont))->value = getcwd(NULL, 0);
 			if (!((t_env *)(current->cont))->value)
-				ft_exit_msh(EXIT_FAILURE, "malloc error", data);
+				perror("cd");
+		}
+		current = current->next;
+	}
+}
+
+void	ft_update_oldpwd(t_list *envp_list, t_data *data)
+{
+	t_list	*current;
+
+	current = envp_list;
+	while (current)
+	{
+		if (!ft_strncmp(((t_env *)(current->cont))->key, "OLDPWD", 7))
+		{
+			free(((t_env *)(current->cont))->value);
+			((t_env *)(current->cont))->value = NULL;
+			((t_env *)(current->cont))->value = ft_getenv("PWD", envp_list, data);
 		}
 		current = current->next;
 	}
@@ -86,18 +103,25 @@ int	ft_cd_builtin(int argc, char **argv, t_list *envp_list, t_data *data)
 		ft_putendl_fd(": too many arguments", 2);
 		return (1);
 	}
+	else if (argc == 1)
+	{
+		ft_putstr_fd(argv[0], 2);
+		ft_putendl_fd(": lack of arguments", 2);
+		return (1);
+	}
+	else if (!argv[1])
+		return (1);
 	else
 	{
-		// ft_update_path(argv[1]);
 		if (chdir(argv[1]))
 		{
-			// ft_putstr_fd(argv[1], 2);
-			perror(argv[1]);
+			perror("Minishell: cd");
 			return (1);
 		}
 		else
 		{
-			ft_update_pwd(envp_list, data);
+			ft_update_oldpwd(envp_list, data);
+			ft_update_pwd(envp_list);
 			return (0);
 		}
 	}
