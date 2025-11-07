@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   unset.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 17:21:21 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 17:48:17 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/11/07 14:24:34 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	ft_unset(char **argv, t_list **envp_list)
+int	ft_unset_builtin(char **argv, t_list **envp_list)
 {
 	t_list	*previous;
 	t_list	*current;

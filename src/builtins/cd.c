@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 14:19:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/07 14:23:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,7 +95,7 @@ void	ft_update_oldpwd(t_list *envp_list, t_data *data)
 	}
 }
 
-int	ft_cd(int argc, char **argv, t_list *envp_list, t_data *data)
+int	ft_cd_builtin(int argc, char **argv, t_list *envp_list, t_data *data)
 {
 	if (argc != 1 && argc != 2)
 	{

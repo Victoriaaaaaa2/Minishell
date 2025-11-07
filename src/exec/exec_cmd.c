@@ -76,19 +76,19 @@ int	run_builtin(t_ast *ast, t_data *data, t_list *envp_list, int is_child)
 	argc = ast->u_ast.cmd.argc;
 	argv = ast->u_ast.cmd.argv;
 	if (!ft_strncmp(argv[0], "echo", 5))
-		return (ft_echo(argv));
+		return (ft_echo_builtin(argv));
 	if (!ft_strncmp(argv[0], "cd", 3))
-		return (ft_cd(argc, argv, envp_list, data));
+		return (ft_cd_builtin(argc, argv, envp_list, data));
 	if (!ft_strncmp(argv[0], "pwd", 4))
-		return (ft_pwd());
+		return (ft_pwd_builtin());
 	if (!ft_strncmp(argv[0], "export", 7))
 		return (ft_export(argv, envp_list, data));
 	if (!ft_strncmp(argv[0], "unset", 6))
-		return (ft_unset(argv, &data->envp_list));
+		return (ft_unset_builtin(argv, &data->envp_list));
 	if (!ft_strncmp(argv[0], "env", 4))
-		return (ft_env(envp_list));
+		return (ft_env_builtin(envp_list));
 	if (!ft_strncmp(argv[0], "exit", 5))
-		return (ft_exit(argc, argv, data, is_child));
+		return (ft_exit_builtin(argc, argv, data, is_child));
 	return (0);
 }
 

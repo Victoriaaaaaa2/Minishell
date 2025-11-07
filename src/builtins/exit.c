@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:40:57 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 14:19:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/07 14:23:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static int	ft_is_number(char *s)
 	return (1);
 }
 
-int	ft_exit(int argc, char **argv, t_data *data, int is_child)
+int	ft_exit_builtin(int argc, char **argv, t_data *data, int is_child)
 {
 	if (!is_child)
 		printf("exit\n");
