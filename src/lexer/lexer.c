@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:32 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/04 13:28:26 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/07 14:49:00 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,8 @@
 
 static void	jump_spaces(t_data *data)
 {
-	while (data->line[data->cur] == ' ' || data->line[data->cur] == '\n')
+	while (data->line[data->cur] == ' '
+		|| (data->line[data->cur] >= 9 && data->line[data->cur] <= 14))
 		data->cur++;
 }
 
