@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   parser_lst_utils.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 20:26:47 by zhwu              #+#    #+#             */
 /*   Updated: 2025/11/07 14:23:08 by zhwu             ###   ########.fr       */

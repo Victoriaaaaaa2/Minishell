@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   exec_heredoc.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
 /*   Updated: 2025/11/07 14:23:08 by zhwu             ###   ########.fr       */
@@ -72,7 +72,7 @@ void	ft_expand_heredocs(t_ast *ast, t_data *data)
 // 			if (!line)
 // 			{
 // 				write(2, "warning: heredoc delimited by end-of-file\n", 42);
-// 				break ;	
+// 				break ;
 // 			}
 // 			if (!ft_strncmp(line, delim, ft_strlen(delim))
 // 				&& (line[ft_strlen(delim)] == '\n'

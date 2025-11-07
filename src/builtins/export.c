@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   export.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 14:06:33 by zhwu              #+#    #+#             */
 /*   Updated: 2025/11/07 14:25:46 by zhwu             ###   ########.fr       */
@@ -15,7 +15,7 @@
 char	*get_key(char *s, t_data *data)
 {
 	char	*key;
-	
+
 	key = ft_substr(s, 0, key_len(s));
 	if (!key)
 		ft_exit_msh(EXIT_FAILURE, "malloc error key", data);
@@ -35,7 +35,7 @@ char	*get_value(char *s, t_data *data)
 int	update_env(t_list *envp_list, char *key, char *value)
 {
 	t_list	*current;
-	
+
 	current = envp_list;
 	while (current)
 	{
@@ -54,7 +54,7 @@ void	add_env(t_list **envp_list, char *key, char *value, t_data *data)
 {
 	t_env	*env;
 	t_list	*new;
-	
+
 	env = (t_env *)malloc(sizeof(t_env));
 	if (!env)
 	{

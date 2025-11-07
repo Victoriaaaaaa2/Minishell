@@ -96,9 +96,9 @@ t_ast	*ft_parse_pipe(t_data *data, t_list *t_begin, size_t len)
 }
 
 /*
-* Creates a cmd node. If an opening parenthesis is found, 
+* Creates a cmd node. If an opening parenthesis is found,
 * ft_parse_and_or is called again to parse the content between
-* the parenthesis. 
+* the parenthesis.
 */
 t_ast	*ft_parse_cmd(t_data *data, t_list *t_begin, size_t len)
 {

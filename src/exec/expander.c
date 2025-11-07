@@ -91,13 +91,13 @@ char	*direct_return(bool in_quotes, char *to_expand, t_data *data)
 		if (!res)
 			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
 		return (res);
+			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
+		return (res);		
 	}
 	else//$ at the end or followed by an invalid char
 	{
 		res = ft_strdup("$");
 		if (!res)
-			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
-		return (res);
 			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
 		return (res);		
 	}

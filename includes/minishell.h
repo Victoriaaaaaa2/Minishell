@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
 /*   Updated: 2025/11/07 14:25:46 by zhwu             ###   ########.fr       */
@@ -208,7 +208,7 @@ int								ft_is_a_redir_in(t_list *token);
 int								ft_is_a_redir_out(t_list *token);
 int								count_argc(t_data *data);
 
-int								ft_check_parenthesis(t_list *token);
+int								ft_check_paren_balance(t_list *token);
 int								ft_check_syntax(t_data *data, t_list *token);
 void							ft_print_syntax_error(char *token_name);
 void							ft_save_hdoc(t_data *data, char *str,
@@ -266,8 +266,8 @@ int								ft_recursive_exec(t_ast *ast, t_data *data,
 
 /* ---------- Cleanup_exit ---------- */
 void							ft_lstclear_part(t_list **part_begin);
-void							ft_free_token(void *content);
-void							ft_free_env(void *content);
+void							ft_free_token(void *cont);
+void							ft_free_env(void *cont);
 void							ft_free_redir(t_redir *r);
 void							ft_exit_msh(int exit_code, char *msg,
 									t_data *data);
@@ -277,8 +277,7 @@ void							free_split(char **cmd_args);
 void							ft_free_ast(t_ast **node);
 void							free_cmd(t_cmd *cmd);
 void							ft_close_fds(int fd_in, int fd_out);
-void							ft_close_all_pipes_fds(t_data *data,
-									t_ast *cmd);
+void							ft_close_all_pipes_fds(t_data *data);
 
 /* ---------- Debug ---------- */
 const char						*token_type_to_str(t_token_type type);
