@@ -86,7 +86,7 @@ int	run_builtin(t_ast *ast, t_data *data, t_list *envp_list, int is_child)
 	if (!ft_strncmp(argv[0], "unset", 6))
 		return (ft_unset_builtin(argv, &data->envp_list));
 	if (!ft_strncmp(argv[0], "env", 4))
-		return (ft_env_builtin(envp_list));
+		return (ft_env_builtin(argc, envp_list));
 	if (!ft_strncmp(argv[0], "exit", 5))
 		return (ft_exit_builtin(argc, argv, data, is_child));
 	return (0);
