@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 14:15:20 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/08 19:03:29 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/08 21:32:59 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,10 @@ void	print_sorted_env_inner(t_list **begin_list, int (*cmp)())
 			current = current->next;
 		}
 		printf("export %s", ((t_env *)save->cont)->key);
-		printf("=\"%s\"\n", ((t_env *)save->cont)->value);
+		if (((t_env *)save->cont)->value)
+			printf("=\"%s\"\n", ((t_env *)save->cont)->value);
+		else
+			printf("\n");
 		last_printed = save;
 	}
 }
@@ -95,11 +98,13 @@ int	is_valid_identifier(char *s)
 {
 	if (!*s || (!ft_isalpha(*s) && (*s) != '_'))
 		return (0);
-	while (*s && *s != '=')
+	while (*s && *s != '=' && *s != '+')
 	{
 		if(!ft_isalnum(*s) && (*s) != '_')
 			return (0);
 		s++;
 	}
+	if (*s == '+' && *(s + 1) != '=')
+		return (0);
 	return (1);
 }
