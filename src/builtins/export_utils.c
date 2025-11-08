@@ -6,79 +6,11 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 14:15:20 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 20:43:07 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/08 19:03:29 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-
-// void	ft_swap(void **a, void **b)
-// {
-// 	void	*temp;
-
-// 	temp = *a;
-// 	*a = *b;
-// 	*b = temp;
-// }
-
-// void	ft_list_sort(t_list **begin_list, int (*cmp)())
-// {
-// 	t_list	*list_ptr;
-// 	t_list	*list_other_ptr;
-
-// 	list_ptr = *begin_list;
-// 	while (list_ptr->next)
-// 	{
-// 		list_other_ptr = list_ptr->next;
-// 		while (list_other_ptr)
-// 		{
-// 			if ((*cmp)(list_ptr->cont, list_other_ptr->cont) > 0)
-// 				ft_swap(list_ptr->cont, list_other_ptr->cont);
-// 			list_other_ptr = list_other_ptr->next;
-// 		}
-// 		list_ptr = list_ptr->next;
-// 	}
-// }
-
-// void	print_sorted_env_inner(t_list **begin_list, int (*cmp)())
-// {
-// 	t_list	*smallest;
-// 	t_list	*last_printed;
-// 	t_list	*current;
-// 	int		size;
-
-// 	size = ft_lstsize(*begin_list);
-// 	last_printed = NULL;
-// 	smallest = *begin_list;
-// 	while (size--)
-// 	{
-// 		current = *begin_list;
-// 		while (current)
-// 		{
-// 			// skip the nodes smaller than the last_printed
-// 			// if last_printed == NULL -> nothing was printed yet (so we will always try to update smallest)
-// 			if (last_printed != NULL && (*cmp)(current->cont, last_printed->cont) <= 0)
-// 			{
-// 				current = current->next;
-// 				continue;
-// 			}
-// 			// check if current is smaller than the current smallest
-// 			// last_printed == smallest -> first 'valid' env
-
-// 			// if current is the smallest non-printed env
-// 			if (smallest == last_printed)
-// 				smallest = current;
-// 			// if current is smaller than current smallest
-// 			else if ((*cmp)(current->cont, smallest->cont) < 0)
-// 				smallest = current;
-				
-// 			current = current->next;
-// 		}
-// 		printf("export %s", ((t_env *)smallest->cont)->key);
-// 		printf("=%s\n", ((t_env *)smallest->cont)->value);
-// 		last_printed = smallest;
-// 	}
-// }
 
 void	print_sorted_env_inner(t_list **begin_list, int (*cmp)())
 {
@@ -110,11 +42,8 @@ void	print_sorted_env_inner(t_list **begin_list, int (*cmp)())
 				
 			current = current->next;
 		}
-		if (ft_strcmp(((t_env *)save->cont)->key, "_"))
-		{
-			printf("export %s", ((t_env *)save->cont)->key);
-			printf("=%s\n", ((t_env *)save->cont)->value);
-		}
+		printf("export %s", ((t_env *)save->cont)->key);
+		printf("=\"%s\"\n", ((t_env *)save->cont)->value);
 		last_printed = save;
 	}
 }
@@ -143,8 +72,6 @@ void	print_sorted_env_inner(t_list **begin_list, int (*cmp)())
 // 		printf("=%s\n", ((t_env *)print->cont)->value);
 // 	}
 // }
-
-
 
 int	ft_cmp(void *a, void *b)
 {
