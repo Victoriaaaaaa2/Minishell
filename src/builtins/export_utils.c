@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 14:15:20 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/08 20:47:31 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/08 21:32:59 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,8 @@ void	print_sorted_env_inner(t_list **begin_list, int (*cmp)())
 		printf("export %s", ((t_env *)save->cont)->key);
 		if (((t_env *)save->cont)->value)
 			printf("=\"%s\"\n", ((t_env *)save->cont)->value);
+		else
+			printf("\n");
 		last_printed = save;
 	}
 }
