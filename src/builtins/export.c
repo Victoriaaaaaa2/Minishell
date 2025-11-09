@@ -6,13 +6,11 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 14:06:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/09 16:04:22 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/09 16:10:26 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-
-
 
 void	update_the_env(t_data *data, t_list *current, char *value, char *argv)
 {
