@@ -6,75 +6,11 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 14:15:20 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/08 21:32:59 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/09 16:04:25 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-
-void	print_sorted_env_inner(t_list **begin_list, int (*cmp)())
-{
-	t_list	*save;
-	t_list	*last_printed;
-	t_list	*current;
-	int		size;
-
-	size = ft_lstsize(*begin_list);
-	last_printed = NULL;
-	save = *begin_list;
-	while (size--)
-	{
-		current = *begin_list;
-		while (current)
-		{
-			// skip the nodes that we will never pass to save : those smaller than the last_printed
-			// if last_printed == NULL -> nothing was printed yet (so we will always try to update save)
-			if (last_printed != NULL && (*cmp)(current->cont, last_printed->cont) <= 0)
-			{
-				current = current->next;
-				continue;
-			}
-
-			// check if current is smaller than save
-			// last_printed == save -> save is not updated yet, we can update it for the first time
-			if (save == last_printed || (*cmp)(current->cont, save->cont) < 0)
-				save = current;
-				
-			current = current->next;
-		}
-		printf("export %s", ((t_env *)save->cont)->key);
-		if (((t_env *)save->cont)->value)
-			printf("=\"%s\"\n", ((t_env *)save->cont)->value);
-		else
-			printf("\n");
-		last_printed = save;
-	}
-}
-// void	print_sorted_env_inner(t_list **begin_list, int (*cmp)())
-// {
-// 	t_list	*save;
-// 	t_list	*print;
-// 	t_list	*current;
-// 	int		size;
-
-// 	size = ft_lstsize(*begin_list);
-// 	print = NULL;
-// 	save = *begin_list;
-// 	while (size--)
-// 	{
-// 		current = *begin_list;
-// 		while (current)
-// 		{
-// 			if ((!print || (*cmp)(current->cont, print->cont) > 0)
-// 				&& (save == print || ((*cmp)(current->cont, save->cont)) < 0))
-// 					save = current;
-// 			current = current->next;
-// 		}
-// 		print = save;
-// 		printf("export %s", ((t_env *)print->cont)->key);
-// 		printf("=%s\n", ((t_env *)print->cont)->value);
-// 	}
-// }
 
 int	ft_cmp(void *a, void *b)
 {
@@ -88,9 +24,30 @@ int	ft_cmp(void *a, void *b)
 
 int	print_sorted_env(t_list *envp_list)
 {
+	t_list	*save;
+	t_list	*last;
+	t_list	*current;
+	int		size;
+
 	if (!envp_list)
 		return (0);
-	print_sorted_env_inner(&envp_list, ft_cmp);
+	size = ft_lstsize(envp_list);
+	last = NULL;
+	while (size--)
+	{
+		save = NULL;
+		current = envp_list;
+		while (current)
+		{
+			if ((!save || ft_cmp(current->cont, save->cont) < 0)
+				&& (!last || ft_cmp(current->cont, last->cont) > 0))
+				save = current;
+			current = current->next;
+		}
+		printf("export %s", ((t_env *)save->cont)->key);
+		printf("=%s\n", ((t_env *)save->cont)->value);
+		last = save;
+	}
 	return (0);
 }
 
@@ -107,4 +64,40 @@ int	is_valid_identifier(char *s)
 	if (*s == '+' && *(s + 1) != '=')
 		return (0);
 	return (1);
+}
+
+char	*get_key(char *s, t_data *data)
+{
+	char	*key;
+	int		i;
+
+	i = 0;
+	while (s[i] && s[i] != '+' && s[i] != '=')
+		i++;
+	key = ft_substr(s, 0, i);
+	if (!key)
+		ft_exit_msh(EXIT_FAILURE, "malloc error key", data);
+	return (key);
+}
+
+char	*get_value(char *s, t_data *data)
+{
+	char	*value;
+	int		i;
+
+	i = 0;
+	while (s[i] && s[i] != '+' && s[i] != '=')
+		i++;
+	if (!s[i])
+		return (NULL);
+	else
+	{
+		if (s[i] == '+')
+			value = ft_substr(s, i + 2, value_len(s));
+		else
+			value = ft_substr(s, i + 1, value_len(s));
+		if (!value)
+			ft_exit_msh(EXIT_FAILURE, "malloc error value", data);
+		return (value);
+	}
 }

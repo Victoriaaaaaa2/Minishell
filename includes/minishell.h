@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 21:02:56 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/09 16:05:23 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -166,6 +166,8 @@ char							*ft_getenv(char *env, t_list *envp_list, t_data *data);
 int								ft_cmp(void *a, void *b);
 int								print_sorted_env(t_list *envp_list);
 int								is_valid_identifier(char *s);
+char	*get_key(char *s, t_data *data);
+char	*get_value(char *s, t_data *data);
 int								ft_strcmp(const char *s1, const char *s2);
 
 /* ---------- Lexer_lst_utils ---------- */
