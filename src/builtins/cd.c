@@ -3,41 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 14:23:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/09 20:00:21 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-
-// int	mysh_cd(char **args)
-// {
-// 	if (!args[1])
-// 		perror("Mysh error at cd, lack of args\n");
-// 	else
-// 	{
-// 		if (chdir(args[1]))
-// 			perror("Mysh error at chdir\n");
-// 	}
-// 	return (1);//wrong exit code
-// }
-
-// int	mysh_help(char **builtin_cmd)
-// {
-// 	int	i;
-
-// 	i = 0;
-// 	printf("This is Mt's shell\n");
-// 	printf("Here are some built in cmd:\n");
-// 	while (i < 3)
-// 	{
-// 		printf("%s\n", builtin_cmd[i]);
-// 		i++;
-// 	}
-// 	return (1);//wrong exit code
-// }
 
 char	*ft_getenv(char *env, t_list *envp_list, t_data *data)
 {
@@ -62,17 +35,23 @@ char	*ft_getenv(char *env, t_list *envp_list, t_data *data)
 void	ft_update_pwd(t_list *envp_list)
 {
 	t_list	*current;
+	char	*cwd;
 
 	current = envp_list;
+	cwd = getcwd(NULL, 0);
+	if (!cwd)
+	{
+		perror("chdir: error retrieving current directory:\
+ getcwd: cannot access parent directories: ");
+		return ;
+	}
 	while (current)
 	{
 		if (!ft_strncmp(((t_env *)(current->cont))->key, "PWD", 4))
 		{
 			free(((t_env *)(current->cont))->value);
 			((t_env *)(current->cont))->value = NULL;
-			((t_env *)(current->cont))->value = getcwd(NULL, 0);
-			if (!((t_env *)(current->cont))->value)
-				perror("cd");
+			((t_env *)(current->cont))->value = cwd;
 		}
 		current = current->next;
 	}
