@@ -70,7 +70,7 @@ void	ft_restore_fds(int saved[2], t_data *data)
 
 int	run_builtin(t_ast *ast, t_data *data, t_list *envp_list, int is_child)
 {
-	int		 argc;
+	int		argc;
 	char	**argv;
 
 	argc = ast->u_ast.cmd.argc;
@@ -92,7 +92,8 @@ int	run_builtin(t_ast *ast, t_data *data, t_list *envp_list, int is_child)
 	return (0);
 }
 
-int	ft_exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list, int is_child)
+int	ft_exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list,
+		int is_child)
 {
 	int	saved[2];
 	int	status;
@@ -115,9 +116,10 @@ int	ft_exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list, int
 	return (status);
 }
 
-int	convert_exit_status(int status, t_data *data){
+int	convert_exit_status(int status, t_data *data)
+{
 	if (WIFEXITED(status))
-		return WEXITSTATUS(status);
+		return (WEXITSTATUS(status));
 	else if (WIFSIGNALED(status))
 	{
 		data->signal_received = 128 + WTERMSIG(status);
@@ -133,17 +135,16 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	pid_t	pid;
 
-	if (!ft_strncmp(ast->u_ast.cmd.argv[0], "cd", 3) && ast->u_ast.cmd.argv[1]
-		&& !ft_strncmp(ast->u_ast.cmd.argv[1], "$HOME", 6)
-		&& !ft_getenv("HOME", envp_list, data))
+	if (ast->u_ast.cmd.argv[0] && !ft_strncmp(ast->u_ast.cmd.argv[0], "cd", 3)
+		&& ast->u_ast.cmd.argv[1] && !ft_strncmp(ast->u_ast.cmd.argv[1],
+			"$HOME", 6) && !ft_getenv("HOME", envp_list, data))
 	{
 		ft_putendl_fd("Minishell: cd : HOME not set", 2);
-		return (1);		
+		return (1);
 	}
 	ft_expand_ast(ast, data);
 	if (ast->u_ast.cmd.argv[0] && ft_is_builtin(ast->u_ast.cmd.argv[0]))
 		return (ft_exec_builtin_with_redirs(ast, data, envp_list, 0));
-	// ft_setsig_parent();
 	pid = fork();
 	if (pid == -1)
 		ft_exit_msh(EXIT_FAILURE, "fork error in ft_exec_cmd", data);
@@ -158,8 +159,6 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 	{
 		waitpid(pid, &data->status, 0);
 		data->status = convert_exit_status(data->status, data);
-		// ft_setsig_main_process();
 	}
 	return (data->status);
 }
-
