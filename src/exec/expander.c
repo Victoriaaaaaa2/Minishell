@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/07 14:33:18 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/10 13:12:52 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,14 +92,14 @@ char	*direct_return(bool in_quotes, char *to_expand, t_data *data)
 			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
 		return (res);
 			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
-		return (res);		
+		return (res);
 	}
 	else//$ at the end or followed by an invalid char
 	{
 		res = ft_strdup("$");
 		if (!res)
 			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
-		return (res);		
+		return (res);
 	}
 }
 
@@ -351,7 +351,6 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 			if (!ft_strchr(((t_redir *)(cur->cont))->target,  '\'')
 				&& !ft_strchr(((t_redir *)(cur->cont))->target,  '"'))
 				ft_expand_heredocs(ast, data);
-			ast->u_ast.cmd.infile = ((t_redir *)(cur->cont))->hdoc_fd;
 		}
 		else
 		{
