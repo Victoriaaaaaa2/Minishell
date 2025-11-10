@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_heredoc.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 14:23:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/10 16:59:15 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	ft_expand_heredocs(t_ast *ast, t_data *data)
 	str = get_next_line(((t_redir *)ast->u_ast.cmd.redirs_in->cont)->hdoc_fd);
 	while (str)
 	{
-		tmp = expand(str, data);
+		tmp = expand(str, data, 1);
 		ft_putstr_fd(tmp, pipefd[1]);
 		free(tmp);
 		free(str);
