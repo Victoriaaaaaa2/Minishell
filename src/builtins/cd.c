@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/09 20:48:25 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/10 11:58:28 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,8 @@ char	*ft_getenv(char *env, t_list *envp_list, t_data *data)
 	current = envp_list;
 	while (current)
 	{
-		if (!ft_strncmp(((t_env *)(current->cont))->key, env, ft_strlen(env) + 1))
+		if (!ft_strncmp(((t_env *)(current->cont))->key, env, ft_strlen(env)
+				+ 1))
 		{
 			res = ft_strdup(((t_env *)(current->cont))->value);
 			if (!res)
@@ -65,13 +66,15 @@ void	ft_update_oldpwd(t_list *envp_list, char *argv, t_data *data)
 	if (!cwd && !ft_strcmp(argv, ".."))
 		perror("chdir: error retrieving current directory:\
  getcwd: cannot access parent directories: ");
+	free(cwd);
 	while (current)
 	{
 		if (!ft_strncmp(((t_env *)(current->cont))->key, "OLDPWD", 7))
 		{
 			free(((t_env *)(current->cont))->value);
 			((t_env *)(current->cont))->value = NULL;
-			((t_env *)(current->cont))->value = ft_getenv("PWD", envp_list, data);
+			((t_env *)(current->cont))->value = ft_getenv("PWD", envp_list,
+					data);
 		}
 		current = current->next;
 	}
