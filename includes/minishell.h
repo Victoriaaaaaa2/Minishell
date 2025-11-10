@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 14:25:46 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/10 14:37:12 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -259,7 +259,7 @@ void							ft_open_dup_outfiles(t_ast *cmd, t_data *data);
 bool							is_quotes(char c);
 char							*ft_strjoin_expand(char *s1, char *s2, t_data *data);
 void							ft_expand_heredocs(t_ast *ast, t_data *data);
-char							*expand(char	*to_expand, t_data *data);
+char							*expand(char *to_expand, t_data *data, int is_herdoc);
 void							ft_expand_ast(t_ast *ast, t_data *data);
 int								ft_recursive_exec(t_ast *ast, t_data *data,
 									t_list *envp_list, int previous_pfd_write);
