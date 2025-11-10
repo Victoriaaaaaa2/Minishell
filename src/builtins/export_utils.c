@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 14:15:20 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/10 16:29:31 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/10 16:35:00 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,10 @@ int	print_sorted_env(t_list *envp_list)
 			current = current->next;
 		}
 		printf("export %s", ((t_env *)save->cont)->key);
-		printf("=\"%s\"\n", ((t_env *)save->cont)->value);
+		if (((t_env *)save->cont)->value)
+			printf("=\"%s\"\n", ((t_env *)save->cont)->value);
+		else
+			printf("\n");
 		last = save;
 	}
 	return (0);
