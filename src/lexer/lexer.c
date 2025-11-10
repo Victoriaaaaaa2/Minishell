@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:32 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 14:52:10 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/10 19:09:29 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 static void	jump_spaces(t_data *data)
 {
 	while (data->line[data->cur] == ' '
-		|| (data->line[data->cur] >= 9 && data->line[data->cur] <= 14))
+		|| (data->line[data->cur] >= 9 && data->line[data->cur] <= 13))
 		data->cur++;
 }
 

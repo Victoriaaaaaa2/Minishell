@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:40:57 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/10 18:19:34 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/10 19:42:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,32 @@
 
 static int	ft_is_number(char *s)
 {
+	long long	res;
+	int			is_negative;
+
+	res = 0;
+	is_negative = 1;
 	if (!*s)
 		return (0);
-	if (*s == '-' || *s == '+')
+	while (*s == 32 || (*s >= 9 && *s <= 13))
 		s++;
-	while (*s)
+	if (*s == '+' || *s == '-')
 	{
-		if (!ft_isdigit(*s))
-			return (0);
+		if (*s == '-')
+			is_negative = -is_negative;
 		s++;
 	}
+	while (*s >= '0' && *s <= '9')
+	{
+		if (is_negative == 1 && (res > (LONG_MAX - (*s - '0')) /10))
+			return (0);
+		if (is_negative == -1 && (-res < (LONG_MIN + (*s - '0')) /10))
+			return (0);
+		res = res * 10 + *s - '0';
+		s++;
+	}
+	if (*s && !ft_isdigit(*s))
+		return (0);
 	return (1);
 }
 
@@ -35,12 +51,14 @@ int	ft_exit_builtin(int argc, char **argv, t_data *data, int is_child)
 		ft_exit_msh(data->status, NULL, data);
 	else if (!ft_is_number(argv[1]))
 	{
-		ft_putstr_fd("minishell: exit:", 2);
+		ft_putstr_fd("minishell: exit: ", 2);
 		ft_putstr_fd(argv[1], 2);
 		ft_exit_msh(2, ": numeric argument required", data);
 	}
 	else if (argc == 2)
+	{
 		ft_exit_msh(ft_atol(argv[1]), NULL, data);
+	}
 	else
 		ft_putendl_fd("minishell: exit: too many arguments", 2);
 	return (1);

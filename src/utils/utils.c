@@ -15,7 +15,7 @@ int	ft_strcmp(const char *s1, const char *s2)
 long	ft_atol(const char *nptr)
 {
 	long	ret;
-	long	is_negative;
+	int		is_negative;
 
 	ret = 0;
 	is_negative = 1;
