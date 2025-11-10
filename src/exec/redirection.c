@@ -29,6 +29,8 @@ void	ft_open_dup_infiles(t_ast *cmd, t_data *data)
 				ft_exit_msh(EXIT_FAILURE, "infile open() error", data);
 			}
 		}
+		else
+			cmd->u_ast.cmd.infile = ((t_redir *)(cur->cont))->hdoc_fd;
 		if (dup2(cmd->u_ast.cmd.infile, STDIN_FILENO) == -1)
 		{
 			ft_close_all_pipes_fds(data);
