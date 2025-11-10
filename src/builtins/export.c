@@ -6,52 +6,35 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 14:06:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/08 21:29:29 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/09 16:10:26 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-char	*get_key(char *s, t_data *data)
+void	update_the_env(t_data *data, t_list *current, char *value, char *argv)
 {
-	char	*key;
-	int		i;
+	char	*temp;
 
-	i = 0;
-	while (s[i] && s[i] != '+' && s[i] != '=')
-		i++;
-	key = ft_substr(s, 0, i);
-	if (!key)
-		ft_exit_msh(EXIT_FAILURE, "malloc error key", data);
-	return (key);
-}
-
-char	*get_value(char *s, t_data *data)
-{
-	char	*value;
-	int		i;
-
-	i = 0;
-	while (s[i] && s[i] != '+' && s[i] != '=')
-		i++;
-	if (!s[i])
-		return (NULL);
+	if (*argv == '+')
+	{
+		temp = ft_strjoin(((t_env *)(current->cont))->value, value);
+		if (!temp)
+			ft_exit_msh(EXIT_FAILURE, "update_env: temp malloc error", data);
+		free(((t_env *)(current->cont))->value);
+		free(value);
+		((t_env *)(current->cont))->value = temp;
+	}
 	else
 	{
-		if (s[i] == '+')
-			value = ft_substr(s, i + 2, value_len(s));
-		else
-			value = ft_substr(s, i + 1, value_len(s));
-		if (!value)
-			ft_exit_msh(EXIT_FAILURE, "malloc error value", data);
-		return (value);
+		free(((t_env *)(current->cont))->value);
+		((t_env *)(current->cont))->value = value;
 	}
 }
 
 int	update_env(t_data *data, char *key, char *value, char *argv)
 {
 	t_list	*current;
-	char	*temp;
 
 	while (*argv && *argv != '=' && *argv != '+')
 		argv++;
@@ -60,20 +43,7 @@ int	update_env(t_data *data, char *key, char *value, char *argv)
 	{
 		if (!ft_strncmp(key, ((t_env *)(current->cont))->key, ft_strlen(key) + 1))
 		{
-			if (*argv == '+')
-			{
-				temp = ft_strjoin(((t_env *)(current->cont))->value, value);
-				if (!temp)
-					ft_exit_msh(EXIT_FAILURE, "update_env: temp malloc error", data);
-				free(((t_env *)(current->cont))->value);
-				free(value);
-				((t_env *)(current->cont))->value = temp;
-			}
-			else
-			{
-				free(((t_env *)(current->cont))->value);
-				((t_env *)(current->cont))->value = value;
-			}
+			update_the_env(data, current, value, argv);
 			free(key);
 			return (1);
 		}
