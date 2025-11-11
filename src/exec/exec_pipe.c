@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/11 11:41:03 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/11 17:09:16 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,6 +119,9 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 		left_pid = ft_fork_and_check(data);
 		if (left_pid == 0)
 		{
+			close(4);
+			if (fcntl(4, F_GETFD) == -1 && errno == EBADF)
+				printf("fd 4 is closed\n");
 			ft_expand_ast(ast->u_ast.s_op.left, data);
 			t_ast *left = ast->u_ast.s_op.left;
 			left->u_ast.cmd.outfile = pipefd[1];
