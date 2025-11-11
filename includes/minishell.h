@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/10 14:37:12 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/10 18:57:31 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@
 # include <sys/types.h>
 # include <sys/wait.h>
 # include <unistd.h>
+# include <limits.h>
 
 extern volatile sig_atomic_t	g_sig_flag;
 // extern int						g_exit_status;
@@ -155,19 +156,18 @@ int								ft_echo_builtin(char **argv);
 int								ft_cd_builtin(int argc, char **argv, t_list *envp_list,
 									t_data *data);
 int								ft_pwd_builtin();
-int								ft_export_builtin(char **argv, t_list *envp_list,
-									t_data *data);
+int								ft_export_builtin(char **argv, t_data *data);
 int								ft_unset_builtin(char **argv, t_list **envp_list);
-int								ft_env_builtin(t_list *envp);
+int								ft_env_builtin(int argc, t_list *envp);
 int								ft_exit_builtin(int argc, char **argv, t_data *data, int is_child);
 char							*ft_getenv(char *env, t_list *envp_list, t_data *data);
 
 /* ---------- Export_utils ---------- */
-// void							ft_list_sort(t_list **begin_list, int (*cmp)());
 int								ft_cmp(void *a, void *b);
 int								print_sorted_env(t_list *envp_list);
 int								is_valid_identifier(char *s);
-int								ft_strcmp(const char *s1, const char *s2);
+char							*get_key(char *s, t_data *data);
+char							*get_value(char *s, t_data *data);
 
 /* ---------- Lexer_lst_utils ---------- */
 // void						ft_lstadd_back_token(t_tkn **lst, t_tkn *new);
@@ -296,12 +296,16 @@ void							print_item(int item, int current_level,
 void							ft_setsig_main_process(void);
 void							ft_setsig_parent(void);
 void							ft_setsig_child(void);
-void							ft_setsig_hdoc_child(void);
-void							ft_setsig_hdoc_parent(void);
-void							ft_sigint_hdoc_parent(int sig);
+// void							ft_setsig_hdoc_child(void);
+// void							ft_setsig_hdoc_parent(void);
+// void							ft_sigint_hdoc_parent(int sig);
 void							ft_sigint_parent(int sig);
 void							ft_sigint_main_process(int sig);
-void							ft_sigint_hdoc_child(int sig);
+// void							ft_sigint_hdoc_child(int sig);
 void							ft_sigquit_parent(int sig);
+
+/* ---------- Utils ---------- */
+int								ft_strcmp(const char *s1, const char *s2);
+long							ft_atol(const char *nptr);
 
 #endif
