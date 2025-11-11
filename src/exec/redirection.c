@@ -26,7 +26,13 @@ void	ft_open_dup_infiles(t_ast *cmd, t_data *data)
 			if (cmd->u_ast.cmd.infile == -1)
 			{
 				ft_close_all_pipes_fds(data);
-				ft_exit_msh(EXIT_FAILURE, "infile open() error", data);
+				if (errno == ENOENT || errno == EACCES)
+				{
+					perror(((t_redir *)(cur->cont))->target);
+					ft_exit_msh(EXIT_FAILURE, NULL, data);
+				}
+				else
+					ft_exit_msh(EXIT_FAILURE, "infile open() error", data);
 			}
 		}
 		else
@@ -59,7 +65,13 @@ void	ft_open_dup_outfiles(t_ast *cmd, t_data *data)
 		if (cmd->u_ast.cmd.outfile == -1)
 		{
 			ft_close_all_pipes_fds(data);
-			ft_exit_msh(EXIT_FAILURE, "outfile open() error", data);
+			if (errno == EACCES)
+			{
+				perror(((t_redir *)(cur->cont))->target);
+				ft_exit_msh(EXIT_FAILURE, NULL, data);
+			}
+			else
+				ft_exit_msh(EXIT_FAILURE, "outfile open() error", data);
 		}
 		if (dup2(cmd->u_ast.cmd.outfile, STDOUT_FILENO) == -1)
 		{
