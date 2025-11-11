@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/10 13:12:52 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/10 15:55:34 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -256,7 +256,7 @@ char	*get_basic(char *to_expand, t_data *data)
 //		1:				to_expand was only containing one '$' followed by an env var to expand,
 //						and it was not found (e.g. `$inexistant')
 //		anything else:	the function successfully expanded to_expand
-char	*expand(char	*to_expand, t_data *data)
+char	*expand(char *to_expand, t_data *data, int is_heredoc)
 {
 	char	*str;
 	char	*tmp;
@@ -267,11 +267,37 @@ char	*expand(char	*to_expand, t_data *data)
 	{
 		if (to_expand[data->cur] == '\'')
 		{
-			str = ft_strjoin_expand(str, get_single_quote(to_expand, data), data);
+			if (is_heredoc)
+			{
+				if (!str)
+					tmp = ft_strdup("\'");
+				else
+					tmp = ft_strjoin(str, "\'");
+				if (!tmp)
+					ft_exit_msh(EXIT_FAILURE, "expand: malloc failed", data);
+				free(str);
+				str = tmp;
+				data->cur++;
+			}
+			else
+				str = ft_strjoin_expand(str, get_single_quote(to_expand, data), data);
 		}
 		else if (to_expand[data->cur] == '\"')
 		{
-			str = ft_strjoin_expand(str, get_double_quote(to_expand, data), data);
+			if (is_heredoc)
+			{
+				if (!str)
+					tmp = ft_strdup("\"");
+				else
+					tmp = ft_strjoin(str, "\"");
+				if (!tmp)
+					ft_exit_msh(EXIT_FAILURE, "expand: malloc failed", data);
+				free(str);
+				str = tmp;
+				data->cur++;
+			}
+			else
+				str = ft_strjoin_expand(str, get_double_quote(to_expand, data), data);
 		}
 		else
 		{
@@ -327,7 +353,7 @@ void	ft_expand_argv(t_cmd *cmd, t_data *data)
 	j = 0;
 	while (cmd->argv[i])
 	{
-		expanded = expand(cmd->argv[i], data);
+		expanded = expand(cmd->argv[i], data, 0);
 		free(cmd->argv[i]);
 		cmd->argv[i] = NULL;
 		if (expanded)
@@ -354,7 +380,7 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 		}
 		else
 		{
-			expanded = expand(((t_redir *)cur->cont)->target, data);
+			expanded = expand(((t_redir *)cur->cont)->target, data, 0);
 			free(((t_redir *)cur->cont)->target);
 			((t_redir *)cur->cont)->target = NULL;
 			((t_redir *)cur->cont)->target = expanded;
@@ -364,7 +390,7 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 	cur = ast->u_ast.cmd.redirs_out;
 	while (cur)
 	{
-		expanded = expand(((t_redir *)cur->cont)->target, data);
+		expanded = expand(((t_redir *)cur->cont)->target, data, 0);
 		free(((t_redir *)cur->cont)->target);
 		((t_redir *)cur->cont)->target = NULL;
 		((t_redir *)cur->cont)->target = expanded;
