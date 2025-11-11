@@ -24,7 +24,7 @@ static int	ft_handle_open_file_err(t_data *data, t_list *cur, bool is_child)
 			return (EXIT_FAILURE); //light cleanup is done in main
 	}
 	else
-		ft_exit_msh(EXIT_FAILURE, "infile open() error", data);
+		ft_exit_msh(EXIT_FAILURE, "open() error", data);
 	return (0);
 }
 
