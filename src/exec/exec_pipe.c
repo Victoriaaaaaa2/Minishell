@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 14:23:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/11 11:41:03 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,8 +69,8 @@ void	ft_dup(t_ast *cmd, t_data *data)
 		}
 	}
 	ft_close_all_pipes_fds(data);
-	ft_open_dup_infiles(cmd, data);
-	ft_open_dup_outfiles(cmd, data);
+	ft_open_dup_infiles(cmd, data, true);
+	ft_open_dup_outfiles(cmd, data, true);
 }
 
 // void	ft_print_pfd(t_list *pfd)

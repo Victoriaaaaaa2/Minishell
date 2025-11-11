@@ -102,8 +102,9 @@ int	ft_exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list,
 	{
 		if (ft_strncmp(ast->u_ast.cmd.argv[0], "exit", 5))
 			ft_save_fds(saved, data);
-		ft_open_dup_infiles(ast, data);
-		ft_open_dup_outfiles(ast, data);
+		if (ft_open_dup_infiles(ast, data, false) != 0
+			|| ft_open_dup_outfiles(ast, data, false) != 0)
+			return (ft_restore_fds(saved, data), EXIT_FAILURE);
 	}
 	status = run_builtin(ast, data, envp_list, is_child);
 	if (!is_child && ft_strncmp(ast->u_ast.cmd.argv[0], "exit", 5))
@@ -151,8 +152,8 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 	if (pid == 0)
 	{
 		ft_setsig_child();
-		ft_open_dup_infiles(ast, data);
-		ft_open_dup_outfiles(ast, data);
+		ft_open_dup_infiles(ast, data, true);
+		ft_open_dup_outfiles(ast, data, true);
 		execute(ast->u_ast.cmd.argv, envp_list, data);
 	}
 	else

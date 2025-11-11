@@ -3,13 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/10 18:57:31 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/11 11:40:20 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
@@ -20,18 +19,18 @@
 # include "../libft/libft.h"
 # include <errno.h>
 # include <fcntl.h>
+# include <limits.h>
 # include <readline/history.h>
 # include <readline/readline.h>
 # include <signal.h>
-# include <stdio.h>
 # include <stdbool.h>
+# include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
 # include <sys/stat.h>
 # include <sys/types.h>
 # include <sys/wait.h>
 # include <unistd.h>
-# include <limits.h>
 
 extern volatile sig_atomic_t	g_sig_flag;
 // extern int						g_exit_status;
@@ -92,7 +91,7 @@ typedef struct s_redir
 	char						*target;
 	t_redir_type				redir_type;
 	// int						near_newline;
-	int 						hdoc_fd; // generalize to fd ?
+	int hdoc_fd; // generalize to fd ?
 	// to save the file descriptor for the infiles and outfiles too
 	int							to_expand;
 }								t_redir;
@@ -153,14 +152,17 @@ typedef int						(*t_builtin_func)(char **);
 
 /* ---------- Builtins ---------- */
 int								ft_echo_builtin(char **argv);
-int								ft_cd_builtin(int argc, char **argv, t_list *envp_list,
-									t_data *data);
-int								ft_pwd_builtin();
+int								ft_cd_builtin(int argc, char **argv,
+									t_list *envp_list, t_data *data);
+int								ft_pwd_builtin(void);
 int								ft_export_builtin(char **argv, t_data *data);
-int								ft_unset_builtin(char **argv, t_list **envp_list);
+int								ft_unset_builtin(char **argv,
+									t_list **envp_list);
 int								ft_env_builtin(int argc, t_list *envp);
-int								ft_exit_builtin(int argc, char **argv, t_data *data, int is_child);
-char							*ft_getenv(char *env, t_list *envp_list, t_data *data);
+int								ft_exit_builtin(int argc, char **argv,
+									t_data *data, int is_child);
+char							*ft_getenv(char *env, t_list *envp_list,
+									t_data *data);
 
 /* ---------- Export_utils ---------- */
 int								ft_cmp(void *a, void *b);
@@ -252,14 +254,18 @@ int								ft_exec_builtin_with_redirs(t_ast *ast,
 									int is_child);
 
 /* ---------- Redirection ---------- */
-void							ft_open_dup_infiles(t_ast *cmd, t_data *data);
-void							ft_open_dup_outfiles(t_ast *cmd, t_data *data);
+int								ft_open_dup_infiles(t_ast *cmd, t_data *data,
+									bool is_child);
+int								ft_open_dup_outfiles(t_ast *cmd, t_data *data,
+									bool is_child);
 
 /* ---------- Exec ---------- */
 bool							is_quotes(char c);
-char							*ft_strjoin_expand(char *s1, char *s2, t_data *data);
+char							*ft_strjoin_expand(char *s1, char *s2,
+									t_data *data);
 void							ft_expand_heredocs(t_ast *ast, t_data *data);
-char							*expand(char *to_expand, t_data *data, int is_herdoc);
+char							*expand(char *to_expand, t_data *data,
+									int is_herdoc);
 void							ft_expand_ast(t_ast *ast, t_data *data);
 int								ft_recursive_exec(t_ast *ast, t_data *data,
 									t_list *envp_list, int previous_pfd_write);
