@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/11 11:40:20 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/11 20:23:47 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -194,8 +194,8 @@ int								lexer(t_data *data);
 
 /* ---------- Parser_lst_utils ---------- */
 t_ast							*ft_init_cmd_node(t_data *data);
-t_ast							*new_op_node(t_node_type type, t_ast *left,
-									t_ast *right, t_data *data);
+// t_ast							*new_op_node(t_node_type type, t_ast *left,
+// 									t_ast *right, t_data *data);
 void							ft_lstadd_redir(t_redir *r, t_ast *cmd,
 									t_data *data);
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/10 11:58:28 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/11 21:13:45 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,40 +41,64 @@ void	ft_update_pwd(t_list *envp_list, char *argv, t_data *data)
 	current = envp_list;
 	cwd = getcwd(NULL, 0);
 	if (!cwd)
-		return ;
+		perror("chdir: error retrieving current directory:\
+ getcwd: cannot access parent directories: ");
 	while (current)
 	{
 		if (!ft_strncmp(((t_env *)(current->cont))->key, "PWD", 4))
 		{
-			free(((t_env *)(current->cont))->value);
-			((t_env *)(current->cont))->value = NULL;
-			((t_env *)(current->cont))->value = ft_strdup(argv);
-			if (!((t_env *)(current->cont))->value)
-				ft_exit_msh(EXIT_FAILURE, "ft_getenv: malloc failed", data);
+			if (!ft_strncmp(((t_env *)(current->cont))->value, "..", 2))
+			{
+				if (cwd)
+					free(cwd);
+				cwd = ft_strjoin(((t_env *)(current->cont))->value, "/");
+				free(((t_env *)(current->cont))->value);
+				((t_env *)(current->cont))->value = NULL;
+				if (!cwd)
+					ft_exit_msh(EXIT_FAILURE, "ft_getenv: malloc failed", data);
+				((t_env *)(current->cont))->value = ft_strjoin(cwd, argv);
+				free(cwd);
+				if (!((t_env *)(current->cont))->value)
+					ft_exit_msh(EXIT_FAILURE, "ft_getenv: malloc failed", data);
+			}
+			else
+			{
+				if (!cwd)
+				{
+					free(((t_env *)(current->cont))->value);
+					((t_env *)(current->cont))->value = ft_strdup(argv);
+					if (!((t_env *)(current->cont))->value)
+						ft_exit_msh(EXIT_FAILURE, "ft_getenv: malloc failed", data);
+				}
+				else
+				{
+					free(((t_env *)(current->cont))->value);
+					((t_env *)(current->cont))->value = NULL;
+					((t_env *)(current->cont))->value = cwd;
+				}
+			}
 		}
 		current = current->next;
 	}
 }
 
-void	ft_update_oldpwd(t_list *envp_list, char *argv, t_data *data)
+void	ft_update_oldpwd(t_list *envp_list, t_data *data)
 {
 	t_list	*current;
-	char	*cwd;
+	// char	*cwd;
 
 	current = envp_list;
-	cwd = getcwd(NULL, 0);
-	if (!cwd && !ft_strcmp(argv, ".."))
-		perror("chdir: error retrieving current directory:\
- getcwd: cannot access parent directories: ");
-	free(cwd);
+// 	cwd = getcwd(NULL, 0);
+// 	if (!cwd && !ft_strcmp(argv, ".."))
+// 		perror("chdir: error retrieving current directory:\
+//  getcwd: cannot access parent directories: ");
 	while (current)
 	{
 		if (!ft_strncmp(((t_env *)(current->cont))->key, "OLDPWD", 7))
 		{
 			free(((t_env *)(current->cont))->value);
 			((t_env *)(current->cont))->value = NULL;
-			((t_env *)(current->cont))->value = ft_getenv("PWD", envp_list,
-					data);
+			((t_env *)(current->cont))->value = ft_getenv("PWD", envp_list, data);
 		}
 		current = current->next;
 	}
@@ -98,7 +122,7 @@ int	ft_cd_builtin(int argc, char **argv, t_list *envp_list, t_data *data)
 		return (1);
 	else
 	{
-		ft_update_oldpwd(envp_list, argv[1], data);
+		ft_update_oldpwd(envp_list, data);
 		if (chdir(argv[1]))
 		{
 			perror("Minishell: cd");
