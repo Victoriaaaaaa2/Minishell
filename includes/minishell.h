@@ -259,7 +259,7 @@ void							ft_open_dup_outfiles(t_ast *cmd, t_data *data);
 bool							is_quotes(char c);
 char							*ft_strjoin_expand(char *s1, char *s2, t_data *data);
 void							ft_expand_heredocs(t_ast *ast, t_data *data);
-char							*expand(char	*to_expand, t_data *data);
+char							*expand(char *to_expand, t_data *data, int is_herdoc);
 void							ft_expand_ast(t_ast *ast, t_data *data);
 int								ft_recursive_exec(t_ast *ast, t_data *data,
 									t_list *envp_list, int previous_pfd_write);
