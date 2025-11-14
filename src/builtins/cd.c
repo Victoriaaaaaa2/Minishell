@@ -6,7 +6,7 @@
 /*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/14 17:16:07 by Victoria         ###   ########.fr       */
+/*   Updated: 2025/11/14 20:02:28 by Victoria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,31 +40,24 @@ int	is_relative_path(char *path)
 	return (1);
 }
 
-char	*get_new_path(char *argv, t_list *envp_list, t_data *data)
+char	*get_new_path(char *pwd, char *argv, t_data *data)
 {
-	char	*pwd;
 	char	*new;
 
-	if (is_relative_path(argv))
+	if (!pwd)
 	{
-		pwd = ft_getenv("PWD", envp_list, data);
-		if (!pwd)
-		{
-			ft_putendl_fd("cd: PWD not set", 2);
-			return (NULL);
-		}
-		new = ft_strjoin(pwd, "/");
-		free(pwd);
-		if (!new)
-			ft_exit_msh(EXIT_FAILURE, "relative_to_absolute: malloc failed", data);
-		pwd = new;
-		new = ft_strjoin(pwd, argv);
-		free(pwd);
-		if (!new)
-			ft_exit_msh(EXIT_FAILURE, "relative_to_absolute: malloc failed", data);
+		ft_putendl_fd("cd: PWD not set", 2);
+		return (NULL);
 	}
-	else
-		new = ft_strdup(argv);
+	new = ft_strjoin(pwd, "/");
+	free(pwd);
+	if (!new)
+		ft_exit_msh(EXIT_FAILURE, "relative_to_absolute: malloc failed", data);
+	pwd = new;
+	new = ft_strjoin(pwd, argv);
+	free(pwd);
+	if (!new)
+		ft_exit_msh(EXIT_FAILURE, "relative_to_absolute: malloc failed", data);
 	return (new);
 }
 
@@ -90,9 +83,9 @@ void	ft_update_pwd(t_list *envp_list, char *argv, t_data *data)
 				//concatenate
 				if (cwd)
 					free(cwd);
-				cwd = get_new_path(argv, envp_list, data);
-				free(((t_env *)(current->cont))->value);
-				((t_env *)(current->cont))->value = NULL;
+				cwd = get_new_path(((t_env *)(current->cont))->value, argv, data);
+				// free(((t_env *)(current->cont))->value);
+				// ((t_env *)(current->cont))->value = NULL;
 				((t_env *)(current->cont))->value = cwd;
 			}
 			else
@@ -133,11 +126,38 @@ void	ft_update_oldpwd(t_list *envp_list, t_data *data)
 	}
 }
 
+int	fallback_cd(char *argv, t_data *data, t_list *envp_list)
+{
+	char	*cwd;
+
+    chdir(argv);
+    cwd = getcwd(NULL, 0);
+    if (!cwd)
+    {
+        perror("chdir: error retrieving current directory: getcwd");
+        return (1);
+    }
+    free(cwd);
+    ft_update_oldpwd(envp_list, data);
+    ft_update_pwd(envp_list, cwd, data);
+    return (0);
+}
+
 int	chdir_and_setenv(char *argv, t_list *envp_list, t_data *data)
 {
+	char	*pwd;
 	char	*new_path;
+	char	*cwd;
 
-	new_path = get_new_path(argv, envp_list, data);
+	cwd = getcwd(NULL, 0);
+	if (!cwd)
+		data->pwd_lost = 1;
+	else
+		free(cwd);
+	if (data->pwd_lost)
+		return (fallback_cd(argv, data, envp_list));	
+	pwd = ft_getenv("PWD", envp_list, data);
+	new_path = get_new_path(pwd, argv, data);
 	if (!chdir(new_path))
 	{
 		free(new_path);
@@ -148,20 +168,9 @@ int	chdir_and_setenv(char *argv, t_list *envp_list, t_data *data)
 	else
 	{
 		free(new_path);
-		if (!data->pwd_lost)
-		{
-			write(2, "Minishell: cd: ", 16);
-			perror(argv);
-			return (1);				
-		}
-		else
-		{
-			perror("cd: error retrieving current directory:\
-getcwd: cannot access parent directories: ");
-			ft_update_oldpwd(envp_list, data);
-			ft_update_pwd(envp_list, argv, data);
-			return (1);
-		}
+		write(2, "Minishell: cd: ", 16);
+		perror(argv);
+		return (1);
 	}
 }
 
