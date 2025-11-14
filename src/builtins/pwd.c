@@ -3,23 +3,26 @@
 /*                                                        :::      ::::::::   */
 /*   pwd.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 14:51:39 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/11 20:23:06 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/13 23:06:48 by Victoria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	ft_pwd_builtin(void)
+int	ft_pwd_builtin(t_data *data)
 {
 	char	*cwd;
 
 	cwd = getcwd(NULL, 0);
 	if (!cwd)
+	{
+		data->pwd_lost = 1;
 		perror("pwd: error retrieving current directory:\
  getcwd: cannot access parent directories");
+	}
 	else
 	{
 		ft_putendl_fd(cwd, 1);

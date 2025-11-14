@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/11 20:23:47 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/13 23:07:07 by Victoria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -146,6 +146,7 @@ typedef struct s_data
 	t_ast						*ast;
 	t_list						*pfd_list;
 	t_list						*heredocs;
+	int							pwd_lost;
 }								t_data;
 
 typedef int						(*t_builtin_func)(char **);
@@ -154,7 +155,7 @@ typedef int						(*t_builtin_func)(char **);
 int								ft_echo_builtin(char **argv);
 int								ft_cd_builtin(int argc, char **argv,
 									t_list *envp_list, t_data *data);
-int								ft_pwd_builtin(void);
+int								ft_pwd_builtin(t_data *data);
 int								ft_export_builtin(char **argv, t_data *data);
 int								ft_unset_builtin(char **argv,
 									t_list **envp_list);
@@ -163,7 +164,7 @@ int								ft_exit_builtin(int argc, char **argv,
 									t_data *data, int is_child);
 char							*ft_getenv(char *env, t_list *envp_list,
 									t_data *data);
-
+void							add_env(t_list **envp_list, char *key, char *value, t_data *data);
 /* ---------- Export_utils ---------- */
 int								ft_cmp(void *a, void *b);
 int								print_sorted_env(t_list *envp_list);
