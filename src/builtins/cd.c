@@ -6,7 +6,7 @@
 /*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/14 13:45:57 by Victoria         ###   ########.fr       */
+/*   Updated: 2025/11/14 17:16:07 by Victoria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,11 +75,17 @@ void	ft_update_pwd(t_list *envp_list, char *argv, t_data *data)
 
 	current = envp_list;
 	cwd = getcwd(NULL, 0);
+	if (cwd)
+		data->pwd_lost = 0;
+	else
+		data->pwd_lost = 1;
 	while (current)
 	{
 		if (!ft_strncmp(((t_env *)(current->cont))->key, "PWD", 4))
 		{
-			if (!ft_strcmp(((t_env *)(current->cont))->value, ".."))
+			if (!ft_strcmp(argv, ".") && !data->pwd_lost)
+				;
+			else if (!ft_strncmp(((t_env *)(current->cont))->value, "..", 2))
 			{
 				//concatenate
 				if (cwd)
