@@ -6,7 +6,7 @@
 /*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/14 20:02:28 by Victoria         ###   ########.fr       */
+/*   Updated: 2025/11/15 14:00:02 by Victoria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,11 +43,20 @@ int	is_relative_path(char *path)
 char	*get_new_path(char *pwd, char *argv, t_data *data)
 {
 	char	*new;
+	char	*cwd;
 
 	if (!pwd)
 	{
-		ft_putendl_fd("cd: PWD not set", 2);
-		return (NULL);
+		cwd = getcwd(NULL, 0);
+		if (!cwd)
+			return (NULL);
+		else
+		{
+			pwd = ft_strdup("PWD");
+			if (!pwd)
+				ft_exit_msh(EXIT_FAILURE, "get_new_path: malloc failed", data);
+			return(add_env(&data->envp_list, pwd, cwd, data), cwd);
+		}
 	}
 	new = ft_strjoin(pwd, "/");
 	free(pwd);
