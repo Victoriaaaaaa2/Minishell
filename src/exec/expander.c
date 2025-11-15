@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/10 15:55:34 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/15 16:01:04 by Victoria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,6 +113,8 @@ char	*replace_dollar(char *res, t_data *data)
 	{
 		if (!ft_strcmp(res, ((t_env *)cur->cont)->key))
 		{
+			if (((t_env *)cur->cont)->value == NULL)
+				return (free(res), (char *)1);
 			found = ft_strdup(((t_env *)cur->cont)->value);
 			if (!found)
 				ft_exit_msh(EXIT_FAILURE, "search_dollar: malloc failed", data);
