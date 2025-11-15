@@ -6,7 +6,7 @@
 /*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/15 14:00:02 by Victoria         ###   ########.fr       */
+/*   Updated: 2025/11/15 16:44:04 by Victoria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ char	*get_new_path(char *pwd, char *argv, t_data *data)
 	return (new);
 }
 
-void	ft_update_pwd(t_list *envp_list, char *argv, t_data *data)
+void	ft_update_pwd(t_list *envp_list, char *str, t_data *data)
 {
 	t_list	*current;
 	char	*cwd;
@@ -80,19 +80,22 @@ void	ft_update_pwd(t_list *envp_list, char *argv, t_data *data)
 	if (cwd)
 		data->pwd_lost = 0;
 	else
+    {
 		data->pwd_lost = 1;
+        perror("chdir: error retrieving current directory: getcwd");
+    }
 	while (current)
 	{
 		if (!ft_strncmp(((t_env *)(current->cont))->key, "PWD", 4))
 		{
-			if (!ft_strcmp(argv, ".") && !data->pwd_lost)
+			if (!ft_strcmp(str, ".") && !data->pwd_lost)
 				;
 			else if (!ft_strncmp(((t_env *)(current->cont))->value, "..", 2))
 			{
 				//concatenate
 				if (cwd)
 					free(cwd);
-				cwd = get_new_path(((t_env *)(current->cont))->value, argv, data);
+				cwd = get_new_path(((t_env *)(current->cont))->value, str, data);
 				// free(((t_env *)(current->cont))->value);
 				// ((t_env *)(current->cont))->value = NULL;
 				((t_env *)(current->cont))->value = cwd;
@@ -102,7 +105,7 @@ void	ft_update_pwd(t_list *envp_list, char *argv, t_data *data)
 				if (!cwd)
 				{
 					free(((t_env *)(current->cont))->value);
-					((t_env *)(current->cont))->value = ft_strdup(argv);
+					((t_env *)(current->cont))->value = ft_strdup(str);
 					if (!((t_env *)(current->cont))->value)
 						ft_exit_msh(EXIT_FAILURE, "ft_getenv: malloc failed", data);
 				}
@@ -137,18 +140,12 @@ void	ft_update_oldpwd(t_list *envp_list, t_data *data)
 
 int	fallback_cd(char *argv, t_data *data, t_list *envp_list)
 {
-	char	*cwd;
+	// char	*cwd;
 
     chdir(argv);
-    cwd = getcwd(NULL, 0);
-    if (!cwd)
-    {
-        perror("chdir: error retrieving current directory: getcwd");
-        return (1);
-    }
-    free(cwd);
+    // cwd = getcwd(NULL, 0);
     ft_update_oldpwd(envp_list, data);
-    ft_update_pwd(envp_list, cwd, data);
+    ft_update_pwd(envp_list, argv, data);
     return (0);
 }
 
