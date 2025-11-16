@@ -6,7 +6,7 @@
 /*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 14:51:39 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/14 19:14:22 by Victoria         ###   ########.fr       */
+/*   Updated: 2025/11/16 16:00:36 by Victoria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,16 +38,25 @@ int	ft_pwd_builtin(t_data *data)
 
 	cwd = getcwd(NULL, 0);
 	pwd = ft_getenv("PWD", data->envp_list, data);
-	if (pwd && pwd[0] != '/' && ft_strchr(pwd, '/'))
+	if (pwd && ((pwd[0] == '/' && pwd[1] == '/') || pwd[0] == '.'))
 	{
 		ft_putendl_fd(pwd, 1);
 		free(cwd);
+		free(pwd);
 		return (0);
 	}
 	else if (cwd)
 	{
 		ft_putendl_fd(cwd, 1);
 		free(cwd);
+		free(pwd);
+		return (0);
+	}
+	else if (pwd && pwd[0] != '/' && ft_strchr(pwd, '/'))
+	{
+		ft_putendl_fd(pwd, 1);
+		free(cwd);
+		free(pwd);
 		return (0);
 	}
 	else
@@ -58,8 +67,8 @@ int	ft_pwd_builtin(t_data *data)
  getcwd: cannot access parent directories");
 		if (!pwd)
 			fallback_pwd(data);
-		else
-			free(pwd);
+		free(cwd);
+		free(pwd);
 		return (1);
 	}
 }
