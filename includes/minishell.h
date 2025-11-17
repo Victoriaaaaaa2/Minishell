@@ -6,7 +6,7 @@
 /*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/13 23:07:07 by Victoria         ###   ########.fr       */
+/*   Updated: 2025/11/17 18:24:52 by Victoria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -147,6 +147,9 @@ typedef struct s_data
 	t_list						*pfd_list;
 	t_list						*heredocs;
 	int							pwd_lost;
+	char						*pwd;
+	char						*oldpwd;
+	int							oldpwd_unset;
 }								t_data;
 
 typedef int						(*t_builtin_func)(char **);
@@ -158,7 +161,7 @@ int								ft_cd_builtin(int argc, char **argv,
 int								ft_pwd_builtin(t_data *data);
 int								ft_export_builtin(char **argv, t_data *data);
 int								ft_unset_builtin(char **argv,
-									t_list **envp_list);
+									t_list **envp_list, t_data *data);
 int								ft_env_builtin(int argc, t_list *envp);
 int								ft_exit_builtin(int argc, char **argv,
 									t_data *data, int is_child);

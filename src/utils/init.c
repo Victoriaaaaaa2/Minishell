@@ -6,7 +6,7 @@
 /*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 21:11:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/15 15:53:06 by Victoria         ###   ########.fr       */
+/*   Updated: 2025/11/17 17:23:03 by Victoria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,13 @@
 
 void	init_data(t_data *data)
 {
+	char	*pwd;
+
 	ft_bzero(data, sizeof(t_data));
+	pwd = getenv("PWD");
+	data->pwd = ft_strdup(pwd);
+	if (!data->pwd)
+		ft_exit_msh(EXIT_FAILURE, "data->pwd malloc error", data);
 }
 
 int	key_len(char *v)
@@ -79,4 +85,3 @@ void	init_envp_list(char **envp, t_data *data)
 		i++;
 	}
 }
-
