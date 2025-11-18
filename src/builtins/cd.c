@@ -6,7 +6,7 @@
 /*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/17 18:21:24 by Victoria         ###   ########.fr       */
+/*   Updated: 2025/11/18 17:41:33 by Victoria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,10 +43,15 @@ int	ft_setenv(t_list **envp_list, char *key, char *value, t_data *data)
 		if (!ft_strcmp(((t_env *)(current->cont))->key, key))
 		{
 			free(((t_env *)(current->cont))->value);
-			new_value = ft_strdup(value);
-			if (!new_value)
-				ft_exit_msh(EXIT_FAILURE, "ft_setenv: malloc failed", data);
-			((t_env *)(current->cont))->value = new_value;
+			if (value)
+			{
+				new_value = ft_strdup(value);
+				if (!new_value)
+					ft_exit_msh(EXIT_FAILURE, "ft_setenv: malloc failed", data);
+				((t_env *)(current->cont))->value = new_value;
+			}
+			else
+				((t_env *)(current->cont))->value = NULL;
 			return (1);
 		}
 		current = current->next;
@@ -120,6 +125,28 @@ char	*get_new_path(char *pwd, char *argv, t_data *data)
 	return (new);
 }
 
+void	malloc_and_add_env(char *key, char *value, t_data *data)
+{
+	char	*key_dup;
+	char	*value_dup;
+
+	key_dup = ft_strdup(key);
+	if (!key_dup)
+		ft_exit_msh(EXIT_FAILURE, "malloc_and_add_env: malloc failed", data);
+	if (value)
+	{
+		value_dup = ft_strdup(value);
+		if (!value_dup)
+		{
+			free(key_dup);
+			ft_exit_msh(EXIT_FAILURE, "malloc_and_add_env: malloc failed", data);
+		}
+	}
+	else
+		value_dup = NULL;
+	add_env(&data->envp_list, key_dup, value_dup, data);
+}
+
 void	ft_update_pwd(t_list *envp_list, char *str, t_data *data)
 {
 	char	*cwd;
@@ -164,7 +191,7 @@ void	ft_update_pwd(t_list *envp_list, char *str, t_data *data)
 		}
 	}
 	if (!ft_setenv(&envp_list, "PWD", data->pwd, data))
-		add_env(&envp_list, "PWD", data->pwd, data);
+		malloc_and_add_env("PWD", data->pwd, data);
 }
 
 void	ft_update_oldpwd(t_list *envp_list, t_data *data)
@@ -204,15 +231,15 @@ int	fallback_cd(char *argv, t_data *data, t_list *envp_list)
 
 int	chdir_and_setenv(char *argv, t_list *envp_list, t_data *data)
 {
-	char	*pwd;
+	// char	*pwd;
 
 	if (data->pwd_lost)
 	{
-		pwd = ft_getenv("PWD", envp_list, data);
-		if (pwd && !ft_strcmp(pwd, "."))
-			free(pwd);
-		else
-			return (free(pwd), fallback_cd(argv, data, envp_list));
+		// pwd = ft_getenv("PWD", envp_list, data);
+		// if (pwd && !ft_strcmp(pwd, "."))
+		// 	free(pwd);
+		// else
+			return (fallback_cd(argv, data, envp_list));
 	}
 	if (!chdir(argv))
 	{

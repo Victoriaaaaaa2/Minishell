@@ -6,7 +6,7 @@
 /*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/17 18:22:55 by Victoria         ###   ########.fr       */
+/*   Updated: 2025/11/18 17:28:06 by Victoria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,10 +111,15 @@ char	*replace_dollar(char *res, t_data *data)
 	cur = data->envp_list;
 	if (!ft_strcmp(res, "OLDPWD") && !data->oldpwd_unset)
 	{
-		found = ft_strdup(data->oldpwd);
-		if (!found)
-			ft_exit_msh(EXIT_FAILURE, "search_dollar: malloc failed", data);
-		return (free(res), found);
+		if (data->oldpwd)
+		{
+			found = ft_strdup(data->oldpwd);
+			if (!found)
+				ft_exit_msh(EXIT_FAILURE, "search_dollar: malloc failed", data);
+			return (free(res), found);
+		}
+		else
+			return (free(res), (char *)1);
 	}
 	while (cur)
 	{
