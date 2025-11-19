@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/19 16:35:06 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/19 19:06:33 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,20 +81,23 @@ int	fallback_cd(char *argv, t_data *data, t_list *envp_list)
 
 int	chdir_and_setenv(char *argv, t_list *envp_list, t_data *data)
 {
+	char	*cwd;
+
+    cwd = getcwd(NULL, 0);
 	if (data->pwd_lost)
 		return (fallback_cd(argv, data, envp_list));
-	if (!chdir(argv))
+	if ((!cwd && is_relative_path(argv)) || chdir(argv))
+	{
+		write(2, "Minishell: cd: ", 16);
+		perror(argv);
+		return (1);
+	}
+	else
 	{
 		ft_update_oldpwd(envp_list, data);
 		ft_update_pwd(envp_list, argv, data);
 		data->oldpwd_unset = 0;
 		return (0);
-	}
-	else
-	{
-		write(2, "Minishell: cd: ", 16);
-		perror(argv);
-		return (1);
 	}
 }
 
