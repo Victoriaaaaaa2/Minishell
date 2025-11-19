@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/19 19:06:33 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/19 20:49:24 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,11 +82,14 @@ int	fallback_cd(char *argv, t_data *data, t_list *envp_list)
 int	chdir_and_setenv(char *argv, t_list *envp_list, t_data *data)
 {
 	char	*cwd;
+	char	*pwd;
 
     cwd = getcwd(NULL, 0);
+	pwd = ft_getenv("PWD", envp_list, data);
 	if (data->pwd_lost)
 		return (fallback_cd(argv, data, envp_list));
-	if ((!cwd && is_relative_path(argv)) || chdir(argv))
+	if ((!cwd && !ft_strcmp(argv, ".") && ft_strcmp(pwd, "."))
+		|| chdir(argv))
 	{
 		write(2, "Minishell: cd: ", 16);
 		perror(argv);
