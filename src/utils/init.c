@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 21:11:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/17 17:23:03 by Victoria         ###   ########.fr       */
+/*   Updated: 2025/11/19 18:35:15 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,14 +54,9 @@ t_env	*init_the_env(char *envp, t_data *data)
 		ft_free_env(env);
 		ft_exit_msh(EXIT_FAILURE, "env->key malloc error", data);
 	}
-	if (!ft_strcmp(env->key, "OLDPWD"))
-		env->value = NULL;
-	else
-	{
-		env->value = ft_strdup(getenv(env->key));
-		if (!env->value)
-			ft_exit_msh(EXIT_FAILURE, "env->value malloc error", data);
-	}
+	env->value = ft_strdup(getenv(env->key));
+	if (!env->value)
+		ft_exit_msh(EXIT_FAILURE, "env->value malloc error", data);
 	return (env);
 }
 
