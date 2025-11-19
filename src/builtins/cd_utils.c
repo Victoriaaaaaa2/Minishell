@@ -54,45 +54,40 @@ int	is_relative_path(char *path)
 	return (1);
 }
 
-char	*trim_last_dir(char *path, t_data *data)
+char	*get_new_path(char *pwd, char *argv, t_data *data)
 {
-	int		i;
-	char	*res;
+	char	*new;
 
-	i = ft_strlen(path) - 1;
-	while (i >= 0 && path[i] != '/')
-		i--;
-	if (i <= 0)
-	{
-		res = ft_strdup("/");
-		if (!res)
-			ft_exit_msh(EXIT_FAILURE, "trim_last_dir: malloc failed", data);
-	}
-	else if (i >= 1 && path[i - 1] == '/')
-	{
-		res = ft_substr(path, 0, i + 1);
-		if (!res)
-			ft_exit_msh(EXIT_FAILURE, "trim_last_dir: malloc failed", data);
-	}
-	else
-	{
-		res = ft_substr(path, 0, i);
-		if (!res)
-			ft_exit_msh(EXIT_FAILURE, "trim_last_dir: malloc failed", data);
-	}
-	return (res);
+	new = ft_strjoin(pwd, "/");
+	free(pwd);
+	if (!new)
+		ft_exit_msh(EXIT_FAILURE, "relative_to_absolute: malloc failed", data);
+	pwd = new;
+	new = ft_strjoin(pwd, argv);
+	free(pwd);
+	if (!new)
+		ft_exit_msh(EXIT_FAILURE, "relative_to_absolute: malloc failed", data);
+	return (new);
 }
 
-char	*trim_slash_at_end(char *path, t_data *data)
+void	malloc_and_add_env(char *key, char *value, t_data *data)
 {
-	int		i;
-	char	*res;
+	char	*key_dup;
+	char	*value_dup;
 
-	i = ft_strlen(path) - 1;
-	while (i > 0 && path[i] == '/')
-		i--;
-	res = ft_substr(path, 0, i + 1);
-	if (!res)
-		ft_exit_msh(EXIT_FAILURE, "trim_slash_at_end: malloc failed", data);
-	return (res);
+	key_dup = ft_strdup(key);
+	if (!key_dup)
+		ft_exit_msh(EXIT_FAILURE, "malloc_and_add_env: malloc failed", data);
+	if (value)
+	{
+		value_dup = ft_strdup(value);
+		if (!value_dup)
+		{
+			free(key_dup);
+			ft_exit_msh(EXIT_FAILURE, "malloc_and_add_env: malloc failed", data);
+		}
+	}
+	else
+		value_dup = NULL;
+	add_env(&data->envp_list, key_dup, value_dup, data);
 }

@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/19 11:46:10 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/19 16:17:34 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -159,8 +159,8 @@ int								ft_echo_builtin(char **argv);
 char							*ft_getenv(char *env, t_list *envp_list, t_data *data);
 int								ft_setenv(t_list **envp_list, char *key, char *value, t_data *data);
 int								is_relative_path(char *path);
-char							*trim_last_dir(char *path, t_data *data);
-char							*trim_slash_at_end(char *path, t_data *data);
+char							*get_new_path(char *pwd, char *argv, t_data *data);
+void							malloc_and_add_env(char *key, char *value, t_data *data);
 int								ft_cd_builtin(int argc, char **argv,
 									t_list *envp_list, t_data *data);
 int								ft_pwd_builtin(t_data *data);

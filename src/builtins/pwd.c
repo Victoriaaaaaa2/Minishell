@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pwd.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 14:51:39 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/18 17:53:29 by Victoria         ###   ########.fr       */
+/*   Updated: 2025/11/19 16:25:27 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,21 +37,24 @@ int	ft_pwd_builtin(t_data *data)
 	char	*pwd;
 
 	cwd = getcwd(NULL, 0);
+	if (cwd)
+	{
+		free(data->pwd);
+		data->pwd = cwd;
+	}
 	pwd = ft_getenv("PWD", data->envp_list, data);
-	if (pwd && ((pwd[0] == '/' && pwd[1] == '/') || !ft_strcmp(pwd, ".")))
+	if (pwd && ((pwd[0] == '/' && pwd[1] == '/')
+		|| !ft_strcmp(pwd, ".")
+		|| (pwd[0] != '/' && ft_strchr(pwd, '/'))))
 	{
 		ft_putendl_fd(pwd, 1);
-		return (free(cwd), free(pwd), 0);
+		return (free(pwd), 0);
 	}
 	else if (cwd)
 	{
 		ft_putendl_fd(cwd, 1);
-		return (free(cwd), free(pwd), 0);
-	}
-	else if (pwd && pwd[0] != '/' && ft_strchr(pwd, '/'))
-	{
-		ft_putendl_fd(pwd, 1);
-		return (free(cwd), free(pwd), 0);
+		data->pwd_lost = 0;
+		return (free(pwd), 0);
 	}
 	else
 	{
@@ -62,7 +65,6 @@ int	ft_pwd_builtin(t_data *data)
 		if (!cwd)
 			perror("pwd: error retrieving current directory:\
  getcwd: cannot access parent directories");
-		free(cwd);
 		free(pwd);
 		return (1);
 	}

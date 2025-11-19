@@ -6,70 +6,19 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/19 11:52:51 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/19 16:35:06 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-
-char	*get_new_path(char *pwd, char *argv, t_data *data)
-{
-	char	*new;
-
-	new = ft_strjoin(pwd, "/");
-	free(pwd);
-	if (!new)
-		ft_exit_msh(EXIT_FAILURE, "relative_to_absolute: malloc failed", data);
-	pwd = new;
-	new = ft_strjoin(pwd, argv);
-	free(pwd);
-	if (!new)
-		ft_exit_msh(EXIT_FAILURE, "relative_to_absolute: malloc failed", data);
-	return (new);
-}
-
-void	malloc_and_add_env(char *key, char *value, t_data *data)
-{
-	char	*key_dup;
-	char	*value_dup;
-
-	key_dup = ft_strdup(key);
-	if (!key_dup)
-		ft_exit_msh(EXIT_FAILURE, "malloc_and_add_env: malloc failed", data);
-	if (value)
-	{
-		value_dup = ft_strdup(value);
-		if (!value_dup)
-		{
-			free(key_dup);
-			ft_exit_msh(EXIT_FAILURE, "malloc_and_add_env: malloc failed", data);
-		}
-	}
-	else
-		value_dup = NULL;
-	add_env(&data->envp_list, key_dup, value_dup, data);
-}
 
 void	ft_update_pwd(t_list *envp_list, char *str, t_data *data)
 {
 	char	*cwd;
 
 	cwd = getcwd(NULL, 0);
-	if (str[0] == '/' && str[1] == '/' && !data->pwd_lost)
-	{
-		free(data->pwd);
-		data->pwd = trim_slash_at_end(str, data);
-	}
-	else if (!ft_strcmp(str, ".") && !data->pwd_lost)
+	if (!ft_strcmp(str, ".") && !data->pwd_lost)
 		;
-	else if (!ft_strncmp(data->pwd, "//",
-			2) && !ft_strcmp(str, "..") && !data->pwd_lost)
-	{
-		free(cwd);
-		cwd = trim_last_dir(data->pwd, data);
-		free(data->pwd);
-		data->pwd = cwd;
-	}
 	else if (!ft_strncmp(data->pwd, "..", 2)
 		&& !ft_strcmp(str, "..") && !data->pwd_lost)
 	{
@@ -133,7 +82,7 @@ int	fallback_cd(char *argv, t_data *data, t_list *envp_list)
 int	chdir_and_setenv(char *argv, t_list *envp_list, t_data *data)
 {
 	if (data->pwd_lost)
-			return (fallback_cd(argv, data, envp_list));
+		return (fallback_cd(argv, data, envp_list));
 	if (!chdir(argv))
 	{
 		ft_update_oldpwd(envp_list, data);
