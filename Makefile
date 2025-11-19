@@ -6,7 +6,7 @@
 #    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/11/07 19:45:32 by zhwu             ###   ########.fr        #
+#    Updated: 2025/11/19 11:47:10 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -58,6 +58,7 @@ SRC = src/main/main.c\
 	src/exec/exec_utils.c\
 	src/builtins/echo.c\
 	src/builtins/cd.c\
+	src/builtins/cd_utils.c\
 	src/builtins/pwd.c\
 	src/builtins/export.c\
 	src/builtins/export_utils.c\
