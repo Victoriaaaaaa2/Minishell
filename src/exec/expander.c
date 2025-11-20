@@ -6,10 +6,9 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/20 14:16:48 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/20 14:33:27 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "../../includes/minishell.h"
 
@@ -68,26 +67,18 @@ char	*direct_return(bool in_quotes, char *to_expand, t_data *data)
 			return ((char *)1);
 		else
 		{
-			res = ft_strdup("");
-			if (!res)
-				ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
+			res = ft_strdup_and_check("", "direct_return: malloc failed", data);
 			return (res);
 		}
 	}
 	else if (!in_quotes && is_quotes(to_expand[data->cur]))
 	{
-		res = ft_strdup("");
-		if (!res)
-			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
-		return (res);
-			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
+		res = ft_strdup_and_check("", "direct_return: malloc failed", data);
 		return (res);
 	}
 	else//$ at the end or followed by an invalid char
 	{
-		res = ft_strdup("$");
-		if (!res)
-			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
+		res = ft_strdup_and_check("$", "direct_return: malloc failed", data);
 		return (res);
 	}
 }

@@ -34,3 +34,14 @@ long	ft_atol(const char *nptr)
 	}
 	return (ret * is_negative);
 }
+
+char	*ft_strdup_and_check(const char *s, char *msg, t_data *data)
+{
+	char	*res;
+
+	res = ft_strdup(s);
+	if (!res)
+		ft_exit_msh(1, msg, data);
+	return (res);
+}
+

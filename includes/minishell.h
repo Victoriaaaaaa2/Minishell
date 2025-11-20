@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/19 16:17:34 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/20 14:27:24 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -322,5 +322,6 @@ void							ft_sigquit_parent(int sig);
 /* ---------- Utils ---------- */
 int								ft_strcmp(const char *s1, const char *s2);
 long							ft_atol(const char *nptr);
+char							*ft_strdup_and_check(const char *s, char *msg, t_data *data);
 
 #endif
