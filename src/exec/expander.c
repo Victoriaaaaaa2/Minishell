@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/20 14:38:17 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/20 14:48:26 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,21 +66,12 @@ char	*direct_return(bool in_quotes, char *to_expand, t_data *data)
 		if (data->cur == 2 && !to_expand[data->cur])
 			return ((char *)1);
 		else
-		{
-			res = ft_strdup_and_check("", "direct_return: malloc failed", data);
-			return (res);
-		}
+			return (ft_strdup_and_check("", "direct_return: malloc failed", data));
 	}
 	else if (!in_quotes && is_quotes(to_expand[data->cur]))
-	{
-		res = ft_strdup_and_check("", "direct_return: malloc failed", data);
-		return (res);
-	}
+		return (ft_strdup_and_check("", "direct_return: malloc failed", data));
 	else//$ at the end or followed by an invalid char
-	{
-		res = ft_strdup_and_check("$", "direct_return: malloc failed", data);
-		return (res);
-	}
+		return (ft_strdup_and_check("$", "direct_return: malloc failed", data));
 }
 
 char	*replace_dollar(char *res, t_data *data)
