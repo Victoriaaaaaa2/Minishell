@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/20 14:05:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/20 14:16:48 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ char	*direct_return(bool in_quotes, char *to_expand, t_data *data)
 			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
 		return ((data->cur)++, res);
 	}
-	else if (to_expand[data->cur] >= '0' && to_expand[data->cur] <= '9') //char after $ is a num
+	else if (ft_isdigit(to_expand[data->cur])) //char after $ is a num
 	{
 		(data->cur)++;
 		if (data->cur == 2 && !to_expand[data->cur])
@@ -149,7 +149,7 @@ char	*get_dollar(bool in_quotes, char *to_expand, t_data *data)
 
 	(data->cur)++;
 	if (to_expand[data->cur] == '?'
-		|| (to_expand[data->cur] >= '0' && to_expand[data->cur] <= '9')
+		|| ft_isdigit(to_expand[data->cur])
 		|| !is_char_to_expand(to_expand[data->cur], true)
 		|| to_expand[data->cur] == '"' || to_expand[data->cur] == '\'')
 		return (direct_return(in_quotes, to_expand, data));
