@@ -6,7 +6,7 @@
 #    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/11/20 15:30:41 by zhwu             ###   ########.fr        #
+#    Updated: 2025/11/20 19:57:52 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -50,6 +50,7 @@ SRC = src/main/main.c\
 	src/utils/utils.c\
 	src/exec/exec_heredoc.c\
 	src/exec/exec.c\
+	src/exec/expand_ast.c\
 	src/exec/expander.c\
 	src/exec/expander_utils.c\
 	src/exec/get_dollar.c\
