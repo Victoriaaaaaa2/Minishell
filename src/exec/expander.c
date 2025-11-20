@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/20 14:33:27 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/20 14:38:17 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,7 +95,10 @@ char	*replace_dollar(char *res, t_data *data)
 		{
 			found = ft_strdup(data->oldpwd);
 			if (!found)
+			{
+				free(res);
 				ft_exit_msh(EXIT_FAILURE, "search_dollar: malloc failed", data);
+			}
 			return (free(res), found);
 		}
 		else
@@ -109,7 +112,10 @@ char	*replace_dollar(char *res, t_data *data)
 				return (free(res), (char *)1);
 			found = ft_strdup(((t_env *)cur->cont)->value);
 			if (!found)
+			{
+				free(res);
 				ft_exit_msh(EXIT_FAILURE, "search_dollar: malloc failed", data);
+			}
 			return (free(res), found);
 		}
 		cur = cur->next;
