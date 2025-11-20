@@ -6,85 +6,13 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/20 15:05:14 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/20 15:28:12 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
 
-
-char	*replace_dollar(char *res, t_data *data)
-{
-	char	*found;
-	t_list	*cur;
-
-	cur = data->envp_list;
-	if (!ft_strcmp(res, "OLDPWD") && !data->oldpwd_unset)
-		return (replace_dollar_case_oldpwd(res, data));
-	while (cur)
-	{
-		if (!ft_strcmp(res, ((t_env *)cur->cont)->key))
-		{
-			if (((t_env *)cur->cont)->value == NULL)
-				return (free(res), (char *)1);
-			found = ft_strdup(((t_env *)cur->cont)->value);
-			if (!found)
-			{
-				free(res);
-				ft_exit_msh(EXIT_FAILURE, "search_dollar: malloc failed", data);
-			}
-			return (free(res), found);
-		}
-		cur = cur->next;
-	}
-	return (free(res), (char *)1);
-}
-/*
-* gets the var name to expand after the $ (stored in res) and compares it to the keys
-* of the envp_list.
-*
-* @return
-- the exit code if "$?"
-
-- ft_strdup("$") if spaces after the '$' or nothing after the '$'
-
-- 1 if to_expand only contains one '$' followed by an env var to expand or not,
-	and it was not found if expandable (e.g. `$inexistant')
-
-- ft_strdup("") if '$' expansion fail like last one, but there are chars before and/or after
-
-- if found, the expanded value corresponding of the environment variable
-*
-*/
-char	*get_dollar(bool in_quotes, char *to_expand, t_data *data)
-{
-	int		start;
-	char	*res;
-
-	(data->cur)++;
-	if (to_expand[data->cur] == '?'
-		|| ft_isdigit(to_expand[data->cur])
-		|| !is_char_to_expand(to_expand[data->cur], true)
-		|| to_expand[data->cur] == '"' || to_expand[data->cur] == '\'')
-		return (direct_return(in_quotes, to_expand, data));
-	start = data->cur;
-	while (is_char_to_expand(to_expand[data->cur], data->cur == start))
-		(data->cur)++;
-	res = ft_substr(to_expand, start, data->cur - start);
-	if (!res)
-		ft_exit_msh(EXIT_FAILURE, "get_dollar: malloc failed", data);
-	res = replace_dollar(res, data);
-	if (res)
-		return (res);
-	if (to_expand[data->cur] == '\0' && start == 1)
-		return (NULL);
-	else
-	{
-		res = ft_strdup_and_check("", "get_dollar: malloc failed", data);
-		return (res);
-	}
-}
 
 char	*get_double_quote(char *to_expand, t_data *data)
 {
@@ -274,15 +202,13 @@ void	ft_expand_argv(t_cmd *cmd, t_data *data)
 			cmd->argv[j++] = expanded;
 		i++;
 	}
-	// return (1);
 }
 
-void	ft_expand_ast(t_ast *ast, t_data *data)
+void	ft_expand_redirs_in(t_ast *ast, t_data *data)
 {
 	t_list	*cur;
 	char	*expanded;
 
-	ft_expand_argv(&ast->u_ast.cmd, data);
 	cur = ast->u_ast.cmd.redirs_in;
 	while (cur)
 	{
@@ -301,6 +227,15 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 		}
 		cur = cur->next;
 	}
+}
+
+void	ft_expand_ast(t_ast *ast, t_data *data)
+{
+	t_list	*cur;
+	char	*expanded;
+
+	ft_expand_argv(&ast->u_ast.cmd, data);
+	ft_expand_redirs_in(ast, data);
 	cur = ast->u_ast.cmd.redirs_out;
 	while (cur)
 	{
@@ -311,4 +246,3 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 		cur = cur->next;
 	}
 }
-
