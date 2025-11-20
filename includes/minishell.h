@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/20 14:27:24 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/20 15:07:05 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -272,6 +272,10 @@ int								ft_open_dup_outfiles(t_ast *cmd, t_data *data,
 bool							is_quotes(char c);
 char							*ft_strjoin_expand(char *s1, char *s2,
 									t_data *data);
+bool							is_char_to_expand(char c, bool first_char);
+bool							is_quotes(char c);
+char							*direct_return(bool in_quotes, char *to_expand, t_data *data);
+char							*replace_dollar_case_oldpwd(char *res, t_data *data);
 void							ft_expand_heredocs(t_ast *ast, t_data *data);
 char							*expand(char *to_expand, t_data *data,
 									int is_herdoc);
