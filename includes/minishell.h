@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/20 17:43:12 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/20 19:10:36 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -278,8 +278,8 @@ char							*replace_dollar_case_oldpwd(char *res, t_data *data);
 char							*replace_dollar(char *res, t_data *data);
 char							*get_dollar(bool in_quotes, char *to_expand, t_data *data);
 void							ft_expand_heredocs(t_ast *ast, t_data *data);
-char							*expand(char *to_expand, t_data *data,
-									int is_herdoc);
+char							*expand_heredoc(char *to_expand, t_data *data);
+char							*expand(char *to_expand, t_data *data);
 void							ft_expand_ast(t_ast *ast, t_data *data);
 int								ft_recursive_exec(t_ast *ast, t_data *data,
 									t_list *envp_list, int previous_pfd_write);

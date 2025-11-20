@@ -6,13 +6,13 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/20 18:04:30 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/20 19:12:17 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-char	*get_double_quote_inner(char *res, char *to_expand, t_data *data, char quote)
+char	*expand_quotes_inner(char *res, char *to_expand, t_data *data, char quote)
 {
 	int		start;
 
@@ -36,21 +36,21 @@ char	*get_double_quote_inner(char *res, char *to_expand, t_data *data, char quot
 	return (res);
 }
 
-char	*get_double_quote(char *to_expand, t_data *data, char quote)
+char	*expand_quotes(char *to_expand, t_data *data, char quote)
 {
 	char	*res;
 
 	(data->cur)++;
 	res = NULL;
-	res = get_double_quote_inner(res, to_expand, data, quote);
+	res = expand_quotes_inner(res, to_expand, data, quote);
 	if (to_expand[data->cur])
 		(data->cur)++;
 	if (!res)
-		res = ft_strdup_and_check("", "get_double_quote: malloc failed", data);
+		res = ft_strdup_and_check("", "expand_quotes: malloc failed", data);
 	return (res);
 }
 
-char	*get_single_quote(char *to_expand, t_data *data)
+char	*get_single_quotes(char *to_expand, t_data *data)
 {
 	int		start;
 	char	*res;
@@ -61,7 +61,7 @@ char	*get_single_quote(char *to_expand, t_data *data)
 		(data->cur)++;
 	res = ft_substr(to_expand, start, data->cur - start);
 	if (!res)
-		ft_exit_msh(EXIT_FAILURE, "get_single_quote: malloc failed", data);
+		ft_exit_msh(EXIT_FAILURE, "get_single_quotes: malloc failed", data);
 	if (to_expand[data->cur])
 		(data->cur)++;
 	return (res);
@@ -73,7 +73,6 @@ char	*get_basic(char *to_expand, t_data *data)
 	char	*res;
 	char	*dollar;
 
-	// (data->cur)++;
 	start = data->cur;
 	res = NULL;
 	while (to_expand[data->cur] && is_quote(to_expand[data->cur]) == false)
@@ -90,18 +89,27 @@ char	*get_basic(char *to_expand, t_data *data)
 			(data->cur)++;
 	}
 	res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data); //saving chars after the '$[valid or invalid name]'
-	// (data->cur)++;
 	return (res);
 }
 
-/*
-return values :
-		NULL:			an allocation failed
-		1:				to_expand was only containing one '$' followed by an env var to expand,
-						and it was not found (e.g. `$inexistant')
-		anything else:	the function successfully expanded to_expand
-*/
-char	*expand(char *to_expand, t_data *data, int is_heredoc)
+char	*expand_quotes_heredoc(char *str, char *to_expand, t_data *data, char quote)
+{
+	if (quote == '\'')
+	{
+		str = ft_strjoin_expand(str, ft_strdup("\'"), data);
+		str = ft_strjoin_expand(str, expand_quotes(to_expand, data, quote), data);
+		str = ft_strjoin_expand(str, ft_strdup("\'"), data);
+	}
+	else if (quote == '\"')
+	{
+		str = ft_strjoin_expand(str, ft_strdup("\""), data);
+		str = ft_strjoin_expand(str, expand_quotes(to_expand, data, quote), data);
+		str = ft_strjoin_expand(str, ft_strdup("\""), data);
+	}
+	return (str);	
+}
+
+char	*expand_heredoc(char *to_expand, t_data *data)
 {
 	char	*str;
 	char	*tmp;
@@ -111,27 +119,41 @@ char	*expand(char *to_expand, t_data *data, int is_heredoc)
 	while (to_expand[data->cur])
 	{
 		if (to_expand[data->cur] == '\'')
-		{
-			if (is_heredoc)
-			{
-				str = ft_strjoin_expand(str, ft_strdup("\'"), data);
-				str = ft_strjoin_expand(str, get_double_quote(to_expand, data, '\''), data);
-				str = ft_strjoin_expand(str, ft_strdup("\'"), data);
-			}
-			else
-				str = ft_strjoin_expand(str, get_single_quote(to_expand, data), data);
-		}
+			str = expand_quotes_heredoc(str, to_expand, data, '\'');
 		else if (to_expand[data->cur] == '\"')
+			str = expand_quotes_heredoc(str, to_expand, data, '\"');
+		else
 		{
-			if (is_heredoc)
-			{
-				str = ft_strjoin_expand(str, ft_strdup("\""), data);
-				str = ft_strjoin_expand(str, get_double_quote(to_expand, data, '"'), data);
-				str = ft_strjoin_expand(str, ft_strdup("\""), data);
-			}
-			else
-				str = ft_strjoin_expand(str, get_double_quote(to_expand, data, '"'), data);
+			tmp = get_basic(to_expand, data);
+			if (!tmp)
+				return (tmp);
+			str = ft_strjoin_expand(str, tmp, data);
 		}
+	}
+	return (str);
+}
+
+
+/*
+return values :
+		NULL:			an allocation failed
+		1:				to_expand was only containing one '$' followed by an env var to expand,
+						and it was not found (e.g. `$inexistant')
+		anything else:	the function successfully expanded to_expand
+*/
+char	*expand(char *to_expand, t_data *data)
+{
+	char	*str;
+	char	*tmp;
+
+	data->cur = 0;
+	str = NULL;
+	while (to_expand[data->cur])
+	{
+		if (to_expand[data->cur] == '\'')
+			str = ft_strjoin_expand(str, get_single_quotes(to_expand, data), data);
+		else if (to_expand[data->cur] == '\"')
+			str = ft_strjoin_expand(str, expand_quotes(to_expand, data, '"'), data);
 		else
 		{
 			tmp = get_basic(to_expand, data);
@@ -186,7 +208,7 @@ void	ft_expand_argv(t_cmd *cmd, t_data *data)
 	j = 0;
 	while (cmd->argv[i])
 	{
-		expanded = expand(cmd->argv[i], data, 0);
+		expanded = expand(cmd->argv[i], data);
 		free(cmd->argv[i]);
 		cmd->argv[i] = NULL;
 		if (expanded)
@@ -211,7 +233,7 @@ void	ft_expand_redirs_in(t_ast *ast, t_data *data)
 		}
 		else
 		{
-			expanded = expand(((t_redir *)cur->cont)->target, data, 0);
+			expanded = expand(((t_redir *)cur->cont)->target, data);
 			free(((t_redir *)cur->cont)->target);
 			((t_redir *)cur->cont)->target = NULL;
 			((t_redir *)cur->cont)->target = expanded;
@@ -230,7 +252,7 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 	cur = ast->u_ast.cmd.redirs_out;
 	while (cur)
 	{
-		expanded = expand(((t_redir *)cur->cont)->target, data, 0);
+		expanded = expand(((t_redir *)cur->cont)->target, data);
 		free(((t_redir *)cur->cont)->target);
 		((t_redir *)cur->cont)->target = NULL;
 		((t_redir *)cur->cont)->target = expanded;
