@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 15:04:35 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/20 15:27:47 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/20 17:43:26 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ bool	is_char_to_expand(char c, bool first_char)
 		return (ft_isalnum(c) || c == '_');
 }
 
-bool	is_quotes(char c)
+bool	is_quote(char c)
 {
 	return (c == '\'' || c == '\"');
 }

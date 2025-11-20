@@ -6,23 +6,18 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/20 15:28:12 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/20 18:04:30 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-
-
-char	*get_double_quote(char *to_expand, t_data *data)
+char	*get_double_quote_inner(char *res, char *to_expand, t_data *data, char quote)
 {
 	int		start;
-	char	*res;
 
-	(data->cur)++;
 	start = data->cur;
-	res = NULL;
-	while (to_expand[data->cur] && to_expand[data->cur] != '"')
+	while (to_expand[data->cur] && to_expand[data->cur] != quote)
 	{
 		if (to_expand[data->cur] == '$')
 		{
@@ -31,12 +26,23 @@ char	*get_double_quote(char *to_expand, t_data *data)
 		}
 		else
 		{
-			while (to_expand[data->cur] != '"' && to_expand[data->cur] != '$')
+			while (to_expand[data->cur] != quote && to_expand[data->cur] != '$')
 				(data->cur)++;
 			if (data->cur != start)
-				res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data);
+				res = ft_strjoin_expand(res,\
+					ft_substr(to_expand, start, data->cur - start), data);
 		}
 	}
+	return (res);
+}
+
+char	*get_double_quote(char *to_expand, t_data *data, char quote)
+{
+	char	*res;
+
+	(data->cur)++;
+	res = NULL;
+	res = get_double_quote_inner(res, to_expand, data, quote);
 	if (to_expand[data->cur])
 		(data->cur)++;
 	if (!res)
@@ -70,17 +76,13 @@ char	*get_basic(char *to_expand, t_data *data)
 	// (data->cur)++;
 	start = data->cur;
 	res = NULL;
-	while (to_expand[data->cur] && is_quotes(to_expand[data->cur]) == false)
+	while (to_expand[data->cur] && is_quote(to_expand[data->cur]) == false)
 	{
 		if (to_expand[data->cur] == '$')
 		{
 			if (start < data->cur) //saving chars before the '$'
 				res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data);
 			dollar = get_dollar(false, to_expand, data);
-			// if (dollar == (char *)1)
-			// 	return ((char *)1);	// env variable not found && it was the only thing in to_expand (e.g. `$inexistant')
-			// else if (dollar == NULL)
-			// 	return (NULL);	// malloc failed
 			res = ft_strjoin_expand(res, dollar, data);
 			start = data->cur;
 		}
@@ -92,12 +94,13 @@ char	*get_basic(char *to_expand, t_data *data)
 	return (res);
 }
 
-
-// return values :
-//		NULL:			an allocation failed
-//		1:				to_expand was only containing one '$' followed by an env var to expand,
-//						and it was not found (e.g. `$inexistant')
-//		anything else:	the function successfully expanded to_expand
+/*
+return values :
+		NULL:			an allocation failed
+		1:				to_expand was only containing one '$' followed by an env var to expand,
+						and it was not found (e.g. `$inexistant')
+		anything else:	the function successfully expanded to_expand
+*/
 char	*expand(char *to_expand, t_data *data, int is_heredoc)
 {
 	char	*str;
@@ -111,15 +114,9 @@ char	*expand(char *to_expand, t_data *data, int is_heredoc)
 		{
 			if (is_heredoc)
 			{
-				if (!str)
-					tmp = ft_strdup("\'");
-				else
-					tmp = ft_strjoin(str, "\'");
-				if (!tmp)
-					ft_exit_msh(EXIT_FAILURE, "expand: malloc failed", data);
-				free(str);
-				str = tmp;
-				data->cur++;
+				str = ft_strjoin_expand(str, ft_strdup("\'"), data);
+				str = ft_strjoin_expand(str, get_double_quote(to_expand, data, '\''), data);
+				str = ft_strjoin_expand(str, ft_strdup("\'"), data);
 			}
 			else
 				str = ft_strjoin_expand(str, get_single_quote(to_expand, data), data);
@@ -128,18 +125,12 @@ char	*expand(char *to_expand, t_data *data, int is_heredoc)
 		{
 			if (is_heredoc)
 			{
-				if (!str)
-					tmp = ft_strdup("\"");
-				else
-					tmp = ft_strjoin(str, "\"");
-				if (!tmp)
-					ft_exit_msh(EXIT_FAILURE, "expand: malloc failed", data);
-				free(str);
-				str = tmp;
-				data->cur++;
+				str = ft_strjoin_expand(str, ft_strdup("\""), data);
+				str = ft_strjoin_expand(str, get_double_quote(to_expand, data, '"'), data);
+				str = ft_strjoin_expand(str, ft_strdup("\""), data);
 			}
 			else
-				str = ft_strjoin_expand(str, get_double_quote(to_expand, data), data);
+				str = ft_strjoin_expand(str, get_double_quote(to_expand, data, '"'), data);
 		}
 		else
 		{

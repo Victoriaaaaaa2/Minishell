@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser_heredoc.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 12:26:51 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/05 12:51:11 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/20 17:43:40 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ char	*hdoc_get_basic(char *delim, t_data *data)
 
 	start = data->cur;
 	res = NULL;
-	while (delim[data->cur] && is_quotes(delim[data->cur]) == false)
+	while (delim[data->cur] && is_quote(delim[data->cur]) == false)
 			(data->cur)++;
 	res = ft_strjoin_expand(res, ft_substr(delim, start, data->cur - start), data); //saving chars after the '$[valid or invalid name]'
 	return (res);

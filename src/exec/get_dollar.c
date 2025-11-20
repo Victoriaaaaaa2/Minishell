@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 15:27:17 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/20 15:28:20 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/20 17:43:18 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,11 +27,11 @@ char	*direct_return(bool in_quotes, char *to_expand, t_data *data)
 	{
 		(data->cur)++;
 		if (data->cur == 2 && !to_expand[data->cur])
-			return ((char *)1);
+			return ((char *)1);// env variable not found && it was the only thing in to_expand (e.g. `$inexistant')
 		else
 			return (ft_strdup_and_check("", "direct_return: malloc failed", data));
 	}
-	else if (!in_quotes && is_quotes(to_expand[data->cur]))
+	else if (!in_quotes && is_quote(to_expand[data->cur]))
 		return (ft_strdup_and_check("", "direct_return: malloc failed", data));
 	else//$ at the end or followed by an invalid char
 		return (ft_strdup_and_check("$", "direct_return: malloc failed", data));
