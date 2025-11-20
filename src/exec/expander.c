@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/18 17:28:06 by Victoria         ###   ########.fr       */
+/*   Updated: 2025/11/20 14:05:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,7 @@
 char	*ft_strjoin_expand(char *s1, char *s2, t_data *data)
 {
 	char	*str;
-	size_t	i;
-	size_t	j;
 
-	i = 0;
-	j = 0;
 	if (s2 == (char *)1)
 		return (s1);
 	if (!s2)
@@ -30,22 +26,15 @@ char	*ft_strjoin_expand(char *s1, char *s2, t_data *data)
 	}
 	if (!s1)
 		return (s2);
-	str = (char *)malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
+	str = ft_strjoin(s1, s2);
 	if (!str)
 	{
 		free(s1);
 		free(s2);
 		ft_exit_msh(EXIT_FAILURE, "get_dollar: malloc failed", data);
 	}
-	while (s1[j])
-		str[i++] = s1[j++];
-	j = 0;
-	while (s2[j])
-	{
-		str[i++] = s2[j++];
-	}
 	(free(s1), free(s2));
-	return (str[i] = '\0', str);
+	return (str);
 }
 
 bool	is_char_to_expand(char c, bool first_char)
