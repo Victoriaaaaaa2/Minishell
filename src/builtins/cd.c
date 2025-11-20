@@ -6,11 +6,28 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/19 20:49:24 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/20 11:32:57 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
+
+void	normal_update_pwd(char *cwd, char *str, t_data *data)
+{
+	if (!cwd || !is_relative_path(str) || data->pwd_lost)
+	{
+		free(data->pwd);
+		data->pwd = ft_strdup(str);
+		if (!data->pwd)
+			ft_exit_msh(EXIT_FAILURE, "ft_getenv: malloc failed", data);
+	}
+	else
+	{
+		free(data->pwd);
+		data->pwd = NULL;
+		data->pwd = cwd;
+	}	
+}
 
 void	ft_update_pwd(t_list *envp_list, char *str, t_data *data)
 {
@@ -27,34 +44,12 @@ void	ft_update_pwd(t_list *envp_list, char *str, t_data *data)
 		data->pwd = cwd;
 	}
 	else
-	{
-		if (!cwd || !is_relative_path(str) || data->pwd_lost)
-		{
-			free(data->pwd);
-			data->pwd = ft_strdup(str);
-			if (!data->pwd)
-				ft_exit_msh(EXIT_FAILURE, "ft_getenv: malloc failed", data);
-		}
-		else
-		{
-			free(data->pwd);
-			data->pwd = NULL;
-			data->pwd = cwd;
-		}
-	}
+		normal_update_pwd(cwd, str, data);
 	if (!ft_setenv(&envp_list, "PWD", data->pwd, data))
 		malloc_and_add_env("PWD", data->pwd, data);
 }
 
-void	ft_update_oldpwd(t_list *envp_list, t_data *data)
-{
-	free(data->oldpwd);
-	data->oldpwd = NULL;
-	data->oldpwd = ft_getenv("PWD", envp_list, data);
-	ft_setenv(&envp_list, "OLDPWD", data->oldpwd, data);
-}
-
-int	fallback_cd(char *argv, t_data *data, t_list *envp_list)
+int	fallback_cd(char *pwd, char *argv, t_data *data, t_list *envp_list)
 {
 	char	*cwd;
 
@@ -64,7 +59,9 @@ int	fallback_cd(char *argv, t_data *data, t_list *envp_list)
  getcwd: cannot access parent directories");
 	if (!chdir(argv))
 	{
-		ft_update_oldpwd(envp_list, data);
+		free(data->oldpwd);
+		data->oldpwd = pwd;
+		ft_setenv(&envp_list, "OLDPWD", data->oldpwd, data);
 		ft_update_pwd(envp_list, argv, data);
 		data->pwd_lost = 0;
 		data->oldpwd_unset = 0;
@@ -87,7 +84,7 @@ int	chdir_and_setenv(char *argv, t_list *envp_list, t_data *data)
     cwd = getcwd(NULL, 0);
 	pwd = ft_getenv("PWD", envp_list, data);
 	if (data->pwd_lost)
-		return (fallback_cd(argv, data, envp_list));
+		return (fallback_cd(pwd, argv, data, envp_list));
 	if ((!cwd && !ft_strcmp(argv, ".") && ft_strcmp(pwd, "."))
 		|| chdir(argv))
 	{
@@ -97,7 +94,9 @@ int	chdir_and_setenv(char *argv, t_list *envp_list, t_data *data)
 	}
 	else
 	{
-		ft_update_oldpwd(envp_list, data);
+		free(data->oldpwd);
+		data->oldpwd = pwd;
+		ft_setenv(&envp_list, "OLDPWD", data->oldpwd, data);
 		ft_update_pwd(envp_list, argv, data);
 		data->oldpwd_unset = 0;
 		return (0);
