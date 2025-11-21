@@ -6,27 +6,11 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 20:23:16 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/21 15:57:05 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/21 17:01:44 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-
-// static size_t	word_count(char const *s)
-// {
-// 	size_t	i;
-
-// 	i = 0;
-// 	while (*s && ft_isspace(*s))
-// 		s++;
-// 	while (*s)
-// 	{
-// 		if (!ft_isspace(*s) && (ft_isspace(*(s + 1)) || !*(s + 1)))
-// 			i++;
-// 		s++;
-// 	}
-// 	return (i);
-// }
 
 static int	strlength(char const *s)
 {
@@ -60,22 +44,31 @@ static char	*ft_dup(char const *s)
 	return (str);
 }
 
-// static char	**ft_free(char **a, int i)
-// {
-// 	while (i >= 0)
-// 	{
-// 		free(a[i]);
-// 		i--;
-// 	}
-// 	free(a);
-// 	return (NULL);
-// }
+static void	lstnew_lstaddback(t_list **head, char *s, t_data *data)
+{
+	char	*content;
+	t_list	*new;
 
-t_list	*ft_split_expander(char const *s, t_data *data)
+	content = ft_dup(s);
+	if (!content)
+	{
+		ft_lstclear(head, free);
+		ft_exit_msh(1, "ft_split_expander: malloc failed", data);
+	}
+	new = ft_lstnew(content);
+	if (!new)
+	{
+		ft_lstclear(head, free);
+		free(content);
+		ft_exit_msh(1, "ft_split_expander: malloc failed", data);
+	}
+	ft_lstadd_back(head, new);	
+}
+
+
+t_list	*ft_split_expander(char *s, t_data *data)
 {
 	t_list	*head;
-	t_list	*new;
-	char	*content;
 
 	head = NULL;
 	while (*s)
@@ -83,22 +76,7 @@ t_list	*ft_split_expander(char const *s, t_data *data)
 		while (ft_isspace(*s))
 			s++;
 		if (*s)
-		{
-			content = ft_dup(s);
-			if (!content)
-			{
-				ft_lstclear(&head, free);
-				ft_exit_msh(1, "ft_split_expander: malloc failed", data);
-			}
-			new = ft_lstnew(content);
-			if (!new)
-			{
-				ft_lstclear(&head, free);
-				free(content);
-				ft_exit_msh(1, "ft_split_expander: malloc failed", data);
-			}
-			ft_lstadd_back(&head, new);
-		}
+			lstnew_lstaddback(&head, s, data);
 		while (*s && !ft_isspace(*s))
 			s++;
 	}

@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/21 14:41:44 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/21 17:02:08 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -270,7 +270,7 @@ int								ft_open_dup_outfiles(t_ast *cmd, t_data *data,
 									bool is_child);
 
 /* ---------- Exec ---------- */
-t_list							*ft_split_expander(char const *s, t_data *data);
+t_list							*ft_split_expander(char *s, t_data *data);
 bool							is_quote(char c);
 char							*ft_strjoin_expand(char *s1, char *s2,
 									t_data *data);

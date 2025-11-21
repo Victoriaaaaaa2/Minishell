@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 19:55:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/21 16:10:27 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/21 16:53:07 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,12 +105,6 @@ void	ft_argv_to_list(t_cmd *cmd, t_data *data)
 		i++;
 	}
 	cmd->argv_expanded = head;
-	// t_list	*current=head;
-	// while (current)
-	// {
-	// 	printf("%s\n", (char *)(current->cont));
-	// 	current = current->next;
-	// }
 }
 
 char	**expanded_lst_to_array(t_list *list, t_data *data)
