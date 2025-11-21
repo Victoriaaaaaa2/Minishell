@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   grammar.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 14:23:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/21 15:21:59 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ static int	ft_get_cmd_data(t_ast *cmd, t_data *d)
 	int		i;
 
 	i = 0;
-	ft_bzero(cmd->u_ast.cmd.argv, sizeof(char *) * cmd->u_ast.cmd.argc + 1);
+	ft_bzero(cmd->u_ast.cmd.argv, sizeof(char *) * (cmd->u_ast.cmd.argc + 1));
 	while (d->token && !ft_is_token_control_operator(d->token))
 	{
 		if (ft_is_a_redir(d->token))

@@ -45,3 +45,7 @@ char	*ft_strdup_and_check(const char *s, char *msg, t_data *data)
 	return (res);
 }
 
+int	ft_isspace(char c)
+{
+	return (c == 32 || (c >= 9 && c <= 13));
+}

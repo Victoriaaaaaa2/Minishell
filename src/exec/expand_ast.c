@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 19:55:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/20 19:56:54 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/21 16:10:27 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,6 +86,62 @@ void	ft_expand_argv(t_cmd *cmd, t_data *data)
 	}
 }
 
+void	ft_argv_to_list(t_cmd *cmd, t_data *data)
+{
+	char	*expanded;
+	t_list	*argv_expanded;
+	t_list	*head;
+	int		i;
+
+	head = NULL;
+	i = 0;
+	while (cmd->argv[i])
+	{
+		expanded = expand(cmd->argv[i], data);
+		if (expanded)
+			argv_expanded = ft_split_expander(expanded, data);
+		free(expanded);
+		ft_lstadd_back(&head, argv_expanded);
+		i++;
+	}
+	cmd->argv_expanded = head;
+	// t_list	*current=head;
+	// while (current)
+	// {
+	// 	printf("%s\n", (char *)(current->cont));
+	// 	current = current->next;
+	// }
+}
+
+char	**expanded_lst_to_array(t_list *list, t_data *data)
+{
+	char	**res;
+	int		i;
+	int		size;
+	t_list	*current;
+
+	i = 0;
+	size = ft_lstsize(list);
+	current = list;
+	res = (char **)malloc(sizeof(char *) * (size + 1));
+	if (!res)
+		ft_exit_msh(EXIT_FAILURE, "list_to_array malloc error", data);
+	ft_bzero(res, (sizeof(char *) * (size + 1)));
+	while (current)
+	{
+		res[i] = ft_strdup((char *)(current->cont));
+		if (!res[i])
+		{
+			free_split(res);
+			ft_exit_msh(1, "expanded_lst_to_array: malloc failed", data);
+		}
+		i++;
+		current = current->next;
+	}
+	res[i] = NULL;
+	return (res);	
+}
+
 void	ft_expand_redirs_in(t_ast *ast, t_data *data)
 {
 	t_list	*cur;
@@ -115,8 +171,17 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 {
 	t_list	*cur;
 	char	*expanded;
+	char	**array;
 
-	ft_expand_argv(&ast->u_ast.cmd, data);
+	if (!ft_strcmp(ast->u_ast.cmd.argv[0], "export"))
+		ft_expand_argv(&ast->u_ast.cmd, data);
+	else
+	{
+		ft_argv_to_list(&ast->u_ast.cmd, data);
+		array = expanded_lst_to_array(ast->u_ast.cmd.argv_expanded, data);
+		free_split(ast->u_ast.cmd.argv);
+		ast->u_ast.cmd.argv = array;
+	}
 	ft_expand_redirs_in(ast, data);
 	cur = ast->u_ast.cmd.redirs_out;
 	while (cur)
