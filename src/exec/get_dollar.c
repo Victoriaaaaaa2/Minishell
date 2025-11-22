@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 15:27:17 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/20 17:43:18 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/22 14:18:52 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ char	*direct_return(bool in_quotes, char *to_expand, t_data *data)
 			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
 		return ((data->cur)++, res);
 	}
-	else if (ft_isdigit(to_expand[data->cur])) //char after $ is a num
+	else if (to_expand[data->cur] >= '1' && to_expand[data->cur] <= '9') //char after $ is a num
 	{
 		(data->cur)++;
 		if (data->cur == 2 && !to_expand[data->cur])
@@ -31,6 +31,8 @@ char	*direct_return(bool in_quotes, char *to_expand, t_data *data)
 		else
 			return (ft_strdup_and_check("", "direct_return: malloc failed", data));
 	}
+	else if (to_expand[data->cur] == '0')
+		return (ft_strdup_and_check("shell-sur-Marne", "direct_return: malloc failed", data));
 	else if (!in_quotes && is_quote(to_expand[data->cur]))
 		return (ft_strdup_and_check("", "direct_return: malloc failed", data));
 	else//$ at the end or followed by an invalid char
