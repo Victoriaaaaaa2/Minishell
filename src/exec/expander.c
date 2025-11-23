@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/23 19:44:28 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/23 20:05:52 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,56 +29,7 @@ char	*get_single_quotes(char *to_expand, t_data *data)
 	return (res);
 }
 
-void	before_dollar(t_list **res, int start, char *to_expand, t_data *data)
-{
-	char	*content;
-	t_list	*new;
 
-	if (start < data->cur) //saving chars before the '$'
-	{
-		content = ft_substr(to_expand, start, data->cur - start);
-		if (!content)
-		{
-			ft_lstclear(res, free);
-			ft_exit_msh(1, "get_basic: malloc failed", data);
-		}
-		new = lstnew_and_check(content, "get_basic: malloc failed", data);
-		ft_lstadd_back(res, new);
-	}
-}
-
-t_list	*get_basic(char *to_expand, t_data *data)
-{
-	int		start;
-	char	*content;
-	t_list	*res;
-	t_list	*dollar;
-	t_list	*new;
-
-	start = data->cur;
-	res = NULL;
-	while (to_expand[data->cur] && is_quote(to_expand[data->cur]) == false)
-	{
-		if (to_expand[data->cur] == '$')
-		{
-			before_dollar(&res, start, to_expand, data);
-			dollar = get_dollar(false, to_expand, data);
-			ft_lstadd_back(&res, dollar);
-			start = data->cur;
-		}
-		else
-			(data->cur)++;
-	}
-	content = ft_substr(to_expand, start, data->cur - start);
-	if (!content)
-	{
-		ft_lstclear(&res, free);
-		ft_exit_msh(1, "get_basic: malloc failed", data);
-	}
-	new = lstnew_and_check(content, "get_basic: malloc failed", data); //saving chars after the '$[valid or invalid name]'
-	ft_lstadd_back(&res, new);
-	return (res);
-}
 
 char	*expand_string(char *to_expand, t_data *data)
 {

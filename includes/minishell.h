@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/23 18:15:46 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/23 20:06:23 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -287,7 +287,7 @@ char							*expand_quotes(char *to_expand, t_data *data, char quote);
 char							*get_single_quotes(char *to_expand, t_data *data);
 t_list							*get_basic(char *to_expand, t_data *data);
 char							*expand_quotes_heredoc(char *str, char *to_expand, t_data *data, char quote);
-char	*get_basic_string(char *to_expand, t_data *data);
+char							*get_basic_string(char *to_expand, t_data *data);
 char							*expand_heredoc(char *to_expand, t_data *data);
 char							*expand_string(char *to_expand, t_data *data);
 t_list							*expand(char *to_expand, t_data *data);
