@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 12:26:51 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/20 17:43:40 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/23 19:51:46 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,6 @@ char	*hdoc_get_basic(char *delim, t_data *data)
 	return (res);
 }
 
-
 char	*find_delim(char *delim, t_data *data)
 {
 	char				*res;
@@ -54,13 +53,9 @@ char	*find_delim(char *delim, t_data *data)
 	while (delim[data->cur])
 	{
 		if (delim[data->cur] == '\'')
-		{
 			res = ft_strjoin_expand(res, hdoc_get_quote('\'', delim, data), data);
-		}
 		else if (delim[data->cur] == '\"')
-		{
 			res = ft_strjoin_expand(res, hdoc_get_quote('\"', delim, data), data);
-		}
 		else
 		{
 			tmp = hdoc_get_basic(delim, data);
