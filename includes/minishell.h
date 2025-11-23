@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/21 17:02:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/23 18:15:46 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@
 # include <sys/types.h>
 # include <sys/wait.h>
 # include <unistd.h>
+# include <dirent.h>
 
 extern volatile sig_atomic_t	g_sig_flag;
 // extern int						g_exit_status;
@@ -275,18 +276,21 @@ bool							is_quote(char c);
 char							*ft_strjoin_expand(char *s1, char *s2,
 									t_data *data);
 bool							is_char_to_expand(char c, bool first_char);
-char							*direct_return(bool in_quotes, char *to_expand, t_data *data);
-char							*replace_dollar_case_oldpwd(char *res, t_data *data);
-char							*replace_dollar(char *res, t_data *data);
-char							*get_dollar(bool in_quotes, char *to_expand, t_data *data);
+t_list							*direct_return(bool in_quotes, char *to_expand, t_data *data);
+t_list							*replace_dollar_case_oldpwd(char *res, t_data *data);
+t_list							*replace_dollar(bool in_quotes, char *res, t_data *data);
+t_list							*get_dollar(bool in_quotes, char *to_expand, t_data *data);
+char							*get_dollar_string(bool in_quotes, char *to_expand, t_data *data);
 void							ft_expand_heredocs(t_ast *ast, t_data *data);
 char							*expand_quotes_inner(char *res, char *to_expand, t_data *data, char quote);
 char							*expand_quotes(char *to_expand, t_data *data, char quote);
 char							*get_single_quotes(char *to_expand, t_data *data);
-char							*get_basic(char *to_expand, t_data *data);
+t_list							*get_basic(char *to_expand, t_data *data);
 char							*expand_quotes_heredoc(char *str, char *to_expand, t_data *data, char quote);
+char	*get_basic_string(char *to_expand, t_data *data);
 char							*expand_heredoc(char *to_expand, t_data *data);
-char							*expand(char *to_expand, t_data *data);
+char							*expand_string(char *to_expand, t_data *data);
+t_list							*expand(char *to_expand, t_data *data);
 void							ft_expand_ast(t_ast *ast, t_data *data);
 int								ft_recursive_exec(t_ast *ast, t_data *data,
 									t_list *envp_list, int previous_pfd_write);
@@ -334,7 +338,8 @@ void							ft_sigquit_parent(int sig);
 /* ---------- Utils ---------- */
 int								ft_strcmp(const char *s1, const char *s2);
 long							ft_atol(const char *nptr);
-char							*ft_strdup_and_check(const char *s, char *msg, t_data *data);
+t_list							*dup_lstnew_check(const char *s, char *msg, t_data *data);
 int								ft_isspace(char c);
-
+t_list							*lstnew_and_check(char *content, char *msg, t_data *data);
+char							*ft_strdup_and_check(char *s, char *msg, t_data *data);
 #endif

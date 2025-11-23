@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 19:55:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/22 14:53:58 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/23 18:14:57 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	ft_expand_argv(t_cmd *cmd, t_data *data)
 	j = 0;
 	while (cmd->argv[i])
 	{
-		expanded = expand(cmd->argv[i], data);
+		expanded = expand_string(cmd->argv[i], data);
 		free(cmd->argv[i]);
 		cmd->argv[i] = NULL;
 		if (expanded)
@@ -33,7 +33,6 @@ void	ft_expand_argv(t_cmd *cmd, t_data *data)
 
 void	ft_argv_to_list(t_cmd *cmd, t_data *data)
 {
-	char	*expanded;
 	t_list	*argv_expanded;
 	t_list	*head;
 	int		i;
@@ -42,11 +41,9 @@ void	ft_argv_to_list(t_cmd *cmd, t_data *data)
 	i = 0;
 	while (cmd->argv[i])
 	{
-		expanded = expand(cmd->argv[i], data);
-		if (expanded)
-			argv_expanded = ft_split_expander(expanded, data);
-		free(expanded);
-		ft_lstadd_back(&head, argv_expanded);
+		argv_expanded = expand(cmd->argv[i], data);
+		if (argv_expanded)
+			ft_lstadd_back(&head, argv_expanded);
 		i++;
 	}
 	cmd->argv_expanded = head;
@@ -97,7 +94,7 @@ void	ft_expand_redirs_in(t_ast *ast, t_data *data)
 		}
 		else
 		{
-			expanded = expand(((t_redir *)cur->cont)->target, data);
+			expanded = expand_heredoc(((t_redir *)cur->cont)->target, data);
 			free(((t_redir *)cur->cont)->target);
 			((t_redir *)cur->cont)->target = NULL;
 			((t_redir *)cur->cont)->target = expanded;
@@ -114,7 +111,7 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 
 	if (ast->u_ast.cmd.argv[0] && !ft_strcmp(ast->u_ast.cmd.argv[0], "export"))
 		ft_expand_argv(&ast->u_ast.cmd, data);
-	else if (ast->u_ast.cmd.argv[0])
+	if (ast->u_ast.cmd.argv[0])
 	{
 		ft_argv_to_list(&ast->u_ast.cmd, data);
 		array = expanded_lst_to_array(ast->u_ast.cmd.argv_expanded, data);
@@ -125,7 +122,7 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 	cur = ast->u_ast.cmd.redirs_out;
 	while (cur)
 	{
-		expanded = expand(((t_redir *)cur->cont)->target, data);
+		expanded = expand_heredoc(((t_redir *)cur->cont)->target, data);
 		free(((t_redir *)cur->cont)->target);
 		((t_redir *)cur->cont)->target = NULL;
 		((t_redir *)cur->cont)->target = expanded;

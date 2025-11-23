@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/21 17:21:24 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/23 19:04:09 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,11 +29,13 @@ char	*get_single_quotes(char *to_expand, t_data *data)
 	return (res);
 }
 
-char	*get_basic(char *to_expand, t_data *data)
+t_list	*get_basic(char *to_expand, t_data *data)
 {
 	int		start;
-	char	*res;
-	char	*dollar;
+	char	*content;
+	t_list	*res;
+	t_list	*dollar;
+	t_list	*new;
 
 	start = data->cur;
 	res = NULL;
@@ -42,36 +44,35 @@ char	*get_basic(char *to_expand, t_data *data)
 		if (to_expand[data->cur] == '$')
 		{
 			if (start < data->cur) //saving chars before the '$'
-				res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data);
+			{
+				content = ft_substr(to_expand, start, data->cur - start);
+				if (!content)
+				{
+					ft_lstclear(&res, free);
+					ft_exit_msh(1, "get_basic: malloc failed", data);
+				}
+				new = lstnew_and_check(content, "get_basic: malloc failed", data);
+				ft_lstadd_back(&res, new);
+			}
 			dollar = get_dollar(false, to_expand, data);
-			res = ft_strjoin_expand(res, dollar, data);
+			ft_lstadd_back(&res, dollar);
 			start = data->cur;
 		}
 		else
 			(data->cur)++;
 	}
-	res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data); //saving chars after the '$[valid or invalid name]'
+	content = ft_substr(to_expand, start, data->cur - start);
+	if (!content)
+	{
+		ft_lstclear(&res, free);
+		ft_exit_msh(1, "get_basic: malloc failed", data);
+	}
+	new = lstnew_and_check(content, "get_basic: malloc failed", data); //saving chars after the '$[valid or invalid name]'
+	ft_lstadd_back(&res, new);
 	return (res);
 }
 
-char	*expand_quotes_heredoc(char *str, char *to_expand, t_data *data, char quote)
-{
-	if (quote == '\'')
-	{
-		str = ft_strjoin_expand(str, ft_strdup("\'"), data);
-		str = ft_strjoin_expand(str, expand_quotes(to_expand, data, quote), data);
-		str = ft_strjoin_expand(str, ft_strdup("\'"), data);
-	}
-	else if (quote == '\"')
-	{
-		str = ft_strjoin_expand(str, ft_strdup("\""), data);
-		str = ft_strjoin_expand(str, expand_quotes(to_expand, data, quote), data);
-		str = ft_strjoin_expand(str, ft_strdup("\""), data);
-	}
-	return (str);	
-}
-
-char	*expand_heredoc(char *to_expand, t_data *data)
+char	*expand_string(char *to_expand, t_data *data)
 {
 	char	*str;
 	char	*tmp;
@@ -81,12 +82,12 @@ char	*expand_heredoc(char *to_expand, t_data *data)
 	while (to_expand[data->cur])
 	{
 		if (to_expand[data->cur] == '\'')
-			str = expand_quotes_heredoc(str, to_expand, data, '\'');
+			str = ft_strjoin_expand(str, get_single_quotes(to_expand, data), data);
 		else if (to_expand[data->cur] == '\"')
-			str = expand_quotes_heredoc(str, to_expand, data, '\"');
+			str = ft_strjoin_expand(str, expand_quotes(to_expand, data, '"'), data);
 		else
 		{
-			tmp = get_basic(to_expand, data);
+			tmp = get_basic_string(to_expand, data);
 			if (!tmp)
 				return (tmp);
 			str = ft_strjoin_expand(str, tmp, data);
@@ -102,28 +103,38 @@ return values :
 						and it was not found (e.g. `$inexistant')
 		anything else:	the function successfully expanded to_expand
 */
-char	*expand(char *to_expand, t_data *data)
+t_list	*expand(char *to_expand, t_data *data)
 {
+	t_list	*head;
+	t_list	*new;
 	char	*str;
-	char	*tmp;
 
 	data->cur = 0;
+	head = NULL;
 	str = NULL;
 	while (to_expand[data->cur])
 	{
 		if (to_expand[data->cur] == '\'')
+		{
 			str = ft_strjoin_expand(str, get_single_quotes(to_expand, data), data);
+			new = lstnew_and_check(str, "expand: malloc failed", data);
+			ft_lstadd_back(&head, new);
+		}
 		else if (to_expand[data->cur] == '\"')
+		{
 			str = ft_strjoin_expand(str, expand_quotes(to_expand, data, '"'), data);
+			new = lstnew_and_check(str, "expand: malloc failed", data);
+			ft_lstadd_back(&head, new);
+		}
 		else
 		{
-			tmp = get_basic(to_expand, data);
-			if (!tmp)
-				return (tmp);
-			str = ft_strjoin_expand(str, tmp, data);
+			new = get_basic(to_expand, data);
+			if (!new)
+				return (new);
+			ft_lstadd_back(&head, new);
 		}
 	}
-	return (str);
+	return (head);
 }
 
 // char	*expansion_test(char *str, t_data *data) {

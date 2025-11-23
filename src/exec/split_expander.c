@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 20:23:16 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/21 17:01:44 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/23 17:40:03 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,10 @@ static void	lstnew_lstaddback(t_list **head, char *s, t_data *data)
 {
 	char	*content;
 	t_list	*new;
+	// t_list	*cards;
 
 	content = ft_dup(s);
+	// ft_wildcard(s);
 	if (!content)
 	{
 		ft_lstclear(head, free);

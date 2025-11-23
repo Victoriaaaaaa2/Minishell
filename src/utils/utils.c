@@ -35,7 +35,42 @@ long	ft_atol(const char *nptr)
 	return (ret * is_negative);
 }
 
-char	*ft_strdup_and_check(const char *s, char *msg, t_data *data)
+t_list	*dup_lstnew_check(const char *s, char *msg, t_data *data)
+{
+	char	*content;
+	t_list	*res;
+
+	content = ft_strdup(s);
+	if (!content)
+		ft_exit_msh(1, msg, data);
+	res = ft_lstnew(content);
+	if (!res)
+	{
+		free(content);
+		ft_exit_msh(1, msg, data);
+	}
+	return (res);
+}
+
+int	ft_isspace(char c)
+{
+	return (c == 32 || (c >= 9 && c <= 13));
+}
+
+t_list	*lstnew_and_check(char *content, char *msg, t_data *data)
+{
+	t_list	*res;
+
+	res = ft_lstnew(content);
+	if (!res)
+	{
+		free(content);
+		ft_exit_msh(1, msg, data);
+	}
+	return (res);	
+}
+
+char	*ft_strdup_and_check(char *s, char *msg, t_data *data)
 {
 	char	*res;
 
@@ -43,9 +78,4 @@ char	*ft_strdup_and_check(const char *s, char *msg, t_data *data)
 	if (!res)
 		ft_exit_msh(1, msg, data);
 	return (res);
-}
-
-int	ft_isspace(char c)
-{
-	return (c == 32 || (c >= 9 && c <= 13));
 }

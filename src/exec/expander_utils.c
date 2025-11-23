@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 15:04:35 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/21 17:19:35 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/23 18:08:34 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ char	*expand_quotes_inner(char *res, char *to_expand, t_data *data, char quote)
 	{
 		if (to_expand[data->cur] == '$')
 		{
-			res = ft_strjoin_expand(res, get_dollar(true, to_expand, data), data);
+			res = ft_strjoin_expand(res, get_dollar_string(true, to_expand, data), data);
 			start = data->cur;
 		}
 		else
@@ -83,6 +83,8 @@ char	*expand_quotes(char *to_expand, t_data *data, char quote)
 	if (to_expand[data->cur])
 		(data->cur)++;
 	if (!res)
-		res = ft_strdup_and_check("", "expand_quotes: malloc failed", data);
+		res = ft_strdup("");
+	if (!res)
+		ft_exit_msh(1, "expand_quotes: malloc failed", data);
 	return (res);
 }

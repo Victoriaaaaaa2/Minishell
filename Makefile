@@ -6,10 +6,9 @@
 #    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/11/20 20:47:09 by zhwu             ###   ########.fr        #
+#    Updated: 2025/11/23 18:20:56 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
-
 
 .SILENT:
 
@@ -31,7 +30,6 @@ VFLAGS = -g
 
 DFLAGS = -ggdb
 
-#mode debug
 SRC = src/main/main.c\
 	src/lexer/lexer.c\
 	src/lexer/lexer_utils.c\
@@ -48,12 +46,13 @@ SRC = src/main/main.c\
 	src/utils/init.c\
 	src/utils/cleanup_exit.c\
 	src/utils/utils.c\
-	src/exec/exec_heredoc.c\
+	src/exec/expand_heredoc.c\
 	src/exec/exec.c\
 	src/exec/expand_ast.c\
 	src/exec/expander.c\
 	src/exec/expander_utils.c\
 	src/exec/get_dollar.c\
+	src/exec/hdoc_get_dollar.c\
 	src/exec/split_expander.c\
 	src/exec/list_to_array.c\
 	src/exec/exec_cmd.c\
@@ -72,9 +71,8 @@ SRC = src/main/main.c\
 	src/signals/signals_handling.c\
 	src/signals/signals_setting.c\
 	src/debug/print_ast.c\
-	src/debug/debug.c
 
-#mode vrai
+#mode debug
 # SRC = src/main/main.c\
 # 	src/lexer/lexer.c\
 # 	src/lexer/lexer_utils.c\
@@ -104,6 +102,7 @@ SRC = src/main/main.c\
 # 	src/builtins/env.c\
 # 	src/builtins/exit.c\
 # 	src/signals/global.c
+#	src/debug/debug.c
 
 OBJ = $(SRC:.c=.o)
 
@@ -139,15 +138,6 @@ debug: re
 valgrind: all
 	valgrind --suppressions=./_dev_tools/.ignore_rl_leaks.supp --trace-children=yes --leak-check=full --show-leak-kinds=all \
 		--track-origins=yes --track-fds=yes -q ./$(NAME)
-
-
-# valgrind: all
-# 	valgrind --leak-check=full --show-leak-kinds=all \
-# 		--track-origins=yes --track-fds=yes ./$(NAME)
-
-
-# valgrind: all
-#     valgrind --suppressions=./_dev_tools/.ignore_rl_leaks.supp --trace-children=yes --leak-check=full --track-origins=yes --track-fds=yes -s ./minishell
 
 -include $(DEP)
 
