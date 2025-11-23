@@ -6,11 +6,21 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 17:23:24 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/23 18:08:51 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/23 20:01:43 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
+
+char	*ft_strdup_and_check(char *s, char *msg, t_data *data)
+{
+	char	*res;
+
+	res = ft_strdup(s);
+	if (!res)
+		ft_exit_msh(1, msg, data);
+	return (res);
+}
 
 char	*hdoc_direct_return(bool in_quotes, char *to_expand, t_data *data)
 {
