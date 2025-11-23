@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/23 20:05:52 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/23 20:27:28 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,6 @@ char	*get_single_quotes(char *to_expand, t_data *data)
 		(data->cur)++;
 	return (res);
 }
-
-
 
 char	*expand_string(char *to_expand, t_data *data)
 {

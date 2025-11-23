@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 20:05:27 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/23 20:12:10 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/23 20:25:59 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ void	after_dollar(t_list **res, int start, char *to_expand, t_data *data)
 		ft_exit_msh(1, "get_basic: malloc failed", data);
 	}
 	new = lstnew_and_check(content, "get_basic: malloc failed", data); //saving chars after the '$[valid or invalid name]'
-	ft_lstadd_back(res, new);	
+	ft_lstadd_back(res, new);
 }
 
 t_list	*get_basic(char *to_expand, t_data *data)
@@ -59,7 +59,8 @@ t_list	*get_basic(char *to_expand, t_data *data)
 		{
 			before_dollar(&res, start, to_expand, data);
 			dollar = get_dollar(false, to_expand, data);
-			ft_lstadd_back(&res, dollar);
+			if (dollar != (t_list *)1)
+				ft_lstadd_back(&res, dollar);
 			start = data->cur;
 		}
 		else
