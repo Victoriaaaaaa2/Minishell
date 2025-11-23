@@ -6,7 +6,7 @@
 #    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/11/23 18:20:56 by zhwu             ###   ########.fr        #
+#    Updated: 2025/11/23 19:20:17 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -46,7 +46,7 @@ SRC = src/main/main.c\
 	src/utils/init.c\
 	src/utils/cleanup_exit.c\
 	src/utils/utils.c\
-	src/exec/expand_heredoc.c\
+	src/exec/hdoc_expand.c\
 	src/exec/exec.c\
 	src/exec/expand_ast.c\
 	src/exec/expander.c\
