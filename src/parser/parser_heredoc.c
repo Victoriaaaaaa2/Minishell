@@ -6,13 +6,13 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 12:26:51 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/23 19:51:46 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/23 19:57:49 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-char	*hdoc_get_quote(char c, char *delim, t_data *data)
+char	*delim_get_quote(char c, char *delim, t_data *data)
 {
 	int		start;
 	char	*res;
@@ -30,7 +30,7 @@ char	*hdoc_get_quote(char c, char *delim, t_data *data)
 	return (res);
 }
 
-char	*hdoc_get_basic(char *delim, t_data *data)
+char	*delim_get_basic(char *delim, t_data *data)
 {
 	int		start;
 	char	*res;
@@ -53,12 +53,12 @@ char	*find_delim(char *delim, t_data *data)
 	while (delim[data->cur])
 	{
 		if (delim[data->cur] == '\'')
-			res = ft_strjoin_expand(res, hdoc_get_quote('\'', delim, data), data);
+			res = ft_strjoin_expand(res, delim_get_quote('\'', delim, data), data);
 		else if (delim[data->cur] == '\"')
-			res = ft_strjoin_expand(res, hdoc_get_quote('\"', delim, data), data);
+			res = ft_strjoin_expand(res, delim_get_quote('\"', delim, data), data);
 		else
 		{
-			tmp = hdoc_get_basic(delim, data);
+			tmp = delim_get_basic(delim, data);
 			if (tmp == NULL)
 				return (tmp);
 			res = ft_strjoin_expand(res, tmp, data);
@@ -69,6 +69,15 @@ char	*find_delim(char *delim, t_data *data)
 	return (res);
 }
 
+void	pipe_and_check(int *pipefd, char *real_delim, t_data *data)
+{
+	if (pipe(pipefd) == -1)
+	{
+		free(real_delim);
+		ft_exit_msh(EXIT_FAILURE, "pipe failed", data);
+	}
+}
+
 int	ft_write_hdoc(char *delim, t_data *data)
 {
 	char	*line;
@@ -76,11 +85,7 @@ int	ft_write_hdoc(char *delim, t_data *data)
 	char	*real_delim;
 
 	real_delim = find_delim(delim, data);
-	if (pipe(pipefd) == -1)
-	{
-		free(real_delim);
-		ft_exit_msh(EXIT_FAILURE, "pipe failed", data);
-	}
+	pipe_and_check(pipefd, real_delim, data);
 	while (1)
 	{
 		line = readline("> ");
