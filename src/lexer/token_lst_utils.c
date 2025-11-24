@@ -100,6 +100,7 @@ void	ft_lstnew_token(t_data *data, t_tkn *new)
 		ft_free_token(new);
 		ft_exit_msh(EXIT_FAILURE, "ft_lstnew_token: malloc error", data);
 	}
+	ft_lstadd_back(&data->token_begin, data->token);
 }
 
 t_tkn	*ft_new_word_token(t_data *data)
