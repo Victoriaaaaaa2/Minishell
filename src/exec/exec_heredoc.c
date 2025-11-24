@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_heredoc.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/10 14:36:40 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/24 14:39:16 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,9 @@ void	ft_expand_heredocs(t_ast *ast, t_data *data)
 	int		pipefd[2];
 
 	ft_pipe(pipefd, data);
+	printf("hdoc_fd in expand=%d\n", ((t_redir *)ast->u_ast.cmd.redirs_in->cont)->hdoc_fd);
 	str = get_next_line(((t_redir *)ast->u_ast.cmd.redirs_in->cont)->hdoc_fd);
+	write(2, "read bug?", 9);
 	while (str)
 	{
 		tmp = expand(str, data, 1);
@@ -30,6 +32,7 @@ void	ft_expand_heredocs(t_ast *ast, t_data *data)
 	}
 	close(((t_redir *)ast->u_ast.cmd.redirs_in->cont)->hdoc_fd);
 	close(pipefd[1]);
+	write(2, "close bug?", 10);
 	((t_redir *)ast->u_ast.cmd.redirs_in->cont)->hdoc_fd = pipefd[0];
 }
 
