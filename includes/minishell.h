@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/11 11:40:20 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/24 15:50:28 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@
 # include <sys/types.h>
 # include <sys/wait.h>
 # include <unistd.h>
+# include <dirent.h>
 
 extern volatile sig_atomic_t	g_sig_flag;
 // extern int						g_exit_status;
@@ -104,6 +105,7 @@ typedef struct s_redir
 typedef struct s_cmd
 {
 	char						**argv;
+	t_list						*argv_expanded;
 	int							argc;
 	// t_redir					*redirs;
 	t_list						*redirs_in;
@@ -146,24 +148,33 @@ typedef struct s_data
 	t_ast						*ast;
 	t_list						*pfd_list;
 	t_list						*heredocs;
+	int							pwd_lost;
+	char						*pwd;
+	char						*oldpwd;
+	int							oldpwd_unset;
 }								t_data;
 
 typedef int						(*t_builtin_func)(char **);
 
 /* ---------- Builtins ---------- */
 int								ft_echo_builtin(char **argv);
+char							*ft_getenv(char *env, t_list *envp_list, t_data *data);
+int								ft_setenv(t_list **envp_list, char *key, char *value, t_data *data);
+int								is_relative_path(char *path);
+char							*get_new_path(char *pwd, char *argv, t_data *data);
+void							malloc_and_add_env(char *key, char *value, t_data *data);
 int								ft_cd_builtin(int argc, char **argv,
 									t_list *envp_list, t_data *data);
-int								ft_pwd_builtin(void);
+int								ft_pwd_builtin(t_data *data);
 int								ft_export_builtin(char **argv, t_data *data);
 int								ft_unset_builtin(char **argv,
-									t_list **envp_list);
+									t_list **envp_list, t_data *data);
 int								ft_env_builtin(int argc, t_list *envp);
 int								ft_exit_builtin(int argc, char **argv,
 									t_data *data, int is_child);
 char							*ft_getenv(char *env, t_list *envp_list,
 									t_data *data);
-
+void							add_env(t_list **envp_list, char *key, char *value, t_data *data);
 /* ---------- Export_utils ---------- */
 int								ft_cmp(void *a, void *b);
 int								print_sorted_env(t_list *envp_list);
@@ -194,8 +205,8 @@ int								lexer(t_data *data);
 
 /* ---------- Parser_lst_utils ---------- */
 t_ast							*ft_init_cmd_node(t_data *data);
-t_ast							*new_op_node(t_node_type type, t_ast *left,
-									t_ast *right, t_data *data);
+// t_ast							*new_op_node(t_node_type type, t_ast *left,
+// 									t_ast *right, t_data *data);
 void							ft_lstadd_redir(t_redir *r, t_ast *cmd,
 									t_data *data);
 
@@ -260,12 +271,27 @@ int								ft_open_dup_outfiles(t_ast *cmd, t_data *data,
 									bool is_child);
 
 /* ---------- Exec ---------- */
-bool							is_quotes(char c);
+t_list							*ft_split_expander(char *s, t_data *data);
+bool							is_quote(char c);
 char							*ft_strjoin_expand(char *s1, char *s2,
 									t_data *data);
-void							ft_expand_heredocs(t_ast *ast, t_data *data);
-char							*expand(char *to_expand, t_data *data,
-									int is_herdoc);
+bool							is_char_to_expand(char c, bool first_char);
+t_list							*direct_return(bool in_quotes, char *to_expand, t_data *data);
+t_list							*replace_dollar_case_oldpwd(char *res, t_data *data);
+t_list							*replace_dollar(bool in_quotes, char *res, t_data *data);
+t_list							*get_dollar(bool in_quotes, char *to_expand, t_data *data);
+char							*get_dollar_string(bool in_quotes, char *to_expand, t_data *data);
+void							ft_expand_heredocs(t_list *redir, t_data *data);
+char							*expand_quotes_inner(char *res, char *to_expand, t_data *data, char quote);
+char							*expand_quotes(char *to_expand, t_data *data, char quote);
+char							*get_single_quotes(char *to_expand, t_data *data);
+t_list	*collecte_cards(t_data *data);
+t_list							*get_basic(char *to_expand, t_data *data);
+char							*expand_quotes_heredoc(char *str, char *to_expand, t_data *data, char quote);
+char							*get_basic_string(char *to_expand, t_data *data);
+char							*expand_hdoc_fname(char *to_expand, t_data *data);
+char							*expand_string(char *to_expand, t_data *data);
+t_list							*expand(char *to_expand, t_data *data);
 void							ft_expand_ast(t_ast *ast, t_data *data);
 int								ft_recursive_exec(t_ast *ast, t_data *data,
 									t_list *envp_list, int previous_pfd_write);
@@ -313,5 +339,8 @@ void							ft_sigquit_parent(int sig);
 /* ---------- Utils ---------- */
 int								ft_strcmp(const char *s1, const char *s2);
 long							ft_atol(const char *nptr);
-
+t_list							*dup_lstnew_check(const char *s, char *msg, t_data *data);
+int								ft_isspace(char c);
+t_list							*lstnew_and_check(char *content, char *msg, t_data *data);
+char							*ft_strdup_and_check(char *s, char *msg, t_data *data);
 #endif

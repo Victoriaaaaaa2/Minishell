@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup_exit.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 14:23:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/21 16:12:09 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,6 +82,8 @@ void	free_cmd(t_cmd *cmd)
 		return ;
 	if (cmd->argv)
 		free_split(cmd->argv);
+	if (cmd->argv_expanded)
+		ft_lstclear(&cmd->argv_expanded, free);
 	while (cmd->redirs_in)
 	{
 		next = ((cmd->redirs_in))->next;
@@ -151,6 +153,8 @@ void	ft_clean_up(t_data *data)
 	ft_light_clean_up(data);
 	if (data->envp_list)
 		ft_lstclear(&data->envp_list, ft_free_env);
+	free(data->pwd);
+	free(data->oldpwd);
 }
 
 void	ft_close_fds(int fd_in, int fd_out)

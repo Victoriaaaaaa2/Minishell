@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 11:01:18 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/07 14:23:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/22 15:14:26 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,14 +82,16 @@ t_ast	*ft_parse_pipe(t_data *data, t_list *t_begin, size_t len)
 		return (ft_parse_cmd(data, t_begin, len));
 	else
 	{
-		root_ast = malloc(sizeof(t_ast));
+		root_ast = ft_calloc(1, sizeof(t_ast));
 		if (!root_ast)
 			ft_exit_msh(EXIT_FAILURE, "ft_parse_pipe: malloc fail", data);
 		root_ast->type = NODE_PIPE;
 		root_ast->u_ast.s_op.left = ft_parse_pipe(data, t_begin, root_idx);
+		if (!root_ast->u_ast.s_op.left)
+			return (free(root_ast), NULL);
 		root_ast->u_ast.s_op.right = ft_parse_cmd(data, root_token->next, len
 				- root_idx - 1);
-		if (!root_ast->u_ast.s_op.left || !root_ast->u_ast.s_op.right)
+		if (!root_ast->u_ast.s_op.right)
 			return (ft_free_ast(&root_ast), NULL);
 		return (root_ast);
 	}

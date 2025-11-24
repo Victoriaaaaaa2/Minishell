@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   list_to_array.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 17:12:47 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 14:23:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/15 18:04:57 by Victoria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,13 @@ char	*envp_join(t_list *current, t_data *data, char **envp)
 
 	key = ((t_env *)(current->cont))->key;
 	value = ((t_env *)(current->cont))->value;
+	if (!value)
+	{
+		tmp = ft_strdup(key);
+		if (!tmp)
+			ft_exit_msh(EXIT_FAILURE, "malloc error in envp_join", data);
+		return (tmp);
+	}
 	tmp = ft_strjoin(key, "=");
 	if (!tmp)
 		ft_exit_msh(EXIT_FAILURE, "malloc error in envp_join", data);

@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 14:23:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/24 15:30:00 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ t_redir	*ft_save_redir(t_data *d)
 		r->redir_type = R_HEREDOC;
 		r->hdoc_fd = ft_write_hdoc(((t_tkn *)(d->token->next->cont))->name,
 				d);
+		printf("hdoc_fd=%d\n", r->hdoc_fd);
 		if (r->hdoc_fd == -1)
 			return (free(r), NULL);
 	}
@@ -50,7 +51,7 @@ static int	ft_get_cmd_data(t_ast *cmd, t_data *d)
 	int		i;
 
 	i = 0;
-	ft_bzero(cmd->u_ast.cmd.argv, sizeof(char *) * cmd->u_ast.cmd.argc + 1);
+	ft_bzero(cmd->u_ast.cmd.argv, sizeof(char *) * (cmd->u_ast.cmd.argc + 1));
 	while (d->token && !ft_is_token_control_operator(d->token))
 	{
 		if (ft_is_a_redir(d->token))
