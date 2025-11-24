@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 19:55:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/23 18:14:57 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/24 11:26:57 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,7 +111,7 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 
 	if (ast->u_ast.cmd.argv[0] && !ft_strcmp(ast->u_ast.cmd.argv[0], "export"))
 		ft_expand_argv(&ast->u_ast.cmd, data);
-	if (ast->u_ast.cmd.argv[0])
+	else if (ast->u_ast.cmd.argv[0])
 	{
 		ft_argv_to_list(&ast->u_ast.cmd, data);
 		array = expanded_lst_to_array(ast->u_ast.cmd.argv_expanded, data);

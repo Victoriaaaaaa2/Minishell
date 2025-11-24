@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 15:40:51 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/23 15:25:56 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/23 20:37:42 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void	add_card(struct dirent *ent, t_list **head, t_data *data)
 	}
 }
 
-t_list	*cards(t_data *data)
+t_list	*collecte_cards(t_data *data)
 {
 	DIR				*dir;
 	struct dirent	*ent;

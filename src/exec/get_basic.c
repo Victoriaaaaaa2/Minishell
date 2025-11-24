@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 20:05:27 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/23 20:25:59 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/24 11:27:37 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,9 @@ t_list	*get_basic(char *to_expand, t_data *data)
 	int		start;
 	t_list	*res;
 	t_list	*dollar;
+	// t_list	*cards;
 
+	// cards = collecte_cards(data);
 	start = data->cur;
 	res = NULL;
 	while (to_expand[data->cur] && is_quote(to_expand[data->cur]) == false)
