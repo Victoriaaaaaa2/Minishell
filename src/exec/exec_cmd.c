@@ -80,11 +80,11 @@ int	run_builtin(t_ast *ast, t_data *data, t_list *envp_list, int is_child)
 	if (!ft_strncmp(argv[0], "cd", 3))
 		return (ft_cd_builtin(argc, argv, envp_list, data));
 	if (!ft_strncmp(argv[0], "pwd", 4))
-		return (ft_pwd_builtin());
+		return (ft_pwd_builtin(data));
 	if (!ft_strncmp(argv[0], "export", 7))
 		return (ft_export_builtin(argv, data));
 	if (!ft_strncmp(argv[0], "unset", 6))
-		return (ft_unset_builtin(argv, &data->envp_list));
+		return (ft_unset_builtin(argv, &data->envp_list, data));
 	if (!ft_strncmp(argv[0], "env", 4))
 		return (ft_env_builtin(argc, envp_list));
 	if (!ft_strncmp(argv[0], "exit", 5))
@@ -136,6 +136,7 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	pid_t	pid;
 
+	ft_expand_ast(ast, data);
 	if (ast->u_ast.cmd.argv[0] && !ft_strncmp(ast->u_ast.cmd.argv[0], "cd", 3)
 		&& ast->u_ast.cmd.argv[1] && !ft_strncmp(ast->u_ast.cmd.argv[1],
 			"$HOME", 6) && !ft_getenv("HOME", envp_list, data))
@@ -143,7 +144,6 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 		ft_putendl_fd("Minishell: cd : HOME not set", 2);
 		return (1);
 	}
-	ft_expand_ast(ast, data);
 	if (ast->u_ast.cmd.argv[0] && ft_is_builtin(ast->u_ast.cmd.argv[0]))
 		return (ft_exec_builtin_with_redirs(ast, data, envp_list, 0));
 	pid = fork();

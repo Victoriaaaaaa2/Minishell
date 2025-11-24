@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/24 14:32:05 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/24 15:30:00 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ static int	ft_get_cmd_data(t_ast *cmd, t_data *d)
 	int		i;
 
 	i = 0;
-	ft_bzero(cmd->u_ast.cmd.argv, sizeof(char *) * cmd->u_ast.cmd.argc + 1);
+	ft_bzero(cmd->u_ast.cmd.argv, sizeof(char *) * (cmd->u_ast.cmd.argc + 1));
 	while (d->token && !ft_is_token_control_operator(d->token))
 	{
 		if (ft_is_a_redir(d->token))
