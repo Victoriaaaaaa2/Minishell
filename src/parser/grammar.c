@@ -6,13 +6,13 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 19:37:30 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/24 17:58:52 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/24 18:01:35 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-void	ft_save_target(t_redir *r, t_data *d)
+static void	ft_save_target(t_redir *r, t_data *d)
 {
 	r->target = ft_strdup(((t_tkn *)(d->token->cont))->name);
 	if (!r->target)
