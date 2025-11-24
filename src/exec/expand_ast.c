@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand_ast.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 19:55:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/24 11:26:57 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/24 15:50:28 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ char	**expanded_lst_to_array(t_list *list, t_data *data)
 		current = current->next;
 	}
 	res[i] = NULL;
-	return (res);	
+	return (res);
 }
 
 void	ft_expand_redirs_in(t_ast *ast, t_data *data)
@@ -90,11 +90,11 @@ void	ft_expand_redirs_in(t_ast *ast, t_data *data)
 		{
 			if (!ft_strchr(((t_redir *)(cur->cont))->target,  '\'')
 				&& !ft_strchr(((t_redir *)(cur->cont))->target,  '"'))
-				ft_expand_heredocs(ast, data);
+				ft_expand_heredocs(cur, data);
 		}
 		else
 		{
-			expanded = expand_heredoc(((t_redir *)cur->cont)->target, data);
+			expanded = expand_hdoc_fname(((t_redir *)cur->cont)->target, data);
 			free(((t_redir *)cur->cont)->target);
 			((t_redir *)cur->cont)->target = NULL;
 			((t_redir *)cur->cont)->target = expanded;
@@ -122,7 +122,7 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 	cur = ast->u_ast.cmd.redirs_out;
 	while (cur)
 	{
-		expanded = expand_heredoc(((t_redir *)cur->cont)->target, data);
+		expanded = expand_hdoc_fname(((t_redir *)cur->cont)->target, data);
 		free(((t_redir *)cur->cont)->target);
 		((t_redir *)cur->cont)->target = NULL;
 		((t_redir *)cur->cont)->target = expanded;

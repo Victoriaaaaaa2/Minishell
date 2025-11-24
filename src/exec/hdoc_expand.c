@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   exec_heredoc.c                                     :+:      :+:    :+:   */
+/*   hdoc_expand.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/23 18:09:22 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/24 15:50:28 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ char	*expand_quotes_heredoc(char *str, char *to_expand, t_data *data, char quote
 		str = ft_strjoin_expand(str, expand_quotes(to_expand, data, quote), data);
 		str = ft_strjoin_expand(str, ft_strdup("\""), data);
 	}
-	return (str);	
+	return (str);
 }
 
 char	*get_basic_string(char *to_expand, t_data *data)
@@ -54,7 +54,7 @@ char	*get_basic_string(char *to_expand, t_data *data)
 	return (res);
 }
 
-char	*expand_heredoc(char *to_expand, t_data *data)
+char	*expand_hdoc_fname(char *to_expand, t_data *data)
 {
 	char	*str;
 	char	*tmp;
@@ -78,23 +78,23 @@ char	*expand_heredoc(char *to_expand, t_data *data)
 	return (str);
 }
 
-void	ft_expand_heredocs(t_ast *ast, t_data *data)
+void	ft_expand_heredocs(t_list *redir, t_data *data)
 {
 	char	*str;
 	char	*tmp;
 	int		pipefd[2];
 
 	ft_pipe(pipefd, data);
-	str = get_next_line(((t_redir *)ast->u_ast.cmd.redirs_in->cont)->hdoc_fd);
+	str = get_next_line(((t_redir *)redir->cont)->hdoc_fd);
 	while (str)
 	{
-		tmp = expand_heredoc(str, data);
+		tmp = expand_hdoc_fname(str, data);
 		ft_putstr_fd(tmp, pipefd[1]);
 		free(tmp);
 		free(str);
-		str = get_next_line(((t_redir *)ast->u_ast.cmd.redirs_in->cont)->hdoc_fd);
+		str = get_next_line(((t_redir *)redir->cont)->hdoc_fd);
 	}
-	close(((t_redir *)ast->u_ast.cmd.redirs_in->cont)->hdoc_fd);
+	close(((t_redir *)redir->cont)->hdoc_fd);
 	close(pipefd[1]);
-	((t_redir *)ast->u_ast.cmd.redirs_in->cont)->hdoc_fd = pipefd[0];
+	((t_redir *)redir->cont)->hdoc_fd = pipefd[0];
 }
