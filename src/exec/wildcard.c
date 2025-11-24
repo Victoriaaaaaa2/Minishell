@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 15:40:51 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/24 14:10:41 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/24 19:09:33 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ void	add_card(struct dirent *ent, t_list **head, t_data *data)
 {
 	char			*name;
 	t_list			*new;
-
 
 	name = ft_strdup(ent->d_name);
 	if (!name)
@@ -42,6 +41,7 @@ t_list	*collecte_cards(t_data *data)
 
 	dir = opendir(".");
 	ent = readdir(dir);
+	head = NULL;
 	while (ent)
 	{
 		add_card(ent, &head, data);
@@ -51,10 +51,8 @@ t_list	*collecte_cards(t_data *data)
 	return (head);
 }
 
-int wildcard_match(char *pattern, char *text)
+int wildcard_match(char *t, char *p)
 {
-    char *p = pattern;
-    char *t = text;
     char *star = NULL;
     char *backup = NULL;
 
@@ -83,35 +81,37 @@ int wildcard_match(char *pattern, char *text)
     return (*p == '\0');
 }
 
-void	fill_res(t_list **res, t_list *cur_basic, t_list *cards)
+void	fill_res(t_list **res, t_list *cur_basic, t_list *cards, t_data *data)
 {
 	t_list	*cur_card;
-	
+	t_list	*new;
+
 	cur_card = cards;
 	while (cur_card)
 	{
 		if (wildcard_match((char *)(cur_card->cont), (char *)(cur_basic->cont)))
-			ft_lstadd_back(res, cur_card);
+		{
+			new = dup_lstnew_check((char *)(cur_card->cont), "fill_res: malloc failed", data);
+			ft_lstadd_back(res, new);
+		}
 		cur_card = cur_card->next;
 	}
 }
 
 void	replace_cur_basic(t_list *previous, t_list *res, t_list *cur_basic, t_list **basic)
 {
+	t_list	*tail;
+	t_list	*next;
+
+	tail = res;
+	next = cur_basic->next;
+	while (tail->next)
+		tail = tail->next;
 	if (previous)
-	{
 		previous->next = res;
-		while (res->next)
-			res = res->next;
-		res->next = cur_basic->next;
-	}
 	else
-	{
 		*basic = res;
-		while (res->next)
-			res = res->next;
-		res->next = cur_basic->next;
-	}
+	tail->next = next;
 	ft_lstdelone(cur_basic, free);	
 }
 
@@ -125,22 +125,23 @@ void	ft_wildcard(t_list **basic, t_data *data)
 
 	cards = collecte_cards(data);
 	cur_basic = *basic;
-	res = NULL;
 	previous = NULL;
 	while (cur_basic)
 	{
 		next = cur_basic->next;
-		fill_res(&res, cur_basic, cards);
+		res = NULL;
+		fill_res(&res, cur_basic, cards, data);
 		if (res)
 		{
-			previous = res;
-			while (previous->next)
-				previous = previous->next;
 			replace_cur_basic(previous, res, cur_basic, basic);
+			while (res->next)
+				res = res->next;
+			previous = res;
 		}
 		else
 			previous = cur_basic;
 		cur_basic = next;
 	}
+	ft_lstclear(&cards, free);
 }
 

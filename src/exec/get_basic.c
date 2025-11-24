@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 20:05:27 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/24 16:20:53 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/24 16:29:17 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,5 +55,6 @@ t_list	*get_basic(char *to_expand, t_data *data)
 	if (basic && basic != (char *)1)
 		res = ft_split_expander(basic, data); //saving chars after the '$[valid or invalid name]'
 	free(basic);
+	ft_wildcard(&res, data);
 	return (res);
 }
