@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/03 18:38:53 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/24 17:23:28 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,7 +103,7 @@ int main(int argc, char **argv, char **envp)
 		if (parser(&data) == NULL)
 			continue;
 		ft_setsig_parent();
-		// ft_print_token_list(data.token_begin);
+		ft_print_token_list(data.token_begin);
 		// btree_apply_by_level(data.ast, print_item);
 		data.status = ft_recursive_exec(data.ast, &data, data.envp_list, -1);
 		if (data.status == 128 + SIGQUIT)

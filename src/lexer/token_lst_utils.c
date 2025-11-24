@@ -92,6 +92,16 @@ t_tkn	*ft_new_metachar_token(t_data *data)
 	return (token);
 }
 
+void	ft_lstnew_token(t_data *data, t_tkn *new)
+{
+	data->token = ft_lstnew(new);
+	if (!data->token)
+	{
+		ft_free_token(new);
+		ft_exit_msh(EXIT_FAILURE, "ft_lstnew_token: malloc error", data);
+	}
+}
+
 t_tkn	*ft_new_word_token(t_data *data)
 {
 	t_tkn	*token;
