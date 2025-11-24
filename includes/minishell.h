@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/24 15:50:28 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/24 16:01:42 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -286,6 +286,7 @@ char							*expand_quotes_inner(char *res, char *to_expand, t_data *data, char q
 char							*expand_quotes(char *to_expand, t_data *data, char quote);
 char							*get_single_quotes(char *to_expand, t_data *data);
 t_list	*collecte_cards(t_data *data);
+void	ft_wildcard(t_list **basic, t_data *data);
 t_list							*get_basic(char *to_expand, t_data *data);
 char							*expand_quotes_heredoc(char *str, char *to_expand, t_data *data, char quote);
 char							*get_basic_string(char *to_expand, t_data *data);

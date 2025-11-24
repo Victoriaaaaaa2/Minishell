@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 15:04:35 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/23 18:08:34 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/24 15:57:06 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,10 @@ char	*ft_strjoin_expand(char *s1, char *s2, t_data *data)
 		free(s2);
 		ft_exit_msh(EXIT_FAILURE, "get_dollar: malloc failed", data);
 	}
-	(free(s1), free(s2));
+	free(s1);
+	if (s2)
+		printf("%s\n", s2);
+	free(s2);
 	return (str);
 }
 

@@ -6,7 +6,7 @@
 #    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/11/23 20:06:52 by zhwu             ###   ########.fr        #
+#    Updated: 2025/11/24 13:24:38 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -53,6 +53,7 @@ SRC = src/main/main.c\
 	src/exec/expander_utils.c\
 	src/exec/get_dollar.c\
 	src/exec/get_basic.c\
+	src/exec/wildcard.c\
 	src/exec/hdoc_get_dollar.c\
 	src/exec/split_expander.c\
 	src/exec/list_to_array.c\
