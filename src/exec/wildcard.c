@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 15:40:51 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/24 19:09:33 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/24 20:53:50 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,7 @@ t_list	*collecte_cards(t_data *data)
 		ent = readdir(dir);
 	}
 	closedir(dir);
+	ft_list_sort(&head, ft_cmp);
 	return (head);
 }
 
@@ -58,7 +59,7 @@ int wildcard_match(char *t, char *p)
 
     while (*t)
 	{
-        if (*p == *t || *p == '?')
+        if (*p == *t)
 		{
             p++;
             t++;
@@ -115,33 +116,39 @@ void	replace_cur_basic(t_list *previous, t_list *res, t_list *cur_basic, t_list 
 	ft_lstdelone(cur_basic, free);	
 }
 
-void	ft_wildcard(t_list **basic, t_data *data)
-{
+typedef struct s_wildcard {
 	t_list	*cards;
 	t_list	*res;
 	t_list	*cur_basic;
 	t_list	*previous;
 	t_list	*next;
+	t_list	*tmp;	
+}	t_wildcard;
 
-	cards = collecte_cards(data);
-	cur_basic = *basic;
-	previous = NULL;
-	while (cur_basic)
+void	ft_wildcard(t_list **basic, t_data *data)
+{
+	t_wildcard	w;
+
+	w.cards = collecte_cards(data);
+	w.cur_basic = *basic;
+	w.previous = NULL;
+	while (w.cur_basic)
 	{
-		next = cur_basic->next;
-		res = NULL;
-		fill_res(&res, cur_basic, cards, data);
-		if (res)
+		w.next = w.cur_basic->next;
+		w.res = NULL;
+		fill_res(&w.res, w.cur_basic, w.cards, data);
+		if (w.res)
 		{
-			replace_cur_basic(previous, res, cur_basic, basic);
-			while (res->next)
-				res = res->next;
-			previous = res;
+			w.tmp = w.res;
+			while (w.tmp->next)
+				w.tmp = w.tmp->next;
+			replace_cur_basic(w.previous, w.res, w.cur_basic, basic);
+			w.previous = w.tmp;
 		}
 		else
-			previous = cur_basic;
-		cur_basic = next;
+			w.previous = w.cur_basic;
+		w.cur_basic = w.next;
 	}
-	ft_lstclear(&cards, free);
+	ft_lstclear(&w.cards, free);
 }
 
