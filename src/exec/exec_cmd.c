@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_exec_cmd.c                                         :+:      :+:    :+:   */
+/*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/17 16:21:48 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/25 15:25:07 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,21 +61,6 @@ int	ft_exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list,
 	return (status);
 }
 
-int	convert_exit_status(int status, t_data *data)
-{
-	if (WIFEXITED(status))
-		return (WEXITSTATUS(status));
-	else if (WIFSIGNALED(status))
-	{
-		data->signal_received = 128 + WTERMSIG(status);
-		return (128 + WTERMSIG(status));
-	}
-	else if (WIFSTOPPED(status))
-		return (WSTOPSIG(status));
-	else // normally, this will never be reached
-		return (WEXITSTATUS(status));
-}
-
 int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	pid_t	pid;
@@ -109,37 +94,33 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 }
 
 /**
- * execute - Execute a command in a child, described by an argv-style argument array.
+ * execute - Execute a command in a child, described by an argv-style
+ * argument array.
  *
- * @cmd_args: NULL-terminated array of argument strings. cmd_args[0] is the command
- *            name or path. The array and its strings are owned by the caller.
- * @envp_list: Linked list of environment entries (t_list) representing the current
- *            environment; used to construct the environment passed to execve.
- * @data: Pointer to the shell runtime/state (t_data) containing information such as
- *        redirections, pipes, file descriptors, builtin handlers, and storage for
- *        the last exit status and other global shell state.
+ * @param
+ * cmd_args: NULL-terminated array of argument strings. cmd_args[0]
+ * is the command name or path.
  *
- * Description:
- *   Execute the command specified by cmd_args using the provided environment and
- *   shell state.
+ * envp_list: t_list representing the current environment.
+ *
+ * data: structure linking to all minishell's data
  *
  * Error handling and assumptions:
- *   - Errors (exec failures, permission errors, command not found, etc.) are
- *     handled by ft_handle_exec_error and the exit code is stored in data->status.
- *   - Caller must ensure cmd_args is a valid NULL-terminated array and envp_list
- *     and data are non-NULL as required by the implementation.
+ *   - Errors (exec failures, permission errors, command not found, etc.)
+ * are handled by ft_handle_exec_error and the exit code
+ * is stored in data->status.
  */
 void	ft_exec_in_child(char **cmd_args, t_list *envp_list, t_data *data)
 {
-	char	*cmd_path;
-	char	**envp_array;
+	char		*cmd_path;
+	char		**envp_array;
 	struct stat	st;
 
 	envp_array = NULL;
 	if (!cmd_args || !cmd_args[0])
 	{
 		ft_clean_up(data);
-		exit(0); //original Bash behavior
+		exit(0);
 	}
 	if (!cmd_args[0][0])
 	{
@@ -150,10 +131,10 @@ void	ft_exec_in_child(char **cmd_args, t_list *envp_list, t_data *data)
 	if (!cmd_path)
 		ft_handle_exec_error(data, cmd_path, envp_array);
 	else if (stat(cmd_path, &st) == 0 && S_ISDIR(st.st_mode))
-    {
-        errno = EISDIR;
-        ft_handle_exec_error(data, cmd_path, envp_array);
-    }
+	{
+		errno = EISDIR;
+		ft_handle_exec_error(data, cmd_path, envp_array);
+	}
 	envp_array = ft_list_to_array(envp_list, data);
 	if (!envp_array)
 	{

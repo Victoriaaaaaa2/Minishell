@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/25 13:38:44 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/25 15:25:18 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -319,6 +319,7 @@ void							ft_handle_exec_error(t_data *data,
 									char *cmd_path, char **envp_array);
 char							*ft_get_cmd_path(char *cmd, t_list *envp_list,
 									t_data *data);
+int								convert_exit_status(int status, t_data *data);
 
 /* ---------- Cleanup_exit ---------- */
 void							ft_lstclear_part(t_list **part_begin);

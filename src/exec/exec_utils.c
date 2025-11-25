@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 14:04:06 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/25 14:04:18 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/25 15:25:13 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,4 +81,19 @@ void	ft_restore_fds(int saved[2], t_data *data)
 		}
 		close(saved[1]);
 	}
+}
+
+int	convert_exit_status(int status, t_data *data)
+{
+	if (WIFEXITED(status))
+		return (WEXITSTATUS(status));
+	else if (WIFSIGNALED(status))
+	{
+		data->signal_received = 128 + WTERMSIG(status);
+		return (128 + WTERMSIG(status));
+	}
+	else if (WIFSTOPPED(status))
+		return (WSTOPSIG(status));
+	else
+		return (WEXITSTATUS(status));
 }
