@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 13:34:02 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/25 14:38:03 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/25 14:49:39 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,16 @@ static void	ft_complete_path_err_handler(char **paths, char *temp, t_data *data)
 	ft_exit_msh(EXIT_FAILURE, "ft_get_complete_path: malloc err", data);
 }
 
+static char	*ft_handle_empty_env_case(t_data *data, char *cmd)
+{
+	char	*cmd_path;
+
+	cmd_path = ft_strjoin("./", cmd);
+	if (!cmd_path)
+		ft_exit_msh(EXIT_FAILURE, "ft_get_complete_path: malloc err", data);
+	return (cmd_path);
+}
+
 static char	*ft_get_complete_path(char *cmd, t_list *envp_list, t_data *data)
 {
 	char	**paths;
@@ -57,12 +67,7 @@ static char	*ft_get_complete_path(char *cmd, t_list *envp_list, t_data *data)
 	cmd_path = NULL;
 	paths = ft_get_env_paths(envp_list, data);
 	if (!paths)
-	{
-		cmd_path = ft_strjoin("./", cmd);
-		if (!cmd_path)
-			ft_exit_msh(EXIT_FAILURE, "ft_get_complete_path: malloc err", data);
-		return (cmd_path);
-	}
+		return (ft_handle_empty_env_case(data, cmd));
 	i = 0;
 	while (paths[i])
 	{
