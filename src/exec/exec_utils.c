@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/11/25 13:36:23 by bkaras-g         ###   ########.fr       */
+/*   Created: 2025/11/25 14:04:06 by bkaras-g          #+#    #+#             */
+/*   Updated: 2025/11/25 14:04:18 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,5 +82,3 @@ void	ft_restore_fds(int saved[2], t_data *data)
 		close(saved[1]);
 	}
 }
-
-
