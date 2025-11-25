@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/24 17:40:27 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/25 13:31:24 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -130,7 +130,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 			if (left->u_ast.cmd.argv[0] && ft_is_builtin(left->u_ast.cmd.argv[0]))
 				ft_exec_builtin_with_redirs(left, data, envp_list, 1);
 
-			execute(left->u_ast.cmd.argv, envp_list, data);
+			ft_exec_in_child(left->u_ast.cmd.argv, envp_list, data);
 		}
 	}
 	else
@@ -154,7 +154,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 			ft_setsig_child();
 			if (right->u_ast.cmd.argv[0] && ft_is_builtin(right->u_ast.cmd.argv[0]))
 				ft_exec_builtin_with_redirs(right, data, envp_list, 1);
-			execute(right->u_ast.cmd.argv, envp_list, data);
+			ft_exec_in_child(right->u_ast.cmd.argv, envp_list, data);
 		}
 	}
 	if (previous_pfd_write == -1)

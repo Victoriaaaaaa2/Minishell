@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
+#    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/11/23 20:06:52 by zhwu             ###   ########.fr        #
+#    Updated: 2025/11/25 13:34:31 by bkaras-g         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -60,6 +60,7 @@ SRC = src/main/main.c\
 	src/exec/exec_pipe.c\
 	src/exec/redirection.c\
 	src/exec/exec_utils.c\
+	src/exec/exec_utils_path.c\
 	src/builtins/echo.c\
 	src/builtins/cd.c\
 	src/builtins/cd_utils.c\
@@ -72,6 +73,7 @@ SRC = src/main/main.c\
 	src/signals/signals_handling.c\
 	src/signals/signals_setting.c\
 	src/debug/print_ast.c\
+	src/debug/debug.c
 
 #mode debug
 # SRC = src/main/main.c\

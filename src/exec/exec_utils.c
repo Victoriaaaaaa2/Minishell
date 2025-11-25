@@ -3,102 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   exec_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/11/14 17:31:09 by Victoria         ###   ########.fr       */
+/*   Created: 2025/11/25 14:04:06 by bkaras-g          #+#    #+#             */
+/*   Updated: 2025/11/25 15:25:13 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-
-char	**ft_get_env_paths(t_list *envp_list, t_data *data)
-{
-	char	**paths;
-	char	*path_env;
-	t_list	*current;
-
-	paths = NULL;
-	path_env = NULL;
-	current = envp_list;
-	while (current)
-	{
-		if (!ft_strncmp("PATH", ((t_env *)(current->cont))->key, 5))
-		{
-			path_env = ((t_env *)(current->cont))->value;
-			break ;
-		}
-		current = current->next;
-	}
-	if (!path_env)
-		return (NULL);
-	paths = ft_split(path_env, ':');
-	if (!paths)
-		ft_exit_msh(EXIT_FAILURE, "ft_get_env_paths: malloc failed", data);
-	return (paths);
-}
-
-char	*ft_get_complete_path(char *cmd, t_list *envp_list, t_data *data)
-{
-	char	**paths;
-	char	*cmd_path;
-	char	*temp;
-	int		i;
-
-	cmd_path = NULL;
-	paths = ft_get_env_paths(envp_list, data);
-	if (!paths)
-	{
-		cmd_path = ft_strjoin("./", cmd);
-		if (!cmd_path)
-			ft_exit_msh(EXIT_FAILURE, "ft_get_complete_path: malloc failed", data);
-		return (cmd_path);
-	}
-	i = 0;
-	while (paths[i])
-	{
-		temp = ft_strjoin(paths[i], "/");
-		if (!temp)
-		{
-			free_split(paths);
-			ft_exit_msh(EXIT_FAILURE, "ft_get_complete_path: malloc failed", data);
-		}
-		cmd_path = ft_strjoin(temp, cmd);
-		if (!cmd_path)
-		{
-			free_split(paths);
-			free(temp);
-			ft_exit_msh(EXIT_FAILURE, "ft_get_complete_path: malloc failed", data);
-		}
-		free(temp);
-		if (access(cmd_path, X_OK) == 0)
-			return (free_split(paths), cmd_path);
-		free(cmd_path);
-		i++;
-	}
-	return (free_split(paths), NULL);
-}
-
-char	*ft_get_cmd_path(char *cmd, t_list *envp_list, t_data *data)
-{
-	char	*cmd_dup;
-
-	if (ft_strchr(cmd, '/'))
-    {
-        if (access(cmd, X_OK) == 0)
-		{
-			cmd_dup = ft_strdup(cmd);
-			if (!cmd_dup)
-				return (ft_exit_msh(EXIT_FAILURE, "ft_get_cmd_path: malloc failed", data), NULL);
-			else
-            	return (cmd_dup);
-		}
-        else
-            return (NULL);
-    }
-	else
-		return (ft_get_complete_path(cmd, envp_list, data));
-}
 
 void	ft_handle_exec_error(t_data *data, char *cmd_path, char **envp_array)
 {
@@ -115,60 +27,73 @@ void	ft_handle_exec_error(t_data *data, char *cmd_path, char **envp_array)
 		ft_exit_msh(1, "execve failed", data);
 }
 
-/**
- * execute - Execute a command in a child, described by an argv-style argument array.
- *
- * @cmd_args: NULL-terminated array of argument strings. cmd_args[0] is the command
- *            name or path. The array and its strings are owned by the caller.
- * @envp_list: Linked list of environment entries (t_list) representing the current
- *            environment; used to construct the environment passed to execve.
- * @data: Pointer to the shell runtime/state (t_data) containing information such as
- *        redirections, pipes, file descriptors, builtin handlers, and storage for
- *        the last exit status and other global shell state.
- *
- * Description:
- *   Execute the command specified by cmd_args using the provided environment and
- *   shell state.
- *
- * Error handling and assumptions:
- *   - Errors (exec failures, permission errors, command not found, etc.) are
- *     handled by ft_handle_exec_error and the exit code is stored in data->status.
- *   - Caller must ensure cmd_args is a valid NULL-terminated array and envp_list
- *     and data are non-NULL as required by the implementation.
- */
-void	execute(char **cmd_args, t_list *envp_list, t_data *data)
+int	ft_is_builtin(char *s)
 {
-	char	*cmd_path;
-	char	**envp_array;
-	struct stat	st;
-
-	envp_array = NULL;
-	if (!cmd_args || !cmd_args[0])
-	{
-		ft_clean_up(data);
-		exit(0); //original Bash behavior
-	}
-	if (!cmd_args[0][0])
-	{
-		errno = ENOENT;
-		ft_handle_exec_error(data, NULL, envp_array);
-	}
-	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list, data);
-	if (!cmd_path)
-		ft_handle_exec_error(data, cmd_path, envp_array);
-	else if (stat(cmd_path, &st) == 0 && S_ISDIR(st.st_mode))
-    {
-        errno = EISDIR;
-        ft_handle_exec_error(data, cmd_path, envp_array);
-    }
-	envp_array = ft_list_to_array(envp_list, data);
-	if (!envp_array)
-	{
-		free(cmd_path);
-		ft_exit_msh(EXIT_FAILURE, "execute: malloc failed", data);
-	}
-	execve(cmd_path, cmd_args, envp_array);
-	ft_handle_exec_error(data, cmd_path, envp_array);
+	if (!ft_strncmp(s, "echo", 5))
+		return (1);
+	if (!ft_strncmp(s, "cd", 3))
+		return (1);
+	if (!ft_strncmp(s, "pwd", 4))
+		return (1);
+	if (!ft_strncmp(s, "export", 7))
+		return (1);
+	if (!ft_strncmp(s, "unset", 6))
+		return (1);
+	if (!ft_strncmp(s, "env", 4))
+		return (1);
+	if (!ft_strncmp(s, "exit", 5))
+		return (1);
+	return (0);
 }
 
+int	ft_save_fds(int saved[2], t_data *data)
+{
+	saved[0] = dup(STDIN_FILENO);
+	saved[1] = dup(STDOUT_FILENO);
+	if (saved[0] == -1 || saved[1] == -1)
+	{
+		if (saved[0] != -1)
+			close(saved[0]);
+		if (saved[1] != -1)
+			close(saved[1]);
+		ft_exit_msh(EXIT_FAILURE, "dup error in save_fds", data);
+	}
+	return (0);
+}
 
+void	ft_restore_fds(int saved[2], t_data *data)
+{
+	if (saved[0] != -1)
+	{
+		if (dup2(saved[0], STDIN_FILENO) == -1)
+		{
+			ft_close_fds(saved[0], saved[1]);
+			ft_exit_msh(EXIT_FAILURE, "dup2 error in restore_fds", data);
+		}
+		close(saved[0]);
+	}
+	if (saved[1] != -1)
+	{
+		if (dup2(saved[1], STDOUT_FILENO) == -1)
+		{
+			ft_close_fds(saved[0], saved[1]);
+			ft_exit_msh(EXIT_FAILURE, "dup2 error in restore_fds", data);
+		}
+		close(saved[1]);
+	}
+}
+
+int	convert_exit_status(int status, t_data *data)
+{
+	if (WIFEXITED(status))
+		return (WEXITSTATUS(status));
+	else if (WIFSIGNALED(status))
+	{
+		data->signal_received = 128 + WTERMSIG(status);
+		return (128 + WTERMSIG(status));
+	}
+	else if (WIFSTOPPED(status))
+		return (WSTOPSIG(status));
+	else
+		return (WEXITSTATUS(status));
+}
