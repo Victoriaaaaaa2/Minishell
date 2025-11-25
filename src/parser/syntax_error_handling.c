@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   syntax_error_handling.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 14:45:38 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/07 14:23:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/25 11:15:25 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ void	ft_save_hdoc(t_data *data, char *str, t_list **heredocs)
 	new->next = NULL;
 	ft_lstadd_back(heredocs, new);
 }
+
 /*
  * Syntax error case: This heredoc does not save anywhere the input,
  * since it won't be used afterwards.
@@ -60,13 +61,15 @@ void	ft_get_heredoc(char *delim)
 	}
 }
 
-void	ft_handle_syntax_error(t_data *data, t_list *heredocs, t_list *err_token)
+void	ft_handle_syntax_error(t_data *data, t_list *heredocs,
+		t_list *err_token)
 {
 	t_list	*cur;
 
 	cur = heredocs;
 	(void)data;
-	if (err_token->next && ((t_tkn *)(err_token->next->cont))->type == PAREN_OPEN)
+	if (err_token->next
+		&& ((t_tkn *)(err_token->next->cont))->type == PAREN_OPEN)
 		ft_print_syntax_error(((t_tkn *)(err_token->next->cont))->name);
 	else if (err_token->next)
 		ft_print_syntax_error(((t_tkn *)(err_token->next->cont))->name);
@@ -76,8 +79,8 @@ void	ft_handle_syntax_error(t_data *data, t_list *heredocs, t_list *err_token)
 		cur = cur->next;
 	}
 	if (err_token->next == NULL)
-		ft_putstr_fd("minishell: syntax error near unexpected token `newline'\n", 2);
+		ft_putstr_fd("minishell: syntax error near unexpected token `newline'\n",
+			2);
 	ft_lstclear(&heredocs, free);
 	data->status = 2;
-	// ft_clean_up(data);
 }
