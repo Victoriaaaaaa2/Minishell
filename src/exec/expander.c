@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/23 20:27:28 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/25 18:19:59 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +39,11 @@ char	*expand_string(char *to_expand, t_data *data)
 	while (to_expand[data->cur])
 	{
 		if (to_expand[data->cur] == '\'')
-			str = ft_strjoin_expand(str, get_single_quotes(to_expand, data), data);
+			str = ft_strjoin_expand(str, get_single_quotes(to_expand, data),
+					data);
 		else if (to_expand[data->cur] == '\"')
-			str = ft_strjoin_expand(str, expand_quotes(to_expand, data, '"'), data);
+			str = ft_strjoin_expand(str, expand_quotes(to_expand, data, '"'),
+					data);
 		else
 		{
 			tmp = get_basic_string(to_expand, data);
@@ -53,13 +55,6 @@ char	*expand_string(char *to_expand, t_data *data)
 	return (str);
 }
 
-/*
-return values :
-		NULL:			an allocation failed
-		1:				to_expand was only containing one '$' followed by an env var to expand,
-						and it was not found (e.g. `$inexistant')
-		anything else:	the function successfully expanded to_expand
-*/
 t_list	*expand(char *to_expand, t_data *data)
 {
 	t_list	*head;
@@ -73,58 +68,21 @@ t_list	*expand(char *to_expand, t_data *data)
 	{
 		if (to_expand[data->cur] == '\'')
 		{
-			str = ft_strjoin_expand(str, get_single_quotes(to_expand, data), data);
+			str = ft_strjoin_expand(str, get_single_quotes(to_expand, data),
+					data);
 			new = lstnew_and_check(str, "expand: malloc failed", data);
-			ft_lstadd_back(&head, new);
 		}
 		else if (to_expand[data->cur] == '\"')
 		{
-			str = ft_strjoin_expand(str, expand_quotes(to_expand, data, '"'), data);
+			str = ft_strjoin_expand(str, expand_quotes(to_expand, data, '"'),
+					data);
 			new = lstnew_and_check(str, "expand: malloc failed", data);
-			ft_lstadd_back(&head, new);
 		}
 		else
-		{
 			new = get_basic(to_expand, data);
-			if (!new)
-				return (new);
-			ft_lstadd_back(&head, new);
-		}
+		if (!new)
+			return (new);
+		ft_lstadd_back(&head, new);
 	}
 	return (head);
 }
-
-// char	*expansion_test(char *str, t_data *data) {
-// 	str = expand(str, data);
-// 	if (str == NULL)
-// 		return (0); // error
-// 	else if (str == (char *)1)	// if str == 1 -> invalid argv[i] (e.g `$inexistant')
-// 		return ft_strdup("[invalid]");
-// 	else
-// 		return (str);
-// }
-
-// int	ft_expansion(t_cmd *cmd, t_data *data)
-// {
-// 	char	*expanded;
-// 	int	j;
-// 	int	i;
-
-// 	i = 0;
-// 	j = 0;
-// 	while (cmd->argv[i])
-// 	{
-// 		expanded = expand(cmd->argv[i], data);
-// 		free(cmd->argv[i]);
-// 		cmd->argv[i] = NULL;
-// 		if (expanded == NULL)
-// 			return (0); // error
-// 		else if (expanded != (char *)1)	// if expanded == 1 -> invalid argv[i] (e.g `$inexistant')
-// 			cmd->argv[j++] = expanded;
-// 		++i;
-// 	}
-// 	return (1);
-// }
-
-
-
