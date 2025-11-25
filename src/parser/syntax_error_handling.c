@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 14:45:38 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/25 11:15:25 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/25 14:42:41 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,6 @@ void	ft_handle_syntax_error(t_data *data, t_list *heredocs,
 	t_list	*cur;
 
 	cur = heredocs;
-	(void)data;
 	if (err_token->next
 		&& ((t_tkn *)(err_token->next->cont))->type == PAREN_OPEN)
 		ft_print_syntax_error(((t_tkn *)(err_token->next->cont))->name);

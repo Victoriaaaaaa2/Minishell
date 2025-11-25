@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 13:34:02 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/25 13:39:26 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/25 14:38:03 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,15 @@ static char	**ft_get_env_paths(t_list *envp_list, t_data *data)
 	return (paths);
 }
 
+static void	ft_complete_path_err_handler(char **paths, char *temp, t_data *data)
+{
+	if (paths)
+		free_split(paths);
+	if (temp)
+		free(temp);
+	ft_exit_msh(EXIT_FAILURE, "ft_get_complete_path: malloc err", data);
+}
+
 static char	*ft_get_complete_path(char *cmd, t_list *envp_list, t_data *data)
 {
 	char	**paths;
@@ -51,7 +60,7 @@ static char	*ft_get_complete_path(char *cmd, t_list *envp_list, t_data *data)
 	{
 		cmd_path = ft_strjoin("./", cmd);
 		if (!cmd_path)
-			ft_exit_msh(EXIT_FAILURE, "ft_get_complete_path: malloc failed", data);
+			ft_exit_msh(EXIT_FAILURE, "ft_get_complete_path: malloc err", data);
 		return (cmd_path);
 	}
 	i = 0;
@@ -59,17 +68,10 @@ static char	*ft_get_complete_path(char *cmd, t_list *envp_list, t_data *data)
 	{
 		temp = ft_strjoin(paths[i], "/");
 		if (!temp)
-		{
-			free_split(paths);
-			ft_exit_msh(EXIT_FAILURE, "ft_get_complete_path: malloc failed", data);
-		}
+			ft_complete_path_err_handler(paths, temp, data);
 		cmd_path = ft_strjoin(temp, cmd);
 		if (!cmd_path)
-		{
-			free_split(paths);
-			free(temp);
-			ft_exit_msh(EXIT_FAILURE, "ft_get_complete_path: malloc failed", data);
-		}
+			ft_complete_path_err_handler(paths, temp, data);
 		free(temp);
 		if (access(cmd_path, X_OK) == 0)
 			return (free_split(paths), cmd_path);
@@ -84,18 +86,19 @@ char	*ft_get_cmd_path(char *cmd, t_list *envp_list, t_data *data)
 	char	*cmd_dup;
 
 	if (ft_strchr(cmd, '/'))
-    {
-        if (access(cmd, X_OK) == 0)
+	{
+		if (access(cmd, X_OK) == 0)
 		{
 			cmd_dup = ft_strdup(cmd);
 			if (!cmd_dup)
-				return (ft_exit_msh(EXIT_FAILURE, "ft_get_cmd_path: malloc failed", data), NULL);
+				return (ft_exit_msh(EXIT_FAILURE,
+						"ft_get_cmd_path: malloc failed", data), NULL);
 			else
-            	return (cmd_dup);
+				return (cmd_dup);
 		}
-        else
-            return (NULL);
-    }
+		else
+			return (NULL);
+	}
 	else
 		return (ft_get_complete_path(cmd, envp_list, data));
 }
