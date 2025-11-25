@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/25 17:59:12 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/25 18:11:01 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,15 +115,17 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	if (ast->u_ast.s_op.left->type == NODE_COMMAND)
 	{
 		left_pid = ft_fork_and_check(data);
-		if (left_pid == 0)
+		if (left_pid == 0) //create ft_exec_pipe_left
 		{
 			ft_expand_ast(ast->u_ast.s_op.left, data);
+			//put the ast tree cutting & cleaning in a separate function ?
 			left = ast->u_ast.s_op.left;
 			left->u_ast.cmd.outfile = pipefd[1];
 			ft_dup(left, data);
 			ast->u_ast.s_op.left = NULL;
 			ft_free_ast(&data->ast);
 			data->ast = left;
+			//until here
 			ft_setsig_child();
 			if (left->u_ast.cmd.argv[0]
 				&& ft_is_builtin(left->u_ast.cmd.argv[0]))
@@ -138,7 +140,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	{
 		ft_expand_ast(ast->u_ast.s_op.right, data);
 		right_pid = ft_fork_and_check(data);
-		if (right_pid == 0)
+		if (right_pid == 0) //create ft_exec_pipe_right
 		{
 			ft_expand_ast(ast->u_ast.s_op.right, data);
 			right = ast->u_ast.s_op.right;
