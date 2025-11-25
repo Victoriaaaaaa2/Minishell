@@ -6,50 +6,38 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 15:51:01 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/25 15:51:33 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/25 16:11:00 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-t_list	*expand_fname_to_list(char *to_expand, t_data *data)
+char	*expand_fname(char *to_expand, t_data *data)
 {
-	t_list	*head;
+	char	*expanded;
 	t_list	*new;
-	char	*str;
+	char	*res;
 	int		size;
 
-	data->cur = 0;
-	head = NULL;
-	str = NULL;
-	while (to_expand[data->cur])
+	res = expand_string(to_expand, data);
+	new = ft_split_expander(res, data);
+	if (!new)
 	{
-		if (to_expand[data->cur] == '\'')
-		{
-			str = ft_strjoin_expand(str, get_single_quotes(to_expand, data), data);
-			new = lstnew_and_check(str, "expand: malloc failed", data);
-			ft_lstadd_back(&head, new);
-		}
-		else if (to_expand[data->cur] == '\"')
-		{
-			str = ft_strjoin_expand(str, expand_quotes(to_expand, data, '"'), data);
-			new = lstnew_and_check(str, "expand: malloc failed", data);
-			ft_lstadd_back(&head, new);
-		}
-		else
-		{
-			new = get_basic(to_expand, data);
-			if (!new)
-				return (new);
-			size = ft_lstsize(new);
-			if (size != 1)
-			{
-				ft_lstclear(&head, free);
-				printf("Minishell: %s: ", to_expand);
-				ft_exit_msh(1, "ambiguous redirect", data);
-			}
-			ft_lstadd_back(&head, new);
-		}
+		printf("Minishell: %s: ", to_expand);
+		ft_exit_msh(1, "ambiguous redirect", data);
 	}
-	return (head);
+	size = ft_lstsize(new);
+	if (size != 1)
+	{
+		ft_lstclear(&new, free);
+		printf("Minishell: %s: ", to_expand);
+		ft_exit_msh(1, "ambiguous redirect", data);
+	}
+	expanded = ft_strdup((char *)(new->cont));
+	if (!expanded)
+	{
+		ft_lstclear(&new, free);
+		ft_exit_msh(1, "expand_fname: malloc failed", data);
+	}
+	return (expanded);
 }
