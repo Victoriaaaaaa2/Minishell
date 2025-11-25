@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/24 17:21:36 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/25 13:31:24 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -260,7 +260,7 @@ int								ft_exec_pipe(t_ast *ast, t_data *data,
 char							**ft_list_to_array(t_list *envp_list,
 									t_data *data);
 int								convert_exit_status(int status, t_data *data);
-void							execute(char **cmd_args, t_list *envp_list,
+void							ft_exec_in_child(char **cmd_args, t_list *envp_list,
 									t_data *data);
 int								ft_exec_cmd(t_ast *ast, t_data *data,
 									t_list *envp_list);

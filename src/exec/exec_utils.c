@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/11/14 17:31:09 by Victoria         ###   ########.fr       */
+/*   Updated: 2025/11/25 13:31:24 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -136,7 +136,7 @@ void	ft_handle_exec_error(t_data *data, char *cmd_path, char **envp_array)
  *   - Caller must ensure cmd_args is a valid NULL-terminated array and envp_list
  *     and data are non-NULL as required by the implementation.
  */
-void	execute(char **cmd_args, t_list *envp_list, t_data *data)
+void	ft_exec_in_child(char **cmd_args, t_list *envp_list, t_data *data)
 {
 	char	*cmd_path;
 	char	**envp_array;

@@ -154,7 +154,7 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 		ft_setsig_child();
 		ft_open_dup_infiles(ast, data, true);
 		ft_open_dup_outfiles(ast, data, true);
-		execute(ast->u_ast.cmd.argv, envp_list, data);
+		ft_exec_in_child(ast->u_ast.cmd.argv, envp_list, data);
 	}
 	else
 	{
