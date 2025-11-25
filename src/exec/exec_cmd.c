@@ -12,62 +12,6 @@
 
 #include "../../includes/minishell.h"
 
-int	ft_is_builtin(char *s)
-{
-	if (!ft_strncmp(s, "echo", 5))
-		return (1);
-	if (!ft_strncmp(s, "cd", 3))
-		return (1);
-	if (!ft_strncmp(s, "pwd", 4))
-		return (1);
-	if (!ft_strncmp(s, "export", 7))
-		return (1);
-	if (!ft_strncmp(s, "unset", 6))
-		return (1);
-	if (!ft_strncmp(s, "env", 4))
-		return (1);
-	if (!ft_strncmp(s, "exit", 5))
-		return (1);
-	return (0);
-}
-
-int	ft_save_fds(int saved[2], t_data *data)
-{
-	saved[0] = dup(STDIN_FILENO);
-	saved[1] = dup(STDOUT_FILENO);
-	if (saved[0] == -1 || saved[1] == -1)
-	{
-		if (saved[0] != -1)
-			close(saved[0]);
-		if (saved[1] != -1)
-			close(saved[1]);
-		ft_exit_msh(EXIT_FAILURE, "dup error in save_fds", data);
-	}
-	return (0);
-}
-
-void	ft_restore_fds(int saved[2], t_data *data)
-{
-	if (saved[0] != -1)
-	{
-		if (dup2(saved[0], STDIN_FILENO) == -1)
-		{
-			ft_close_fds(saved[0], saved[1]);
-			ft_exit_msh(EXIT_FAILURE, "dup2 error in restore_fds", data);
-		}
-		close(saved[0]);
-	}
-	if (saved[1] != -1)
-	{
-		if (dup2(saved[1], STDOUT_FILENO) == -1)
-		{
-			ft_close_fds(saved[0], saved[1]);
-			ft_exit_msh(EXIT_FAILURE, "dup2 error in restore_fds", data);
-		}
-		close(saved[1]);
-	}
-}
-
 int	run_builtin(t_ast *ast, t_data *data, t_list *envp_list, int is_child)
 {
 	int		argc;
@@ -162,4 +106,60 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 		data->status = convert_exit_status(data->status, data);
 	}
 	return (data->status);
+}
+
+/**
+ * execute - Execute a command in a child, described by an argv-style argument array.
+ *
+ * @cmd_args: NULL-terminated array of argument strings. cmd_args[0] is the command
+ *            name or path. The array and its strings are owned by the caller.
+ * @envp_list: Linked list of environment entries (t_list) representing the current
+ *            environment; used to construct the environment passed to execve.
+ * @data: Pointer to the shell runtime/state (t_data) containing information such as
+ *        redirections, pipes, file descriptors, builtin handlers, and storage for
+ *        the last exit status and other global shell state.
+ *
+ * Description:
+ *   Execute the command specified by cmd_args using the provided environment and
+ *   shell state.
+ *
+ * Error handling and assumptions:
+ *   - Errors (exec failures, permission errors, command not found, etc.) are
+ *     handled by ft_handle_exec_error and the exit code is stored in data->status.
+ *   - Caller must ensure cmd_args is a valid NULL-terminated array and envp_list
+ *     and data are non-NULL as required by the implementation.
+ */
+void	ft_exec_in_child(char **cmd_args, t_list *envp_list, t_data *data)
+{
+	char	*cmd_path;
+	char	**envp_array;
+	struct stat	st;
+
+	envp_array = NULL;
+	if (!cmd_args || !cmd_args[0])
+	{
+		ft_clean_up(data);
+		exit(0); //original Bash behavior
+	}
+	if (!cmd_args[0][0])
+	{
+		errno = ENOENT;
+		ft_handle_exec_error(data, NULL, envp_array);
+	}
+	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list, data);
+	if (!cmd_path)
+		ft_handle_exec_error(data, cmd_path, envp_array);
+	else if (stat(cmd_path, &st) == 0 && S_ISDIR(st.st_mode))
+    {
+        errno = EISDIR;
+        ft_handle_exec_error(data, cmd_path, envp_array);
+    }
+	envp_array = ft_list_to_array(envp_list, data);
+	if (!envp_array)
+	{
+		free(cmd_path);
+		ft_exit_msh(EXIT_FAILURE, "execute: malloc failed", data);
+	}
+	execve(cmd_path, cmd_args, envp_array);
+	ft_handle_exec_error(data, cmd_path, envp_array);
 }
