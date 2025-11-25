@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 15:40:51 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/25 14:46:04 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/25 15:26:44 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,13 +52,8 @@ t_list	*collecte_cards(t_data *data)
 	return (head);
 }
 
-int wildcard_match(char *card, char *p)
+int	match(char *card, char *p, char *star, char *backup)
 {
-    char *star = NULL;
-    char *backup = NULL;
-
-	if (card[0] == '.' && p[0] != '.')
-		return (0);
     while (*card)
 	{
         if (*p == *card)
@@ -68,20 +63,34 @@ int wildcard_match(char *card, char *p)
         }
         else if (*p == '*')
 		{
-            star = p++;
+            star = p;
+			p++;
             backup = card;
         }
         else if (star)
 		{
             p = star + 1;
-            card = ++backup;
+			backup++;
+            card = backup;
         }
         else
             return 0;
     }
     while (*p == '*')
         p++;
-    return (*p == '\0');
+    return (*p == '\0');	
+}
+
+int wildcard_match(char *card, char *p)
+{
+    char *star = NULL;
+    char *backup = NULL;
+
+	star = NULL;
+	backup = NULL;
+	if (card[0] == '.' && p[0] != '.')
+		return (0);
+	return (match(card, p, star, backup));
 }
 
 void	fill_res(t_list **res, t_list *cur_basic, t_list *cards, t_data *data)

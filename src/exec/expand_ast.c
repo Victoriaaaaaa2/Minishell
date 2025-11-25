@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 19:55:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/24 20:31:36 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/25 15:55:09 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ void	ft_expand_redirs_in(t_ast *ast, t_data *data)
 		}
 		else
 		{
-			expanded = expand_hdoc_fname(((t_redir *)cur->cont)->target, data);
+			expanded = expand_string(((t_redir *)cur->cont)->target, data);
 			free(((t_redir *)cur->cont)->target);
 			((t_redir *)cur->cont)->target = NULL;
 			((t_redir *)cur->cont)->target = expanded;
@@ -122,7 +122,7 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 	cur = ast->u_ast.cmd.redirs_out;
 	while (cur)
 	{
-		expanded = expand_hdoc_fname(((t_redir *)cur->cont)->target, data);
+		expanded = expand_string(((t_redir *)cur->cont)->target, data);
 		free(((t_redir *)cur->cont)->target);
 		((t_redir *)cur->cont)->target = NULL;
 		((t_redir *)cur->cont)->target = expanded;
