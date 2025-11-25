@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/25 21:03:33 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/25 23:39:47 by Victoria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,11 +56,17 @@ char	*expand_string(char *to_expand, t_data *data)
 void	single_quotes_concatenate(char *to_expand, t_list **head, t_data *data)
 {
 	t_list	*new;
+	t_list	*cur;
 	char	*in_quotes;
 
+	cur = *head;
 	in_quotes = get_single_quotes(to_expand, data);
-	if (*head && ft_lstsize(*head) == 1)
-		(*head)->cont = ft_strjoin_expand((char *)((*head)->cont), in_quotes, data);
+	if (cur)
+	{
+		while (cur->next)
+			cur = cur->next;
+		cur->cont = ft_strjoin_expand((char *)(cur->cont), in_quotes, data);
+	}
 	else
 	{
 		new = lstnew_and_check(in_quotes, "expand: malloc failed", data);	
@@ -71,11 +77,17 @@ void	single_quotes_concatenate(char *to_expand, t_list **head, t_data *data)
 void	double_quotes_concatenate(char *to_expand, t_list **head, t_data *data)
 {
 	t_list	*new;
+	t_list	*cur;
 	char	*in_quotes;
 
+	cur = *head;
 	in_quotes = expand_quotes(to_expand, data, '"');
-	if (*head && ft_lstsize(*head) == 1)
-		(*head)->cont = ft_strjoin_expand((char *)((*head)->cont), in_quotes, data);
+	if (cur)
+	{
+		while (cur->next)
+			cur = cur->next;
+		cur->cont = ft_strjoin_expand((char *)(cur->cont), in_quotes, data);
+	}
 	else
 	{
 		new = lstnew_and_check(in_quotes, "expand: malloc failed", data);	
