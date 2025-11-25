@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/25 20:29:03 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/25 21:03:33 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,29 +83,21 @@ void	double_quotes_concatenate(char *to_expand, t_list **head, t_data *data)
 	}
 }
 
-// void	ft_unset_one_env(t_list **envp_list, char *key)
-// {
-// 	t_list	*previous;
-// 	t_list	*current;
+void	basic_concatenate(char *to_expand, t_list **head, t_data *data)
+{
+	t_list	*new;
 
-// 	previous = NULL;
-// 	current = *envp_list;
-// 	while (current)
-// 	{
-// 		if (!ft_strncmp(key, ((t_env *)(current->cont))->key,
-// 				ft_strlen(key) + 1))
-// 		{
-// 			if (previous)
-// 				previous->next = current->next;
-// 			else
-// 				*envp_list = current->next;
-// 			ft_lstdelone(current, &ft_free_env);
-// 			return ;
-// 		}
-// 		previous = current;
-// 		current = current->next;
-// 	}
-// }
+	new = get_basic(to_expand, data);
+	if (!new)
+		return ;
+	if (*head && ft_lstsize(*head) == 1 && ft_lstsize(new) == 1)
+	{
+		(*head)->cont = ft_strjoin_expand((char *)((*head)->cont), ft_strdup((char *)(new->cont)), data);
+		ft_lstdelone(new, free);
+	}
+	else
+		ft_lstadd_back(head, new);
+}
 
 /*
 return values :
@@ -117,7 +109,6 @@ return values :
 t_list	*expand(char *to_expand, t_data *data)
 {
 	t_list	*head;
-	t_list	*new;
 
 	data->cur = 0;
 	head = NULL;
@@ -128,18 +119,7 @@ t_list	*expand(char *to_expand, t_data *data)
 		else if (to_expand[data->cur] == '\"')
 			double_quotes_concatenate(to_expand, &head, data);
 		else
-		{
-			new = get_basic(to_expand, data);
-			if (!new)
-				return (new);
-			if (head && ft_lstsize(head) == 1 && ft_lstsize(new) == 1)
-			{
-				head->cont = ft_strjoin_expand((char *)(head->cont), ft_strdup((char *)(new->cont)), data);
-				ft_lstdelone(new, free);
-			}
-			else
-				ft_lstadd_back(&head, new);
-		}
+			basic_concatenate(to_expand, &head, data);
 	}
 	return (head);
 }
