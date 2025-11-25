@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 15:40:51 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/24 20:53:50 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/25 14:35:00 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,27 +52,29 @@ t_list	*collecte_cards(t_data *data)
 	return (head);
 }
 
-int wildcard_match(char *t, char *p)
+int wildcard_match(char *card, char *p)
 {
     char *star = NULL;
     char *backup = NULL;
 
-    while (*t)
+	if (card[0] == '.' && p[0] != '.')
+		return (0);
+    while (*card)
 	{
-        if (*p == *t)
+        if (*p == *card)
 		{
             p++;
-            t++;
+            card++;
         }
         else if (*p == '*')
 		{
             star = p++;
-            backup = t;
+            backup = card;
         }
         else if (star)
 		{
             p = star + 1;
-            t = ++backup;
+            card = ++backup;
         }
         else
             return 0;
@@ -116,7 +118,8 @@ void	replace_cur_basic(t_list *previous, t_list *res, t_list *cur_basic, t_list 
 	ft_lstdelone(cur_basic, free);	
 }
 
-typedef struct s_wildcard {
+typedef struct s_wildcard
+{
 	t_list	*cards;
 	t_list	*res;
 	t_list	*cur_basic;
