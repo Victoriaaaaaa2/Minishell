@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 16:47:22 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/05 17:42:07 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/25 11:13:19 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,8 @@ int	ft_check_paren_balance(t_list *token)
 		return (0);
 }
 
-static int	ft_check_pipe_and_or(t_data *data, t_list *heredocs, t_list *token, int first)
+static int	ft_check_pipe_and_or(t_data *data, t_list *heredocs, t_list *token,
+		int first)
 {
 	if (ft_is_pipe_and_or(token))
 	{
@@ -45,7 +46,6 @@ static int	ft_check_pipe_and_or(t_data *data, t_list *heredocs, t_list *token, i
 			return (ft_handle_syntax_error(data, heredocs, token), -1);
 		if (token->next == NULL)
 			return (ft_handle_syntax_error(data, heredocs, token), -1);
-		// token = token->next;
 		if (ft_is_pipe_and_or(token->next))
 			return (ft_handle_syntax_error(data, heredocs, token), -1);
 		token = token->next;
@@ -62,8 +62,7 @@ static int	ft_check_redir(t_data *data, t_list **heredocs, t_list *token)
 		if (((t_tkn *)(token->cont))->type == HEREDOC
 			&& ((t_tkn *)(token->next->cont))->type == WORD)
 			ft_save_hdoc(data, ((t_tkn *)(token->next->cont))->name, heredocs);
-		// token = token->next; // for the error message: move it at the end of the if loop
-		if (((t_tkn *)(token->next->cont))->type != WORD) //token->next here
+		if (((t_tkn *)(token->next->cont))->type != WORD)
 			return (ft_handle_syntax_error(data, *heredocs, token), -1);
 		token = token->next;
 	}
@@ -79,14 +78,14 @@ static int	ft_check_redir(t_data *data, t_list **heredocs, t_list *token)
 static int	ft_check_parenthesis(t_data *data, t_list *heredocs, t_list *token)
 {
 	if (((t_tkn *)(token->cont))->type == WORD && token->next
-			&& ((t_tkn *)(token->next->cont))->type == PAREN_OPEN)
-			return (ft_handle_syntax_error(data, heredocs, token), -1);
+		&& ((t_tkn *)(token->next->cont))->type == PAREN_OPEN)
+		return (ft_handle_syntax_error(data, heredocs, token), -1);
 	if (((t_tkn *)(token->cont))->type == PAREN_OPEN && token->next
-			&& ((t_tkn *)(token->next->cont))->type == PAREN_CLOSE)
-			return (ft_handle_syntax_error(data, heredocs, token), -1);
+		&& ((t_tkn *)(token->next->cont))->type == PAREN_CLOSE)
+		return (ft_handle_syntax_error(data, heredocs, token), -1);
 	if (((t_tkn *)(token->cont))->type == PAREN_CLOSE && token->next
-			&& ((t_tkn *)(token->next->cont))->type == PAREN_OPEN)
-			return (ft_handle_syntax_error(data, heredocs, token), -1);
+		&& ((t_tkn *)(token->next->cont))->type == PAREN_OPEN)
+		return (ft_handle_syntax_error(data, heredocs, token), -1);
 	return (0);
 }
 

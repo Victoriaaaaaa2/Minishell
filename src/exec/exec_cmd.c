@@ -1,72 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_exec_cmd.c                                         :+:      :+:    :+:   */
+/*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/17 16:21:48 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/25 15:57:22 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-
-int	ft_is_builtin(char *s)
-{
-	if (!ft_strncmp(s, "echo", 5))
-		return (1);
-	if (!ft_strncmp(s, "cd", 3))
-		return (1);
-	if (!ft_strncmp(s, "pwd", 4))
-		return (1);
-	if (!ft_strncmp(s, "export", 7))
-		return (1);
-	if (!ft_strncmp(s, "unset", 6))
-		return (1);
-	if (!ft_strncmp(s, "env", 4))
-		return (1);
-	if (!ft_strncmp(s, "exit", 5))
-		return (1);
-	return (0);
-}
-
-int	ft_save_fds(int saved[2], t_data *data)
-{
-	saved[0] = dup(STDIN_FILENO);
-	saved[1] = dup(STDOUT_FILENO);
-	if (saved[0] == -1 || saved[1] == -1)
-	{
-		if (saved[0] != -1)
-			close(saved[0]);
-		if (saved[1] != -1)
-			close(saved[1]);
-		ft_exit_msh(EXIT_FAILURE, "dup error in save_fds", data);
-	}
-	return (0);
-}
-
-void	ft_restore_fds(int saved[2], t_data *data)
-{
-	if (saved[0] != -1)
-	{
-		if (dup2(saved[0], STDIN_FILENO) == -1)
-		{
-			ft_close_fds(saved[0], saved[1]);
-			ft_exit_msh(EXIT_FAILURE, "dup2 error in restore_fds", data);
-		}
-		close(saved[0]);
-	}
-	if (saved[1] != -1)
-	{
-		if (dup2(saved[1], STDOUT_FILENO) == -1)
-		{
-			ft_close_fds(saved[0], saved[1]);
-			ft_exit_msh(EXIT_FAILURE, "dup2 error in restore_fds", data);
-		}
-		close(saved[1]);
-	}
-}
 
 int	run_builtin(t_ast *ast, t_data *data, t_list *envp_list, int is_child)
 {
@@ -117,33 +61,20 @@ int	ft_exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list,
 	return (status);
 }
 
-int	convert_exit_status(int status, t_data *data)
+static int	ft_cd_home_unset(t_ast *ast, t_data *data, t_list *envp_list)
 {
-	if (WIFEXITED(status))
-		return (WEXITSTATUS(status));
-	else if (WIFSIGNALED(status))
-	{
-		data->signal_received = 128 + WTERMSIG(status);
-		return (128 + WTERMSIG(status));
-	}
-	else if (WIFSTOPPED(status))
-		return (WSTOPSIG(status));
-	else // normally, this will never be reached
-		return (WEXITSTATUS(status));
+	return (ast->u_ast.cmd.argv[0] && !ft_strncmp(ast->u_ast.cmd.argv[0], "cd", 3)
+		&& ast->u_ast.cmd.argv[1] && !ft_strncmp(ast->u_ast.cmd.argv[1],
+			"$HOME", 6) && !ft_getenv("HOME", envp_list, data));
 }
 
 int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	pid_t	pid;
 
+	if (ft_cd_home_unset(ast, data, envp_list))
+		return (ft_putendl_fd("Minishell: cd : HOME not set", 2), 1);
 	ft_expand_ast(ast, data);
-	if (ast->u_ast.cmd.argv[0] && !ft_strncmp(ast->u_ast.cmd.argv[0], "cd", 3)
-		&& ast->u_ast.cmd.argv[1] && !ft_strncmp(ast->u_ast.cmd.argv[1],
-			"$HOME", 6) && !ft_getenv("HOME", envp_list, data))
-	{
-		ft_putendl_fd("Minishell: cd : HOME not set", 2);
-		return (1);
-	}
 	if (ast->u_ast.cmd.argv[0] && ft_is_builtin(ast->u_ast.cmd.argv[0]))
 		return (ft_exec_builtin_with_redirs(ast, data, envp_list, 0));
 	pid = fork();
@@ -154,7 +85,7 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 		ft_setsig_child();
 		ft_open_dup_infiles(ast, data, true);
 		ft_open_dup_outfiles(ast, data, true);
-		execute(ast->u_ast.cmd.argv, envp_list, data);
+		ft_exec_in_child(ast->u_ast.cmd.argv, envp_list, data);
 	}
 	else
 	{
@@ -162,4 +93,56 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 		data->status = convert_exit_status(data->status, data);
 	}
 	return (data->status);
+}
+
+/**
+ * execute - Execute a command in a child, described by an argv-style
+ * argument array.
+ *
+ * @param
+ * cmd_args: NULL-terminated array of argument strings. cmd_args[0]
+ * is the command name or path.
+ *
+ * envp_list: t_list representing the current environment.
+ *
+ * data: structure linking to all minishell's data
+ *
+ * Error handling and assumptions:
+ *   - Errors (exec failures, permission errors, command not found, etc.)
+ * are handled by ft_handle_exec_error and the exit code
+ * is stored in data->status.
+ */
+void	ft_exec_in_child(char **cmd_args, t_list *envp_list, t_data *data)
+{
+	char		*cmd_path;
+	char		**envp_array;
+	struct stat	st;
+
+	envp_array = NULL;
+	if (!cmd_args || !cmd_args[0])
+	{
+		ft_clean_up(data);
+		exit(0);
+	}
+	if (!cmd_args[0][0])
+	{
+		errno = ENOENT;
+		ft_handle_exec_error(data, NULL, envp_array);
+	}
+	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list, data);
+	if (!cmd_path)
+		ft_handle_exec_error(data, cmd_path, envp_array);
+	else if (stat(cmd_path, &st) == 0 && S_ISDIR(st.st_mode))
+	{
+		errno = EISDIR;
+		ft_handle_exec_error(data, cmd_path, envp_array);
+	}
+	envp_array = ft_list_to_array(envp_list, data);
+	if (!envp_array)
+	{
+		free(cmd_path);
+		ft_exit_msh(EXIT_FAILURE, "execute: malloc failed", data);
+	}
+	execve(cmd_path, cmd_args, envp_array);
+	ft_handle_exec_error(data, cmd_path, envp_array);
 }
