@@ -6,49 +6,49 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 19:18:43 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/24 21:02:40 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/25 14:46:44 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-void	ft_swap(void **a, void **b)
+int	check_order(t_list* lst, int (*cmp)(void *, void *))
 {
-	void	*temp;
-
-	temp = *a;
-	*a = *b;
-	*b = temp;
+	while (lst && lst->next)
+	{
+		if ((*cmp)(lst->cont, lst->next->cont))
+			lst = lst->next;
+		else
+			return (0);
+	}
+	return (1);
 }
 
-void	ft_list_sort(t_list **begin_list, int (*cmp)())
+t_list	*sort_list(t_list* lst, int (*cmp)(void *, void *))
 {
-	t_list	*list_ptr;
-	t_list	*list_other_ptr;
-	int		i;
-	int		j;
-	int		size;
+	void	*i;
+	t_list	*temp;
 
-	size = ft_lstsize(*begin_list);
-	i = 0;
-	list_ptr = *begin_list;
-	while (i < size - 1)
+	while (!check_order(lst, cmp))
 	{
-		j = 0;
-		list_other_ptr = list_ptr->next;
-		while (j < size - i - 1)
+		temp = lst;
+		while (temp && temp->next)
 		{
-			if ((*cmp)(list_ptr->cont, list_other_ptr->cont) > 0)
-				ft_swap(&list_ptr->cont, &list_other_ptr->cont);
-			list_other_ptr = list_other_ptr->next;
-			j++;
+			if ((*cmp)(temp->cont, temp->next->cont))
+				temp = temp->next;
+			else
+			{
+				i = temp->cont;
+				temp->cont = temp->next->cont;
+				temp->next->cont = i;
+				temp = lst->next;
+			}
 		}
-		list_ptr = list_ptr->next;
-		i++;
 	}
+	return (lst);
 }
 
 int	ft_cmp(void *a, void *b)
 {
-	return (ft_strcmp((char *)a, (char *)b));
+	return (ft_strcmp((char *)a, (char *)b) <= 0);
 }

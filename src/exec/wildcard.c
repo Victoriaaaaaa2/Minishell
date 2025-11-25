@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 15:40:51 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/25 14:35:00 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/25 14:46:04 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ t_list	*collecte_cards(t_data *data)
 		ent = readdir(dir);
 	}
 	closedir(dir);
-	ft_list_sort(&head, ft_cmp);
+	sort_list(head, ft_cmp);
 	return (head);
 }
 
