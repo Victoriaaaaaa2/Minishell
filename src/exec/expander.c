@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/23 20:27:28 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/25 19:21:25 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,24 +64,27 @@ t_list	*expand(char *to_expand, t_data *data)
 {
 	t_list	*head;
 	t_list	*new;
-	char	*str;
+	// char	*str;
+	char	*in_quotes;
 
 	data->cur = 0;
 	head = NULL;
-	str = NULL;
+	// str = NULL;
 	while (to_expand[data->cur])
 	{
 		if (to_expand[data->cur] == '\'')
 		{
-			str = ft_strjoin_expand(str, get_single_quotes(to_expand, data), data);
-			new = lstnew_and_check(str, "expand: malloc failed", data);
+			in_quotes = get_single_quotes(to_expand, data);
+			new = lstnew_and_check(in_quotes, "expand: malloc failed", data);
 			ft_lstadd_back(&head, new);
+			// str = ft_strjoin_expand(str, in_quotes, data);
 		}
 		else if (to_expand[data->cur] == '\"')
 		{
-			str = ft_strjoin_expand(str, expand_quotes(to_expand, data, '"'), data);
-			new = lstnew_and_check(str, "expand: malloc failed", data);
+			in_quotes = expand_quotes(to_expand, data, '"');
+			new = lstnew_and_check(in_quotes, "expand: malloc failed", data);
 			ft_lstadd_back(&head, new);
+			// str = ft_strjoin_expand(str, in_quotes, data);
 		}
 		else
 		{
