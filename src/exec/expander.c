@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/25 20:15:16 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/25 20:29:03 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,35 @@ char	*expand_string(char *to_expand, t_data *data)
 	return (str);
 }
 
+void	single_quotes_concatenate(char *to_expand, t_list **head, t_data *data)
+{
+	t_list	*new;
+	char	*in_quotes;
+
+	in_quotes = get_single_quotes(to_expand, data);
+	if (*head && ft_lstsize(*head) == 1)
+		(*head)->cont = ft_strjoin_expand((char *)((*head)->cont), in_quotes, data);
+	else
+	{
+		new = lstnew_and_check(in_quotes, "expand: malloc failed", data);	
+		ft_lstadd_back(head, new);
+	}	
+}
+
+void	double_quotes_concatenate(char *to_expand, t_list **head, t_data *data)
+{
+	t_list	*new;
+	char	*in_quotes;
+
+	in_quotes = expand_quotes(to_expand, data, '"');
+	if (*head && ft_lstsize(*head) == 1)
+		(*head)->cont = ft_strjoin_expand((char *)((*head)->cont), in_quotes, data);
+	else
+	{
+		new = lstnew_and_check(in_quotes, "expand: malloc failed", data);	
+		ft_lstadd_back(head, new);
+	}
+}
 
 // void	ft_unset_one_env(t_list **envp_list, char *key)
 // {
@@ -89,34 +118,15 @@ t_list	*expand(char *to_expand, t_data *data)
 {
 	t_list	*head;
 	t_list	*new;
-	char	*in_quotes;
 
 	data->cur = 0;
 	head = NULL;
 	while (to_expand[data->cur])
 	{
 		if (to_expand[data->cur] == '\'')
-		{
-			in_quotes = get_single_quotes(to_expand, data);
-			if (head && ft_lstsize(head) == 1)
-				head->cont = ft_strjoin_expand((char *)(head->cont), in_quotes, data);
-			else
-			{
-				new = lstnew_and_check(in_quotes, "expand: malloc failed", data);	
-				ft_lstadd_back(&head, new);
-			}
-		}
+			single_quotes_concatenate(to_expand, &head, data);
 		else if (to_expand[data->cur] == '\"')
-		{
-			in_quotes = expand_quotes(to_expand, data, '"');
-			if (head && ft_lstsize(head) == 1)
-				head->cont = ft_strjoin_expand((char *)(head->cont), in_quotes, data);
-			else
-			{
-				new = lstnew_and_check(in_quotes, "expand: malloc failed", data);	
-				ft_lstadd_back(&head, new);
-			}
-		}
+			double_quotes_concatenate(to_expand, &head, data);
 		else
 		{
 			new = get_basic(to_expand, data);
@@ -127,7 +137,7 @@ t_list	*expand(char *to_expand, t_data *data)
 				head->cont = ft_strjoin_expand((char *)(head->cont), ft_strdup((char *)(new->cont)), data);
 				ft_lstdelone(new, free);
 			}
-			else	
+			else
 				ft_lstadd_back(&head, new);
 		}
 	}
