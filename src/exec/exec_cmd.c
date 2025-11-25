@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/25 15:54:05 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/25 15:57:22 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,17 +61,19 @@ int	ft_exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list,
 	return (status);
 }
 
+static int	ft_cd_home_unset(t_ast *ast, t_data *data, t_list *envp_list)
+{
+	return (ast->u_ast.cmd.argv[0] && !ft_strncmp(ast->u_ast.cmd.argv[0], "cd", 3)
+		&& ast->u_ast.cmd.argv[1] && !ft_strncmp(ast->u_ast.cmd.argv[1],
+			"$HOME", 6) && !ft_getenv("HOME", envp_list, data));
+}
+
 int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 {
 	pid_t	pid;
 
-	if (ast->u_ast.cmd.argv[0] && !ft_strncmp(ast->u_ast.cmd.argv[0], "cd", 3)
-		&& ast->u_ast.cmd.argv[1] && !ft_strncmp(ast->u_ast.cmd.argv[1],
-			"$HOME", 6) && !ft_getenv("HOME", envp_list, data))
-	{
-		ft_putendl_fd("Minishell: cd : HOME not set", 2);
-		return (1);
-	}
+	if (ft_cd_home_unset(ast, data, envp_list))
+		return (ft_putendl_fd("Minishell: cd : HOME not set", 2), 1);
 	ft_expand_ast(ast, data);
 	if (ast->u_ast.cmd.argv[0] && ft_is_builtin(ast->u_ast.cmd.argv[0]))
 		return (ft_exec_builtin_with_redirs(ast, data, envp_list, 0));
