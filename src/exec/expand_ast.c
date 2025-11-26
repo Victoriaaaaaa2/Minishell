@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand_ast.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 19:55:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/24 15:50:28 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/25 19:22:15 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,11 +42,17 @@ void	ft_argv_to_list(t_cmd *cmd, t_data *data)
 	while (cmd->argv[i])
 	{
 		argv_expanded = expand(cmd->argv[i], data);
-		if (argv_expanded)
+		if (argv_expanded && argv_expanded != (t_list *)1)
 			ft_lstadd_back(&head, argv_expanded);
 		i++;
 	}
 	cmd->argv_expanded = head;
+	// t_list *cur = head;
+	// while (cur)
+	// {
+	// 	printf("%p\n", (char *)(cur->cont));
+	// 	cur = cur->next;
+	// }
 }
 
 char	**expanded_lst_to_array(t_list *list, t_data *data)
@@ -65,11 +71,14 @@ char	**expanded_lst_to_array(t_list *list, t_data *data)
 	ft_bzero(res, (sizeof(char *) * (size + 1)));
 	while (current)
 	{
-		res[i] = ft_strdup((char *)(current->cont));
-		if (!res[i])
+		if ((current->cont))
 		{
-			free_split(res);
-			ft_exit_msh(1, "expanded_lst_to_array: malloc failed", data);
+			res[i] = ft_strdup((char *)(current->cont));
+			if (!res[i])
+			{
+				free_split(res);
+				ft_exit_msh(1, "expanded_lst_to_array: malloc failed", data);
+			}
 		}
 		i++;
 		current = current->next;
@@ -94,7 +103,7 @@ void	ft_expand_redirs_in(t_ast *ast, t_data *data)
 		}
 		else
 		{
-			expanded = expand_hdoc_fname(((t_redir *)cur->cont)->target, data);
+			expanded = expand_string(((t_redir *)cur->cont)->target, data);
 			free(((t_redir *)cur->cont)->target);
 			((t_redir *)cur->cont)->target = NULL;
 			((t_redir *)cur->cont)->target = expanded;
@@ -122,7 +131,7 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 	cur = ast->u_ast.cmd.redirs_out;
 	while (cur)
 	{
-		expanded = expand_hdoc_fname(((t_redir *)cur->cont)->target, data);
+		expanded = expand_string(((t_redir *)cur->cont)->target, data);
 		free(((t_redir *)cur->cont)->target);
 		((t_redir *)cur->cont)->target = NULL;
 		((t_redir *)cur->cont)->target = expanded;

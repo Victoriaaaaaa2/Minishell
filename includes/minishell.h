@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/25 15:25:18 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/26 14:57:20 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -292,13 +292,12 @@ t_list							*get_dollar(bool in_quotes, char *to_expand,
 char							*get_dollar_string(bool in_quotes,
 									char *to_expand, t_data *data);
 void							ft_expand_heredocs(t_list *redir, t_data *data);
-char							*expand_quotes_inner(char *res, char *to_expand,
-									t_data *data, char quote);
-char							*expand_quotes(char *to_expand, t_data *data,
-									char quote);
-char							*get_single_quotes(char *to_expand,
-									t_data *data);
-t_list							*collecte_cards(t_data *data);
+char							*expand_quotes_inner(char *res, char *to_expand, t_data *data, char quote);
+char							*expand_quotes(char *to_expand, t_data *data, char quote);
+char							*get_single_quotes(char *to_expand, t_data *data);
+t_list	*collecte_cards(t_data *data);
+void	ft_wildcard(t_list **basic, t_data *data);
+t_list	*sort_list(t_list* lst, int (*cmp)(void *, void *));
 t_list							*get_basic(char *to_expand, t_data *data);
 char							*expand_quotes_heredoc(char *str,
 									char *to_expand, t_data *data, char quote);
@@ -307,6 +306,9 @@ char							*get_basic_string(char *to_expand,
 char							*expand_hdoc_fname(char *to_expand,
 									t_data *data);
 char							*expand_string(char *to_expand, t_data *data);
+void	single_quotes_concatenate(char *to_expand, t_list **head, t_data *data);
+void	double_quotes_concatenate(char *to_expand, t_list **head, t_data *data);
+void	basic_concatenate(char *to_expand, t_list **head, t_data *data);
 t_list							*expand(char *to_expand, t_data *data);
 void							ft_expand_ast(t_ast *ast, t_data *data);
 int								ft_recursive_exec(t_ast *ast, t_data *data,

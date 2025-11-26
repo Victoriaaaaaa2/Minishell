@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 15:27:17 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/23 17:35:46 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/24 14:54:14 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,14 +89,7 @@ t_list	*replace_dollar(bool in_quotes, char *res, t_data *data)
 			if (!in_quotes)
 				found = ft_split_expander(((t_env *)cur->cont)->value, data);
 			else
-			{
-				found = ft_lstnew(((t_env *)cur->cont)->value);
-				if (!found)
-				{
-					free(res);
-					ft_exit_msh(1, "replace_dollar: malloc failed", data);
-				}
-			}
+				found = dup_lstnew_check(((t_env *)cur->cont)->value, "replace_dollar: malloc failed", data);
 			return (free(res), found);
 		}
 		cur = cur->next;
