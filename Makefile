@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
+#    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/11/26 14:57:53 by zhwu             ###   ########.fr        #
+#    Updated: 2025/11/26 16:56:02 by bkaras-g         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -63,6 +63,7 @@ SRC = src/main/main.c\
 	src/exec/redirection.c\
 	src/exec/exec_utils.c\
 	src/exec/exec_utils_path.c\
+	src/exec/exec_utils_pipe.c\
 	src/builtins/echo.c\
 	src/builtins/cd.c\
 	src/builtins/cd_utils.c\
