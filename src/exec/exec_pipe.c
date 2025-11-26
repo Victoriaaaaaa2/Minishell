@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/25 18:11:01 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/26 11:19:45 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,21 +73,25 @@ void	ft_dup(t_ast *cmd, t_data *data)
 	ft_open_dup_outfiles(cmd, data, true);
 }
 
-static t_list	*ft_init_pipe(int *pipefd, t_data *data)
+static t_list	*ft_init_pipe(int **pipefd, t_data *data, pid_t *right_pid)
 {
 	t_list	*pfd;
 
-	pfd = ft_lstnew(pipefd);
+	*right_pid = -1;
+	*pipefd = malloc(sizeof(int) * 2);
+	if (!*pipefd)
+		ft_exit_msh(EXIT_FAILURE, "ft_exec_pipe: malloc fail", data);
+	pfd = ft_lstnew(*pipefd);
 	if (!pfd)
 	{
 		ft_close_all_pipes_fds(data);
-		free(pipefd);
+		free(*pipefd);
 		ft_exit_msh(EXIT_FAILURE, "ft_exec_pipe: malloc fail", data);
 	}
-	if (pipe(pipefd) == -1)
+	if (pipe(*pipefd) == -1)
 	{
 		ft_close_all_pipes_fds(data);
-		free(pipefd);
+		free(*pipefd);
 		free(pfd);
 		ft_exit_msh(EXIT_FAILURE, "ft_exec_pipe: pipe error", data);
 	}
@@ -95,68 +99,79 @@ static t_list	*ft_init_pipe(int *pipefd, t_data *data)
 	return (pfd);
 }
 
+static void	ft_exec_left(t_ast *ast, t_data *data, int *pipefd,
+		t_list *envp_list)
+{
+	pid_t	left_pid;
+	t_ast	*left;
+
+	left_pid = -1;
+	left_pid = ft_fork_and_check(data);
+	if (left_pid == 0)
+	{
+		ft_expand_ast(ast->u_ast.s_op.left, data);
+		left = ast->u_ast.s_op.left;
+		left->u_ast.cmd.outfile = pipefd[1];
+		ft_dup(left, data);
+		ast->u_ast.s_op.left = NULL;
+		ft_free_ast(&data->ast);
+		data->ast = left;
+		ft_setsig_child();
+		if (left->u_ast.cmd.argv[0] && ft_is_builtin(left->u_ast.cmd.argv[0]))
+			ft_exec_builtin_with_redirs(left, data, envp_list, 1);
+		ft_exec_in_child(left->u_ast.cmd.argv, envp_list, data);
+	}
+}
+
+static pid_t	ft_exec_right(t_ast *ast, t_data *data, int *pipefd,
+		t_list *envp_list)
+{
+	pid_t	right_pid;
+	t_ast	*right;
+
+	right_pid = -1;
+	ft_expand_ast(ast->u_ast.s_op.right, data);
+	right_pid = ft_fork_and_check(data);
+	if (right_pid == 0) // create ft_exec_pipe_right
+	{
+		ft_expand_ast(ast->u_ast.s_op.right, data);
+		right = ast->u_ast.s_op.right;
+		right->u_ast.cmd.infile = pipefd[0];
+		if (pipefd[1] >= 0)
+			right->u_ast.cmd.outfile = pipefd[1];
+		ft_dup(right, data);
+		printf("bug\n");
+		ast->u_ast.s_op.right = NULL;
+		ft_free_ast(&data->ast);
+		data->ast = right;
+		ft_setsig_child();
+		if (right->u_ast.cmd.argv[0] && ft_is_builtin(right->u_ast.cmd.argv[0]))
+			ft_exec_builtin_with_redirs(right, data, envp_list, 1);
+		ft_exec_in_child(right->u_ast.cmd.argv, envp_list, data);
+	}
+	return (right_pid);
+}
+
 int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 		int previous_pfd_write)
 {
 	t_list	*pfd;
 	int		*pipefd;
-	pid_t	left_pid;
 	pid_t	right_pid;
 	int		status;
-	t_ast	*left;
-	t_ast	*right;
 
-	left_pid = -1;
-	right_pid = -1;
-	pipefd = malloc(sizeof(int) * 2);
-	if (!pipefd)
-		ft_exit_msh(EXIT_FAILURE, "ft_exec_pipe: malloc fail", data);
-	pfd = ft_init_pipe(pipefd, data);
+	pfd = ft_init_pipe(&pipefd, data, &right_pid);
 	if (ast->u_ast.s_op.left->type == NODE_COMMAND)
-	{
-		left_pid = ft_fork_and_check(data);
-		if (left_pid == 0) //create ft_exec_pipe_left
-		{
-			ft_expand_ast(ast->u_ast.s_op.left, data);
-			//put the ast tree cutting & cleaning in a separate function ?
-			left = ast->u_ast.s_op.left;
-			left->u_ast.cmd.outfile = pipefd[1];
-			ft_dup(left, data);
-			ast->u_ast.s_op.left = NULL;
-			ft_free_ast(&data->ast);
-			data->ast = left;
-			//until here
-			ft_setsig_child();
-			if (left->u_ast.cmd.argv[0]
-				&& ft_is_builtin(left->u_ast.cmd.argv[0]))
-				ft_exec_builtin_with_redirs(left, data, envp_list, 1);
-			ft_exec_in_child(left->u_ast.cmd.argv, envp_list, data);
-		}
-	}
+		ft_exec_left(ast, data, pipefd, envp_list);
 	else
-		status = ft_recursive_exec(ast->u_ast.s_op.left, data, envp_list,
-				pipefd[1]);
+		status = ft_recursive_exec(ast->u_ast.s_op.left, data, envp_list, pipefd[1]);
 	if (ast->u_ast.s_op.right->type == NODE_COMMAND)
 	{
-		ft_expand_ast(ast->u_ast.s_op.right, data);
-		right_pid = ft_fork_and_check(data);
-		if (right_pid == 0) //create ft_exec_pipe_right
-		{
-			ft_expand_ast(ast->u_ast.s_op.right, data);
-			right = ast->u_ast.s_op.right;
-			right->u_ast.cmd.infile = pipefd[0];
-			if (previous_pfd_write >= 0)
-				right->u_ast.cmd.outfile = previous_pfd_write;
-			ft_dup(right, data);
-			ast->u_ast.s_op.right = NULL;
-			ft_free_ast(&data->ast);
-			data->ast = right;
-			ft_setsig_child();
-			if (right->u_ast.cmd.argv[0]
-				&& ft_is_builtin(right->u_ast.cmd.argv[0]))
-				ft_exec_builtin_with_redirs(right, data, envp_list, 1);
-			ft_exec_in_child(right->u_ast.cmd.argv, envp_list, data);
-		}
+		if (previous_pfd_write >= 0)
+			pipefd[1] = previous_pfd_write;
+		else
+			pipefd[1] = -1;
+		right_pid = ft_exec_right(ast, data, pipefd, envp_list);
 	}
 	if (previous_pfd_write == -1)
 	{
