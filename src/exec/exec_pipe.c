@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/26 16:46:36 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/26 16:49:10 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ int	ft_clear_and_wait(pid_t pid, t_data *data)
 	return (last_status);
 }
 
-void	ft_dup(t_ast *cmd, t_data *data)
+static void	ft_dup(t_ast *cmd, t_data *data)
 {
 	if (cmd->u_ast.cmd.infile >= 0)
 	{
