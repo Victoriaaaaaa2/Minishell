@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup_exit.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/21 16:12:09 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/26 17:13:23 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -170,21 +170,12 @@ void	ft_close_all_pipes_fds(t_data *data)
 	t_list	*pfd_cur;
 
 	pfd_cur = data->pfd_list;
-	// fprintf(stderr, "ast ptr: %p\n", cmd);
-	// if (cmd)
-	// 	printf("t_ast type: %s\n", ast_type_to_str(cmd->type));
 	while (pfd_cur)
 	{
-		// fprintf(stderr, "pfd[0]: %d, ",
-		// ((int *)(pfd_cur->cont))[0]);
-		// fprintf(stderr, "pfd[1]: %d\n",
-		// ((int *)(pfd_cur->cont))[1]);
-		// fflush(stderr);
 		if (close(((int *)(pfd_cur->cont))[0]) == -1)
 			ft_exit_msh(EXIT_FAILURE, "ft_close_all_pipes_fds: pfd[0] close fail", data);
 		if (close(((int *)(pfd_cur->cont))[1]) == -1)
 			ft_exit_msh(EXIT_FAILURE, "ft_close_all_pipes_fds: pfd[1] close fail", data);
 		pfd_cur = pfd_cur->next;
 	}
-	// printf("\n");
 }
