@@ -6,18 +6,11 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/26 16:20:53 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/26 16:46:36 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-
-typedef struct s_exec_pipe
-{
-	int			*pipefd;
-	int			previous_pfd_write;
-	pid_t		right_pid;
-}				t_exec_pipe;
 
 void	ft_pipe(int *pipefd, t_data *data)
 {
