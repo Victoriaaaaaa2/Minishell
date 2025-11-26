@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/25 18:19:59 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/26 10:24:32 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,31 +55,35 @@ char	*expand_string(char *to_expand, t_data *data)
 	return (str);
 }
 
-t_list	*expand(char *to_expand, t_data *data)
+static void	ft_init_vars(t_data *data, t_list **head, char **str)
+{
+	data->cur = 0;
+	*head = NULL;
+	*str = NULL;
+}
+
+t_list	*expand(char *to_exp, t_data *data)
 {
 	t_list	*head;
 	t_list	*new;
 	char	*str;
 
-	data->cur = 0;
-	head = NULL;
-	str = NULL;
-	while (to_expand[data->cur])
+	ft_init_vars(data, &head, &str);
+	while (to_exp[data->cur])
 	{
-		if (to_expand[data->cur] == '\'')
+		if (to_exp[data->cur] == '\'')
 		{
-			str = ft_strjoin_expand(str, get_single_quotes(to_expand, data),
-					data);
+			str = ft_strjoin_expand(str, get_single_quotes(to_exp, data), data);
 			new = lstnew_and_check(str, "expand: malloc failed", data);
 		}
-		else if (to_expand[data->cur] == '\"')
+		else if (to_exp[data->cur] == '\"')
 		{
-			str = ft_strjoin_expand(str, expand_quotes(to_expand, data, '"'),
+			str = ft_strjoin_expand(str, expand_quotes(to_exp, data, '"'),
 					data);
 			new = lstnew_and_check(str, "expand: malloc failed", data);
 		}
 		else
-			new = get_basic(to_expand, data);
+			new = get_basic(to_exp, data);
 		if (!new)
 			return (new);
 		ft_lstadd_back(&head, new);
