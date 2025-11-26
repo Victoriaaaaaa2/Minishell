@@ -6,7 +6,7 @@
 #    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/11/26 16:56:02 by bkaras-g         ###   ########.fr        #
+#    Updated: 2025/11/26 17:18:33 by bkaras-g         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -45,6 +45,8 @@ SRC = src/main/main.c\
 	src/parser/parser_heredoc.c\
 	src/utils/init.c\
 	src/utils/cleanup_exit.c\
+	src/utils/cleanup.c\
+	src/utils/close_fdes.c\
 	src/utils/utils.c\
 	src/exec/hdoc_expand.c\
 	src/exec/exec.c\
