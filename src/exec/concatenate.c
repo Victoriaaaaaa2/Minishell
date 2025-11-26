@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 20:05:27 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/26 16:46:11 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/26 17:05:12 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,16 +60,29 @@ void	double_quotes_concatenate(char *to_expand, t_list **head, t_data *data)
 	}
 }
 
-void	basic_concatenate(char *to_expand, t_list **head, t_data *data)
+t_list	*get_basic(char *to_expand, t_data *data, int *space_before, int *space_after)
 {
-	t_list	*new;
+	t_list	*res;
+	char	*basic;
+
+	res = NULL;
+	basic = get_basic_string(to_expand, data);
+	if (basic && basic[0] == ' ')
+		*space_before = 1;
+	if (basic && basic[ft_strlen(basic) - 1] == ' ')
+		*space_after = 1;
+	if (basic && basic != (char *)1)
+		res = ft_split_expander(basic, data); //saving chars after the '$[valid or invalid name]'
+	free(basic);
+	return (res);
+}
+
+void	basic_concatenate(t_list *new, t_list **head, t_data *data)
+{
 	t_list	*cur;
 	t_list	*prev;
 	t_list	*next;
 
-	new = get_basic(to_expand, data);
-	if (!new)
-		return ;
 	if (*head && ft_lstsize(*head) == 1)
 	{
 		next = new->next;
@@ -93,27 +106,3 @@ void	basic_concatenate(char *to_expand, t_list **head, t_data *data)
 	else if (!(*head))
 		*head = new;
 }
-
-// void	ft_unset_one_env(t_list **envp_list, char *key)
-// {
-// 	t_list	*previous;
-// 	t_list	*current;
-
-// 	previous = NULL;
-// 	current = *envp_list;
-// 	while (current)
-// 	{
-// 		if (!ft_strncmp(key, ((t_env *)(current->cont))->key,
-// 				ft_strlen(key) + 1))
-// 		{
-// 			if (previous)
-// 				previous->next = current->next;
-// 			else
-// 				*envp_list = current->next;
-// 			ft_lstdelone(current, &ft_free_env);
-// 			return ;
-// 		}
-// 		previous = current;
-// 		current = current->next;
-// 	}
-// }

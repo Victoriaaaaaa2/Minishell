@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/26 14:55:05 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/26 17:06:13 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,20 +53,6 @@ char	*expand_string(char *to_expand, t_data *data)
 	return (str);
 }
 
-t_list	*get_basic(char *to_expand, t_data *data)
-{
-	t_list	*res;
-	char	*basic;
-
-	res = NULL;
-	basic = get_basic_string(to_expand, data);
-	if (basic && basic != (char *)1)
-		res = ft_split_expander(basic, data); //saving chars after the '$[valid or invalid name]'
-	free(basic);
-	// ft_wildcard(&res, data);
-	return (res);
-}
-
 /*
 return values :
 		NULL:			an allocation failed
@@ -77,9 +63,14 @@ return values :
 t_list	*expand(char *to_expand, t_data *data)
 {
 	t_list	*head;
+	t_list	*new;
+	int		space_before;
+	int		space_after;
 
 	data->cur = 0;
 	head = NULL;
+	space_before = 0;
+	space_after = 0;
 	while (to_expand[data->cur])
 	{
 		if (to_expand[data->cur] == '\'')
@@ -87,7 +78,12 @@ t_list	*expand(char *to_expand, t_data *data)
 		else if (to_expand[data->cur] == '\"')
 			double_quotes_concatenate(to_expand, &head, data);
 		else
-			basic_concatenate(to_expand, &head, data);
+		{
+			new = get_basic(to_expand, data, &space_before, &space_after);
+			if (!new)
+				return (NULL);
+			basic_concatenate(new, &head, data);
+		}
 	}
 	return (head);
 }
