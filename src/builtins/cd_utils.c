@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cd_utils.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/26 17:28:47 by bkaras-g          #+#    #+#             */
+/*   Updated: 2025/11/26 17:28:48 by bkaras-g         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../includes/minishell.h"
 
 char	*ft_getenv(char *env, t_list *envp_list, t_data *data)
@@ -84,7 +96,8 @@ void	malloc_and_add_env(char *key, char *value, t_data *data)
 		if (!value_dup)
 		{
 			free(key_dup);
-			ft_exit_msh(EXIT_FAILURE, "malloc_and_add_env: malloc failed", data);
+			ft_exit_msh(EXIT_FAILURE, "malloc_and_add_env: malloc failed",
+				data);
 		}
 	}
 	else
