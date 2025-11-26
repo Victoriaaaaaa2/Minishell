@@ -3,30 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   signals_setting.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/24 12:10:43 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/21 19:04:33 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/26 17:24:31 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int sig_event()
+int	sig_event(void)
 {
 	return (EXIT_SUCCESS);
 }
 
 /*
-* setting signals disposition when the main process becomes a happy parent
-*/
-void	ft_setsig_parent()
+ * setting signals disposition when the main process becomes a happy parent
+ */
+void	ft_setsig_parent(void)
 {
 	signal(SIGINT, SIG_IGN);
 	signal(SIGQUIT, SIG_IGN);
 }
 
-void	ft_setsig_main_process()
+void	ft_setsig_main_process(void)
 {
 	struct sigaction	sa;
 
@@ -39,20 +39,8 @@ void	ft_setsig_main_process()
 	signal(SIGTSTP, SIG_IGN);
 }
 
-void	ft_setsig_child()
+void	ft_setsig_child(void)
 {
 	signal(SIGINT, SIG_DFL);
 	signal(SIGQUIT, SIG_DFL);
 }
-
-// void	ft_setsig_hdoc_parent()
-// {
-// 	signal(SIGINT, ft_sigint_hdoc_parent);
-// 	signal(SIGQUIT, SIG_IGN);
-// }
-
-// void	ft_setsig_hdoc_child()
-// {
-// 	signal(SIGINT, ft_sigint_hdoc_child);
-// 	signal(SIGQUIT, SIG_IGN);
-// }
