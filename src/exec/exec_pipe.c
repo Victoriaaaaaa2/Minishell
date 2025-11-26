@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/26 11:19:45 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/26 13:56:56 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,12 +31,14 @@ static pid_t	ft_fork_and_check(t_data *data)
 	return (pid);
 }
 
-int	multi_wait(pid_t pid, t_data *data)
+int	ft_clear_and_wait(pid_t pid, t_data *data)
 {
 	int		status;
 	int		last_status;
 	pid_t	ret;
 
+	ft_close_all_pipes_fds(data);
+	ft_lstclear(&data->pfd_list, free);
 	last_status = EXIT_FAILURE;
 	ret = waitpid(-1, &status, 0);
 	while (ret > 0)
@@ -123,34 +125,33 @@ static void	ft_exec_left(t_ast *ast, t_data *data, int *pipefd,
 	}
 }
 
-static pid_t	ft_exec_right(t_ast *ast, t_data *data, int *pipefd,
-		t_list *envp_list)
-{
-	pid_t	right_pid;
-	t_ast	*right;
+// static pid_t	ft_exec_right(t_ast *ast, t_data *data, int *pipefd,
+// 		int previous_pfd_write)
+// {
+// 	pid_t	right_pid;
+// 	t_ast	*right;
 
-	right_pid = -1;
-	ft_expand_ast(ast->u_ast.s_op.right, data);
-	right_pid = ft_fork_and_check(data);
-	if (right_pid == 0) // create ft_exec_pipe_right
-	{
-		ft_expand_ast(ast->u_ast.s_op.right, data);
-		right = ast->u_ast.s_op.right;
-		right->u_ast.cmd.infile = pipefd[0];
-		if (pipefd[1] >= 0)
-			right->u_ast.cmd.outfile = pipefd[1];
-		ft_dup(right, data);
-		printf("bug\n");
-		ast->u_ast.s_op.right = NULL;
-		ft_free_ast(&data->ast);
-		data->ast = right;
-		ft_setsig_child();
-		if (right->u_ast.cmd.argv[0] && ft_is_builtin(right->u_ast.cmd.argv[0]))
-			ft_exec_builtin_with_redirs(right, data, envp_list, 1);
-		ft_exec_in_child(right->u_ast.cmd.argv, envp_list, data);
-	}
-	return (right_pid);
-}
+// 	right_pid = -1;
+// 	ft_expand_ast(ast->u_ast.s_op.right, data);
+// 	right_pid = ft_fork_and_check(data);
+// 	if (right_pid == 0) // create ft_exec_pipe_right
+// 	{
+// 		ft_expand_ast(ast->u_ast.s_op.right, data);
+// 		right = ast->u_ast.s_op.right;
+// 		right->u_ast.cmd.infile = pipefd[0];
+// 		if (previous_pfd_write >= 0)
+// 			right->u_ast.cmd.outfile = previous_pfd_write;
+// 		ft_dup(right, data);
+// 		ast->u_ast.s_op.right = NULL;
+// 		ft_free_ast(&data->ast);
+// 		data->ast = right;
+// 		ft_setsig_child();
+// 		if (right->u_ast.cmd.argv[0] && ft_is_builtin(right->u_ast.cmd.argv[0]))
+// 			ft_exec_builtin_with_redirs(right, data, envp_list, 1);
+// 		ft_exec_in_child(right->u_ast.cmd.argv, envp_list, data);
+// 	}
+// 	return (right_pid);
+// }
 
 int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 		int previous_pfd_write)
@@ -159,6 +160,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	int		*pipefd;
 	pid_t	right_pid;
 	int		status;
+	t_ast	*right;
 
 	pfd = ft_init_pipe(&pipefd, data, &right_pid);
 	if (ast->u_ast.s_op.left->type == NODE_COMMAND)
@@ -167,17 +169,26 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 		status = ft_recursive_exec(ast->u_ast.s_op.left, data, envp_list, pipefd[1]);
 	if (ast->u_ast.s_op.right->type == NODE_COMMAND)
 	{
-		if (previous_pfd_write >= 0)
-			pipefd[1] = previous_pfd_write;
-		else
-			pipefd[1] = -1;
-		right_pid = ft_exec_right(ast, data, pipefd, envp_list);
+		ft_expand_ast(ast->u_ast.s_op.right, data);
+		right_pid = ft_fork_and_check(data);
+		if (right_pid == 0) // create ft_exec_pipe_right
+		{
+			ft_expand_ast(ast->u_ast.s_op.right, data);
+			right = ast->u_ast.s_op.right;
+			right->u_ast.cmd.infile = pipefd[0];
+			if (previous_pfd_write >= 0)
+				right->u_ast.cmd.outfile = previous_pfd_write;
+			ft_dup(right, data);
+			ast->u_ast.s_op.right = NULL;
+			ft_free_ast(&data->ast);
+			data->ast = right;
+			ft_setsig_child();
+			if (right->u_ast.cmd.argv[0] && ft_is_builtin(right->u_ast.cmd.argv[0]))
+				ft_exec_builtin_with_redirs(right, data, envp_list, 1);
+			ft_exec_in_child(right->u_ast.cmd.argv, envp_list, data);
+		}
 	}
 	if (previous_pfd_write == -1)
-	{
-		ft_close_all_pipes_fds(data);
-		ft_lstclear(&data->pfd_list, free);
-		status = multi_wait(right_pid, data);
-	}
+		status = ft_clear_and_wait(right_pid, data);
 	return (status);
 }
