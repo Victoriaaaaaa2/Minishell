@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/25 16:20:23 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/26 14:57:20 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -306,6 +306,9 @@ char							*get_basic_string(char *to_expand,
 char							*expand_hdoc_fname(char *to_expand,
 									t_data *data);
 char							*expand_string(char *to_expand, t_data *data);
+void	single_quotes_concatenate(char *to_expand, t_list **head, t_data *data);
+void	double_quotes_concatenate(char *to_expand, t_list **head, t_data *data);
+void	basic_concatenate(char *to_expand, t_list **head, t_data *data);
 t_list							*expand(char *to_expand, t_data *data);
 void							ft_expand_ast(t_ast *ast, t_data *data);
 int								ft_recursive_exec(t_ast *ast, t_data *data,

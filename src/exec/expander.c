@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/25 23:39:47 by Victoria         ###   ########.fr       */
+/*   Updated: 2025/11/26 14:55:05 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,62 +53,18 @@ char	*expand_string(char *to_expand, t_data *data)
 	return (str);
 }
 
-void	single_quotes_concatenate(char *to_expand, t_list **head, t_data *data)
+t_list	*get_basic(char *to_expand, t_data *data)
 {
-	t_list	*new;
-	t_list	*cur;
-	char	*in_quotes;
+	t_list	*res;
+	char	*basic;
 
-	cur = *head;
-	in_quotes = get_single_quotes(to_expand, data);
-	if (cur)
-	{
-		while (cur->next)
-			cur = cur->next;
-		cur->cont = ft_strjoin_expand((char *)(cur->cont), in_quotes, data);
-	}
-	else
-	{
-		new = lstnew_and_check(in_quotes, "expand: malloc failed", data);	
-		ft_lstadd_back(head, new);
-	}	
-}
-
-void	double_quotes_concatenate(char *to_expand, t_list **head, t_data *data)
-{
-	t_list	*new;
-	t_list	*cur;
-	char	*in_quotes;
-
-	cur = *head;
-	in_quotes = expand_quotes(to_expand, data, '"');
-	if (cur)
-	{
-		while (cur->next)
-			cur = cur->next;
-		cur->cont = ft_strjoin_expand((char *)(cur->cont), in_quotes, data);
-	}
-	else
-	{
-		new = lstnew_and_check(in_quotes, "expand: malloc failed", data);	
-		ft_lstadd_back(head, new);
-	}
-}
-
-void	basic_concatenate(char *to_expand, t_list **head, t_data *data)
-{
-	t_list	*new;
-
-	new = get_basic(to_expand, data);
-	if (!new)
-		return ;
-	if (*head && ft_lstsize(*head) == 1 && ft_lstsize(new) == 1)
-	{
-		(*head)->cont = ft_strjoin_expand((char *)((*head)->cont), ft_strdup((char *)(new->cont)), data);
-		ft_lstdelone(new, free);
-	}
-	else
-		ft_lstadd_back(head, new);
+	res = NULL;
+	basic = get_basic_string(to_expand, data);
+	if (basic && basic != (char *)1)
+		res = ft_split_expander(basic, data); //saving chars after the '$[valid or invalid name]'
+	free(basic);
+	// ft_wildcard(&res, data);
+	return (res);
 }
 
 /*
