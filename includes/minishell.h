@@ -6,15 +6,12 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/26 16:55:31 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/27 10:37:12 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
-
-# define MYSH_TOK_DELIM " \t\r\n"
-# define MYSH_TOK_BUFFER_SIZE 64
 
 # include "../libft/libft.h"
 # include <dirent.h>
@@ -34,7 +31,6 @@
 # include <unistd.h>
 
 extern volatile sig_atomic_t	g_sig_flag;
-// extern int						g_exit_status;
 
 typedef enum e_token_type
 {
@@ -58,26 +54,6 @@ typedef enum e_root_type
 	NODE_COMMAND
 }								t_node_type;
 
-typedef struct s_env
-{
-	char						*key;
-	char						*value;
-}								t_env;
-
-typedef struct s_part
-{
-	char						*str;
-	int							status;
-}								t_part;
-
-typedef struct s_token
-{
-	char						*name;
-	t_token_type				type;
-	// t_list					*part_begin;
-	// struct s_token			*next;
-}								t_tkn;
-
 typedef enum e_redir_type
 {
 	R_NONE,
@@ -86,6 +62,20 @@ typedef enum e_redir_type
 	R_IN,     // <
 	R_HEREDOC // <<
 }								t_redir_type;
+
+typedef struct s_env
+{
+	char						*key;
+	char						*value;
+}								t_env;
+
+typedef struct s_token
+{
+	char						*name;
+	t_token_type				type;
+	// t_list					*part_begin;
+	// struct s_token			*next;
+}								t_tkn;
 
 typedef struct s_redir
 {
@@ -340,7 +330,6 @@ int								ft_clear_and_wait(pid_t pid, t_data *data);
 pid_t							ft_fork_and_check(t_data *data);
 
 /* ---------- Cleanup_exit ---------- */
-void							ft_lstclear_part(t_list **part_begin);
 void							ft_free_token(void *cont);
 void							ft_free_env(void *cont);
 void							ft_free_redir(t_redir *r);

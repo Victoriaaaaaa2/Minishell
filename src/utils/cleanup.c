@@ -6,29 +6,11 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/26 17:15:26 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/26 17:16:28 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/27 10:36:33 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-
-void	ft_lstclear_part(t_list **part_begin)
-{
-	t_list	*next;
-
-	if (!(*part_begin))
-		return ;
-	while (*part_begin)
-	{
-		next = (*part_begin)->next;
-		if (((t_part *)((*part_begin)->cont))->str)
-			free(((t_part *)((*part_begin)->cont))->str);
-		free((*part_begin)->cont);
-		free(*part_begin);
-		*part_begin = next;
-	}
-	*part_begin = NULL;
-}
 
 void	ft_free_token(void *cont)
 {
