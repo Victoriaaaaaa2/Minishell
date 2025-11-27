@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/27 15:18:51 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/27 16:27:23 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -281,14 +281,14 @@ bool							is_quote(char c);
 char							*ft_strjoin_expand(char *s1, char *s2,
 									t_data *data);
 bool							is_char_to_expand(char c, bool first_char);
-t_list							*direct_return(bool in_quotes, char *to_expand,
-									t_data *data);
-t_list							*replace_dollar_case_oldpwd(char *res,
-									t_data *data);
-t_list							*replace_dollar(bool in_quotes, char *res,
-									t_data *data);
-t_list							*get_dollar(bool in_quotes, char *to_expand,
-									t_data *data);
+// t_list							*direct_return(bool in_quotes, char *to_expand,
+// 									t_data *data);
+// t_list							*replace_dollar_case_oldpwd(char *res,
+// 									t_data *data);
+// t_list							*replace_dollar(bool in_quotes, char *res,
+// 									t_data *data);
+// t_list							*get_dollar(bool in_quotes, char *to_expand,
+// 									t_data *data);
 char							*get_dollar_string(bool in_quotes,
 									char *to_expand, t_data *data);
 void							ft_expand_heredocs(t_list *redir, t_data *data);
