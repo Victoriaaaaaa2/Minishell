@@ -52,7 +52,7 @@ t_tkn	*ft_new_token(t_data *data)
 	if (!p->name)
 	{
 		free(p);
-		ft_exit_msh(EXIT_FAILURE, "malloc error in ft_new_token", data);
+		ft_exit_msh(EXIT_FAILURE, "ft_new_token: malloc error", data);
 	}
 	if (data->line[data->cur] == '&')
 		p->type = AND;
@@ -71,13 +71,13 @@ t_tkn	*ft_new_metachar_token(t_data *data)
 
 	token = (t_tkn *)malloc(sizeof(t_tkn));
 	if (!token)
-		ft_exit_msh(EXIT_FAILURE, "ft_new_metachar_token: token malloc error",
+		ft_exit_msh(EXIT_FAILURE, "ft_new_metachar_token: malloc error",
 			data);
 	token->name = ft_substr(data->line, data->cur, 1);
 	if (!token->name)
 	{
 		free(token);
-		ft_exit_msh(EXIT_FAILURE, "ft_new_metachar_token: token->name malloc error", data);
+		ft_exit_msh(EXIT_FAILURE, "ft_new_metachar_token: malloc error", data);
 	}
 	if (data->line[data->cur] == '|')
 		token->type = PIPE;
@@ -92,6 +92,17 @@ t_tkn	*ft_new_metachar_token(t_data *data)
 	return (token);
 }
 
+void	ft_lstnew_token(t_data *data, t_tkn *new)
+{
+	data->token = ft_lstnew(new);
+	if (!data->token)
+	{
+		ft_free_token(new);
+		ft_exit_msh(EXIT_FAILURE, "ft_lstnew_token: malloc error", data);
+	}
+	ft_lstadd_back(&data->token_begin, data->token);
+}
+
 t_tkn	*ft_new_word_token(t_data *data)
 {
 	t_tkn	*token;
@@ -99,7 +110,7 @@ t_tkn	*ft_new_word_token(t_data *data)
 
 	token = (t_tkn *)malloc(sizeof(t_tkn));
 	if (!token)
-		ft_exit_msh(EXIT_FAILURE, "ft_new_word_token: token malloc error", data);
+		ft_exit_msh(EXIT_FAILURE, "ft_new_word_token: malloc error", data);
 	word_len = ft_word_len(data);
 	if (word_len == -1)
 		return (free(token), NULL);
@@ -107,7 +118,7 @@ t_tkn	*ft_new_word_token(t_data *data)
 	if (!token->name)
 	{
 		free(token);
-		ft_exit_msh(EXIT_FAILURE, "ft_new_word_token: token->name malloc error", data);
+		ft_exit_msh(EXIT_FAILURE, "ft_new_word_token: malloc error", data);
 	}
 	data->cur += word_len;
 	token->type = WORD;

@@ -3,13 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   exec.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/10/22 20:53:56 by zhwu             ###   ########.fr       */
+/*   Created: 2025/11/25 16:57:59 by bkaras-g          #+#    #+#             */
+/*   Updated: 2025/11/25 17:10:34 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "../../includes/minishell.h"
 
@@ -18,30 +17,25 @@ static int	ft_exec_and(t_ast *ast, t_data *data, t_list *envp_list)
 	int	left_status;
 
 	left_status = 0;
-	if (ast->type != NODE_COMMAND) //why this check ?
-	{
-		left_status = ft_recursive_exec(ast->u_ast.s_op.left, data, envp_list, -1);
-			if (left_status == 0)
-				return (ft_recursive_exec(ast->u_ast.s_op.right, data, envp_list, -1));
-	}
+	left_status = ft_recursive_exec(ast->u_ast.s_op.left, data, envp_list, -1);
+	if (left_status == 0)
+		return (ft_recursive_exec(ast->u_ast.s_op.right, data, envp_list, -1));
 	return (left_status);
 }
 
 static int	ft_exec_or(t_ast *ast, t_data *data, t_list *envp_list)
 {
-	int left_status;
+	int	left_status;
 
 	left_status = 0;
-	if (ast->type != NODE_COMMAND)
-	{
-		left_status = ft_recursive_exec(ast->u_ast.s_op.left, data, envp_list, -1);
-		if (left_status != 0)
-			return (ft_recursive_exec(ast->u_ast.s_op.right, data, envp_list, -1));
-	}
+	left_status = ft_recursive_exec(ast->u_ast.s_op.left, data, envp_list, -1);
+	if (left_status != 0)
+		return (ft_recursive_exec(ast->u_ast.s_op.right, data, envp_list, -1));
 	return (left_status);
 }
 
-int	ft_recursive_exec(t_ast *ast, t_data *data, t_list *envp_list, int previous_pfd_write)
+int	ft_recursive_exec(t_ast *ast, t_data *data, t_list *envp_list,
+		int previous_pfd_write)
 {
 	if (!data->ast)
 		return (0);

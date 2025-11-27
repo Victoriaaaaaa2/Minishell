@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 20:26:47 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 14:23:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/25 11:16:46 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ t_ast	*ft_init_cmd_node(t_data *data)
 		ft_exit_msh(EXIT_FAILURE, "cmd node creation failed", data);
 	node->type = NODE_COMMAND;
 	node->u_ast.cmd.argv = NULL;
+	node->u_ast.cmd.argv_expanded = NULL;
 	node->u_ast.cmd.redirs_in = NULL;
 	node->u_ast.cmd.redirs_out = NULL;
 	node->u_ast.cmd.path = NULL;
@@ -30,19 +31,6 @@ t_ast	*ft_init_cmd_node(t_data *data)
 	node->u_ast.cmd.is_builtin = 0;
 	return (node);
 }
-
-// t_ast	*new_op_node(t_node_type type, t_ast *left, t_ast *right, t_data *data)
-// {
-// 	t_ast	*node;
-
-// 	node = calloc(1, sizeof(t_ast));
-// 	if (!node)
-// 		ft_exit_msh(EXIT_FAILURE, "op node creation failed", data);
-// 	node->type = type;
-// 	node->u_ast.s_op.left = left;
-// 	node->u_ast.s_op.right = right;
-// 	return (node);
-// }
 
 void	ft_lstadd_redir(t_redir *r, t_ast *cmd, t_data *data)
 {

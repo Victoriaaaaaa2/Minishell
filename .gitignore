@@ -4,3 +4,4 @@
 *.log
 minishell
 libft/libft.a
+minishell-tester

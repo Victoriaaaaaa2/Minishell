@@ -1,18 +1,34 @@
- /* ************************************************************************** */
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   redirection.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:34:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/26 18:49:05 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/25 18:13:19 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-void	ft_open_dup_infiles(t_ast *cmd, t_data *data)
+static int	ft_handle_open_file_err(t_data *data, t_list *cur, bool is_child)
+{
+	ft_close_all_pipes_fds(data);
+	if (errno == ENOENT || errno == EACCES)
+	{
+		perror(((t_redir *)(cur->cont))->target);
+		if (is_child)
+			ft_exit_msh(EXIT_FAILURE, NULL, data);
+		else
+			return (EXIT_FAILURE);
+	}
+	else
+		ft_exit_msh(EXIT_FAILURE, "open() error", data);
+	return (0);
+}
+
+int	ft_open_dup_infiles(t_ast *cmd, t_data *data, bool is_child)
 {
 	t_list	*cur;
 
@@ -24,10 +40,7 @@ void	ft_open_dup_infiles(t_ast *cmd, t_data *data)
 			cmd->u_ast.cmd.infile = open(((t_redir *)(cur->cont))->target,
 					O_RDONLY);
 			if (cmd->u_ast.cmd.infile == -1)
-			{
-				ft_close_all_pipes_fds(data);
-				ft_exit_msh(EXIT_FAILURE, "infile open() error", data);
-			}
+				return (ft_handle_open_file_err(data, cur, is_child));
 		}
 		else
 			cmd->u_ast.cmd.infile = ((t_redir *)(cur->cont))->hdoc_fd;
@@ -39,9 +52,10 @@ void	ft_open_dup_infiles(t_ast *cmd, t_data *data)
 		close(cmd->u_ast.cmd.infile);
 		cur = cur->next;
 	}
+	return (0);
 }
 
-void	ft_open_dup_outfiles(t_ast *cmd, t_data *data)
+int	ft_open_dup_outfiles(t_ast *cmd, t_data *data, bool is_child)
 {
 	t_list	*cur;
 
@@ -54,13 +68,8 @@ void	ft_open_dup_outfiles(t_ast *cmd, t_data *data)
 		else
 			cmd->u_ast.cmd.outfile = open(((t_redir *)(cur->cont))->target,
 					O_CREAT | O_WRONLY | O_TRUNC, 0644);
-		// write(1, &"c", 1);
-		// printf("outfile:%s", ((t_redir *)(cur->cont))->target);
 		if (cmd->u_ast.cmd.outfile == -1)
-		{
-			ft_close_all_pipes_fds(data);
-			ft_exit_msh(EXIT_FAILURE, "outfile open() error", data);
-		}
+			return (ft_handle_open_file_err(data, cur, is_child));
 		if (dup2(cmd->u_ast.cmd.outfile, STDOUT_FILENO) == -1)
 		{
 			ft_close_all_pipes_fds(data);
@@ -69,4 +78,5 @@ void	ft_open_dup_outfiles(t_ast *cmd, t_data *data)
 		close(cmd->u_ast.cmd.outfile);
 		cur = cur->next;
 	}
+	return (0);
 }

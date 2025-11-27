@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 21:11:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/07 14:23:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/19 18:35:15 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,13 @@
 
 void	init_data(t_data *data)
 {
+	char	*pwd;
+
 	ft_bzero(data, sizeof(t_data));
+	pwd = getenv("PWD");
+	data->pwd = ft_strdup(pwd);
+	if (!data->pwd)
+		ft_exit_msh(EXIT_FAILURE, "data->pwd malloc error", data);
 }
 
 int	key_len(char *v)
@@ -35,32 +41,35 @@ int	value_len(char *v)
 	return (i);
 }
 
+t_env	*init_the_env(char *envp, t_data *data)
+{
+	t_env	*env;
+
+	env = (t_env *)malloc(sizeof(t_env));
+	if (!env)
+		ft_exit_msh(EXIT_FAILURE, "env malloc error", data);
+	env->key = ft_substr(envp, 0, key_len(envp));
+	if (!env->key)
+	{
+		ft_free_env(env);
+		ft_exit_msh(EXIT_FAILURE, "env->key malloc error", data);
+	}
+	env->value = ft_strdup(getenv(env->key));
+	if (!env->value)
+		ft_exit_msh(EXIT_FAILURE, "env->value malloc error", data);
+	return (env);
+}
+
 void	init_envp_list(char **envp, t_data *data)
 {
 	int		i;
-	char	*value;
 	t_env	*env;
 	t_list	*new;
 
 	i = 0;
 	while (envp[i])
 	{
-		env = (t_env *)malloc(sizeof(t_env));
-		if (!env)
-			ft_exit_msh(EXIT_FAILURE, "env malloc error", data);
-		env->key = ft_substr(envp[i], 0, key_len(envp[i]));
-		if (!env->key)
-		{
-			ft_free_env(env);
-			ft_exit_msh(EXIT_FAILURE, "env->key malloc error", data);
-		}
-		value = getenv(env->key);
-		env->value = ft_strdup(value);
-		if (!env->value)
-		{
-			ft_free_env(env);
-			ft_exit_msh(EXIT_FAILURE, "env->value malloc error", data);
-		}
+		env = init_the_env(envp[i], data);
 		new = ft_lstnew(env);
 		if (!new)
 		{
@@ -71,4 +80,3 @@ void	init_envp_list(char **envp, t_data *data)
 		i++;
 	}
 }
-

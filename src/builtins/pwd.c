@@ -3,27 +3,52 @@
 /*                                                        :::      ::::::::   */
 /*   pwd.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 14:51:39 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/09 19:58:53 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/26 17:29:32 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-int	ft_pwd_builtin(void)
+int	fallback_and_getcwd_fail(char *cwd, char *pwd, t_data *data)
 {
-	char	*cwd;
-
-	cwd = getcwd(NULL, 0);
-	if (!cwd)
+	if (data->pwd_lost)
 		perror("pwd: error retrieving current directory:\
  getcwd: cannot access parent directories");
 	else
+		data->pwd_lost = 1;
+	if (!cwd)
+		perror("pwd: error retrieving current directory:\
+ getcwd: cannot access parent directories");
+	free(pwd);
+	return (1);
+}
+
+int	ft_pwd_builtin(t_data *data)
+{
+	char	*cwd;
+	char	*pwd;
+
+	cwd = getcwd(NULL, 0);
+	if (cwd)
+	{
+		free(data->pwd);
+		data->pwd = cwd;
+	}
+	pwd = ft_getenv("PWD", data->envp_list, data);
+	if (pwd && (!ft_strcmp(pwd, ".") || (pwd[0] != '/' && ft_strchr(pwd, '/'))))
+	{
+		ft_putendl_fd(pwd, 1);
+		return (free(pwd), 0);
+	}
+	else if (cwd)
 	{
 		ft_putendl_fd(cwd, 1);
-		free(cwd);
+		data->pwd_lost = 0;
+		return (free(pwd), 0);
 	}
-	return (0);
+	else
+		return (fallback_and_getcwd_fail(cwd, pwd, data));
 }

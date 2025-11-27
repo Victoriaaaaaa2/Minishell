@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   debug.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: michel_32 <michel_32@student.42.fr>        +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 19:14:44 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/30 17:57:08 by michel_32        ###   ########.fr       */
+/*   Updated: 2025/11/27 12:05:24 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,32 +56,7 @@ void	ft_print_token_list(t_list *token_list)
 			printf("token list node num %d:\n", i);
 			printf("token type: %s\n", token_type_to_str(((t_tkn *)(token_list->cont))->type));
 			printf("token name: %s\n", ((t_tkn *)(token_list->cont))->name);
-			// printf("parts:\n");
-			// ft_print_part_list(token_list->part_begin);
 			token_list = token_list->next;
-			i++;
-		}
-	}
-}
-
-void	ft_print_part_list(t_list *list_begin)
-{
-	int	i;
-
-	i = 0;
-	if (!list_begin)
-		printf("empty part list!\n");
-	else
-	{
-		while (list_begin)
-		{
-			printf("\n");
-			printf("     part list node num %d:\n", i);
-			printf("     part list node str: %s\n",
-				((t_part *)(list_begin->cont))->str);
-			printf("     part list node status: %d\n",
-				((t_part *)(list_begin->cont))->status);
-			list_begin = list_begin->next;
 			i++;
 		}
 	}
