@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   concatenate.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 20:05:27 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/27 10:59:45 by Victoria         ###   ########.fr       */
+/*   Updated: 2025/11/27 14:08:29 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ void	single_quotes_concatenate(char *to_expand, t_list **head, t_data *data, int
 			ft_exit_msh(EXIT_FAILURE, "single_quotes_concatenate: malloc failed", data);
 		}
 		free(cur->cont);
+		free(in_quotes);
 		cur->cont = tmp;
 	}
 	else
@@ -72,6 +73,7 @@ void	double_quotes_concatenate(char *to_expand, t_list **head, t_data *data, int
 			ft_exit_msh(EXIT_FAILURE, "double_quotes_concatenate: malloc failed", data);
 		}
 		free(cur->cont);
+		free(in_quotes);
 		cur->cont = tmp;
 	}
 	else
