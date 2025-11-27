@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/27 12:04:53 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/27 13:53:36 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,10 +57,10 @@ typedef enum e_root_type
 typedef enum e_redir_type
 {
 	R_NONE,
-	R_OUT,    // >
-	R_APPEND, // >>
-	R_IN,     // <
-	R_HEREDOC // <<
+	R_OUT,
+	R_APPEND,
+	R_IN,
+	R_HEREDOC
 }								t_redir_type;
 
 typedef struct s_env
@@ -73,31 +73,21 @@ typedef struct s_token
 {
 	char						*name;
 	t_token_type				type;
-	// t_list					*part_begin;
-	// struct s_token			*next;
 }								t_tkn;
 
 typedef struct s_redir
 {
 	char						*target;
 	t_redir_type				redir_type;
-	// int						near_newline;
-	int hdoc_fd; // generalize to fd ?
-	// to save the file descriptor for the infiles and outfiles too
+	int							hdoc_fd;
 	int							to_expand;
 }								t_redir;
-
-// typedef struct s_pfd
-// {
-// 	int							pfd[2];
-// }								t_pfd;
 
 typedef struct s_cmd
 {
 	char						**argv;
 	t_list						*argv_expanded;
 	int							argc;
-	// t_redir					*redirs;
 	t_list						*redirs_in;
 	t_list						*redirs_out;
 	char						*path;
@@ -106,9 +96,7 @@ typedef struct s_cmd
 	int							outfile;
 	int							is_builtin;
 }								t_cmd;
-/*
- * before freeing
- */
+
 typedef struct s_ast
 {
 	t_node_type					type;
@@ -129,12 +117,9 @@ typedef struct s_data
 	t_list						*token_begin;
 	t_list						*token;
 	int							cur;
-	// int							building_word;
-	// int							part_status;
 	int							status;
 	int							signal_received;
 	t_list						*envp_list;
-	// t_list						*part_begin;
 	t_ast						*ast;
 	t_list						*pfd_list;
 	t_list						*heredocs;
@@ -150,8 +135,6 @@ typedef struct s_exec_pipe
 	int							previous_pfd_write;
 	pid_t						right_pid;
 }								t_exec_pipe;
-
-typedef int						(*t_builtin_func)(char **);
 
 /* ---------- Builtins ---------- */
 int								ft_echo_builtin(char **argv);
@@ -177,6 +160,7 @@ char							*ft_getenv(char *env, t_list *envp_list,
 									t_data *data);
 void							add_env(t_list **envp_list, char *key,
 									char *value, t_data *data);
+
 /* ---------- Export_utils ---------- */
 int								ft_cmp(void *a, void *b);
 int								print_sorted_env(t_list *envp_list);
@@ -207,15 +191,13 @@ int								lexer(t_data *data);
 
 /* ---------- Parser_lst_utils ---------- */
 t_ast							*ft_init_cmd_node(t_data *data);
-// t_ast							*new_op_node(t_node_type type, t_ast *left,
-// 									t_ast *right, t_data *data);
 void							ft_lstadd_redir(t_redir *r, t_ast *cmd,
 									t_data *data);
 
 /* ---------- Grammar ---------- */
 t_ast							*ft_create_cmd_node_ast(t_data *data);
 
-/* ---------- Parser ---------- */
+/* ---------- Parser_utils ---------- */
 int								ft_is_token_control_operator(t_list *token);
 int								ft_is_a_redir(t_list *token);
 int								ft_is_pipe_and_or(t_list *token);
@@ -223,6 +205,7 @@ int								ft_is_a_redir_in(t_list *token);
 int								ft_is_a_redir_out(t_list *token);
 int								count_argc(t_data *data);
 
+/* ---------- Syntax_check ---------- */
 int								ft_check_paren_balance(t_list *token);
 int								ft_check_syntax(t_data *data, t_list *token);
 void							ft_print_syntax_error(char *token_name);
@@ -232,8 +215,8 @@ void							ft_get_heredoc(char *delim);
 void							ft_handle_syntax_error(t_data *data,
 									t_list *heredocs, t_list *err_token);
 
+/* ---------- Parser ---------- */
 t_ast							*parser(t_data *data);
-
 t_list							*ft_search_and_or_root(t_list *t_begin,
 									size_t len, size_t *root_idx);
 t_list							*ft_search_pipe(t_list *t_begin, size_t len,
@@ -261,7 +244,6 @@ void							ft_exec_in_child(char **cmd_args,
 									t_list *envp_list, t_data *data);
 int								ft_exec_cmd(t_ast *ast, t_data *data,
 									t_list *envp_list);
-int								ft_is_builtin(char *s);
 int								ft_exec_builtin_with_redirs(t_ast *ast,
 									t_data *data, t_list *envp_list,
 									int is_child);
@@ -272,7 +254,7 @@ int								ft_open_dup_infiles(t_ast *cmd, t_data *data,
 int								ft_open_dup_outfiles(t_ast *cmd, t_data *data,
 									bool is_child);
 
-/* ---------- Exec ---------- */
+/* ---------- Expansions ---------- */
 t_list							*ft_split_expander(char *s, t_data *data);
 bool							is_quote(char c);
 char							*ft_strjoin_expand(char *s1, char *s2,
@@ -319,6 +301,7 @@ int								ft_recursive_exec(t_ast *ast, t_data *data,
 									t_list *envp_list, int previous_pfd_write);
 
 /* ---------- Exec_utils ---------- */
+int								ft_is_builtin(char *s);
 int								ft_save_fds(int saved[2], t_data *data);
 void							ft_restore_fds(int saved[2], t_data *data);
 void							ft_handle_exec_error(t_data *data,
@@ -347,7 +330,6 @@ void							ft_close_all_pipes_fds(t_data *data);
 const char						*token_type_to_str(t_token_type type);
 const char						*ast_type_to_str(t_node_type type);
 void							ft_print_token_list(t_list *token_list);
-void							ft_print_part_list(t_list *list_begin);
 void							ft_print_envp_list(t_list *envp_list);
 void							btree_apply_by_level(t_ast *root,
 									void (*applyf)(int item, int current_level,
@@ -360,12 +342,8 @@ void							print_item(int item, int current_level,
 void							ft_setsig_main_process(void);
 void							ft_setsig_parent(void);
 void							ft_setsig_child(void);
-// void							ft_setsig_hdoc_child(void);
-// void							ft_setsig_hdoc_parent(void);
-// void							ft_sigint_hdoc_parent(int sig);
 void							ft_sigint_parent(int sig);
 void							ft_sigint_main_process(int sig);
-// void							ft_sigint_hdoc_child(int sig);
 void							ft_sigquit_parent(int sig);
 
 /* ---------- Utils ---------- */
