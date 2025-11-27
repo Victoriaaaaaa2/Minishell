@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/26 17:06:13 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/27 10:50:21 by Victoria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,15 +74,15 @@ t_list	*expand(char *to_expand, t_data *data)
 	while (to_expand[data->cur])
 	{
 		if (to_expand[data->cur] == '\'')
-			single_quotes_concatenate(to_expand, &head, data);
+			single_quotes_concatenate(to_expand, &head, data, &space_after);
 		else if (to_expand[data->cur] == '\"')
-			double_quotes_concatenate(to_expand, &head, data);
+			double_quotes_concatenate(to_expand, &head, data, &space_after);
 		else
 		{
 			new = get_basic(to_expand, data, &space_before, &space_after);
 			if (!new)
 				return (NULL);
-			basic_concatenate(new, &head, data);
+			basic_concatenate(new, &head, data, &space_before);
 		}
 	}
 	return (head);
