@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/27 17:04:51 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/27 17:06:42 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -259,7 +259,8 @@ bool							is_quote(char c);
 char							*ft_strjoin_expand(char *s1, char *s2,
 									t_data *data);
 bool							is_char_to_expand(char c, bool first_char);
-// t_list							*direct_return(bool in_quotes, char *to_expand,
+// t_list							*direct_return(bool in_quotes,
+//								char *to_expand,
 // 									t_data *data);
 // t_list							*replace_dollar_case_oldpwd(char *res,
 // 									t_data *data);
@@ -270,13 +271,18 @@ bool							is_char_to_expand(char c, bool first_char);
 char							*get_dollar_string(bool in_quotes,
 									char *to_expand, t_data *data);
 void							ft_expand_heredocs(t_list *redir, t_data *data);
-char							*expand_quotes_inner(char *res, char *to_expand, t_data *data, char quote);
-char							*expand_quotes(char *to_expand, t_data *data, char quote);
-char							*get_single_quotes(char *to_expand, t_data *data);
-t_list	*collecte_cards(t_data *data);
-void	ft_wildcard(t_list **basic, t_data *data);
-t_list	*sort_list(t_list* lst, int (*cmp)(void *, void *));
-t_list							*get_basic(char *to_expand, t_data *data, int *space_before, int *space_after);
+char							*expand_quotes_inner(char *res, char *to_expand,
+									t_data *data, char quote);
+char							*expand_quotes(char *to_expand, t_data *data,
+									char quote);
+char							*get_single_quotes(char *to_expand,
+									t_data *data);
+t_list							*collecte_cards(t_data *data);
+void							ft_wildcard(t_list **basic, t_data *data);
+t_list							*sort_list(t_list *lst, int (*cmp)(void *,
+										void *));
+t_list							*get_basic(char *to_expand, t_data *data,
+									int *space_before, int *space_after);
 char							*expand_quotes_heredoc(char *str,
 									char *to_expand, t_data *data, char quote);
 char							*get_basic_string(char *to_expand,
@@ -284,9 +290,14 @@ char							*get_basic_string(char *to_expand,
 char							*expand_hdoc_fname(char *to_expand,
 									t_data *data);
 char							*expand_string(char *to_expand, t_data *data);
-void	single_quotes_concatenate(char *to_expand, t_list **head, t_data *data, int *space_after);
-void	double_quotes_concatenate(char *to_expand, t_list **head, t_data *data, int *space_after);
-void	basic_concatenate(t_list *new, t_list **head, t_data *data, int *space_before);
+void							single_quotes_concatenate(char *to_expand,
+									t_list **head, t_data *data,
+									int *space_after);
+void							double_quotes_concatenate(char *to_expand,
+									t_list **head, t_data *data,
+									int *space_after);
+void							basic_concatenate(t_list *new, t_list **head,
+									t_data *data, int *space_before);
 t_list							*expand(char *to_expand, t_data *data);
 void							ft_expand_ast(t_ast *ast, t_data *data);
 int								ft_recursive_exec(t_ast *ast, t_data *data,
