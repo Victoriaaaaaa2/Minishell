@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/27 13:53:36 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/27 14:01:50 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,6 @@ typedef struct s_redir
 	char						*target;
 	t_redir_type				redir_type;
 	int							hdoc_fd;
-	int							to_expand;
 }								t_redir;
 
 typedef struct s_cmd
