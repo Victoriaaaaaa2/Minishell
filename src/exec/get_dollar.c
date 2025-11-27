@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 15:27:17 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/24 14:54:14 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/27 15:19:12 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,9 @@ t_list	*replace_dollar(bool in_quotes, char *res, t_data *data)
 {
 	t_list	*cur;
 	t_list	*found;
+	int		fail;
 
+	fail = 0;
 	cur = data->envp_list;
 	if (!ft_strcmp(res, "OLDPWD") && !data->oldpwd_unset)
 		return (replace_dollar_case_oldpwd(res, data));
@@ -87,7 +89,7 @@ t_list	*replace_dollar(bool in_quotes, char *res, t_data *data)
 			if (((t_env *)cur->cont)->value == NULL)
 				return (free(res), (t_list *)1);
 			if (!in_quotes)
-				found = ft_split_expander(((t_env *)cur->cont)->value, data);
+				found = ft_split_expander(((t_env *)cur->cont)->value, &fail);
 			else
 				found = dup_lstnew_check(((t_env *)cur->cont)->value, "replace_dollar: malloc failed", data);
 			return (free(res), found);

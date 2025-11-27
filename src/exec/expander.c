@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: Victoria <Victoria@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/27 10:50:21 by Victoria         ###   ########.fr       */
+/*   Updated: 2025/11/27 15:18:01 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,6 +80,11 @@ t_list	*expand(char *to_expand, t_data *data)
 		else
 		{
 			new = get_basic(to_expand, data, &space_before, &space_after);
+			if (space_before == -1)
+			{
+				ft_lstclear(&head, free);
+				ft_exit_msh(1, "expand: malloc error", data);
+			}
 			if (!new)
 				return (NULL);
 			basic_concatenate(new, &head, data, &space_before);

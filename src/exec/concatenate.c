@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 20:05:27 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/27 14:08:29 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/27 15:59:45 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,26 +85,31 @@ void	double_quotes_concatenate(char *to_expand, t_list **head, t_data *data, int
 			ft_exit_msh(1, "single_quotes_concatenate", data);
 		}
 	}
+	// printf("double_cat:%s\n", (char *)((*head)->cont));
 }
 
 t_list	*get_basic(char *to_expand, t_data *data, int *space_before, int *space_after)
 {
 	t_list	*res;
 	char	*basic;
+	int		fail;
 
+	fail = 0;
 	res = NULL;
 	basic = get_basic_string(to_expand, data);
 	if (basic && basic[0] == ' ')
 		*space_before = 1;
 	else
 		*space_before = 0;
-	if (basic && basic[ft_strlen(basic) - 1] == ' ')
+	if (basic && basic[0] && basic[ft_strlen(basic) - 1] == ' ')
 		*space_after = 1;
 	else
-		*space_after = 0;
+	*space_after = 0;
 	if (basic && basic != (char *)1)
-		res = ft_split_expander(basic, data); //saving chars after the '$[valid or invalid name]'
+		res = ft_split_expander(basic, &fail); //saving chars after the '$[valid or invalid name]'
 	free(basic);
+	if (fail)
+		*space_before = -1;
 	return (res);
 }
 
@@ -136,4 +141,5 @@ void	basic_concatenate(t_list *new, t_list **head, t_data *data, int *space_befo
 	}
 	else
 		*head = new;
+	// printf("basic_cat:%s\n", (char *)((*head)->cont));
 }
