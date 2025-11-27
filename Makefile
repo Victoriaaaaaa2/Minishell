@@ -6,7 +6,7 @@
 #    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/11/26 17:18:33 by bkaras-g         ###   ########.fr        #
+#    Updated: 2025/11/27 17:04:57 by bkaras-g         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -57,7 +57,6 @@ SRC = src/main/main.c\
 	src/exec/concatenate.c\
 	src/exec/wildcard.c\
 	src/exec/wildcard_utils.c\
-	src/exec/hdoc_get_dollar.c\
 	src/exec/split_expander.c\
 	src/exec/list_to_array.c\
 	src/exec/exec_cmd.c\
