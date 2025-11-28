@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 15:31:33 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 16:37:46 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -173,7 +173,7 @@ t_tkn							*ft_new_word_token(t_data *data);
 void							ft_lstnew_token(t_data *data, t_tkn *new);
 
 /* ---------- Init ---------- */
-void							init_data(t_data *data);
+void							ft_init_data_and_envp_lst(t_data *data, char **envp);
 int								key_len(char *v);
 int								value_len(char *v);
 void							init_envp_list(char **envp, t_data *data);

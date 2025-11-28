@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 21:11:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/19 18:35:15 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 16:37:46 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-void	init_data(t_data *data)
+void	ft_init_data_and_envp_lst(t_data *data, char **envp)
 {
 	char	*pwd;
 
@@ -21,6 +21,7 @@ void	init_data(t_data *data)
 	data->pwd = ft_strdup(pwd);
 	if (!data->pwd)
 		ft_exit_msh(EXIT_FAILURE, "data->pwd malloc error", data);
+	init_envp_list(envp, data);
 }
 
 int	key_len(char *v)
