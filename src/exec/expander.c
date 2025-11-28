@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/28 17:41:06 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/28 18:55:12 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,8 @@ t_list	*get_basic(char *to_expand, t_data *data, int *sp_before, int *sp_after)
 	fail = 0;
 	res = NULL;
 	basic = get_basic_string(to_expand, data);
+	if (!basic)
+		return (NULL);
 	if (basic && basic[0] == ' ')
 		*sp_before = 1;
 	else

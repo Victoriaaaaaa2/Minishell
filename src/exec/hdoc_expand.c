@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   hdoc_expand.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 17:40:57 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/28 19:06:41 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,8 @@ char	*get_basic_string(char *to_expand, t_data *data)
 		else
 			(data->cur)++;
 	}
+	if (!res)
+		return (res);
 	res = ft_strjoin_expand(res, \
 		ft_substr(to_expand, start, data->cur - start), data);
 	return (res);
