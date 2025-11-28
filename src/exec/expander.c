@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/28 15:25:49 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 16:09:33 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,31 @@ char	*expand_string(char *to_expand, t_data *data)
 	return (str);
 }
 
+t_list	*get_basic(char *to_expand, t_data *data, int *sp_before, int *sp_after)
+{
+	t_list	*res;
+	char	*basic;
+	int		fail;
+
+	fail = 0;
+	res = NULL;
+	basic = get_basic_string(to_expand, data);
+	if (basic && basic[0] == ' ')
+		*sp_before = 1;
+	else
+		*sp_before = 0;
+	if (basic && basic[0] && basic[ft_strlen(basic) - 1] == ' ')
+		*sp_after = 1;
+	else
+	*sp_after = 0;
+	if (basic && basic != (char *)1)
+		res = ft_split_expander(basic, &fail); //saving chars after the '$[valid or invalid name]'
+	free(basic);
+	if (fail)
+		*sp_before = -1;
+	return (res);
+}
+
 /*
 return values :
 		NULL:			an allocation failed
@@ -67,30 +92,30 @@ t_list	*expand(char *to_expand, t_data *data)
 {
 	t_list	*head;
 	t_list	*new;
-	int		space_before;
-	int		space_after;
+	int		sp_before;
+	int		sp_after;
 
 	data->cur = 0;
 	head = NULL;
-	space_before = 0;
-	space_after = 0;
+	sp_before = 0;
+	sp_after = 0;
 	while (to_expand[data->cur])
 	{
 		if (to_expand[data->cur] == '\'')
-			single_quotes_concatenate(to_expand, &head, data, &space_after);
+			single_quotes_cat(to_expand, &head, data, &sp_after);
 		else if (to_expand[data->cur] == '\"')
-			double_quotes_concatenate(to_expand, &head, data, &space_after);
+			double_quotes_cat(to_expand, &head, data, &sp_after);
 		else
 		{
-			new = get_basic(to_expand, data, &space_before, &space_after);
-			if (space_before == -1)
+			new = get_basic(to_expand, data, &sp_before, &sp_after);
+			if (sp_before == -1)
 			{
 				ft_lstclear(&head, free);
 				ft_exit_msh(1, "expand: malloc error", data);
 			}
 			if (!new)
 				return (NULL);
-			basic_concatenate(new, &head, data, &space_before);
+			b_cat(new, &head, data, &sp_before);
 		}
 	}
 	return (head);

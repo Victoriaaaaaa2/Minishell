@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 15:51:01 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 12:08:23 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 16:08:51 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,16 +42,16 @@ t_list	*expand_fname_wildcard(char *to_expand, t_data *data)
 	char	*str;
 	char	*in_quotes;
 	t_list	*cards;
-	int		space_before;
-	int		space_after;
+	int		sp_before;
+	int		sp_after;
 	int		to_close;
 
 	to_close = 1;
 	data->cur = 0;
 	head = NULL;
 	str = NULL;
-	space_before = 0;
-	space_after = 0;
+	sp_before = 0;
+	sp_after = 0;
 	cards = collecte_cards(data);
 	while (to_expand[data->cur])
 	{
@@ -73,7 +73,7 @@ t_list	*expand_fname_wildcard(char *to_expand, t_data *data)
 		{
 			if (str)
 				trim_cards(&cards, str);
-			new = get_basic(to_expand, data, &space_before, &space_after);
+			new = get_basic(to_expand, data, &sp_before, &sp_after);
 			if (!new)
 				return (new);
 			ft_lstadd_back(&head, new);
