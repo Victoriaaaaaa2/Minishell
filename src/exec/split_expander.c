@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 20:23:16 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 13:03:15 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 16:57:14 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,9 +64,8 @@ static void	lstnew_lstaddback(t_list **head, char *s, int *fail)
 		*fail = 1;
 		return ;
 	}
-	ft_lstadd_back(head, new);	
+	ft_lstadd_back(head, new);
 }
-
 
 t_list	*ft_split_expander(char *s, int *fail)
 {
@@ -95,4 +94,10 @@ t_list	*ft_split_expander(char *s, int *fail)
 			s++;
 	}
 	return (head);
+}
+
+void	lstclear_exit(t_list **head, t_data *data)
+{
+	ft_lstclear(head, free);
+	ft_exit_msh(1, "expand: malloc error", data);
 }

@@ -6,30 +6,11 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 19:55:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 15:20:00 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 16:40:59 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-
-void	ft_expand_argv(t_cmd *cmd, t_data *data)
-{
-	char	*expanded;
-	int		j;
-	int		i;
-
-	i = 0;
-	j = 0;
-	while (cmd->argv[i])
-	{
-		expanded = expand_string(cmd->argv[i], data);
-		free(cmd->argv[i]);
-		cmd->argv[i] = NULL;
-		if (expanded)
-			cmd->argv[j++] = expanded;
-		i++;
-	}
-}
 
 t_list	*ft_argv_to_list(t_cmd *cmd, t_data *data)
 {
@@ -49,20 +30,13 @@ t_list	*ft_argv_to_list(t_cmd *cmd, t_data *data)
 	return (head);
 }
 
-char	**expanded_lst_to_array(t_list *list, t_data *data)
+void	convert(char **res, t_list *list, t_data *data)
 {
-	char	**res;
 	int		i;
-	int		size;
 	t_list	*current;
 
 	i = 0;
-	size = ft_lstsize(list);
 	current = list;
-	res = (char **)malloc(sizeof(char *) * (size + 1));
-	if (!res)
-		ft_exit_msh(EXIT_FAILURE, "list_to_array malloc error", data);
-	ft_bzero(res, (sizeof(char *) * (size + 1)));
 	while (current)
 	{
 		if ((current->cont))
@@ -78,6 +52,19 @@ char	**expanded_lst_to_array(t_list *list, t_data *data)
 		current = current->next;
 	}
 	res[i] = NULL;
+}
+
+char	**expanded_lst_to_array(t_list *list, t_data *data)
+{
+	char	**res;
+	int		size;
+
+	size = ft_lstsize(list);
+	res = (char **)malloc(sizeof(char *) * (size + 1));
+	if (!res)
+		ft_exit_msh(EXIT_FAILURE, "list_to_array malloc error", data);
+	ft_bzero(res, (sizeof(char *) * (size + 1)));
+	convert(res, list, data);
 	return (res);
 }
 
@@ -91,8 +78,8 @@ void	ft_expand_redirs_in(t_ast *ast, t_data *data)
 	{
 		if (((t_redir *)cur->cont)->redir_type == R_HEREDOC)
 		{
-			if (!ft_strchr(((t_redir *)(cur->cont))->target,  '\'')
-				&& !ft_strchr(((t_redir *)(cur->cont))->target,  '"'))
+			if (!ft_strchr(((t_redir *)(cur->cont))->target, '\'')
+				&& !ft_strchr(((t_redir *)(cur->cont))->target, '"'))
 				ft_expand_heredocs(cur, data);
 		}
 		else
@@ -113,9 +100,7 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 	char	**array;
 	t_list	*head;
 
-	if (ast->u_ast.cmd.argv[0] && !ft_strcmp(ast->u_ast.cmd.argv[0], "export"))
-		ft_expand_argv(&ast->u_ast.cmd, data);
-	else if (ast->u_ast.cmd.argv[0])
+	if (ast->u_ast.cmd.argv[0])
 	{
 		head = ft_argv_to_list(&ast->u_ast.cmd, data);
 		array = expanded_lst_to_array(head, data);
