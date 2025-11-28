@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/27 15:18:01 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 12:07:44 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,9 @@ char	*expand_string(char *to_expand, t_data *data)
 {
 	char	*str;
 	char	*tmp;
+	int		to_close;
 
+	to_close = 1;
 	data->cur = 0;
 	str = NULL;
 	while (to_expand[data->cur])
@@ -41,7 +43,7 @@ char	*expand_string(char *to_expand, t_data *data)
 		if (to_expand[data->cur] == '\'')
 			str = ft_strjoin_expand(str, get_single_quotes(to_expand, data), data);
 		else if (to_expand[data->cur] == '\"')
-			str = ft_strjoin_expand(str, expand_quotes(to_expand, data, '"'), data);
+			str = ft_strjoin_expand(str, expand_quotes(to_expand, data, '"', &to_close), data);
 		else
 		{
 			tmp = get_basic_string(to_expand, data);

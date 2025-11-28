@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 15:40:51 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/25 15:26:44 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 11:39:11 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -164,3 +164,67 @@ void	ft_wildcard(t_list **basic, t_data *data)
 	ft_lstclear(&w.cards, free);
 }
 
+void	trim_cards_with_before(t_list **cards, char *before)
+{
+	t_list	*previous;
+	t_list	*current;
+	t_list	*next;
+
+	previous = NULL;
+	current = *cards;
+	while (current)
+	{
+		next = current->next;
+		if (ft_strncmp(before, (char *)(current->cont), ft_strlen(before)))
+		{
+			if (previous)
+				previous->next = current->next;
+			else
+				*cards = current->next;
+			ft_lstdelone(current, free);
+			current = NULL;
+		}
+		if (current)
+			previous = current;
+		current = next;
+	}
+}
+
+void	trim_cards_with_after(t_list **cards, char *after)
+{
+	t_list	*previous;
+	t_list	*current;
+	t_list	*next;
+
+	previous = NULL;
+	current = *cards;
+	while (current)
+	{
+		next = current->next;
+		if (!match_after(after, (char *)(current->cont)))
+		{
+			if (previous)
+				previous->next = current->next;
+			else
+				*cards = current->next;
+			ft_lstdelone(current, free);
+			current = NULL;
+		}
+		if (current)
+			previous = current;
+		current = next;
+	}
+}
+
+
+t_list	*wildcard_after(char *before, char *after, t_data *data)
+{
+	t_list	*cards;
+	t_list	*cur;
+	t_list	*prev;
+
+	prev = NULL;
+	cards = collecte_cards(data);
+	trim_cards_with_before(&cards, before);
+	trim_cards_with_after(&cards, after);
+}

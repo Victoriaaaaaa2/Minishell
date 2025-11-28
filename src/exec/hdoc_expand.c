@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/25 15:51:29 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 12:33:27 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,22 @@
 
 char	*expand_quotes_heredoc(char *str, char *to_expand, t_data *data, char quote)
 {
+	int	to_close;
+
+	to_close = 1;
 	if (quote == '\'')
 	{
 		str = ft_strjoin_expand(str, ft_strdup("\'"), data);
-		str = ft_strjoin_expand(str, expand_quotes(to_expand, data, quote), data);
-		str = ft_strjoin_expand(str, ft_strdup("\'"), data);
+		str = ft_strjoin_expand(str, expand_quotes(to_expand, data, quote, &to_close), data);
+		if (to_close)
+			str = ft_strjoin_expand(str, ft_strdup("\'"), data);
 	}
 	else if (quote == '\"')
 	{
 		str = ft_strjoin_expand(str, ft_strdup("\""), data);
-		str = ft_strjoin_expand(str, expand_quotes(to_expand, data, quote), data);
-		str = ft_strjoin_expand(str, ft_strdup("\""), data);
+		str = ft_strjoin_expand(str, expand_quotes(to_expand, data, quote, &to_close), data);
+		if (to_close)
+			str = ft_strjoin_expand(str, ft_strdup("\""), data);
 	}
 	return (str);
 }
@@ -61,7 +66,7 @@ char	*expand_hdoc_fname(char *to_expand, t_data *data)
 
 	data->cur = 0;
 	str = NULL;
-	while (to_expand[data->cur])
+	while (data->cur != -1 && to_expand[data->cur])
 	{
 		if (to_expand[data->cur] == '\'')
 			str = expand_quotes_heredoc(str, to_expand, data, '\'');

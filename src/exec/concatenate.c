@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 20:05:27 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/27 15:59:45 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 12:06:48 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,9 +52,11 @@ void	double_quotes_concatenate(char *to_expand, t_list **head, t_data *data, int
 	char	*in_quotes;
 	t_list	*new;
 	char	*tmp;
+	int		to_close;
 
+	to_close = 1;
 	cur = *head;
-	in_quotes = expand_quotes(to_expand, data, '"');
+	in_quotes = expand_quotes(to_expand, data, '"', &to_close);
 	if (*space_after)
 	{
 		new = lstnew_and_check(in_quotes, "double_quotes_concatenate: malloc failed", data);
