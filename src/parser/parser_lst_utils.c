@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 20:26:47 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 15:18:53 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 17:25:07 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@ t_ast	*ft_init_cmd_node(t_data *data)
 		ft_exit_msh(EXIT_FAILURE, "cmd node creation failed", data);
 	node->type = NODE_COMMAND;
 	node->u_ast.cmd.argv = NULL;
-	// node->u_ast.cmd.argv_expanded = NULL;
 	node->u_ast.cmd.redirs_in = NULL;
 	node->u_ast.cmd.redirs_out = NULL;
 	node->u_ast.cmd.path = NULL;

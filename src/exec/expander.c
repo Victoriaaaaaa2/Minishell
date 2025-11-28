@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/28 17:16:15 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 17:25:42 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,13 +90,6 @@ static void	quotes_cat(char *s, t_list **head, t_data *data, int *sp_after)
 		double_quotes_cat(s, head, data, sp_after);
 }
 
-/*
-return values :
-		NULL:			an allocation failed
-		1:				to_expand was only containing one '$' followed by an env var to expand,
-						and it was not found (e.g. `$inexistant')
-		anything else:	the function successfully expanded to_expand
-*/
 t_list	*expand(char *to_expand, t_data *data)
 {
 	t_list	*head;
