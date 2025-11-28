@@ -6,13 +6,13 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 12:33:27 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 16:47:07 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-char	*expand_quotes_heredoc(char *str, char *to_expand, t_data *data, char quote)
+char	*exp_qts_hdoc(char *str, char *to_expand, t_data *data, char quote)
 {
 	int	to_close;
 
@@ -20,14 +20,16 @@ char	*expand_quotes_heredoc(char *str, char *to_expand, t_data *data, char quote
 	if (quote == '\'')
 	{
 		str = ft_strjoin_expand(str, ft_strdup("\'"), data);
-		str = ft_strjoin_expand(str, expand_quotes(to_expand, data, quote, &to_close), data);
+		str = ft_strjoin_expand(str, \
+			expand_quotes(to_expand, data, quote, &to_close), data);
 		if (to_close)
 			str = ft_strjoin_expand(str, ft_strdup("\'"), data);
 	}
 	else if (quote == '\"')
 	{
 		str = ft_strjoin_expand(str, ft_strdup("\""), data);
-		str = ft_strjoin_expand(str, expand_quotes(to_expand, data, quote, &to_close), data);
+		str = ft_strjoin_expand(str, \
+			expand_quotes(to_expand, data, quote, &to_close), data);
 		if (to_close)
 			str = ft_strjoin_expand(str, ft_strdup("\""), data);
 	}
@@ -46,8 +48,9 @@ char	*get_basic_string(char *to_expand, t_data *data)
 	{
 		if (to_expand[data->cur] == '$')
 		{
-			if (start < data->cur) //saving chars before the '$'
-				res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data);
+			if (start < data->cur)
+				res = ft_strjoin_expand(res, \
+					ft_substr(to_expand, start, data->cur - start), data);
 			dollar = get_dollar_string(false, to_expand, data);
 			res = ft_strjoin_expand(res, dollar, data);
 			start = data->cur;
@@ -55,7 +58,8 @@ char	*get_basic_string(char *to_expand, t_data *data)
 		else
 			(data->cur)++;
 	}
-	res = ft_strjoin_expand(res, ft_substr(to_expand, start, data->cur - start), data); //saving chars after the '$[valid or invalid name]'
+	res = ft_strjoin_expand(res, \
+		ft_substr(to_expand, start, data->cur - start), data);
 	return (res);
 }
 
@@ -69,9 +73,9 @@ char	*expand_hdoc_fname(char *to_expand, t_data *data)
 	while (data->cur != -1 && to_expand[data->cur])
 	{
 		if (to_expand[data->cur] == '\'')
-			str = expand_quotes_heredoc(str, to_expand, data, '\'');
+			str = exp_qts_hdoc(str, to_expand, data, '\'');
 		else if (to_expand[data->cur] == '\"')
-			str = expand_quotes_heredoc(str, to_expand, data, '\"');
+			str = exp_qts_hdoc(str, to_expand, data, '\"');
 		else
 		{
 			tmp = get_basic_string(to_expand, data);
