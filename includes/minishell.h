@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 16:45:10 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 17:07:23 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -254,6 +254,7 @@ int								ft_open_dup_outfiles(t_ast *cmd, t_data *data,
 
 /* ---------- Expansions ---------- */
 t_list							*ft_split_expander(char *s, int *fail);
+void	lstclear_exit(t_list **head, t_data *data);
 bool							is_quote(char c);
 char							*ft_strjoin_expand(char *s1, char *s2,
 									t_data *data);
@@ -267,10 +268,10 @@ char							*expand_quotes(char *to_expand, t_data *data,
 									char quote, int *to_close);
 char							*get_single_quotes(char *to_expand,
 									t_data *data);
-t_list							*collecte_cards(t_data *data);
-void							ft_wildcard(t_list **basic, t_data *data);
-t_list							*sort_list(t_list *lst, int (*cmp)(void *,
-										void *));
+// t_list							*collecte_cards(t_data *data);
+// void							ft_wildcard(t_list **basic, t_data *data);
+// t_list							*sort_list(t_list *lst, int (*cmp)(void *,
+// 										void *));
 t_list							*get_basic(char *to_expand, t_data *data,
 									int *sp_before, int *sp_after);
 char							*exp_qts_hdoc(char *str,

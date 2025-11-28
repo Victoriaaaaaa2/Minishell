@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/28 16:56:52 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 17:07:57 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,9 +116,7 @@ t_list	*expand(char *to_expand, t_data *data)
 		{
 			new = get_basic(to_expand, data, &sp_before, &sp_after);
 			if (sp_before == -1)
-			{
-				ft_lstclear(&head, free);
-			}
+				lstclear_exit(head, data);
 			if (!new)
 				return (NULL);
 			b_cat(new, &head, data, &sp_before);
