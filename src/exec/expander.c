@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/28 17:07:57 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 17:16:15 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,9 +85,9 @@ t_list	*get_basic(char *to_expand, t_data *data, int *sp_before, int *sp_after)
 static void	quotes_cat(char *s, t_list **head, t_data *data, int *sp_after)
 {
 	if (s[data->cur] == '\'')
-		single_quotes_cat(s, &head, data, &sp_after);
+		single_quotes_cat(s, head, data, sp_after);
 	else if (s[data->cur] == '\"')
-		double_quotes_cat(s, &head, data, &sp_after);
+		double_quotes_cat(s, head, data, sp_after);
 }
 
 /*
@@ -111,12 +111,12 @@ t_list	*expand(char *to_expand, t_data *data)
 	while (to_expand[data->cur])
 	{
 		if (to_expand[data->cur] == '"' || to_expand[data->cur] == '\'')
-			quotes_cat(to_expand, head, data, &sp_after);
+			quotes_cat(to_expand, &head, data, &sp_after);
 		else
 		{
 			new = get_basic(to_expand, data, &sp_before, &sp_after);
 			if (sp_before == -1)
-				lstclear_exit(head, data);
+				lstclear_exit(&head, data);
 			if (!new)
 				return (NULL);
 			b_cat(new, &head, data, &sp_before);

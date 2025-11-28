@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 15:04:35 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 17:08:44 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 17:14:12 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,10 +67,11 @@ char	*expand_quotes_inner(char *res, char *to_expand, t_data *data,
 		}
 		else
 		{
-			while (to_expand[data->cur] && to_expand[data->cur] != quote && to_expand[data->cur] != '$')
+			while (to_expand[data->cur] && to_expand[data->cur] != quote
+				&& to_expand[data->cur] != '$')
 				(data->cur)++;
 			if (data->cur != start)
-				res = ft_strjoin_expand(res,\
+				res = ft_strjoin_expand(res, \
 					ft_substr(to_expand, start, data->cur - start), data);
 			if (!to_expand[data->cur])
 					data->cur = -1;
