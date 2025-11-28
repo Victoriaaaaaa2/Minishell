@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 16:43:06 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/28 16:48:19 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ int	main(int argc, char **argv, char **envp)
 		ft_setsig_main_process();
 		clean_up_shell_state(&data);
 		if (isatty(STDIN_FILENO) && isatty(STDOUT_FILENO))
-			data.line = readline("\001\033[38;5;99m\002shell-sur-Marne> \001\033[0m\002");
+			data.line = readline("shell-sur-Marne> ");
 		if (g_sig_flag == 128 + SIGINT)
 		{
 			ft_sigint_during_rl(&data);
