@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 15:24:45 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 15:27:06 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -274,7 +274,7 @@ void							ft_expand_heredocs(t_list *redir, t_data *data);
 char							*expand_quotes_inner(char *res, char *to_expand,
 									t_data *data, char quote);
 char							*expand_quotes(char *to_expand, t_data *data,
-									char quote);
+									char quote, int *to_close);
 char							*get_single_quotes(char *to_expand,
 									t_data *data);
 t_list							*collecte_cards(t_data *data);
