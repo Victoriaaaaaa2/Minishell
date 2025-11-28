@@ -6,7 +6,7 @@
 #    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/11/28 11:40:39 by zhwu             ###   ########.fr        #
+#    Updated: 2025/11/28 14:29:42 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -139,7 +139,7 @@ debug: re
 
 valgrind: all
 	valgrind --suppressions=./_dev_tools/.ignore_rl_leaks.supp --trace-children=yes --leak-check=full --show-leak-kinds=all \
-		--track-origins=yes --track-fds=yes -q ./$(NAME)
+		--track-origins=yes --track-fds=yes ./$(NAME)
 
 -include $(DEP)
 

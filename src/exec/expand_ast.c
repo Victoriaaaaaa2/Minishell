@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 19:55:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/27 16:04:00 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 15:20:00 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void	ft_expand_argv(t_cmd *cmd, t_data *data)
 	}
 }
 
-void	ft_argv_to_list(t_cmd *cmd, t_data *data)
+t_list	*ft_argv_to_list(t_cmd *cmd, t_data *data)
 {
 	t_list	*argv_expanded;
 	t_list	*head;
@@ -46,13 +46,7 @@ void	ft_argv_to_list(t_cmd *cmd, t_data *data)
 			ft_lstadd_back(&head, argv_expanded);
 		i++;
 	}
-	cmd->argv_expanded = head;
-	// t_list *cur = head;
-	// while (cur)
-	// {
-	// 	printf("%p\n", (char *)(cur->cont));
-	// 	cur = cur->next;
-	// }
+	return (head);
 }
 
 char	**expanded_lst_to_array(t_list *list, t_data *data)
@@ -117,13 +111,15 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 	t_list	*cur;
 	char	*expanded;
 	char	**array;
+	t_list	*head;
 
 	if (ast->u_ast.cmd.argv[0] && !ft_strcmp(ast->u_ast.cmd.argv[0], "export"))
 		ft_expand_argv(&ast->u_ast.cmd, data);
 	else if (ast->u_ast.cmd.argv[0])
 	{
-		ft_argv_to_list(&ast->u_ast.cmd, data);
-		array = expanded_lst_to_array(ast->u_ast.cmd.argv_expanded, data);
+		head = ft_argv_to_list(&ast->u_ast.cmd, data);
+		array = expanded_lst_to_array(head, data);
+		ft_lstclear(&head, free);
 		free_split(ast->u_ast.cmd.argv);
 		ast->u_ast.cmd.argv = array;
 	}

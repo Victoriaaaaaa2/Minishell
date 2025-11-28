@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 12:05:38 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 15:17:53 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,7 @@ typedef struct s_redir
 typedef struct s_cmd
 {
 	char						**argv;
-	t_list						*argv_expanded;
+	// t_list						*argv_expanded;
 	int							argc;
 	// t_redir					*redirs;
 	t_list						*redirs_in;

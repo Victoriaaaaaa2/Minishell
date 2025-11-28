@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/21 16:12:09 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 15:18:02 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,8 +82,8 @@ void	free_cmd(t_cmd *cmd)
 		return ;
 	if (cmd->argv)
 		free_split(cmd->argv);
-	if (cmd->argv_expanded)
-		ft_lstclear(&cmd->argv_expanded, free);
+	// if (cmd->argv_expanded)
+	// 	ft_lstclear(&cmd->argv_expanded, free);
 	while (cmd->redirs_in)
 	{
 		next = ((cmd->redirs_in))->next;
