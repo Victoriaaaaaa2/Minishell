@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/27 10:24:37 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/28 15:32:30 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ int main(int argc, char **argv, char **envp)
 	{
 		ft_setsig_main_process();
 		clean_up_shell_state(&data);
-		if (isatty(STDIN_FILENO))
+		if (isatty(STDIN_FILENO) && isatty(STDOUT_FILENO))
 			data.line = readline("\001\033[38;5;99m\002shell-sur-Marne> \001\033[0m\002");
 		else
 		{

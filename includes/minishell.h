@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 15:27:06 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 15:31:33 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,6 @@ typedef struct s_redir
 typedef struct s_cmd
 {
 	char						**argv;
-	// t_list						*argv_expanded;
 	int							argc;
 	t_list						*redirs_in;
 	t_list						*redirs_out;
@@ -259,15 +258,6 @@ bool							is_quote(char c);
 char							*ft_strjoin_expand(char *s1, char *s2,
 									t_data *data);
 bool							is_char_to_expand(char c, bool first_char);
-// t_list							*direct_return(bool in_quotes,
-//								char *to_expand,
-// 									t_data *data);
-// t_list							*replace_dollar_case_oldpwd(char *res,
-// 									t_data *data);
-// t_list							*replace_dollar(bool in_quotes, char *res,
-// 									t_data *data);
-// t_list							*get_dollar(bool in_quotes, char *to_expand,
-// 									t_data *data);
 char							*get_dollar_string(bool in_quotes,
 									char *to_expand, t_data *data);
 void							ft_expand_heredocs(t_list *redir, t_data *data);
@@ -328,18 +318,6 @@ void							ft_free_ast(t_ast **node);
 void							free_cmd(t_cmd *cmd);
 void							ft_close_fds(int fd_in, int fd_out);
 void							ft_close_all_pipes_fds(t_data *data);
-
-/* ---------- Debug ---------- */
-const char						*token_type_to_str(t_token_type type);
-const char						*ast_type_to_str(t_node_type type);
-void							ft_print_token_list(t_list *token_list);
-void							ft_print_envp_list(t_list *envp_list);
-void							btree_apply_by_level(t_ast *root,
-									void (*applyf)(int item, int current_level,
-										int is_first_elem, t_ast *ast,
-										int count));
-void							print_item(int item, int current_level,
-									int is_first_elem, t_ast *ast, int count);
 
 /* ---------- Signals ---------- */
 void							ft_setsig_main_process(void);
