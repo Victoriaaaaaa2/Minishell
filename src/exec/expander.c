@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/28 12:50:56 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 15:25:49 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,8 @@ char	*expand_string(char *to_expand, t_data *data)
 	while (to_expand[data->cur])
 	{
 		if (to_expand[data->cur] == '\'')
-			str = ft_strjoin_expand(str, get_single_quotes(to_expand, data), data);
+			str = ft_strjoin_expand(str, get_single_quotes(to_expand, data),
+					data);
 		else if (to_expand[data->cur] == '\"')
 			str = ft_strjoin_expand(str, expand_quotes(to_expand, data, '"', &to_close), data);
 		else
@@ -94,38 +95,3 @@ t_list	*expand(char *to_expand, t_data *data)
 	}
 	return (head);
 }
-
-// char	*expansion_test(char *str, t_data *data) {
-// 	str = expand(str, data);
-// 	if (str == NULL)
-// 		return (0); // error
-// 	else if (str == (char *)1)	// if str == 1 -> invalid argv[i] (e.g `$inexistant')
-// 		return ft_strdup("[invalid]");
-// 	else
-// 		return (str);
-// }
-
-// int	ft_expansion(t_cmd *cmd, t_data *data)
-// {
-// 	char	*expanded;
-// 	int	j;
-// 	int	i;
-
-// 	i = 0;
-// 	j = 0;
-// 	while (cmd->argv[i])
-// 	{
-// 		expanded = expand(cmd->argv[i], data);
-// 		free(cmd->argv[i]);
-// 		cmd->argv[i] = NULL;
-// 		if (expanded == NULL)
-// 			return (0); // error
-// 		else if (expanded != (char *)1)	// if expanded == 1 -> invalid argv[i] (e.g `$inexistant')
-// 			cmd->argv[j++] = expanded;
-// 		++i;
-// 	}
-// 	return (1);
-// }
-
-
-

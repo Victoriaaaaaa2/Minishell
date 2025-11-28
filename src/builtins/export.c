@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   export.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 14:06:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/09 16:10:26 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/26 17:28:01 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,8 @@ int	update_env(t_data *data, char *key, char *value, char *argv)
 	current = data->envp_list;
 	while (current)
 	{
-		if (!ft_strncmp(key, ((t_env *)(current->cont))->key, ft_strlen(key) + 1))
+		if (!ft_strncmp(key, ((t_env *)(current->cont))->key, ft_strlen(key)
+			+ 1))
 		{
 			update_the_env(data, current, value, argv);
 			free(key);

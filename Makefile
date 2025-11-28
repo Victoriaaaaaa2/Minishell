@@ -6,7 +6,7 @@
 #    By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/11/28 14:29:42 by zhwu             ###   ########.fr        #
+#    Updated: 2025/11/28 15:24:03 by zhwu             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -45,6 +45,8 @@ SRC = src/main/main.c\
 	src/parser/parser_heredoc.c\
 	src/utils/init.c\
 	src/utils/cleanup_exit.c\
+	src/utils/cleanup.c\
+	src/utils/close_fdes.c\
 	src/utils/utils.c\
 	src/exec/hdoc_expand.c\
 	src/exec/exec.c\
@@ -60,6 +62,7 @@ SRC = src/main/main.c\
 	src/exec/redirection.c\
 	src/exec/exec_utils.c\
 	src/exec/exec_utils_path.c\
+	src/exec/exec_utils_pipe.c\
 	src/builtins/echo.c\
 	src/builtins/cd.c\
 	src/builtins/cd_utils.c\

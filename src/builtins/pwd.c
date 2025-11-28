@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pwd.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 14:51:39 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/20 12:13:01 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/26 17:29:32 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,9 +38,7 @@ int	ft_pwd_builtin(t_data *data)
 		data->pwd = cwd;
 	}
 	pwd = ft_getenv("PWD", data->envp_list, data);
-	if (pwd && ((pwd[0] == '/' && pwd[1] == '/')
-		|| !ft_strcmp(pwd, ".")
-		|| (pwd[0] != '/' && ft_strchr(pwd, '/'))))
+	if (pwd && (!ft_strcmp(pwd, ".") || (pwd[0] != '/' && ft_strchr(pwd, '/'))))
 	{
 		ft_putendl_fd(pwd, 1);
 		return (free(pwd), 0);

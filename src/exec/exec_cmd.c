@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/25 15:57:22 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/25 16:51:19 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,8 +63,8 @@ int	ft_exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list,
 
 static int	ft_cd_home_unset(t_ast *ast, t_data *data, t_list *envp_list)
 {
-	return (ast->u_ast.cmd.argv[0] && !ft_strncmp(ast->u_ast.cmd.argv[0], "cd", 3)
-		&& ast->u_ast.cmd.argv[1] && !ft_strncmp(ast->u_ast.cmd.argv[1],
+	return (ast->u_ast.cmd.argv[0] && !ft_strncmp(ast->u_ast.cmd.argv[0], "cd",
+			3) && ast->u_ast.cmd.argv[1] && !ft_strncmp(ast->u_ast.cmd.argv[1],
 			"$HOME", 6) && !ft_getenv("HOME", envp_list, data));
 }
 
@@ -120,29 +120,19 @@ void	ft_exec_in_child(char **cmd_args, t_list *envp_list, t_data *data)
 
 	envp_array = NULL;
 	if (!cmd_args || !cmd_args[0])
-	{
-		ft_clean_up(data);
-		exit(0);
-	}
+		return (ft_clean_up(data), exit(0));
 	if (!cmd_args[0][0])
-	{
-		errno = ENOENT;
-		ft_handle_exec_error(data, NULL, envp_array);
-	}
+		return (errno = ENOENT, ft_handle_exec_error(data, NULL, envp_array));
 	cmd_path = ft_get_cmd_path(cmd_args[0], envp_list, data);
 	if (!cmd_path)
 		ft_handle_exec_error(data, cmd_path, envp_array);
 	else if (stat(cmd_path, &st) == 0 && S_ISDIR(st.st_mode))
-	{
-		errno = EISDIR;
-		ft_handle_exec_error(data, cmd_path, envp_array);
-	}
+		return (errno = EISDIR, ft_handle_exec_error(data, cmd_path,
+				envp_array));
 	envp_array = ft_list_to_array(envp_list, data);
 	if (!envp_array)
-	{
-		free(cmd_path);
-		ft_exit_msh(EXIT_FAILURE, "execute: malloc failed", data);
-	}
+		return (free(cmd_path), ft_exit_msh(EXIT_FAILURE,
+				"ft_exec_in_child: malloc failed", data));
 	execve(cmd_path, cmd_args, envp_array);
 	ft_handle_exec_error(data, cmd_path, envp_array);
 }

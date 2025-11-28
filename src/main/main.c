@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/24 17:46:55 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/27 10:24:37 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 #include "../../includes/minishell.h"
 
 volatile sig_atomic_t	g_sig_flag = 0;
-// int						g_exit_status = 0;
 
 void	ft_print_envp_list(t_list *envp_list)
 {
@@ -34,23 +33,6 @@ void	ft_print_envp_list(t_list *envp_list)
 		envp_list = envp_list->next;
 		i++;
 	}
-}
-
-int	ft_print_title()
-{
-	int		fd;
-	char	*line;
-
-	fd = open("src/main/title.txt", O_RDONLY);
-	if (fd == -1)
-		return (-1);
-	while ((line = get_next_line(fd)))
-	{
-		printf("%s", line);
-		free(line);
-	}
-	close(fd);
-	return (0);
 }
 
 void	clean_up_shell_state(t_data *data)

@@ -1,12 +1,12 @@
- /* ************************************************************************** */
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   redirection.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:34:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/10/26 18:49:05 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/25 18:13:19 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static int	ft_handle_open_file_err(t_data *data, t_list *cur, bool is_child)
 		if (is_child)
 			ft_exit_msh(EXIT_FAILURE, NULL, data);
 		else
-			return (EXIT_FAILURE); //light cleanup is done in main
+			return (EXIT_FAILURE);
 	}
 	else
 		ft_exit_msh(EXIT_FAILURE, "open() error", data);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 20:02:12 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/23 20:02:13 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/26 17:22:35 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,5 +79,5 @@ t_list	*lstnew_and_check(char *content, char *msg, t_data *data)
 		free(content);
 		ft_exit_msh(1, msg, data);
 	}
-	return (res);	
+	return (res);
 }

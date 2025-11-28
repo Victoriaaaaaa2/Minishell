@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/20 14:08:08 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/26 17:28:33 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void	normal_update_pwd(char *cwd, char *str, t_data *data)
 		free(data->pwd);
 		data->pwd = NULL;
 		data->pwd = cwd;
-	}	
+	}
 }
 
 void	ft_update_pwd(t_list *envp_list, char *str, t_data *data)
@@ -36,8 +36,8 @@ void	ft_update_pwd(t_list *envp_list, char *str, t_data *data)
 	cwd = getcwd(NULL, 0);
 	if (!ft_strcmp(str, ".") && !data->pwd_lost)
 		;
-	else if (!ft_strncmp(data->pwd, "..", 2)
-		&& !ft_strcmp(str, "..") && !data->pwd_lost)
+	else if (!ft_strncmp(data->pwd, "..", 2) && !ft_strcmp(str, "..")
+		&& !data->pwd_lost)
 	{
 		free(cwd);
 		cwd = get_new_path(data->pwd, str, data);
@@ -53,7 +53,7 @@ int	fallback_cd(char *pwd, char *argv, t_data *data, t_list *envp_list)
 {
 	char	*cwd;
 
-    cwd = getcwd(NULL, 0);
+	cwd = getcwd(NULL, 0);
 	if (!cwd)
 		perror("pwd: error retrieving current directory:\
  getcwd: cannot access parent directories");
@@ -81,12 +81,11 @@ int	chdir_and_setenv(char *argv, t_list *envp_list, t_data *data)
 	char	*cwd;
 	char	*pwd;
 
-    cwd = getcwd(NULL, 0);
+	cwd = getcwd(NULL, 0);
 	pwd = ft_getenv("PWD", envp_list, data);
 	if (data->pwd_lost)
 		return (free(cwd), fallback_cd(pwd, argv, data, envp_list));
-	if ((!cwd && !ft_strcmp(argv, ".") && ft_strcmp(pwd, "."))
-		|| chdir(argv))
+	if ((!cwd && !ft_strcmp(argv, ".") && ft_strcmp(pwd, ".")) || chdir(argv))
 	{
 		write(2, "Minishell: cd: ", 16);
 		perror(argv);

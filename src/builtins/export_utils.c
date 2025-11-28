@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   export_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 14:15:20 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/24 19:43:47 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/26 17:30:14 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ int	is_valid_identifier(char *s)
 		return (0);
 	while (*s && *s != '=' && *s != '+')
 	{
-		if(!ft_isalnum(*s) && (*s) != '_')
+		if (!ft_isalnum(*s) && (*s) != '_')
 			return (0);
 		s++;
 	}
