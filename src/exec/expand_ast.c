@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 19:55:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 16:40:59 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/28 21:12:10 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,6 +85,8 @@ void	ft_expand_redirs_in(t_ast *ast, t_data *data)
 		else
 		{
 			expanded = expand_string(((t_redir *)cur->cont)->target, data);
+			if (!expanded)
+				printf("ambiguous redirect\n");
 			free(((t_redir *)cur->cont)->target);
 			((t_redir *)cur->cont)->target = NULL;
 			((t_redir *)cur->cont)->target = expanded;
@@ -113,6 +115,8 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 	while (cur)
 	{
 		expanded = expand_string(((t_redir *)cur->cont)->target, data);
+		if (!expanded)
+			printf("ambiguous redirect\n");
 		free(((t_redir *)cur->cont)->target);
 		((t_redir *)cur->cont)->target = NULL;
 		((t_redir *)cur->cont)->target = expanded;

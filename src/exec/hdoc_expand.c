@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 19:06:41 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/30 15:15:40 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,14 +52,14 @@ char	*get_basic_string(char *to_expand, t_data *data)
 				res = ft_strjoin_expand(res, \
 					ft_substr(to_expand, start, data->cur - start), data);
 			dollar = get_dollar_string(false, to_expand, data);
+			if (!dollar)
+				return (NULL);
 			res = ft_strjoin_expand(res, dollar, data);
 			start = data->cur;
 		}
 		else
 			(data->cur)++;
 	}
-	if (!res)
-		return (res);
 	res = ft_strjoin_expand(res, \
 		ft_substr(to_expand, start, data->cur - start), data);
 	return (res);

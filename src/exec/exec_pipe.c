@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_pipe.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/26 16:54:15 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/30 15:08:59 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,7 @@ static void	ft_exec_right(t_ast *ast, t_data *data, t_list *envp_list,
 {
 	t_ast	*right;
 
-	ft_expand_ast(ast->u_ast.s_op.right, data);
+	// ft_expand_ast(ast->u_ast.s_op.right, data);
 	pipe_data->right_pid = ft_fork_and_check(data);
 	if (pipe_data->right_pid == 0)
 	{
@@ -120,6 +120,7 @@ int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 	t_exec_pipe	pipe_data;
 
 	pfd = ft_init_pipe(&pipe_data, data, previous_pfd_write);
+	data->pfd_list = pfd;
 	if (ast->u_ast.s_op.left->type == NODE_COMMAND)
 		ft_exec_left(ast, data, pipe_data.pipefd, envp_list);
 	else

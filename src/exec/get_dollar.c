@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 15:27:17 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 19:04:22 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/11/30 15:19:02 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,7 +113,7 @@ char	*get_dollar_string(bool in_quotes, char *to_expand, t_data *data)
 	if (!res)
 		ft_exit_msh(EXIT_FAILURE, "get_dollar: malloc failed", data);
 	res = replace_dollar(res, data);
-	if (res)
+	if (res != (char *)1)
 		return (res);
 	if (to_expand[data->cur] == '\0' && start == 1)
 		return (NULL);
