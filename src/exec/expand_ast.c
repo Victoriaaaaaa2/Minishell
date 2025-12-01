@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 19:55:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 21:12:10 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/01 11:20:48 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,11 @@ t_list	*ft_argv_to_list(t_cmd *cmd, t_data *data)
 	while (cmd->argv[i])
 	{
 		argv_expanded = expand(cmd->argv[i], data);
+		if (data->malloc_failed)
+		{
+			ft_lstclear(&head, free);
+			ft_exit_msh(1, "malloc failed in expansion", data);
+		}
 		if (argv_expanded && argv_expanded != (t_list *)1)
 			ft_lstadd_back(&head, argv_expanded);
 		i++;
@@ -30,13 +35,13 @@ t_list	*ft_argv_to_list(t_cmd *cmd, t_data *data)
 	return (head);
 }
 
-void	convert(char **res, t_list *list, t_data *data)
+void	convert(char **res, t_list **list, t_data *data)
 {
 	int		i;
 	t_list	*current;
 
 	i = 0;
-	current = list;
+	current = *list;
 	while (current)
 	{
 		if ((current->cont))
@@ -44,8 +49,9 @@ void	convert(char **res, t_list *list, t_data *data)
 			res[i] = ft_strdup((char *)(current->cont));
 			if (!res[i])
 			{
+				ft_lstclear(list, free);
 				free_split(res);
-				ft_exit_msh(1, "expanded_lst_to_array: malloc failed", data);
+				ft_exit_msh(1, "convert: malloc failed", data);
 			}
 		}
 		i++;
@@ -54,15 +60,18 @@ void	convert(char **res, t_list *list, t_data *data)
 	res[i] = NULL;
 }
 
-char	**expanded_lst_to_array(t_list *list, t_data *data)
+char	**expanded_lst_to_array(t_list **list, t_data *data)
 {
 	char	**res;
 	int		size;
 
-	size = ft_lstsize(list);
+	size = ft_lstsize(*list);
 	res = (char **)malloc(sizeof(char *) * (size + 1));
 	if (!res)
+	{
+		ft_lstclear(list, free);
 		ft_exit_msh(EXIT_FAILURE, "list_to_array malloc error", data);
+	}
 	ft_bzero(res, (sizeof(char *) * (size + 1)));
 	convert(res, list, data);
 	return (res);
@@ -105,7 +114,7 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 	if (ast->u_ast.cmd.argv[0])
 	{
 		head = ft_argv_to_list(&ast->u_ast.cmd, data);
-		array = expanded_lst_to_array(head, data);
+		array = expanded_lst_to_array(&head, data);
 		ft_lstclear(&head, free);
 		free_split(ast->u_ast.cmd.argv);
 		ast->u_ast.cmd.argv = array;

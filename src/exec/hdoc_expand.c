@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 14:20:56 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/30 15:15:40 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/01 11:27:59 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,6 +100,12 @@ void	ft_expand_heredocs(t_list *redir, t_data *data)
 	while (str)
 	{
 		tmp = expand_hdoc_fname(str, data);
+		if (data->malloc_failed)
+		{
+			close(((t_redir *)redir->cont)->hdoc_fd);
+			close(pipefd[1]);
+			close(pipefd[0]);
+		}
 		ft_putstr_fd(tmp, pipefd[1]);
 		free(tmp);
 		free(str);

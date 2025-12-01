@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 20:23:16 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 17:05:54 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/01 11:12:37 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ static char	*ft_dup(char const *s)
 	return (str);
 }
 
-static void	lstnew_lstaddback(t_list **head, char *s, int *fail)
+static void	lstnew_lstaddback(t_list **head, char *s, t_data *data)
 {
 	char	*content;
 	t_list	*new;
@@ -53,7 +53,7 @@ static void	lstnew_lstaddback(t_list **head, char *s, int *fail)
 	if (!content)
 	{
 		ft_lstclear(head, free);
-		*fail = 1;
+		data->malloc_failed = 1;
 		return ;
 	}
 	new = ft_lstnew(content);
@@ -61,13 +61,13 @@ static void	lstnew_lstaddback(t_list **head, char *s, int *fail)
 	{
 		ft_lstclear(head, free);
 		free(content);
-		*fail = 1;
+		data->malloc_failed = 1;
 		return ;
 	}
 	ft_lstadd_back(head, new);
 }
 
-t_list	*ft_split_expander(char *s, int *fail)
+t_list	*ft_split_expander(char *s,  t_data *data)
 {
 	t_list	*head;
 	char	*str;
@@ -77,18 +77,18 @@ t_list	*ft_split_expander(char *s, int *fail)
 	{
 		str = ft_strdup(s);
 		if (!str)
-			return (*fail = 1, NULL);
+			return (data->malloc_failed = 1, NULL);
 		head = ft_lstnew(str);
 		if (!head)
-			return (free(str), *fail = 1, NULL);
+			return (free(str), data->malloc_failed = 1, NULL);
 	}
 	while (*s)
 	{
 		while (ft_isspace(*s))
 			s++;
 		if (*s)
-			lstnew_lstaddback(&head, s, fail);
-		if (*fail)
+			lstnew_lstaddback(&head, s, data);
+		if (data->malloc_failed)
 			return (NULL);
 		while (*s && !ft_isspace(*s))
 			s++;

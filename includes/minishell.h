@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 17:18:22 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/01 11:11:20 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -125,6 +125,7 @@ typedef struct s_data
 	char						*pwd;
 	char						*oldpwd;
 	int							oldpwd_unset;
+	int							malloc_failed;
 }								t_data;
 
 typedef struct s_exec_pipe
@@ -253,7 +254,7 @@ int								ft_open_dup_outfiles(t_ast *cmd, t_data *data,
 									bool is_child);
 
 /* ---------- Expansions ---------- */
-t_list							*ft_split_expander(char *s, int *fail);
+t_list							*ft_split_expander(char *s,  t_data *data);
 void	lstclear_exit(t_list **head, t_data *data);
 bool							is_quote(char c);
 char							*ft_strjoin_expand(char *s1, char *s2,

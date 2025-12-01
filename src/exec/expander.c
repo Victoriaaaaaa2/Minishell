@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/28 18:55:12 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/01 11:13:38 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,10 +77,10 @@ t_list	*get_basic(char *to_expand, t_data *data, int *sp_before, int *sp_after)
 	else
 	*sp_after = 0;
 	if (basic && basic != (char *)1)
-		res = ft_split_expander(basic, &fail);
+		res = ft_split_expander(basic, data);
 	free(basic);
-	if (fail)
-		*sp_before = -1;
+	// if (fail)
+	// 	*sp_before = -1;
 	return (res);
 }
 
@@ -110,7 +110,7 @@ t_list	*expand(char *to_expand, t_data *data)
 		else
 		{
 			new = get_basic(to_expand, data, &sp_before, &sp_after);
-			if (sp_before == -1)
+			if (data->malloc_failed)
 				lstclear_exit(&head, data);
 			if (!new)
 				return (NULL);
