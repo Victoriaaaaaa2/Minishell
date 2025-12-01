@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_pipe.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:36:26 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/26 16:54:15 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/12/01 13:53:35 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static void	ft_dup(t_ast *cmd, t_data *data)
 	ft_open_dup_outfiles(cmd, data, true);
 }
 
-static t_list	*ft_init_pipe(t_exec_pipe *pipe_data, t_data *data,
+static void	ft_init_pipe(t_exec_pipe *pipe_data, t_data *data,
 		int previous_pfd_write)
 {
 	t_list	*pfd;
@@ -60,7 +60,6 @@ static t_list	*ft_init_pipe(t_exec_pipe *pipe_data, t_data *data,
 		ft_exit_msh(EXIT_FAILURE, "ft_exec_pipe: pipe error", data);
 	}
 	ft_lstadd_back(&data->pfd_list, pfd);
-	return (pfd);
 }
 
 static void	ft_exec_left(t_ast *ast, t_data *data, int *pipefd,
@@ -69,11 +68,16 @@ static void	ft_exec_left(t_ast *ast, t_data *data, int *pipefd,
 	pid_t	left_pid;
 	t_ast	*left;
 
+	ft_expand_ast(ast->u_ast.s_op.left, data);
+	if (data->malloc_failed)
+	{
+		ft_close_all_pipes_fds(data);
+		ft_exit_msh(1, "ft_expand_ast: malloc failed", data);
+	}
 	left_pid = -1;
 	left_pid = ft_fork_and_check(data);
 	if (left_pid == 0)
 	{
-		ft_expand_ast(ast->u_ast.s_op.left, data);
 		left = ast->u_ast.s_op.left;
 		left->u_ast.cmd.outfile = pipefd[1];
 		ft_dup(left, data);
@@ -93,10 +97,14 @@ static void	ft_exec_right(t_ast *ast, t_data *data, t_list *envp_list,
 	t_ast	*right;
 
 	ft_expand_ast(ast->u_ast.s_op.right, data);
+	if (data->malloc_failed)
+	{
+		ft_close_all_pipes_fds(data);
+		ft_exit_msh(1, "ft_expand_ast: malloc failed", data);
+	}
 	pipe_data->right_pid = ft_fork_and_check(data);
 	if (pipe_data->right_pid == 0)
 	{
-		ft_expand_ast(ast->u_ast.s_op.right, data);
 		right = ast->u_ast.s_op.right;
 		right->u_ast.cmd.infile = pipe_data->pipefd[0];
 		if (pipe_data->previous_pfd_write >= 0)
@@ -115,11 +123,10 @@ static void	ft_exec_right(t_ast *ast, t_data *data, t_list *envp_list,
 int	ft_exec_pipe(t_ast *ast, t_data *data, t_list *envp_list,
 		int previous_pfd_write)
 {
-	t_list		*pfd;
 	int			status;
 	t_exec_pipe	pipe_data;
 
-	pfd = ft_init_pipe(&pipe_data, data, previous_pfd_write);
+	ft_init_pipe(&pipe_data, data, previous_pfd_write);
 	if (ast->u_ast.s_op.left->type == NODE_COMMAND)
 		ft_exec_left(ast, data, pipe_data.pipefd, envp_list);
 	else

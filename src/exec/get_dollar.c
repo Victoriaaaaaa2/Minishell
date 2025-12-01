@@ -6,19 +6,19 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 15:27:17 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/27 16:28:57 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/01 14:21:47 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-char	*ft_strdup_and_check(char *s, char *msg, t_data *data)
+char	*ft_strdup_and_check(char *s, t_data *data)
 {
 	char	*res;
 
 	res = ft_strdup(s);
 	if (!res)
-		ft_exit_msh(1, msg, data);
+		return (data->malloc_failed = 1, NULL);
 	return (res);
 }
 
@@ -26,27 +26,27 @@ char	*direct_return(bool in_quotes, char *to_expand, t_data *data)
 {
 	char	*res;
 
-	if (to_expand[data->cur] == '?') //exit code expansion
+	if (to_expand[data->cur] == '?')
 	{
 		res = ft_itoa(data->status);
 		if (!res)
-			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
+			return (data->malloc_failed = 1, NULL);
 		return ((data->cur)++, res);
 	}
-	else if (to_expand[data->cur] >= '1' && to_expand[data->cur] <= '9') //char after $ is a num
+	else if (to_expand[data->cur] >= '1' && to_expand[data->cur] <= '9')
 	{
 		(data->cur)++;
 		if (data->cur == 2 && !to_expand[data->cur])
-			return ((char *)1);// env variable not found && it was the only thing in to_expand (e.g. `$inexistant')
+			return ((char *)1);
 		else
-			return (ft_strdup_and_check("", "direct_return: malloc failed", data));
+			return (ft_strdup_and_check("", data));
 	}
 	else if (to_expand[data->cur] == '0')
-		return (ft_strdup_and_check("shell-sur-Marne", "direct_return: malloc failed", data));
+		return (ft_strdup_and_check("shell-sur-Marne", data));
 	else if (!in_quotes && is_quote(to_expand[data->cur]))
-		return (ft_strdup_and_check("", "direct_return: malloc failed", data));
-	else//$ at the end or followed by an invalid char
-		return (ft_strdup_and_check("$", "direct_return: malloc failed", data));
+		return (ft_strdup_and_check("", data));
+	else
+		return (ft_strdup_and_check("$", data));
 }
 
 char	*replace_dollar_case_oldpwd(char *res, t_data *data)
@@ -59,12 +59,12 @@ char	*replace_dollar_case_oldpwd(char *res, t_data *data)
 		if (!found)
 		{
 			free(res);
-			ft_exit_msh(EXIT_FAILURE, "search_dollar: malloc failed", data);
+			return (data->malloc_failed = 1, NULL);
 		}
 		return (free(res), found);
 	}
 	else
-		return (free(res), (char *)1);	
+		return (free(res), (char *)1);
 }
 
 char	*replace_dollar(char *res, t_data *data)
@@ -85,7 +85,7 @@ char	*replace_dollar(char *res, t_data *data)
 			if (!found)
 			{
 				free(res);
-				ft_exit_msh(EXIT_FAILURE, "search_dollar: malloc failed", data);
+				return (data->malloc_failed = 1, NULL);
 			}
 			return (free(res), found);
 		}
@@ -94,23 +94,6 @@ char	*replace_dollar(char *res, t_data *data)
 	return (free(res), (char *)1);
 }
 
-/*
-* gets the var name to expand after the $ (stored in res) and compares it to the keys
-* of the envp_list.
-*
-* @return
-- the exit code if "$?"
-
-- ft_strdup("$") if spaces after the '$' or nothing after the '$'
-
-- 1 if to_expand only contains one '$' followed by an env var to expand or not,
-	and it was not found if expandable (e.g. `$inexistant')
-
-- ft_strdup("") if '$' expansion fail like last one, but there are chars before and/or after
-
-- if found, the expanded value corresponding of the environment variable
-*
-*/
 char	*get_dollar_string(bool in_quotes, char *to_expand, t_data *data)
 {
 	int		start;
@@ -127,15 +110,15 @@ char	*get_dollar_string(bool in_quotes, char *to_expand, t_data *data)
 		(data->cur)++;
 	res = ft_substr(to_expand, start, data->cur - start);
 	if (!res)
-		ft_exit_msh(EXIT_FAILURE, "get_dollar: malloc failed", data);
+		return (data->malloc_failed = 1, NULL);
 	res = replace_dollar(res, data);
-	if (res)
+	if (res != (char *)1)
 		return (res);
 	if (to_expand[data->cur] == '\0' && start == 1)
 		return (NULL);
 	else
 	{
-		res = ft_strdup_and_check("", "get_dollar: malloc failed", data);
+		res = ft_strdup_and_check("", data);
 		return (res);
 	}
 }

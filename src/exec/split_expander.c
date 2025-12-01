@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 20:23:16 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/27 16:00:23 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/01 14:17:03 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,18 +44,16 @@ static char	*ft_dup(char const *s)
 	return (str);
 }
 
-static void	lstnew_lstaddback(t_list **head, char *s, int *fail)
+static void	lstnew_lstaddback(t_list **head, char *s, t_data *data)
 {
 	char	*content;
 	t_list	*new;
-	// t_list	*cards;
 
 	content = ft_dup(s);
-	// ft_wildcard(s);
 	if (!content)
 	{
 		ft_lstclear(head, free);
-		*fail = 1;
+		data->malloc_failed = 1;
 		return ;
 	}
 	new = ft_lstnew(content);
@@ -63,14 +61,13 @@ static void	lstnew_lstaddback(t_list **head, char *s, int *fail)
 	{
 		ft_lstclear(head, free);
 		free(content);
-		*fail = 1;
+		data->malloc_failed = 1;
 		return ;
 	}
-	ft_lstadd_back(head, new);	
+	ft_lstadd_back(head, new);
 }
 
-
-t_list	*ft_split_expander(char *s, int *fail)
+t_list	*ft_split_expander(char *s,  t_data *data)
 {
 	t_list	*head;
 	char	*str;
@@ -80,22 +77,27 @@ t_list	*ft_split_expander(char *s, int *fail)
 	{
 		str = ft_strdup(s);
 		if (!str)
-			return (*fail = 1, NULL);
+			return (data->malloc_failed = 1, NULL);
 		head = ft_lstnew(str);
 		if (!head)
-			return (free(str), *fail = 1, NULL);
+			return (free(str), data->malloc_failed = 1, NULL);
 	}
 	while (*s)
 	{
 		while (ft_isspace(*s))
 			s++;
 		if (*s)
-			lstnew_lstaddback(&head, s, fail);
-		if (*fail)
+			lstnew_lstaddback(&head, s, data);
+		if (data->malloc_failed)
 			return (NULL);
 		while (*s && !ft_isspace(*s))
 			s++;
 	}
-	// free(s);
 	return (head);
 }
+
+// void	lstclear_exit(t_list **head, t_data *data)
+// {
+// 	ft_lstclear(head, free);
+// 	data->malloc_failed = 1;
+// }

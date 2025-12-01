@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/27 17:39:57 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/12/01 14:47:37 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,6 @@ typedef struct s_redir
 typedef struct s_cmd
 {
 	char						**argv;
-	t_list						*argv_expanded;
 	int							argc;
 	t_list						*redirs_in;
 	t_list						*redirs_out;
@@ -126,6 +125,7 @@ typedef struct s_data
 	char						*pwd;
 	char						*oldpwd;
 	int							oldpwd_unset;
+	int							malloc_failed;
 }								t_data;
 
 typedef struct s_exec_pipe
@@ -174,7 +174,7 @@ t_tkn							*ft_new_word_token(t_data *data);
 void							ft_lstnew_token(t_data *data, t_tkn *new);
 
 /* ---------- Init ---------- */
-void							init_data(t_data *data);
+void							ft_init_data_and_envp_lst(t_data *data, char **envp);
 int								key_len(char *v);
 int								value_len(char *v);
 void							init_envp_list(char **envp, t_data *data);
@@ -254,51 +254,41 @@ int								ft_open_dup_outfiles(t_ast *cmd, t_data *data,
 									bool is_child);
 
 /* ---------- Expansions ---------- */
-t_list							*ft_split_expander(char *s, int *fail);
+t_list							*ft_split_expander(char *s,  t_data *data);
+// void	lstclear_exit(t_list **head, t_data *data);
 bool							is_quote(char c);
 char							*ft_strjoin_expand(char *s1, char *s2,
 									t_data *data);
 bool							is_char_to_expand(char c, bool first_char);
-// t_list							*direct_return(bool in_quotes,
-//								char *to_expand,
-// 									t_data *data);
-// t_list							*replace_dollar_case_oldpwd(char *res,
-// 									t_data *data);
-// t_list							*replace_dollar(bool in_quotes, char *res,
-// 									t_data *data);
-// t_list							*get_dollar(bool in_quotes, char *to_expand,
-// 									t_data *data);
 char							*get_dollar_string(bool in_quotes,
 									char *to_expand, t_data *data);
 void							ft_expand_heredocs(t_list *redir, t_data *data);
 char							*expand_quotes_inner(char *res, char *to_expand,
 									t_data *data, char quote);
 char							*expand_quotes(char *to_expand, t_data *data,
-									char quote);
+									char quote, int *to_close);
 char							*get_single_quotes(char *to_expand,
 									t_data *data);
-t_list							*collecte_cards(t_data *data);
-void							ft_wildcard(t_list **basic, t_data *data);
-t_list							*sort_list(t_list *lst, int (*cmp)(void *,
-										void *));
 t_list							*get_basic(char *to_expand, t_data *data,
-									int *space_before, int *space_after);
-char							*expand_quotes_heredoc(char *str,
+									int *sp_before, int *sp_after);
+char							*exp_qts_hdoc(char *str,
 									char *to_expand, t_data *data, char quote);
 char							*get_basic_string(char *to_expand,
 									t_data *data);
 char							*expand_hdoc_fname(char *to_expand,
 									t_data *data);
 char							*expand_string(char *to_expand, t_data *data);
-void							single_quotes_concatenate(char *to_expand,
+void							single_quotes_cat(char *s,
 									t_list **head, t_data *data,
-									int *space_after);
-void							double_quotes_concatenate(char *to_expand,
+									int *sp_after);
+void							double_quotes_cat(char *s,
 									t_list **head, t_data *data,
-									int *space_after);
-void							basic_concatenate(t_list *new, t_list **head,
-									t_data *data, int *space_before);
+									int *sp_after);
+void							b_cat(t_list *new, t_list **head,
+									t_data *data, int *sp_before);
 t_list							*expand(char *to_expand, t_data *data);
+void	ft_expand_redirs_in(t_ast *ast, t_data *data);
+void	ft_expand_redirs_out(t_ast *ast, t_data *data);
 void							ft_expand_ast(t_ast *ast, t_data *data);
 int								ft_recursive_exec(t_ast *ast, t_data *data,
 									t_list *envp_list, int previous_pfd_write);
@@ -329,18 +319,6 @@ void							free_cmd(t_cmd *cmd);
 void							ft_close_fds(int fd_in, int fd_out);
 void							ft_close_all_pipes_fds(t_data *data);
 
-/* ---------- Debug ---------- */
-const char						*token_type_to_str(t_token_type type);
-const char						*ast_type_to_str(t_node_type type);
-void							ft_print_token_list(t_list *token_list);
-void							ft_print_envp_list(t_list *envp_list);
-void							btree_apply_by_level(t_ast *root,
-									void (*applyf)(int item, int current_level,
-										int is_first_elem, t_ast *ast,
-										int count));
-void							print_item(int item, int current_level,
-									int is_first_elem, t_ast *ast, int count);
-
 /* ---------- Signals ---------- */
 void							ft_setsig_main_process(void);
 void							ft_setsig_parent(void);
@@ -357,6 +335,5 @@ t_list							*dup_lstnew_check(const char *s, char *msg,
 int								ft_isspace(char c);
 t_list							*lstnew_and_check(char *content, char *msg,
 									t_data *data);
-char							*ft_strdup_and_check(char *s, char *msg,
-									t_data *data);
+char							*ft_strdup_and_check(char *s, t_data *data);
 #endif

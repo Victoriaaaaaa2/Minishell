@@ -6,7 +6,7 @@
 #    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/11/27 17:04:57 by bkaras-g         ###   ########.fr        #
+#    Updated: 2025/12/01 10:56:42 by bkaras-g         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -55,8 +55,6 @@ SRC = src/main/main.c\
 	src/exec/expander_utils.c\
 	src/exec/get_dollar.c\
 	src/exec/concatenate.c\
-	src/exec/wildcard.c\
-	src/exec/wildcard_utils.c\
 	src/exec/split_expander.c\
 	src/exec/list_to_array.c\
 	src/exec/exec_cmd.c\
@@ -76,40 +74,6 @@ SRC = src/main/main.c\
 	src/builtins/exit.c\
 	src/signals/signals_handling.c\
 	src/signals/signals_setting.c\
-	src/debug/print_ast.c\
-	src/debug/debug.c
-
-#mode debug
-# SRC = src/main/main.c\
-# 	src/lexer/lexer.c\
-# 	src/lexer/lexer_utils.c\
-# 	src/lexer/token_lst_utils.c\
-# 	src/parser/syntax_check.c\
-# 	src/parser/syntax_error_handling.c\
-# 	src/parser/ast_builder_Ben.c\
-# 	src/parser/parser.c\
-# 	src/parser/parser_utils.c\
-# 	src/parser/grammar.c\
-# 	src/parser/parser_lst_utils.c\
-# 	src/utils/init.c\
-# 	src/utils/cleanup_exit.c\
-# 	src/exec/exec_heredoc.c\
-# 	src/exec/exec.c\
-# 	src/exec/list_to_array.c\
-# 	src/exec/exec_cmd.c\
-# 	src/exec/exec_pipe.c\
-# 	src/exec/redirection.c\
-# 	src/exec/exec_utils.c\
-# 	src/builtins/echo.c\
-# 	src/builtins/cd.c\
-# 	src/builtins/pwd.c\
-# 	src/builtins/export.c\
-# 	src/builtins/export_utils.c\
-# 	src/builtins/unset.c\
-# 	src/builtins/env.c\
-# 	src/builtins/exit.c\
-# 	src/signals/global.c
-#	src/debug/debug.c
 
 OBJ = $(SRC:.c=.o)
 

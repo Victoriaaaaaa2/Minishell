@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 15:04:35 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/26 15:21:21 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/01 14:19:53 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,17 +21,14 @@ char	*ft_strjoin_expand(char *s1, char *s2, t_data *data)
 	if (!s2)
 	{
 		free(s1);
-		ft_exit_msh(EXIT_FAILURE, "expander: malloc failed", data);
+		data->malloc_failed = 1;
+		return (NULL);
 	}
 	if (!s1)
 		return (s2);
 	str = ft_strjoin(s1, s2);
 	if (!str)
-	{
-		free(s1);
-		free(s2);
-		ft_exit_msh(EXIT_FAILURE, "get_dollar: malloc failed", data);
-	}
+		data->malloc_failed = 1;
 	free(s1);
 	free(s2);
 	return (str);
@@ -56,7 +53,8 @@ char	*expand_quotes_inner(char *res, char *to_expand, t_data *data,
 	int	start;
 
 	start = data->cur;
-	while (to_expand[data->cur] && to_expand[data->cur] != quote)
+	while (data->cur != -1 && to_expand[data->cur]
+		&& to_expand[data->cur] != quote)
 	{
 		if (to_expand[data->cur] == '$')
 		{
@@ -66,28 +64,42 @@ char	*expand_quotes_inner(char *res, char *to_expand, t_data *data,
 		}
 		else
 		{
-			while (to_expand[data->cur] != quote && to_expand[data->cur] != '$')
+			while (to_expand[data->cur] && to_expand[data->cur] != quote
+				&& to_expand[data->cur] != '$')
 				(data->cur)++;
 			if (data->cur != start)
-				res = ft_strjoin_expand(res, ft_substr(to_expand, start,
-							data->cur - start), data);
+				res = ft_strjoin_expand(res, \
+					ft_substr(to_expand, start, data->cur - start), data);
+			if (!to_expand[data->cur])
+					data->cur = -1;
 		}
 	}
 	return (res);
 }
 
-char	*expand_quotes(char *to_expand, t_data *data, char quote)
+char	*expand_quotes(char *to_expand, t_data *data, char quote, int *to_close)
 {
 	char	*res;
 
 	(data->cur)++;
 	res = NULL;
 	res = expand_quotes_inner(res, to_expand, data, quote);
+	if (data->malloc_failed)
+		return (NULL);
+	if (data->cur == -1)
+	{
+		*to_close = 0;
+		if (!res)
+			res = ft_strdup("");
+		if (!res)
+			return (data->malloc_failed = 1, NULL);
+		return (res);
+	}
 	if (to_expand[data->cur])
 		(data->cur)++;
 	if (!res)
 		res = ft_strdup("");
 	if (!res)
-		ft_exit_msh(1, "expand_quotes: malloc failed", data);
+		return (data->malloc_failed = 1, NULL);
 	return (res);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup_exit.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:17:25 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/26 17:17:56 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/28 15:27:59 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,8 @@ void	free_cmd(t_cmd *cmd)
 		return ;
 	if (cmd->argv)
 		free_split(cmd->argv);
-	if (cmd->argv_expanded)
-		ft_lstclear(&cmd->argv_expanded, free);
+	// if (cmd->argv_expanded)
+	// 	ft_lstclear(&cmd->argv_expanded, free);
 	while (cmd->redirs_in)
 	{
 		next = ((cmd->redirs_in))->next;

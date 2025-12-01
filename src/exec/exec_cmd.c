@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/25 16:51:19 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/11/28 18:51:25 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,14 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 	if (ft_cd_home_unset(ast, data, envp_list))
 		return (ft_putendl_fd("Minishell: cd : HOME not set", 2), 1);
 	ft_expand_ast(ast, data);
+	// printf("argv[0]=%s=\n", ast->u_ast.cmd.argv[0]);
+	if (!ast->u_ast.cmd.argv[0])
+		return (0);
+	// if (ast->u_ast.cmd.argv[0] && !ast->u_ast.cmd.argv[0][0])
+	// 	return (0);
+	// if (ast->u_ast.cmd.argv[0] && !ft_strcmp(ast->u_ast.cmd.argv[0], " ")
+	// 	&& !ast->u_ast.cmd.argv[1])
+	// 	return (0);
 	if (ast->u_ast.cmd.argv[0] && ft_is_builtin(ast->u_ast.cmd.argv[0]))
 		return (ft_exec_builtin_with_redirs(ast, data, envp_list, 0));
 	pid = fork();
