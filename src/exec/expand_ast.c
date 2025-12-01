@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 19:55:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/12/01 11:20:48 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/01 13:51:56 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,37 +77,8 @@ char	**expanded_lst_to_array(t_list **list, t_data *data)
 	return (res);
 }
 
-void	ft_expand_redirs_in(t_ast *ast, t_data *data)
-{
-	t_list	*cur;
-	char	*expanded;
-
-	cur = ast->u_ast.cmd.redirs_in;
-	while (cur)
-	{
-		if (((t_redir *)cur->cont)->redir_type == R_HEREDOC)
-		{
-			if (!ft_strchr(((t_redir *)(cur->cont))->target, '\'')
-				&& !ft_strchr(((t_redir *)(cur->cont))->target, '"'))
-				ft_expand_heredocs(cur, data);
-		}
-		else
-		{
-			expanded = expand_string(((t_redir *)cur->cont)->target, data);
-			if (!expanded)
-				printf("ambiguous redirect\n");
-			free(((t_redir *)cur->cont)->target);
-			((t_redir *)cur->cont)->target = NULL;
-			((t_redir *)cur->cont)->target = expanded;
-		}
-		cur = cur->next;
-	}
-}
-
 void	ft_expand_ast(t_ast *ast, t_data *data)
 {
-	t_list	*cur;
-	char	*expanded;
 	char	**array;
 	t_list	*head;
 
@@ -120,15 +91,5 @@ void	ft_expand_ast(t_ast *ast, t_data *data)
 		ast->u_ast.cmd.argv = array;
 	}
 	ft_expand_redirs_in(ast, data);
-	cur = ast->u_ast.cmd.redirs_out;
-	while (cur)
-	{
-		expanded = expand_string(((t_redir *)cur->cont)->target, data);
-		if (!expanded)
-			printf("ambiguous redirect\n");
-		free(((t_redir *)cur->cont)->target);
-		((t_redir *)cur->cont)->target = NULL;
-		((t_redir *)cur->cont)->target = expanded;
-		cur = cur->next;
-	}
+	ft_expand_redirs_out(ast, data);
 }

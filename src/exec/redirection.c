@@ -6,24 +6,11 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:34:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/12/01 12:15:55 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/01 13:52:58 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
-
-// static int	ft_ambiguous_redir(t_data *data, bool is_child)
-// {
-
-// 	if (is_child)
-// 	{
-// 		close(((int *)(pfd_cur->cont))[1]);
-// 		ft_exit_msh(EXIT_FAILURE, NULL, data);
-// 	}
-// 	else
-// 		return (EXIT_FAILURE);
-// 	return (0);
-// }
 
 static int	ft_handle_open_file_err(t_data *data, t_list *cur, bool is_child)
 {
@@ -97,4 +84,49 @@ int	ft_open_dup_outfiles(t_ast *cmd, t_data *data, bool is_child)
 		cur = cur->next;
 	}
 	return (0);
+}
+
+void	ft_expand_redirs_in(t_ast *ast, t_data *data)
+{
+	t_list	*cur;
+	char	*expanded;
+
+	cur = ast->u_ast.cmd.redirs_in;
+	while (cur)
+	{
+		if (((t_redir *)cur->cont)->redir_type == R_HEREDOC)
+		{
+			if (!ft_strchr(((t_redir *)(cur->cont))->target, '\'')
+				&& !ft_strchr(((t_redir *)(cur->cont))->target, '"'))
+				ft_expand_heredocs(cur, data);
+		}
+		else
+		{
+			expanded = expand_string(((t_redir *)cur->cont)->target, data);
+			if (!expanded)
+				ft_putendl_fd("ambiguous redirect", 2);
+			free(((t_redir *)cur->cont)->target);
+			((t_redir *)cur->cont)->target = NULL;
+			((t_redir *)cur->cont)->target = expanded;
+		}
+		cur = cur->next;
+	}
+}
+
+void	ft_expand_redirs_out(t_ast *ast, t_data *data)
+{
+	t_list	*cur;
+	char	*expanded;
+
+	cur = ast->u_ast.cmd.redirs_out;
+	while (cur)
+	{
+		expanded = expand_string(((t_redir *)cur->cont)->target, data);
+		if (!expanded)
+			ft_putendl_fd("ambiguous redirect", 2);
+		free(((t_redir *)cur->cont)->target);
+		((t_redir *)cur->cont)->target = NULL;
+		((t_redir *)cur->cont)->target = expanded;
+		cur = cur->next;
+	}
 }

@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/12/01 11:11:20 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/01 13:35:54 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -287,6 +287,8 @@ void							double_quotes_cat(char *s,
 void							b_cat(t_list *new, t_list **head,
 									t_data *data, int *sp_before);
 t_list							*expand(char *to_expand, t_data *data);
+void	ft_expand_redirs_in(t_ast *ast, t_data *data);
+void	ft_expand_redirs_out(t_ast *ast, t_data *data);
 void							ft_expand_ast(t_ast *ast, t_data *data);
 int								ft_recursive_exec(t_ast *ast, t_data *data,
 									t_list *envp_list, int previous_pfd_write);
