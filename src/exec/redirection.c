@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/04 15:34:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/30 15:35:42 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/01 12:15:55 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,23 +27,18 @@
 
 static int	ft_handle_open_file_err(t_data *data, t_list *cur, bool is_child)
 {
-	t_list	*pfd_cur;
-
-	// ft_close_all_pipes_fds(data);
-	pfd_cur = data->pfd_list;
 	if (errno == ENOENT || errno == EACCES)
 	{
 		perror(((t_redir *)(cur->cont))->target);
 		if (is_child)
-		{
-			close(((int *)(pfd_cur->cont))[1]);
 			ft_exit_msh(EXIT_FAILURE, NULL, data);
-		}
 		else
 			return (EXIT_FAILURE);
 	}
+	else if (((t_redir *)(cur->cont))->target == NULL)
+		ft_exit_msh(EXIT_FAILURE, NULL, data);
 	else
-		ft_exit_msh(EXIT_FAILURE, "open() error", data);
+		ft_exit_msh(1, "open() error", data);
 	return (0);
 }
 
