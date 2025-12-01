@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/12/01 16:50:26 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/01 16:57:38 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ t_list	*get_basic(char *to_expand, t_data *data, int *sp_before, int *sp_after)
 	if (basic && basic[0] && basic[ft_strlen(basic) - 1] == ' ')
 		*sp_after = 1;
 	else
-	*sp_after = 0;
+		*sp_after = 0;
 	if (basic && basic != (char *)1)
 		res = ft_split_expander(basic, data);
 	if (!res && basic[0] == ' ')
