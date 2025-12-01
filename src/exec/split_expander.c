@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 20:23:16 by zhwu              #+#    #+#             */
-/*   Updated: 2025/12/01 14:17:03 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/01 16:43:46 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,8 +88,6 @@ t_list	*ft_split_expander(char *s,  t_data *data)
 			s++;
 		if (*s)
 			lstnew_lstaddback(&head, s, data);
-		if (data->malloc_failed)
-			return (NULL);
 		while (*s && !ft_isspace(*s))
 			s++;
 	}
