@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:15:24 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/12/01 11:13:38 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/01 14:16:48 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ char	*get_single_quotes(char *to_expand, t_data *data)
 		(data->cur)++;
 	res = ft_substr(to_expand, start, data->cur - start);
 	if (!res)
-		ft_exit_msh(EXIT_FAILURE, "get_single_quotes: malloc failed", data);
+		return (data->malloc_failed = 1, NULL);
 	if (to_expand[data->cur])
 		(data->cur)++;
 	return (res);
@@ -111,7 +111,7 @@ t_list	*expand(char *to_expand, t_data *data)
 		{
 			new = get_basic(to_expand, data, &sp_before, &sp_after);
 			if (data->malloc_failed)
-				lstclear_exit(&head, data);
+				return (ft_lstclear(&head, free), data->malloc_failed = 1, NULL);
 			if (!new)
 				return (NULL);
 			b_cat(new, &head, data, &sp_before);

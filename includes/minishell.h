@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/12/01 13:35:54 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/01 14:21:01 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -255,7 +255,7 @@ int								ft_open_dup_outfiles(t_ast *cmd, t_data *data,
 
 /* ---------- Expansions ---------- */
 t_list							*ft_split_expander(char *s,  t_data *data);
-void	lstclear_exit(t_list **head, t_data *data);
+// void	lstclear_exit(t_list **head, t_data *data);
 bool							is_quote(char c);
 char							*ft_strjoin_expand(char *s1, char *s2,
 									t_data *data);
@@ -335,6 +335,5 @@ t_list							*dup_lstnew_check(const char *s, char *msg,
 int								ft_isspace(char c);
 t_list							*lstnew_and_check(char *content, char *msg,
 									t_data *data);
-char							*ft_strdup_and_check(char *s, char *msg,
-									t_data *data);
+char							*ft_strdup_and_check(char *s, t_data *data);
 #endif

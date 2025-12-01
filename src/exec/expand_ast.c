@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 19:55:19 by zhwu              #+#    #+#             */
-/*   Updated: 2025/12/01 13:51:56 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/01 14:19:15 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ t_list	*ft_argv_to_list(t_cmd *cmd, t_data *data)
 		if (data->malloc_failed)
 		{
 			ft_lstclear(&head, free);
-			ft_exit_msh(1, "malloc failed in expansion", data);
+			return (NULL);
 		}
 		if (argv_expanded && argv_expanded != (t_list *)1)
 			ft_lstadd_back(&head, argv_expanded);
@@ -51,7 +51,8 @@ void	convert(char **res, t_list **list, t_data *data)
 			{
 				ft_lstclear(list, free);
 				free_split(res);
-				ft_exit_msh(1, "convert: malloc failed", data);
+				data->malloc_failed = 1;
+				return ;
 			}
 		}
 		i++;
@@ -70,7 +71,8 @@ char	**expanded_lst_to_array(t_list **list, t_data *data)
 	if (!res)
 	{
 		ft_lstclear(list, free);
-		ft_exit_msh(EXIT_FAILURE, "list_to_array malloc error", data);
+		data->malloc_failed = 1;
+		return (NULL);
 	}
 	ft_bzero(res, (sizeof(char *) * (size + 1)));
 	convert(res, list, data);

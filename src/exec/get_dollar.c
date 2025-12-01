@@ -6,19 +6,19 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 15:27:17 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/30 15:19:02 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/01 14:21:47 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-char	*ft_strdup_and_check(char *s, char *msg, t_data *data)
+char	*ft_strdup_and_check(char *s, t_data *data)
 {
 	char	*res;
 
 	res = ft_strdup(s);
 	if (!res)
-		ft_exit_msh(1, msg, data);
+		return (data->malloc_failed = 1, NULL);
 	return (res);
 }
 
@@ -30,7 +30,7 @@ char	*direct_return(bool in_quotes, char *to_expand, t_data *data)
 	{
 		res = ft_itoa(data->status);
 		if (!res)
-			ft_exit_msh(EXIT_FAILURE, "direct_return: malloc failed", data);
+			return (data->malloc_failed = 1, NULL);
 		return ((data->cur)++, res);
 	}
 	else if (to_expand[data->cur] >= '1' && to_expand[data->cur] <= '9')
@@ -39,15 +39,14 @@ char	*direct_return(bool in_quotes, char *to_expand, t_data *data)
 		if (data->cur == 2 && !to_expand[data->cur])
 			return ((char *)1);
 		else
-			return (ft_strdup_and_check("", "direct_r: malloc failed", data));
+			return (ft_strdup_and_check("", data));
 	}
 	else if (to_expand[data->cur] == '0')
-		return (ft_strdup_and_check("shell-sur-Marne", \
-			"direct_r: malloc failed", data));
+		return (ft_strdup_and_check("shell-sur-Marne", data));
 	else if (!in_quotes && is_quote(to_expand[data->cur]))
-		return (ft_strdup_and_check("", "direct_r: malloc failed", data));
+		return (ft_strdup_and_check("", data));
 	else
-		return (ft_strdup_and_check("$", "direct_r: malloc failed", data));
+		return (ft_strdup_and_check("$", data));
 }
 
 char	*replace_dollar_case_oldpwd(char *res, t_data *data)
@@ -60,7 +59,7 @@ char	*replace_dollar_case_oldpwd(char *res, t_data *data)
 		if (!found)
 		{
 			free(res);
-			ft_exit_msh(EXIT_FAILURE, "search_dollar: malloc failed", data);
+			return (data->malloc_failed = 1, NULL);
 		}
 		return (free(res), found);
 	}
@@ -86,7 +85,7 @@ char	*replace_dollar(char *res, t_data *data)
 			if (!found)
 			{
 				free(res);
-				ft_exit_msh(EXIT_FAILURE, "search_dollar: malloc failed", data);
+				return (data->malloc_failed = 1, NULL);
 			}
 			return (free(res), found);
 		}
@@ -111,7 +110,7 @@ char	*get_dollar_string(bool in_quotes, char *to_expand, t_data *data)
 		(data->cur)++;
 	res = ft_substr(to_expand, start, data->cur - start);
 	if (!res)
-		ft_exit_msh(EXIT_FAILURE, "get_dollar: malloc failed", data);
+		return (data->malloc_failed = 1, NULL);
 	res = replace_dollar(res, data);
 	if (res != (char *)1)
 		return (res);
@@ -119,7 +118,7 @@ char	*get_dollar_string(bool in_quotes, char *to_expand, t_data *data)
 		return (NULL);
 	else
 	{
-		res = ft_strdup_and_check("", "get_dollar: malloc failed", data);
+		res = ft_strdup_and_check("", data);
 		return (res);
 	}
 }
