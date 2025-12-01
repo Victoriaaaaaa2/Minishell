@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:39:09 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/26 17:28:33 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/12/01 15:08:10 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ void	normal_update_pwd(char *cwd, char *str, t_data *data)
 {
 	if (!cwd || !is_relative_path(str) || data->pwd_lost)
 	{
+		free(cwd);
 		free(data->pwd);
 		data->pwd = ft_strdup(str);
 		if (!data->pwd)
@@ -35,7 +36,7 @@ void	ft_update_pwd(t_list *envp_list, char *str, t_data *data)
 
 	cwd = getcwd(NULL, 0);
 	if (!ft_strcmp(str, ".") && !data->pwd_lost)
-		;
+		free(cwd);
 	else if (!ft_strncmp(data->pwd, "..", 2) && !ft_strcmp(str, "..")
 		&& !data->pwd_lost)
 	{
@@ -46,7 +47,10 @@ void	ft_update_pwd(t_list *envp_list, char *str, t_data *data)
 	else
 		normal_update_pwd(cwd, str, data);
 	if (!ft_setenv(&envp_list, "PWD", data->pwd, data))
+	{
+		free(cwd);
 		malloc_and_add_env("PWD", data->pwd, data);
+	}
 }
 
 int	fallback_cd(char *pwd, char *argv, t_data *data, t_list *envp_list)
