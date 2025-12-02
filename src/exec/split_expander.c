@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   split_expander.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 20:23:16 by zhwu              #+#    #+#             */
-/*   Updated: 2025/12/01 16:43:46 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/02 14:18:55 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ static void	lstnew_lstaddback(t_list **head, char *s, t_data *data)
 	ft_lstadd_back(head, new);
 }
 
-t_list	*ft_split_expander(char *s,  t_data *data)
+t_list	*ft_split_expander(char *s, t_data *data)
 {
 	t_list	*head;
 	char	*str;
@@ -94,8 +94,8 @@ t_list	*ft_split_expander(char *s,  t_data *data)
 	return (head);
 }
 
-// void	lstclear_exit(t_list **head, t_data *data)
-// {
-// 	ft_lstclear(head, free);
-// 	data->malloc_failed = 1;
-// }
+void	ft_init_basic_vars(int *fail, t_list **res)
+{
+	*fail = 0;
+	*res = NULL;
+}

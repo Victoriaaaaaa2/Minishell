@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/12/02 13:23:44 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/02 14:19:13 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -175,7 +175,8 @@ t_tkn							*ft_new_word_token(t_data *data);
 void							ft_lstnew_token(t_data *data, t_tkn *new);
 
 /* ---------- Init ---------- */
-void							ft_init_data_and_envp_lst(t_data *data, char **envp);
+void							ft_init_data_and_envp_lst(t_data *data,
+									char **envp);
 int								key_len(char *v);
 int								value_len(char *v);
 void							init_envp_list(char **envp, t_data *data);
@@ -255,7 +256,7 @@ int								ft_open_dup_outfiles(t_ast *cmd, t_data *data,
 									bool is_child);
 
 /* ---------- Expansions ---------- */
-t_list							*ft_split_expander(char *s,  t_data *data);
+t_list							*ft_split_expander(char *s, t_data *data);
 // void	lstclear_exit(t_list **head, t_data *data);
 bool							is_quote(char c);
 char							*ft_strjoin_expand(char *s1, char *s2,
@@ -272,27 +273,26 @@ char							*get_single_quotes(char *to_expand,
 									t_data *data);
 t_list							*get_basic(char *to_expand, t_data *data,
 									int *sp_before, int *sp_after);
-char							*exp_qts_hdoc(char *str,
-									char *to_expand, t_data *data, char quote);
+char							*exp_qts_hdoc(char *str, char *to_expand,
+									t_data *data, char quote);
 char							*get_basic_string(char *to_expand,
 									t_data *data);
 char							*expand_hdoc_fname(char *to_expand,
 									t_data *data);
 char							*expand_string(char *to_expand, t_data *data);
-void							single_quotes_cat(char *s,
-									t_list **head, t_data *data,
-									int *sp_after);
-void							double_quotes_cat(char *s,
-									t_list **head, t_data *data,
-									int *sp_after);
-void							b_cat(t_list *new, t_list **head,
-									t_data *data, int *sp_before);
+void							single_quotes_cat(char *s, t_list **head,
+									t_data *data, int *sp_after);
+void							double_quotes_cat(char *s, t_list **head,
+									t_data *data, int *sp_after);
+void							b_cat(t_list *new, t_list **head, t_data *data,
+									int *sp_before);
 t_list							*expand(char *to_expand, t_data *data);
-void	ft_expand_redirs_in(t_ast *ast, t_data *data);
-void	ft_expand_redirs_out(t_ast *ast, t_data *data);
+void							ft_expand_redirs_in(t_ast *ast, t_data *data);
+void							ft_expand_redirs_out(t_ast *ast, t_data *data);
 void							ft_expand_ast(t_ast *ast, t_data *data);
 int								ft_recursive_exec(t_ast *ast, t_data *data,
 									t_list *envp_list, int previous_pfd_write);
+void							ft_init_basic_vars(int *fail, t_list **res);
 
 /* ---------- Exec_utils ---------- */
 int								ft_is_builtin(char *s);
