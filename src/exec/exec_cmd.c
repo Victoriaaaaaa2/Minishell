@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/12/02 13:14:26 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/12/02 13:41:45 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,9 +63,13 @@ int	ft_exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list,
 
 static int	ft_cd_home_unset(t_ast *ast, t_data *data, t_list *envp_list)
 {
-	return (ast->u_ast.cmd.argv[0] && !ft_strncmp(ast->u_ast.cmd.argv[0], "cd",
-			3) && ast->u_ast.cmd.argv[1] && !ft_strncmp(ast->u_ast.cmd.argv[1],
-			"$HOME", 6) && !ft_getenv("HOME", envp_list, data));
+	char	*home;
+
+	home = ft_getenv("HOME", envp_list, data);
+	if (ast->u_ast.cmd.argv[0] && !ft_strncmp(ast->u_ast.cmd.argv[0], "cd",
+		3) && ast->u_ast.cmd.argv[1] && !home)
+		return (1);
+	return (free(home), 0);
 }
 
 int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
