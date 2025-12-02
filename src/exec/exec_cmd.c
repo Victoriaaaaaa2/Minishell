@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/28 18:51:25 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/02 14:21:10 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,9 +63,13 @@ int	ft_exec_builtin_with_redirs(t_ast *ast, t_data *data, t_list *envp_list,
 
 static int	ft_cd_home_unset(t_ast *ast, t_data *data, t_list *envp_list)
 {
-	return (ast->u_ast.cmd.argv[0] && !ft_strncmp(ast->u_ast.cmd.argv[0], "cd",
-			3) && ast->u_ast.cmd.argv[1] && !ft_strncmp(ast->u_ast.cmd.argv[1],
-			"$HOME", 6) && !ft_getenv("HOME", envp_list, data));
+	char	*home;
+
+	home = ft_getenv("HOME", envp_list, data);
+	if (ast->u_ast.cmd.argv[0] && !ft_strncmp(ast->u_ast.cmd.argv[0], "cd", 3)
+		&& ast->u_ast.cmd.argv[1] && !home)
+		return (1);
+	return (free(home), 0);
 }
 
 int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
@@ -75,14 +79,6 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 	if (ft_cd_home_unset(ast, data, envp_list))
 		return (ft_putendl_fd("Minishell: cd : HOME not set", 2), 1);
 	ft_expand_ast(ast, data);
-	// printf("argv[0]=%s=\n", ast->u_ast.cmd.argv[0]);
-	if (!ast->u_ast.cmd.argv[0])
-		return (0);
-	// if (ast->u_ast.cmd.argv[0] && !ast->u_ast.cmd.argv[0][0])
-	// 	return (0);
-	// if (ast->u_ast.cmd.argv[0] && !ft_strcmp(ast->u_ast.cmd.argv[0], " ")
-	// 	&& !ast->u_ast.cmd.argv[1])
-	// 	return (0);
 	if (ast->u_ast.cmd.argv[0] && ft_is_builtin(ast->u_ast.cmd.argv[0]))
 		return (ft_exec_builtin_with_redirs(ast, data, envp_list, 0));
 	pid = fork();
@@ -93,6 +89,8 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 		ft_setsig_child();
 		ft_open_dup_infiles(ast, data, true);
 		ft_open_dup_outfiles(ast, data, true);
+		if (!ast->u_ast.cmd.argv[0])
+			ft_exit_msh(0, NULL, data);
 		ft_exec_in_child(ast->u_ast.cmd.argv, envp_list, data);
 	}
 	else

@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 14:04:06 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/11/25 15:25:13 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/12/02 13:12:07 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,12 @@ void	ft_handle_exec_error(t_data *data, char *cmd_path, char **envp_array)
 	if (envp_array)
 		free_split(envp_array);
 	if (errno == ENOENT)
-		ft_exit_msh(127, "command not found", data);
+	{
+		if (data->no_env_path)
+			ft_exit_msh(127, "no such file or directory", data);
+		else
+			ft_exit_msh(127, "command not found", data);
+	}
 	if (errno == EACCES)
 		ft_exit_msh(126, "permission denied", data);
 	else if (errno == EISDIR)
