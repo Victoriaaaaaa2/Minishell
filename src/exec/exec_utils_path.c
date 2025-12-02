@@ -6,20 +6,20 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 13:34:02 by bkaras-g          #+#    #+#             */
-/*   Updated: 2025/12/02 11:00:32 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/12/02 13:02:26 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-static char	*ft_handle_empty_env_case(t_data *data, bool *path_env_malloced)
+static char	*ft_handle_empty_env_case(t_data *data)
 {
 	char	*cmd_path;
 
 	cmd_path = ft_strdup(".");
 	if (!cmd_path)
 		ft_exit_msh(EXIT_FAILURE, "ft_get_complete_path: malloc err", data);
-	*path_env_malloced = true;
+	data->no_env_path = 1;
 	return (cmd_path);
 }
 
@@ -28,12 +28,10 @@ static char	**ft_get_env_paths(t_list *envp_list, t_data *data)
 	char	**paths;
 	char	*path_env;
 	t_list	*current;
-	bool	path_env_malloced;
 
 	paths = NULL;
 	path_env = NULL;
 	current = envp_list;
-	path_env_malloced = false;
 	while (current)
 	{
 		if (!ft_strncmp("PATH", ((t_env *)(current->cont))->key, 5))
@@ -44,11 +42,11 @@ static char	**ft_get_env_paths(t_list *envp_list, t_data *data)
 		current = current->next;
 	}
 	if (!path_env || !path_env[0])
-		path_env = ft_handle_empty_env_case(data, &path_env_malloced);
+		path_env = ft_handle_empty_env_case(data);
 	paths = ft_split(path_env, ':');
 	if (!paths)
 		ft_exit_msh(EXIT_FAILURE, "ft_get_env_paths: malloc failed", data);
-	if (path_env_malloced)
+	if (data->no_env_path)
 		free(path_env);
 	return (paths);
 }
