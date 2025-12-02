@@ -6,7 +6,7 @@
 /*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/12/01 14:21:01 by zhwu             ###   ########.fr       */
+/*   Updated: 2025/12/02 13:23:44 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,6 +126,7 @@ typedef struct s_data
 	char						*oldpwd;
 	int							oldpwd_unset;
 	int							malloc_failed;
+	int							no_env_path;
 }								t_data;
 
 typedef struct s_exec_pipe
@@ -330,8 +331,7 @@ void							ft_sigquit_parent(int sig);
 /* ---------- Utils ---------- */
 int								ft_strcmp(const char *s1, const char *s2);
 long							ft_atol(const char *nptr);
-t_list							*dup_lstnew_check(const char *s, char *msg,
-									t_data *data);
+t_list							*dup_lstnew_check(const char *s, t_data *data);
 int								ft_isspace(char c);
 t_list							*lstnew_and_check(char *content, char *msg,
 									t_data *data);

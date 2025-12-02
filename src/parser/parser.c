@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 16:14:06 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/25 11:28:58 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/12/01 15:39:05 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ t_ast	*parser(t_data *data)
 		return (ft_light_clean_up(data), NULL);
 	data->token = data->token_begin;
 	if (ft_check_syntax(data, data->token) == -1)
-		return (ft_light_clean_up(data), NULL);
+		return (data->status = 2, ft_light_clean_up(data), NULL);
 	data->ast = ft_parse_and_or(data, data->token, ft_lstsize(data->token));
 	if (data->ast == NULL)
 		ft_light_clean_up(data);

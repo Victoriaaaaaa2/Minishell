@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 20:02:12 by zhwu              #+#    #+#             */
-/*   Updated: 2025/11/26 17:22:35 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/12/01 16:22:58 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,19 +47,23 @@ long	ft_atol(const char *nptr)
 	return (ret * is_negative);
 }
 
-t_list	*dup_lstnew_check(const char *s, char *msg, t_data *data)
+t_list	*dup_lstnew_check(const char *s, t_data *data)
 {
 	char	*content;
 	t_list	*res;
 
 	content = ft_strdup(s);
 	if (!content)
-		ft_exit_msh(1, msg, data);
+	{
+		data->malloc_failed = 1;
+		return (NULL);
+	}
 	res = ft_lstnew(content);
 	if (!res)
 	{
 		free(content);
-		ft_exit_msh(1, msg, data);
+		data->malloc_failed = 1;
+		return (NULL);
 	}
 	return (res);
 }
