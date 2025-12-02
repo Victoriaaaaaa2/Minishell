@@ -6,7 +6,7 @@
 /*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:53:58 by zhwu              #+#    #+#             */
-/*   Updated: 2025/12/01 17:54:17 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/12/02 13:14:26 by bkaras-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,8 +87,7 @@ int	ft_exec_cmd(t_ast *ast, t_data *data, t_list *envp_list)
 		ft_setsig_child();
 		ft_open_dup_infiles(ast, data, true);
 		ft_open_dup_outfiles(ast, data, true);
-		if (!ast->u_ast.cmd.argv[0]) // "$novar" case, "<nonexistent" will be
-		//catched in ft_open_dup_infiles()
+		if (!ast->u_ast.cmd.argv[0])
 			ft_exit_msh(0, NULL, data);
 		ft_exec_in_child(ast->u_ast.cmd.argv, envp_list, data);
 	}
