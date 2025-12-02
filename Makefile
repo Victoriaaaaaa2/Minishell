@@ -6,7 +6,7 @@
 #    By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/14 18:53:43 by zhwu              #+#    #+#              #
-#    Updated: 2025/12/01 10:56:42 by bkaras-g         ###   ########.fr        #
+#    Updated: 2025/12/02 14:44:17 by bkaras-g         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -101,10 +101,6 @@ fclean: clean
 	make fclean -C $(LIBFT_DIR) 1>/dev/null
 
 re: fclean all
-
-debug: CFLAGS += $(DFLAGS)
-
-debug: re
 
 valgrind: all
 	valgrind --suppressions=./_dev_tools/.ignore_rl_leaks.supp --trace-children=yes --leak-check=full --show-leak-kinds=all \
