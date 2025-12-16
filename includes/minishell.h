@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:50:11 by zhwu              #+#    #+#             */
-/*   Updated: 2025/12/02 14:19:13 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/12/16 11:03:56 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -290,8 +290,9 @@ t_list							*expand(char *to_expand, t_data *data);
 void							ft_expand_redirs_in(t_ast *ast, t_data *data);
 void							ft_expand_redirs_out(t_ast *ast, t_data *data);
 void							ft_expand_ast(t_ast *ast, t_data *data);
-int								ft_recursive_exec(t_ast *ast, t_data *data,
-									t_list *envp_list, int previous_pfd_write);
+// int								ft_recursive_exec(t_ast *ast, t_data *data,
+// 									t_list *envp_list, int previous_pfd_write);
+int	ft_recursive_exec(t_ast *ast, t_data *data, t_list *envp_list);
 void							ft_init_basic_vars(int *fail, t_list **res);
 
 /* ---------- Exec_utils ---------- */

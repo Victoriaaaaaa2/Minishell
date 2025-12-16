@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkaras-g <bkaras-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zhwu <zhwu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 15:49:33 by zhwu              #+#    #+#             */
-/*   Updated: 2025/12/01 10:44:52 by bkaras-g         ###   ########.fr       */
+/*   Updated: 2025/12/16 11:05:51 by zhwu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,8 @@ int	main(int argc, char **argv, char **envp)
 		if (parser(&data) == NULL)
 			continue ;
 		ft_setsig_parent();
-		data.status = ft_recursive_exec(data.ast, &data, data.envp_list, -1);
+		// data.status = ft_recursive_exec(data.ast, &data, data.envp_list, -1);
+		data.status = ft_recursive_exec(data.ast, &data, data.envp_list);
 		ft_handle_signals(&data);
 		ft_light_clean_up(&data);
 	}
